@@ -1,0 +1,42 @@
+{
+ "tool_id": "led_banner",
+ "slug": "led-banner",
+ "cat": "life",
+ "root": "lb",
+ "langs": ["zh"],
+ "pwa": true,
+ "app_category": "EntertainmentApplication",
+ "page_title": "工具|手機跑馬燈|演唱會應援燈牌與接機牌",
+ "old_url": "https://tools.knittinghiyori.com/led-banner/",
+ "updated": "2026-12-04",
+ "more_h": {"zh": "追星、發限動也用得到"},
+ "related": ["concert_trip", "kaomoji", "ig_symbols", "phone_wallpaper"],
+ "blog": [
+  {
+   "url": "https://knittinghiyori.com/overseas-concert-tickets-guide/",
+   "zh": "海外演唱會門票怎麼買？Ticketmaster、日本 e+、韓國 NOL World、大陸大麥購票教學"
+  }
+ ],
+ "aff": {},
+ "base": {},
+ "i18n_fixes": {},
+ "lang": {
+  "zh": {
+   "name": "手機跑馬燈",
+   "title": "手機跑馬燈線上製作｜演唱會應援燈牌、接機牌，免下載、全螢幕無廣告",
+   "desc": "打字就變成 LED 跑馬燈，手機橫拿直接當應援燈牌、接機牌。附韓文、日文應援句與唸法，填名字自動套用。可先排好整場要舉的字，開過一次沒網路也能用，免註冊。",
+   "app_desc": "把手機變成 LED 跑馬燈：輸入文字或選韓文、日文、英文、中文應援句，調整顏色與速度後全螢幕播放。可事先排好最多 12 句，現場左右滑切換，開過一次後離線也能使用。",
+   "features": [
+    "LED 燈珠與一般粗體兩種樣式",
+    "捲動與靜止放大",
+    "43 句韓文、日文、英文、中文應援句",
+    "韓文名字自動加 아／야",
+    "排好最多 12 句，左右滑切換",
+    "全螢幕無廣告、螢幕不會自動關閉",
+    "開過一次後離線可用",
+    "輸入的文字不上傳"
+   ],
+   "howto": "手機跑馬燈怎麼用"
+  }
+ }
+}

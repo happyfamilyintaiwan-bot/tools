@@ -1,0 +1,54 @@
+<h1>手機跑馬燈：演唱會<span class="hl">應援燈牌</span>、接機牌線上製作</h1>
+<p class="lead">打字就變成 LED 跑馬燈，免下載、免註冊，全螢幕沒有廣告。</p>
+
+<div class="lb-got" id="lb-got" hidden>
+  <p><b>朋友傳給你 <span id="lb-got-n">1</span> 句應援：</b><span id="lb-got-t"></span></p>
+  <div class="lb-two"><button type="button" class="btn" id="lb-got-y">加進我的順序</button><button type="button" class="btn" id="lb-got-x">不用</button></div>
+</div>
+
+<div class="lb-tool" id="tool">
+  <div class="lb-left">
+    <div class="lb-pre"><canvas id="lb-view" role="img" aria-label="跑馬燈預覽，點一下全螢幕播放"></canvas></div>
+    <div>
+      <label class="lb-l" for="lb-text">要顯示的字（按 Enter 可以換行，換行用在「靜止」）</label>
+      <textarea id="lb-text" rows="1" maxlength="120" autocomplete="off" enterkeyhint="enter" placeholder="例：정한아 사랑해"></textarea>
+      <button type="button" class="btn go" id="lb-go"><span aria-hidden="true">▶</span>全螢幕播放</button>
+      <p class="hint" id="lb-tip" role="status">手機橫著拿就好，不用解除直向鎖定。</p>
+    </div>
+  </div>
+
+  <div class="lb-set">
+    <section aria-labelledby="lb-h1">
+      <h2 class="lb-h" id="lb-h1">應援句，點一下就套用</h2>
+      <div class="lb-seg" id="lb-lang" role="group" aria-label="應援句語言"><button type="button" data-v="ko" aria-pressed="true">韓文</button><button type="button" data-v="ja" aria-pressed="false">日文</button><button type="button" data-v="en" aria-pressed="false">英文</button><button type="button" data-v="zh" aria-pressed="false">中文</button></div>
+      <div class="lb-name">
+        <label class="lb-l" for="lb-who" style="margin:0">他的名字（可以不填）</label>
+        <input class="in" id="lb-who" maxlength="24" autocomplete="off" placeholder="例：정한、ゆうと、Zoe">
+        <label class="lb-chk" id="lb-vocw"><input type="checkbox" id="lb-voc" checked><span>韓文名字後面自動加 <span lang="ko">아／야</span>（叫名字的說法）</span></label>
+      </div>
+<div class="lb-ph" data-l="ko" role="group" aria-label="應援句"><button type="button" data-p="{v} 사랑해" aria-pressed="false"><b lang="ko">사랑해</b><small>我愛你・saranghae</small></button><button type="button" data-p="{v} 보고 싶었어" aria-pressed="false"><b lang="ko">보고 싶었어</b><small>好想你・bogo sipeosseo</small></button><button type="button" data-p="{v} 고마워" aria-pressed="false"><b lang="ko">고마워</b><small>謝謝你・gomawo</small></button><button type="button" data-p="{v} 여기 봐 줘" aria-pressed="false"><b lang="ko">여기 봐 줘</b><small>看這裡・yeogi bwa jwo</small></button><button type="button" data-p="{v} 손 흔들어 줘" aria-pressed="false"><b lang="ko">손 흔들어 줘</b><small>對我揮揮手・son heundeureo jwo</small></button><button type="button" data-p="{v} 손하트 해 줘" aria-pressed="false"><b lang="ko">손하트 해 줘</b><small>比手指愛心・sonhateu hae jwo</small></button><button type="button" data-p="{v} 윙크해 줘" aria-pressed="false"><b lang="ko">윙크해 줘</b><small>對我眨眼・wingkeuhae jwo</small></button><button type="button" data-p="{v} 생일 축하해" aria-pressed="false"><b lang="ko">생일 축하해</b><small>生日快樂・saengil chukahae</small></button><button type="button" data-p="{v} 파이팅" aria-pressed="false"><b lang="ko">파이팅</b><small>加油・paiting</small></button><button type="button" data-p="{v} 최고야" aria-pressed="false"><b lang="ko">최고야</b><small>你最棒・choegoya</small></button><button type="button" data-p="앙코르" aria-pressed="false"><b lang="ko">앙코르</b><small>安可・angkoreu</small></button><button type="button" data-p="가지 마" aria-pressed="false"><b lang="ko">가지 마</b><small>不要走・gaji ma</small></button><button type="button" data-p="영원히 함께하자" aria-pressed="false"><b lang="ko">영원히 함께하자</b><small>永遠在一起・yeongwonhi hamkkehaja</small></button><button type="button" data-p="대만에 와 줘서 고마워" aria-pressed="false"><b lang="ko">대만에 와 줘서 고마워</b><small>謝謝你來台灣・daemane wa jwoseo gomawo</small></button><button type="button" data-p="대만에 또 와 줘" aria-pressed="false"><b lang="ko">대만에 또 와 줘</b><small>要再來台灣・daemane tto wa jwo</small></button></div>
+<div class="lb-ph" data-l="ja" role="group" aria-label="應援句" hidden><button type="button" data-p="{n} 大好き" aria-pressed="false"><b lang="ja">大好き</b><small>最喜歡你・daisuki</small></button><button type="button" data-p="{n} 会いたかった" aria-pressed="false"><b lang="ja">会いたかった</b><small>好想見你・aitakatta</small></button><button type="button" data-p="{n} 手振って" aria-pressed="false"><b lang="ja">手振って</b><small>對我揮揮手・te futte</small></button><button type="button" data-p="{n} ピースして" aria-pressed="false"><b lang="ja">ピースして</b><small>比個 YA・piisu shite</small></button><button type="button" data-p="{n} 指ハートして" aria-pressed="false"><b lang="ja">指ハートして</b><small>比手指愛心・yubi haato shite</small></button><button type="button" data-p="{n} こっち見て" aria-pressed="false"><b lang="ja">こっち見て</b><small>看這邊・kotchi mite</small></button><button type="button" data-p="{n} 誕生日おめでとう" aria-pressed="false"><b lang="ja">誕生日おめでとう</b><small>生日快樂・tanjoubi omedetou</small></button><button type="button" data-p="今日も最高" aria-pressed="false"><b lang="ja">今日も最高</b><small>今天也最棒・kyou mo saikou</small></button><button type="button" data-p="アンコール" aria-pressed="false"><b lang="ja">アンコール</b><small>安可・ankooru</small></button><button type="button" data-p="台湾に来てくれてありがとう" aria-pressed="false"><b lang="ja">台湾に来てくれてありがとう</b><small>謝謝你來台灣・taiwan ni kite kurete arigatou</small></button><button type="button" data-p="また台湾に来てね" aria-pressed="false"><b lang="ja">また台湾に来てね</b><small>要再來台灣喔・mata taiwan ni kite ne</small></button></div>
+<div class="lb-ph" data-l="en" role="group" aria-label="應援句" hidden><button type="button" data-p="I love you {n}" aria-pressed="false"><b lang="en">I love you</b><small>我愛你</small></button><button type="button" data-p="{n} wave at me!" aria-pressed="false"><b lang="en">wave at me!</b><small>對我揮揮手</small></button><button type="button" data-p="{n} look here!" aria-pressed="false"><b lang="en">look here!</b><small>看這裡</small></button><button type="button" data-p="Happy birthday {n}" aria-pressed="false"><b lang="en">Happy birthday</b><small>生日快樂</small></button><button type="button" data-p="Encore!" aria-pressed="false"><b lang="en">Encore!</b><small>安可</small></button><button type="button" data-p="Thank you for coming to Taiwan" aria-pressed="false"><b lang="en">Thank you for coming to Taiwan</b><small>謝謝你來台灣</small></button><button type="button" data-p="See you again soon" aria-pressed="false"><b lang="en">See you again soon</b><small>很快再見</small></button></div>
+<div class="lb-ph" data-l="zh" role="group" aria-label="應援句" hidden><button type="button" data-p="{n} 我愛你" aria-pressed="false"><b lang="zh-Hant">我愛你</b><small>告白</small></button><button type="button" data-p="{n} 看這邊" aria-pressed="false"><b lang="zh-Hant">看這邊</b><small>要互動</small></button><button type="button" data-p="{n} 生日快樂" aria-pressed="false"><b lang="zh-Hant">生日快樂</b><small>慶生</small></button><button type="button" data-p="{n} 辛苦了" aria-pressed="false"><b lang="zh-Hant">辛苦了</b><small>散場、下班</small></button><button type="button" data-p="安可" aria-pressed="false"><b lang="zh-Hant">安可</b><small>安可</small></button><button type="button" data-p="謝謝你來" aria-pressed="false"><b lang="zh-Hant">謝謝你來</b><small>尾聲</small></button><button type="button" data-p="歡迎 {n}" aria-pressed="false"><b lang="zh-Hant">歡迎</b><small>接機</small></button><button type="button" data-p="{n} 我在這裡" aria-pressed="false"><b lang="zh-Hant">我在這裡</b><small>接機、找朋友</small></button><button type="button" data-p="歡迎回家" aria-pressed="false"><b lang="zh-Hant">歡迎回家</b><small>接機</small></button><button type="button" data-p="新年快樂" aria-pressed="false"><b lang="zh-Hant">新年快樂</b><small>跨年</small></button></div>
+    </section>
+
+    <section aria-labelledby="lb-h2">
+      <h2 class="lb-h" id="lb-h2">樣式</h2>
+      <div class="lb-rows">
+        <div class="lb-seg" role="group" aria-label="動態"><button type="button" data-set="mode" data-v="scroll" aria-pressed="true">捲動</button><button type="button" data-set="mode" data-v="still" aria-pressed="false">靜止</button><button type="button" id="lb-blink" aria-pressed="false">慢閃</button></div>
+        <div class="lb-seg" role="group" aria-label="字的樣子"><button type="button" data-set="look" data-v="led" aria-pressed="true">LED 燈珠</button><button type="button" data-set="look" data-v="plain" aria-pressed="false">一般粗體</button></div>
+        <div id="lb-spw"><label class="lb-l" for="lb-speed" style="margin:0">捲動速度</label><input type="range" id="lb-speed" min="1" max="9" step="1" value="4"></div>
+        <div><p class="lb-l">字的顏色</p><div class="lb-sw" id="lb-fg"><button type="button" data-fg="#ff3b30" aria-label="紅" title="紅" aria-pressed="false" style="background:#ff3b30"></button><button type="button" data-fg="#ff9500" aria-label="橘" title="橘" aria-pressed="false" style="background:#ff9500"></button><button type="button" data-fg="#ffd60a" aria-label="黃" title="黃" aria-pressed="false" style="background:#ffd60a"></button><button type="button" data-fg="#34e36b" aria-label="綠" title="綠" aria-pressed="false" style="background:#34e36b"></button><button type="button" data-fg="#40c8ff" aria-label="天藍" title="天藍" aria-pressed="false" style="background:#40c8ff"></button><button type="button" data-fg="#5b7cff" aria-label="藍" title="藍" aria-pressed="false" style="background:#5b7cff"></button><button type="button" data-fg="#b57bff" aria-label="紫" title="紫" aria-pressed="false" style="background:#b57bff"></button><button type="button" data-fg="#ff6fb5" aria-label="粉紅" title="粉紅" aria-pressed="true" style="background:#ff6fb5"></button><button type="button" data-fg="#ffffff" aria-label="白" title="白" aria-pressed="false" style="background:#ffffff"></button><label title="自己選"><input type="color" id="lb-fgc" value="#ff6fb5" aria-label="自己選字的顏色"></label></div></div>
+        <div><p class="lb-l">背景顏色</p><div class="lb-sw" id="lb-bg"><button type="button" data-bg="#000000" aria-label="黑" title="黑" aria-pressed="true" style="background:#000000"></button><button type="button" data-bg="#ffffff" aria-label="白" title="白" aria-pressed="false" style="background:#ffffff"></button><button type="button" data-bg="#1b1464" aria-label="深藍" title="深藍" aria-pressed="false" style="background:#1b1464"></button><button type="button" data-bg="#7a0f2b" aria-label="酒紅" title="酒紅" aria-pressed="false" style="background:#7a0f2b"></button><button type="button" data-bg="#ff6fb5" aria-label="粉紅" title="粉紅" aria-pressed="false" style="background:#ff6fb5"></button><button type="button" data-bg="#ffd60a" aria-label="黃" title="黃" aria-pressed="false" style="background:#ffd60a"></button><label title="自己選"><input type="color" id="lb-bgc" value="#000000" aria-label="自己選背景顏色"></label></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-h3">
+      <h2 class="lb-h" id="lb-h3">今晚的順序</h2>
+      <p class="hint" style="margin:0 0 10px">進場前先排好，播放時左右滑就換下一句。最多 12 句。</p>
+      <ol class="lb-list" id="lb-list"></ol>
+      <div class="lb-two"><button type="button" class="btn" id="lb-add">＋ 新增一句</button><button type="button" class="btn" id="lb-send">傳給朋友</button></div>
+      <p class="hint" id="lb-off">字只存在你的手機瀏覽器裡，不會上傳。</p>
+    </section>
+  </div>
+</div>

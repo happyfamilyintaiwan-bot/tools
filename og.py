@@ -69,7 +69,7 @@ def jobs():
     for t in B.DATA:
         if t.get('src'):
             M = json.loads((ROOT / '_src' / t['src'] / 'meta.json').read_text(encoding='utf-8'))
-            for lang in B.ORDER:
+            for lang in M.get('langs', B.ORDER):
                 L = M['lang'][lang]
                 cat = B.LANGS[lang]['cats'][t['cats'][0]]
                 yield (ROOT / 'assets' / 'og' / f'{t["id"]}-{lang}.png', lang,

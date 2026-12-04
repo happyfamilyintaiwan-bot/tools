@@ -1,0 +1,15 @@
+{
+  "name": "手機跑馬燈：應援燈牌、接機牌",
+  "short_name": "應援跑馬燈",
+  "id": "/led-banner/",
+  "start_url": "/led-banner/?from=home",
+  "scope": "/led-banner/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

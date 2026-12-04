@@ -616,6 +616,30 @@
     "en": "https://tools.knittinghiyori.com/en/color-palette-from-photo/",
     "ja": "https://tools.knittinghiyori.com/ja/color-palette-from-photo/"
    }
+  },
+  {
+   "id": "led_banner",
+   "cats": [
+    "life"
+   ],
+   "url": "https://tools.knittinghiyori.com/led-banner/",
+   "ui": [
+    "zh"
+   ],
+   "new": true,
+   "zh": [
+    "手機跑馬燈",
+    "演唱會應援燈牌、接機牌，附韓日文應援句，全螢幕無廣告"
+   ],
+   "en": [
+    "LED Banner for Fans",
+    "Turn your phone into a scrolling LED sign for concerts and airport pickups"
+   ],
+   "ja": [
+    "スマホ電光掲示板",
+    "ライブの応援や空港のお出迎えに使える、流れる文字の電光掲示板"
+   ],
+   "src": "led-banner"
   }
  ]
 }
