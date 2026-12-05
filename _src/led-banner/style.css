@@ -1,0 +1,109 @@
+/* 手機跑馬燈（tool_id=led_banner）。外框與色票用 assets/site.css 的 k-tool */
+.lb{font-family:var(--sans);color:var(--ink);line-height:1.7;font-size:16px;padding:0 0 40px;-webkit-tap-highlight-color:transparent}
+.lb [hidden]{display:none!important}
+.lb p{margin:0 0 .8em}
+.lb button,.lb input,.lb textarea{font:inherit;color:inherit;margin:0}
+.lb button{cursor:pointer;line-height:1.3}
+.lb h1{margin:0 0 .3em}
+.lb .lead{color:var(--ink2);font-size:.95em;margin:0 0 12px;max-width:720px}
+.lb .lb-h{font-size:1.02em;font-weight:800;margin:0 0 8px}
+.lb .hint{font-size:.82em;line-height:1.6;color:var(--ink2);margin:8px 0 0}
+.lb .hint.warn{color:var(--shu);font-weight:700}
+.lb .ok{color:var(--ok)}
+.lb .btn{min-height:46px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none!important}
+.lb .btn.go{background:var(--shu);border-color:var(--shu);color:#fff;min-height:54px;font-size:1.08em;width:100%}
+.lb .btn.line{border-color:transparent;color:#fff!important}
+.lb .btn[disabled]{opacity:.45;cursor:default}
+.lb .lnk{background:none;border:0;min-height:44px;padding:0 6px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:.88em}
+
+/* 工具 */
+.lb-tool{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.lb-left{display:contents}
+.lb-pre{position:sticky;top:0;z-index:20;margin:0 -20px;padding:8px 20px;background:rgba(255,255,255,.96)}
+.lb-pre canvas{display:block;width:100%;aspect-ratio:2.1/1;border-radius:14px;background:#000;cursor:pointer}
+@media (min-width:900px){
+ .lb-tool{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+ .lb-left{display:grid;gap:18px;position:sticky;top:12px}
+ .lb-pre{position:static;margin:0;padding:0}
+}
+.lb textarea,.lb .in{width:100%;border:1.5px solid var(--line2);border-radius:12px;background:#fff;padding:10px 12px;font-size:17px;line-height:1.5}
+.lb textarea{display:block;min-height:54px;resize:vertical;margin-bottom:10px}
+.lb textarea:focus,.lb .in:focus{outline:2px solid var(--shu);outline-offset:1px}
+.lb-set{display:grid;gap:24px}
+.lb label.lb-l,.lb .lb-l{display:block;font-size:.84em;color:var(--ink2);margin:0 0 6px}
+
+/* 應援句 */
+.lb-seg{display:flex;flex-wrap:wrap;gap:8px}
+.lb-seg button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line2);border-radius:999px;background:#fff;font-size:.92em}
+.lb-seg button[aria-pressed="true"]{border-color:var(--shu);background:var(--shu-soft);color:#a82a17;font-weight:700}
+.lb-name{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:12px 0}
+.lb-chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:.88em}
+.lb-chk input{width:20px;height:20px;accent-color:var(--shu);flex:none}
+.lb-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:316px;overflow-y:auto;overscroll-behavior:auto;padding:2px}
+.lb-ph button{min-height:60px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px}
+.lb-ph button[aria-pressed="true"]{border-color:var(--shu);background:var(--shu-soft)}
+.lb-ph b{display:block;font-size:.95em;line-height:1.35;overflow-wrap:anywhere}
+.lb-ph small{display:block;font-size:.76em;line-height:1.45;color:var(--ink2);margin-top:2px}
+
+/* 樣式 */
+.lb-rows{display:grid;gap:16px}
+.lb-sw{display:flex;flex-wrap:wrap;gap:8px}
+.lb-sw button,.lb-sw label{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);padding:0;flex:none;overflow:hidden}
+.lb-sw button[aria-pressed="true"],.lb-sw label.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--shu)}
+.lb-sw label{display:grid;place-items:center;cursor:pointer;background:conic-gradient(#f44,#fd3,#4d6,#3cf,#86f,#f5b,#f44)}
+.lb-sw label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.lb-sw label:focus-within{outline:2px solid var(--shu);outline-offset:3px}
+.lb input[type=range]{width:100%;height:44px;accent-color:var(--shu)}
+
+/* 今晚的順序 */
+.lb-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.lb-list li{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px}
+.lb-list li.on{border-color:var(--shu);background:var(--shu-soft)}
+.lb-list .it{flex:1;min-width:0;min-height:44px;border:0;background:none;text-align:left;display:flex;align-items:center;gap:10px;padding:4px 6px}
+.lb-list .it i{font:500 12px var(--mono);color:var(--muted);flex:none;width:18px}
+.lb-list li.on .it i{color:#a82a17}
+.lb-list .it span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.lb-list .ic{width:44px;height:44px;flex:none;border:0;background:none;border-radius:10px;color:var(--ink2);font-size:1em}
+.lb-list .ic[disabled]{opacity:.25}
+.lb-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lb-got{border:1.5px solid var(--shu);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--shu-soft)}
+.lb-got p{margin:0 0 10px;overflow-wrap:anywhere}
+
+/* 播放畫面 */
+.lb-play{position:fixed;inset:0;z-index:2147483000;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.lb-play canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lb-ui{position:absolute;left:50%;top:50%;transform-origin:center;pointer-events:none;transition:opacity .3s}
+.lb-ui.off{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.lb-ui button{pointer-events:auto;min-width:48px;min-height:48px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(20,20,20,.82);color:#fff;font:700 15px/1.2 var(--sans);padding:8px 14px;cursor:pointer}
+.lb-ui button[aria-pressed="true"]{background:#fff;color:#16120f}
+.lb-ui button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lb-ui .a{position:absolute;top:max(14px,env(safe-area-inset-top));left:24px;right:24px;display:flex;justify-content:space-between;gap:8px}
+.lb-ui .b{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:center;align-items:center;gap:10px}
+.lb-ui .c{min-width:64px;text-align:center;color:#fff;font:500 15px var(--mono);background:rgba(20,20,20,.82);border-radius:10px;padding:6px 8px}
+body.lb-lock{overflow:hidden}
+
+/* 教學與 FAQ */
+.lb .card{border:1px solid var(--line);border-radius:16px;padding:20px 16px;background:#fff}
+.lb .art{margin-top:30px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.lb .art h2{font-size:1.2em;line-height:1.4;font-weight:800;margin:0 0 .6em}
+.lb .art h3{font-size:1.02em;font-weight:700;margin:1.1em 0 .4em}
+.lb .art ol,.lb .art ul:not(.k-blog){padding-left:1.35em;margin:0 0 .8em}
+.lb .art li{margin-bottom:6px}
+.lb .art a{color:#a82a17}
+.lb .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0 14px}
+.lb table{border-collapse:collapse;width:100%;font-size:.9em}
+.lb th,.lb td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.lb tr:last-child td{border-bottom:0}
+.lb thead th{background:var(--wash);white-space:nowrap}
+.lb details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.lb summary{padding:12px 38px 12px 14px;font-weight:700;cursor:pointer;list-style:none;position:relative}
+.lb summary::-webkit-details-marker{display:none}
+.lb summary::after{content:"+";position:absolute;right:14px;top:10px;font-size:1.25em;color:var(--muted)}
+.lb details[open] summary::after{content:"−"}
+.lb details>div{padding:0 14px 14px;font-size:.95em}
+.lb .src{font-size:.8em;color:var(--ink2);margin:0}
+.lb .share3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lb .share3 .btn{padding:8px;font-size:.9em}
+.lb-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:.9em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9999;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.lb-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:640px){.lb .card{padding:24px}}
