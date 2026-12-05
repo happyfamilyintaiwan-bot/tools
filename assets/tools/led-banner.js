@@ -236,7 +236,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
   }
 
   /* ---------- 預覽 ---------- */
-  var view = new Screen($('lb-view')), seen = true, playing = false;
+  var view = new Screen($('lb-view')), seen = true, playing = false, skipPop = 0;
   function fit() {
     var r = $('lb-view').getBoundingClientRect(), k = Math.min(2, window.devicePixelRatio || 1);
     if (r.width) view.size(Math.round(r.width * k), Math.round(r.height * k), 0);
@@ -399,7 +399,8 @@ var HY_TOOL_LANG = function(){ return LANG; };
     function keep() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { if (ended) l.release(); else lock = l; }, function () {}); } catch (e) {} }
     function vis() { if (!D.hidden) keep(); }
     function frame(now) { if (ended) return; scr.draw(now, stop, dim); requestAnimationFrame(frame); }
-    function onPop() { pushed = false; end(); }
+    /* 上一次關閉時 history.back() 送來的 popstate 不算，否則馬上再播會被關掉 */
+    function onPop() { if (skipPop) { skipPop--; return; } pushed = false; end(); }
     function onFs() { if (!(D.fullscreenElement || D.webkitFullscreenElement)) end(); }
     function end() {
       if (ended) return; ended = true; playing = false; clearTimeout(hideT);
@@ -407,7 +408,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
       window.removeEventListener('resize', lay); window.removeEventListener('popstate', onPop); D.removeEventListener('visibilitychange', vis); D.removeEventListener('keydown', key);
       D.removeEventListener('fullscreenchange', onFs); D.removeEventListener('webkitfullscreenchange', onFs);
       try { if (D.fullscreenElement) D.exitFullscreen().catch(function () {}); } catch (e) {}
-      box.remove(); D.body.classList.remove('lb-lock'); if (pushed) history.back();
+      box.remove(); D.body.classList.remove('lb-lock'); if (pushed) { skipPop++; history.back(); }
       try { back.focus({ preventScroll: true }); } catch (e) {}
       hyTool.event('led_play_end', { duration_sec: Math.round((Date.now() - t0) / 1000), item_count: items.length });
       fit();
@@ -446,6 +447,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
     hyTool.result({ option: cur().mode + '_' + cur().look, item_count: items.length, source: standalone() ? 'home_screen' : 'browser' });
     hyTool.event('led_play', { option: cur().mode + '_' + cur().look, item_count: items.length, source: standalone() ? 'home_screen' : 'browser' });
   }
+  window.addEventListener('popstate', function () { if (skipPop) if (!playing) skipPop--; });
   function standalone() { return navigator.standalone === true || (window.matchMedia ? matchMedia('(display-mode:standalone)').matches : false); }
   $('lb-go').addEventListener('click', play); $('lb-view').addEventListener('click', play);
 
