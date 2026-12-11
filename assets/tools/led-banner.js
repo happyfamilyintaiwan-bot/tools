@@ -473,6 +473,17 @@ var HY_TOOL_LANG = function(){ return LANG; };
     }
   } catch (e) {}
 
+  /* ---------- App 功能投票：點一下記一票（cta_click 帶 option），下方通知卡換成那個功能的說明 ---------- */
+  hyTool.ctaExtra = function (a) { var o = a.getAttribute('data-option'); return o ? { option: o } : {}; };
+  var feats = document.querySelectorAll('.lb-feat .feat');
+  Array.prototype.forEach.call(feats, function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(feats, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('lb-wl-t').textContent = b.getAttribute('data-t') + '：App 版製作中';
+      $('lb-wl-d').textContent = b.getAttribute('data-d') + '想要的話，留信箱，上架那天通知你。';
+    });
+  });
+
   fit(); paint(true); requestAnimationFrame(loop);
   if (window.LB_SHARED) incoming(window.LB_SHARED);
   window.addEventListener('hashchange', function () { if (location.hash.indexOf('#s=') === 0) { var h = location.hash.slice(3); history.replaceState(null, '', location.pathname + location.search); incoming(h); } });

@@ -69,6 +69,19 @@
 .lb-got{border:1.5px solid var(--shu);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--shu-soft)}
 .lb-got p{margin:0 0 10px;overflow-wrap:anywhere}
 
+/* App 功能投票（cta_id app_feature，option＝功能 id）＋上線通知 */
+.lb-app{border-top:1px dashed var(--line2);padding-top:18px}
+.lb-feat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lb .feat{font-size:.86em;text-align:left;min-height:48px;padding:6px 10px;border:1px dashed var(--line2);border-radius:12px;background:#fff;color:var(--ink2);display:flex;align-items:center;gap:8px;line-height:1.35}
+.lb .feat:hover{border-color:var(--shu);color:var(--ink)}
+.lb .feat:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+.lb .feat[aria-pressed=true]{border-style:solid;border-color:var(--shu);background:var(--shu-soft);color:var(--ink)}
+.lb .feat .tag{flex:none;font:500 10px var(--mono);letter-spacing:.08em;color:#a82a17;background:var(--shu-soft);border:1px solid var(--shu);border-radius:6px;padding:1px 5px}
+.lb-wl{margin-top:12px;border-radius:14px;background:var(--wash);padding:14px}
+.lb-wl p{margin:0 0 10px;font-size:.92em}
+.lb-wl p b{display:block;margin-bottom:2px}
+.lb-wl .btn{width:100%;border-color:var(--shu);color:#a82a17}
+
 /* 播放畫面 */
 .lb-play{position:fixed;inset:0;z-index:2147483000;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 .lb-play canvas{position:absolute;inset:0;width:100%;height:100%;display:block}

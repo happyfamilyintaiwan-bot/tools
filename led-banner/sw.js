@@ -1,10 +1,10 @@
 /* 手機跑馬燈的離線功能：開過一次，場內沒網路也能打開。只管 /led-banner/ 這一頁。
    頁面：先連網路，2.5 秒沒回應就用手機裡存的。其他檔案：先用存的，背景更新。
    廣告與追蹤不存。 */
-var CACHE = 'led-banner-e694938e57';
+var CACHE = 'led-banner-71fa86e6bb';
 var PAGE = '/led-banner/';
-var FILES = [PAGE, PAGE + 'manifest.webmanifest', '/assets/tools/led-banner.css?v=e694938e57', '/assets/tools/led-banner.js?v=e694938e57',
-  '/assets/site.css?v=e694938e57', '/icons/logo-knitting-120.webp', '/icons/icon-192.png'];
+var FILES = [PAGE, PAGE + 'manifest.webmanifest', '/assets/tools/led-banner.css?v=71fa86e6bb', '/assets/tools/led-banner.js?v=71fa86e6bb',
+  '/assets/site.css?v=71fa86e6bb', '/icons/logo-knitting-120.webp', '/icons/icon-192.png'];
 var FONT = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap';
 
 self.addEventListener('install', function (e) {
