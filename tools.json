@@ -640,6 +640,30 @@
     "ライブの応援や空港のお出迎えに使える、流れる文字の電光掲示板"
    ],
    "src": "led-banner"
+  },
+  {
+   "id": "shiguang_hiyori",
+   "cats": [
+    "life"
+   ],
+   "url": "https://tools.knittinghiyori.com/little-glow-journal/",
+   "ui": [
+    "zh"
+   ],
+   "page": "little-glow-journal",
+   "new": true,
+   "zh": [
+    "拾光日和",
+    "每天記下三件好事，收進拾光罐，搖一搖回味；內容只存在你的裝置"
+   ],
+   "en": [
+    "Little Glow Journal",
+    "Note three good things a day, keep them in a jar of light and shake to relive one"
+   ],
+   "ja": [
+    "拾光日和",
+    "毎日3つのいいことを記録して、光のびんに集め、振ってふり返る日記"
+   ]
   }
  ]
 }

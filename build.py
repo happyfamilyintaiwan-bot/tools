@@ -14,7 +14,7 @@ GA_ID = 'G-ZQZHTYTRMQ'   # GA4 評估 ID
 ADS_CLIENT = 'ca-pub-2022028565680247'   # AdSense 發布商 ID（全站共用）
 ADS_SLOT = '3114811513'                  # AdSense 廣告單元「tools」
 DRIVE = 'https://emrld.ltd/NTc5OTI2.js?t=579926'   # Travelpayouts Drive（tools 專屬）
-SPEC = 'core-v1.7/tools-v2.5'   # spec-version meta（core §0）：規範升版時改這裡，build 會套到所有頁面
+SPEC = 'core-v1.7/tools-v2.6'   # spec-version meta（core §0）：規範升版時改這裡，build 會套到所有頁面
 VER = datetime.date.today().strftime('%Y%m%d')  # 改版時更新快取
 YEAR = datetime.date.today().year
 
@@ -48,6 +48,7 @@ ICONS.update({
   'concert_trip': '<path d="M3 7.5a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 7.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v12" stroke-dasharray="1.4 2.2"/><path d="M9 9.6l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L6.1 11.7l2-.3z"/>',
   'color_palette': '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.9 1.9-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.9 1.9-1.9h2.2a3.9 3.9 0 0 0 3.9-3.9C20.5 6.6 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.2" r="1.2"/><circle cx="10.4" cy="7.4" r="1.2"/><circle cx="15.2" cy="7.8" r="1.2"/>',
   'handwriting_compare': '<path d="M4.5 19.5l1-4.2L15.8 5a2.1 2.1 0 0 1 3 3L8.6 18.3z"/><path d="M14 6.8l3 3"/><path d="M13 19.5h6.5"/>',
+  'shiguang_hiyori': '<path d="M8.5 3h7v3h-7z"/><path d="M7.5 6h9c1.6 1.5 2.5 3 2.5 5v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7c0-2 .9-3.5 2.5-5z"/><circle cx="10" cy="15.5" r="1.2"/><circle cx="14" cy="13" r="1.2"/>',
   'parking_timer': '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M9.5 17V7.5h3.2a2.9 2.9 0 0 1 0 5.8H9.5"/>',
   'knitting_needles': '<circle cx="9" cy="15" r="5.8"/><path d="M4.4 12.2c2.8 1.3 6.2 1.3 9 0M3.6 16.4c3.2 1.4 7 1.4 10.4-.2"/><path d="M13 10.6 20.8 2.8M15.6 13.6l5.8-5.8"/>',
   'cube_miles': '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
