@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>拾光日和｜每天記下三件好事的快樂日記</title>
+<meta name="description" content="每天記下 1 到 3 件讓你嘴角上揚的小事，收進拾光罐，想念時搖一搖打開一則；還能回味一分鐘、做好消息卡分享給朋友。免註冊，內容只存在你的裝置。">
+<link rel="canonical" href="https://tools.knittinghiyori.com/little-glow-journal/">
+<meta property="og:title" content="拾光日和｜每天記下三件好事">
+<meta property="og:description" content="收集每天發光的小時刻，回味它，把好消息分享給重要的人。內容只存在你的裝置。">
+<meta property="og:url" content="https://tools.knittinghiyori.com/little-glow-journal/">
+<meta property="og:image" content="https://tools.knittinghiyori.com/little-glow-journal/og-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="編織日和・小工具｜拾光日和">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.knittinghiyori.com/little-glow-journal/og-2.png">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<!-- 這一頁是 tools 規範例外（Alison 2026-12-16 同意，shiguang-hiyori-D004）：不放 Travelpayouts Drive、不放 AdSense、不載外部字型；GA4 由頁面依使用者的統計開關載入 -->
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --ink:#16120f; --sub:#5a524e; --label:#6f6764; --line:#e4deda; --soft:#f7f4f2;
+  --acc:#c8341e; --on-acc:#fff;
+  --joy:#d48f14; --good_news:#c8341e; --thanks:#c4627d; --win:#4f8455;
+  --serif:"Iowan Old Style","Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --gut:max(20px,5vw);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.serif{font-family:var(--serif)}
+
+/* 版面：手機單欄；寬螢幕左邊是刊頭 */
+.page{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+.mast{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0 0}
+.mark{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.02em}
+.mark b{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--acc);margin-left:.18em;vertical-align:.12em}
+.mast small{font-size:13px;color:var(--sub)}
+.view{padding:clamp(28px,6vw,56px) 0 32px}
+@media (min-width:900px){
+  .view{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,96px);align-items:start}
+  .view>.lede{position:sticky;top:32px}
+}
+
+/* tools 共用：品牌列、麵包屑、頁尾 */
+.k-head{padding-block:10px 0}
+.k-label{font:11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--label)}
+.k-crumb{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--label);padding:4px 0 0}
+.k-crumb a{color:var(--label)}
+.k-foot{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px}
+.k-foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.k-foot a{color:var(--ink)}
+.kh-legal{font-size:12px;line-height:1.6;color:var(--label);margin:12px 0 0}
+.kh-legal a{margin-left:4px;text-decoration:underline;text-underline-offset:2px}
+/* 說明與常見問題 */
+.about{border-top:1px solid var(--ink);margin-top:56px;padding-top:28px}
+.about h2{margin-bottom:12px}
+.about p{color:var(--sub);max-width:38em;margin:0 0 12px}
+.about cite{font-style:normal;color:var(--label);font-size:13px}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-family:var(--serif);font-size:18px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"＋";position:absolute;right:0;top:16px;color:var(--sub);font-family:var(--sans);font-weight:400}
+.faq details[open] summary:after{content:"－"}
+.faq p{margin:0 0 16px;color:var(--sub);max-width:38em}
+
+/* 刊頭：大日期 */
+.dateline{display:flex;align-items:flex-end;gap:14px;margin:0 0 18px}
+.day{font-family:var(--serif);font-size:clamp(88px,22vw,156px);line-height:.8;font-weight:500;letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.dmeta{font-size:14px;color:var(--sub);line-height:1.4;padding-bottom:4px}
+.dmeta b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+h1{font-size:clamp(28px,6.4vw,44px);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(24px,5vw,32px);line-height:1.2}
+h3{font-size:19px;line-height:1.3}
+.lede p{color:var(--sub);margin:14px 0 0;max-width:30em}
+
+/* 拾光條目 */
+.list{border-top:1px solid var(--ink);margin-top:28px}
+@media (min-width:900px){.list{margin-top:0}}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+  padding:20px 0;align-items:start}
+.item q{quotes:none;text-wrap:pretty;font-family:var(--serif);font-size:clamp(20px,4.6vw,24px);line-height:1.45;display:block;overflow-wrap:anywhere}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--sub);margin-top:8px}
+.item img{width:72px;height:72px;object-fit:cover;border-radius:2px}
+.k{display:inline-flex;align-items:center;gap:6px}
+.k:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--kc)}
+.k-joy{--kc:var(--joy)}.k-good_news{--kc:var(--good_news)}.k-thanks{--kc:var(--thanks)}.k-win{--kc:var(--win)}
+.slot{padding:20px 0;border-bottom:1px dashed var(--line);color:var(--sub);font-family:var(--serif);font-size:20px}
+
+.cta{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:var(--ink);color:var(--bg);
+  min-height:56px;padding:0 22px;font-size:16px;font-weight:600;margin-top:24px;border-radius:0}
+.cta span{font-family:var(--serif);font-size:24px;font-weight:400;line-height:1}
+.cta:disabled{opacity:.35;cursor:default}
+.done{margin-top:24px;font-family:var(--serif);font-size:19px}
+.done:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:.12em}
+
+/* 隨手翻到的一則 */
+.past{margin-top:48px}
+.label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.label:after{content:"";flex:1;height:1px;background:var(--line)}
+.past button{background:none;border:0;padding:0;text-align:left;width:100%}
+.past q{quotes:"「" "」";text-indent:-.5em;text-wrap:pretty;font-family:var(--serif);font-size:clamp(22px,5.4vw,30px);line-height:1.4;display:block;overflow-wrap:anywhere}
+.past .meta{font-size:13px;color:var(--sub);margin-top:10px}
+
+/* 文字連結列 */
+.links{margin-top:44px;border-top:1px solid var(--line)}
+.links button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);
+  padding:16px 0;text-align:left;min-height:56px}
+.links b{font-family:var(--serif);font-weight:600;font-size:18px}
+.links small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.links i{font-style:normal;font-family:var(--serif);font-size:22px;color:var(--sub);transition:transform .2s}
+.links button:hover i{transform:translateX(4px);color:var(--acc)}
+.fine{font-size:13px;color:var(--sub);margin:28px 0 0;max-width:34em}
+
+/* 拾光罐 */
+.jarwrap{position:relative;margin:8px auto 0;max-width:380px}
+.jarwrap svg{width:100%;height:auto;display:block;overflow:visible}
+.jar-o{fill:none;stroke:var(--ink);stroke-width:1.5}
+.jar-lid{fill:var(--ink)}
+.jar-glass{fill:var(--soft)}
+.dot{cursor:pointer}
+.dot .h{opacity:0}
+.dot .c{animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.72}50%{opacity:1}}
+.dot:focus-visible{outline:none}.dot:focus-visible .c{stroke:var(--ink);stroke-width:2}
+.jarwrap.shake svg{animation:shk .7s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{10%,90%{transform:rotate(-1.5deg)}20%,80%{transform:rotate(2.5deg)}30%,50%,70%{transform:rotate(-4deg)}40%,60%{transform:rotate(4deg)}}
+.jarwrap svg{transform-origin:50% 90%}
+.jar-empty{text-align:center;color:var(--sub);font-family:var(--serif);font-size:19px;margin:16px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sub);margin:22px 0 0}
+.months{margin-top:36px;border-top:1px solid var(--ink)}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mrow h3{font-size:16px}
+.mrow .n{font-family:var(--serif);font-size:20px;color:var(--sub);font-variant-numeric:tabular-nums}
+.mdots{display:flex;flex-wrap:wrap;gap:6px}
+.mdots button{width:16px;height:16px;border-radius:50%;border:0;padding:0;background:var(--kc)}
+.mdots button:hover{transform:scale(1.25)}
+
+/* 設定 */
+.sec{border-top:1px solid var(--line);padding:24px 0}
+.sec:first-child{border-top:1px solid var(--ink)}
+.sec p{color:var(--sub);margin:6px 0 14px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:none;font-size:15px;font-weight:600;border-radius:0}
+.b.solid{background:var(--ink);color:var(--bg)}
+.b.acc{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.b.quiet{border-color:var(--line);font-weight:500}
+.b.warn{border-color:var(--line);color:var(--good_news);font-weight:500}
+.b:disabled{opacity:.4}
+.tog{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.tog input{appearance:none;flex:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;margin-top:2px;transition:background .2s}
+.tog input:before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--bg);transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog input:checked{background:var(--ink)}.tog input:checked:before{transform:translateX(18px)}
+.privacy{margin:8px 0 0;padding:0;list-style:none;counter-reset:p}
+.privacy li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.privacy li:last-child{border:0}
+
+/* 分頁 */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav.tabs button{background:none;border:0;min-height:56px;font-size:15px;color:var(--sub);position:relative}
+nav.tabs button[aria-current=page]{color:var(--ink);font-weight:600}
+nav.tabs button[aria-current=page]:after{content:"";position:absolute;left:50%;top:8px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
+
+/* 對話框（手機為底部抽屜） */
+dialog{border:0;padding:0;width:100%;max-width:560px;margin:auto auto 0;background:var(--bg);color:var(--ink);max-height:94vh;border-radius:0}
+dialog::backdrop{background:rgba(10,9,8,.5)}
+@media (min-width:640px){dialog{margin:auto;max-height:88vh}}
+.sheet{padding:22px var(--gut) calc(24px + env(safe-area-inset-bottom));overflow:auto;max-height:inherit}
+@media (min-width:640px){.sheet{padding:32px 40px}}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.x{background:none;border:0;font-size:28px;line-height:1;color:var(--sub);width:44px;height:44px;margin:-10px -12px 0 0}
+label.f{display:block;font-size:14px;font-weight:600;margin:22px 0 8px}
+label.f small{font-weight:400;color:var(--sub);margin-left:6px}
+textarea,input[type=text],input[type=date]{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;background:none;font-size:16px}
+textarea:focus,input[type=text]:focus,input[type=date]:focus{outline:none;border-bottom-color:var(--ink)}
+#f-text{font-family:var(--serif);font-size:22px;line-height:1.45;resize:none}
+.count{text-align:right;font-size:12px;color:var(--sub);margin-top:4px;font-variant-numeric:tabular-nums}
+.count.over{color:var(--good_news)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border:1px solid var(--line);background:none;padding:0 14px;border-radius:20px;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true].k:before{box-shadow:0 0 0 2px var(--bg)}
+.photos{display:flex;gap:8px;flex-wrap:wrap}
+.ph{position:relative;width:84px;height:84px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--bg);font-size:15px;line-height:1}
+.addph{width:84px;height:84px;border:1px dashed var(--sub);background:none;color:var(--sub);font-size:13px}
+.err{color:var(--good_news);font-size:14px;min-height:1.4em;margin:12px 0 0}
+.acts{display:flex;gap:10px;margin-top:20px}
+.acts .b{flex:1;min-height:52px}
+
+/* 打開一則 */
+.open .when{font-size:13px;color:var(--sub);display:flex;gap:12px;flex-wrap:wrap}
+.open .big{font-family:var(--serif);font-size:clamp(24px,6vw,30px);line-height:1.45;margin:18px 0 0;overflow-wrap:anywhere}
+.open .gal{display:flex;gap:8px;overflow-x:auto;margin:20px calc(-1 * var(--gut)) 0;padding:0 var(--gut);scroll-snap-type:x mandatory}
+.open .gal img{height:240px;width:auto;max-width:none;scroll-snap-align:start}
+.open .detail{margin:22px 0 0;padding:0 0 0 16px;border-left:1px solid var(--ink)}
+.open .detail small{display:block;font-size:12px;color:var(--sub)}
+.open .detail span{font-family:var(--serif);font-size:18px}
+.open .who{font-size:14px;color:var(--sub);margin-top:16px}
+.linkbtn{background:none;border:0;color:var(--sub);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:12px 0;margin-top:8px}
+.reveal{animation:rv .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes rv{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 回味一分鐘：全螢幕 */
+.rem{position:fixed;inset:0;z-index:60;background:#0d0c0b;color:#f3efe9;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) var(--gut) calc(28px + env(safe-area-inset-bottom))}
+.rem .bar{height:1px;background:#3a3631;position:relative;overflow:hidden}
+.rem .bar i{position:absolute;inset:0;background:#f3efe9;transform-origin:left;transform:scaleX(0)}
+.rem .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9b938a;margin-top:12px}
+.rem .top button{background:none;border:0;color:#9b938a;font-size:14px;min-height:44px}
+.rem .mid{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:640px;margin:0 auto;width:100%}
+.rem .say{font-family:var(--serif);font-size:clamp(26px,6.6vw,40px);line-height:1.4;transition:opacity 1.2s}
+.rem .say.fade{opacity:0}
+.rem .q{font-family:var(--serif);font-size:clamp(22px,5.4vw,30px);line-height:1.45;color:#cfc7bd;margin-top:18px;overflow-wrap:anywhere}
+.rem img{max-height:38vh;width:auto;margin-bottom:22px}
+.rem .go{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;width:100%}
+.rem .go button{min-height:56px;border:1px solid #f3efe9;background:none;color:#f3efe9;font-size:16px;font-weight:600}
+.rem .go button.solid{background:#f3efe9;color:#0d0c0b}
+.rem .go button.ghost{border-color:#3a3631;color:#9b938a;font-weight:500}
+.rem .sec2{font-size:14px;color:#9b938a;margin-top:12px}
+
+/* 分享卡 */
+.cardprev{width:100%;aspect-ratio:4/5;background:var(--soft);margin-top:14px}
+.cardprev canvas{width:100%;height:100%;display:block}
+.styles{display:flex;gap:8px;margin-top:14px}
+.styles button{flex:1;min-height:44px;border:1px solid var(--line);background:none;font-size:15px}
+.styles button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.tip{margin:16px 0 0;font-family:var(--serif);font-size:17px;line-height:1.5;padding-left:16px;border-left:1px solid var(--acc)}
+.inperson{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:6vmin;cursor:zoom-out}
+.inperson p{font-family:var(--serif);font-size:clamp(30px,7vw,64px);line-height:1.35;max-width:16em;margin:0;overflow-wrap:anywhere}
+.inperson small{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;opacity:.6}
+
+/* AI 匯入 */
+.step{margin-top:26px}
+.step h3{display:flex;gap:10px;align-items:baseline}
+.step h3 em{font-style:normal;font-family:var(--serif);color:var(--acc);font-size:15px}
+.seg{display:flex;border:1px solid var(--line);margin:12px 0 0}
+.seg button{flex:1;min-height:44px;border:0;background:none;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+pre.prompt{white-space:pre-wrap;background:var(--soft);padding:14px 16px;font-size:13.5px;line-height:1.6;margin:0;max-height:220px;overflow:auto;font-family:var(--sans)}
+.warnbox{font-size:14px;color:var(--sub);margin:12px 0 0}
+#ai-paste{border:1px solid var(--line);padding:12px;min-height:120px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.sum{font-family:var(--serif);font-size:20px;margin:18px 0 6px}
+.prev{border-top:1px solid var(--ink);margin-top:8px}
+.prow{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.prow input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--ink)}
+.prow .t{font-family:var(--serif);font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.prow .m{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+.prow .w{color:var(--good_news)}
+.prow .i{color:var(--sub)}
+.nw{white-space:nowrap}
+.prow input[type=date]{max-width:180px;padding:4px 0;font-size:15px}
+.prow.skip .t{color:var(--sub);text-decoration:line-through}
+
+/* 想要 app 版 */
+.price{display:grid;gap:8px;margin:16px 0 0}
+.price label{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 18px;border:1px solid var(--line);cursor:pointer}
+.price label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.price input{accent-color:var(--ink);width:20px;height:20px}
+.price b{font-family:var(--serif);font-size:24px;font-weight:500;font-variant-numeric:lining-nums}
+.price span{font-size:13px;color:var(--sub)}
+
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);
+  padding:12px 18px;font-size:14px;z-index:90;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "拾光日和", "alternateName": "Little Glow Journal", "url": "https://tools.knittinghiyori.com/little-glow-journal/", "description": "每天記下 1 到 3 件讓你嘴角上揚的小事，收進拾光罐，想念時搖一搖打開一則；還能回味一分鐘、做好消息卡分享給朋友。免註冊，內容只存在你的裝置。", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "小工具", "item": "https://tools.knittinghiyori.com/"}, {"@type": "ListItem", "position": 2, "name": "生活與興趣", "item": "https://tools.knittinghiyori.com/#life"}, {"@type": "ListItem", "position": 3, "name": "拾光日和", "item": "https://tools.knittinghiyori.com/little-glow-journal/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我寫的內容會上傳嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。文字、照片和人名只存在你這台裝置的瀏覽器裡，不需要帳號。清除瀏覽器資料時內容會一起消失，建議定期在「設定」匯出備份。"}}, {"@type": "Question", "name": "換手機或換瀏覽器怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "在舊裝置的「設定」按「匯出含照片」，把檔案傳到新裝置，再按「選擇備份檔」匯入。已經有的拾光不會重複加入。"}}, {"@type": "Question", "name": "一天一定要記三件嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不用。記 1 件也很好，重要的是持續，而不是數量。拾光日和沒有連續天數，也不會因為你沒記而催你。"}}, {"@type": "Question", "name": "AI 匯入會把我的日記送給 AI 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "這個網頁不會連到任何 AI。是你自己把提示詞和文字複製到你選的 AI 工具，再把結果貼回來；要不要貼、貼哪些內容，由你決定。"}}, {"@type": "Question", "name": "沒有網路也能用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。打開過一次之後，沒有網路也能記錄、回味、搖一搖和匯出；有網路時會自動更新到新版。"}}]}</script>
+<meta name="spec-version" content="core-v1.7/tools-v2.6">
+</head>
+<body>
+<div class="page">
+<!--k-head:start（build.py 產生，請勿手改）-->
+<style>.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16120f;text-decoration:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14.4px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}.kh-brand img{width:40px;height:40px;border-radius:8px;flex:none}.kh-brand:hover{text-decoration:underline;text-underline-offset:4px}@media (max-width:400px){.kh-brand-sub{display:none}}</style><header class="k-head kh-brand-row"><a class="kh-brand" href="/" data-cta="brand_hub" data-cta-type="tool" data-google-vignette="false"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub">・小工具</span></span></a><span class="k-label">No.27 · 生活與興趣</span></header>
+<div class="k-crumbrow" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px"><nav class="k-crumb" aria-label="麵包屑"><a href="/" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">小工具</a> / 生活與興趣 / 拾光日和</nav></div>
+<!--k-head:end-->
+
+  <!-- 今天 -->
+  <main class="view" id="v-today">
+    <div class="lede">
+      <div class="dateline"><div class="day" id="t-day"></div><div class="dmeta" id="t-meta"></div></div>
+      <h1 data-t="today_q"></h1>
+      <p data-t="today_sub"></p>
+    </div>
+    <div>
+      <div class="list" id="today-list"></div>
+      <button class="cta" id="btn-add"><b id="add-lbl"></b><span>＋</span></button>
+      <p class="done" id="today-full" hidden data-t="today_full"></p>
+      <div class="past" id="past"></div>
+      <div class="links">
+        <button id="btn-rem"><span><b data-t="rem_link"></b><small data-t="rem_link_sub"></small></span><i>→</i></button>
+        <button id="btn-ai"><span><b data-t="ai_link"></b><small data-t="ai_link_sub"></small></span><i>→</i></button>
+        <button id="btn-want"><span><b data-t="want_link"></b><small data-t="want_link_sub"></small></span><i>→</i></button>
+      </div>
+      <p class="fine" id="export-note"></p>
+    </div>
+  </main>
+  <section class="about" id="about">
+    <h2>為什麼每天記三件好事</h2>
+    <p>心理學研究請受試者連續一週、每天寫下三件好事，六個月後他們的快樂感仍然比較高、憂鬱症狀比較少。<cite>（Seligman 等，2005）</cite></p>
+    <p>把好消息告訴別人、而對方熱情回應時，正向情緒會更多；回想美好時刻時，閉上眼睛想像當時的細節，比只看照片更有效。<cite>（Gable 等，2004；Bryant 等，2005）</cite></p>
+    <p>拾光日和照這些研究設計成三件事：每天記 1 到 3 件、回味一分鐘、分享好消息卡。它是幫你留住好心情的練習工具，不是心理治療。</p>
+    <div class="faq"><h3 style="margin:24px 0 4px">常見問題</h3><details><summary>我寫的內容會上傳嗎？</summary><p>不會。文字、照片和人名只存在你這台裝置的瀏覽器裡，不需要帳號。清除瀏覽器資料時內容會一起消失，建議定期在「設定」匯出備份。</p></details><details><summary>換手機或換瀏覽器怎麼辦？</summary><p>在舊裝置的「設定」按「匯出含照片」，把檔案傳到新裝置，再按「選擇備份檔」匯入。已經有的拾光不會重複加入。</p></details><details><summary>一天一定要記三件嗎？</summary><p>不用。記 1 件也很好，重要的是持續，而不是數量。拾光日和沒有連續天數，也不會因為你沒記而催你。</p></details><details><summary>AI 匯入會把我的日記送給 AI 嗎？</summary><p>這個網頁不會連到任何 AI。是你自己把提示詞和文字複製到你選的 AI 工具，再把結果貼回來；要不要貼、貼哪些內容，由你決定。</p></details><details><summary>沒有網路也能用嗎？</summary><p>可以。打開過一次之後，沒有網路也能記錄、回味、搖一搖和匯出；有網路時會自動更新到新版。</p></details></div>
+  </section>
+
+  <!-- 拾光罐 -->
+  <main class="view" id="v-jar" hidden>
+    <div class="lede">
+      <h1 data-t="jar_title"></h1>
+      <p id="jar-sub"></p>
+      <div class="jarwrap" id="jarwrap"></div>
+      <p class="jar-empty" id="jar-empty" hidden data-t="jar_empty"></p>
+      <button class="cta" id="btn-shake"><b data-t="shake"></b><span>↻</span></button>
+      <p class="fine" data-t="shake_hint"></p>
+    </div>
+    <div>
+      <div class="legend" id="legend"></div>
+      <div class="months" id="months"></div>
+    </div>
+  </main>
+
+  <!-- 設定 -->
+  <main class="view" id="v-set" hidden>
+    <div class="lede">
+      <h1 data-t="set_title"></h1>
+      <p data-t="set_sub"></p>
+    </div>
+    <div>
+      <section class="sec">
+        <h3 data-t="export_title"></h3><p data-t="export_desc"></p>
+        <div class="btns"><button class="b solid" id="btn-export" data-t="export_text"></button><button class="b" id="btn-export-ph" data-t="export_photos"></button></div>
+      </section>
+      <section class="sec">
+        <h3 data-t="import_title"></h3><p data-t="import_desc"></p>
+        <div class="btns"><button class="b" id="btn-import" data-t="import_btn"></button><button class="b quiet" id="btn-ai2" data-t="ai_link"></button></div>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+      </section>
+      <section class="sec">
+        <label class="tog" for="stats-toggle"><span><h3 data-t="stats_title"></h3><p data-t="stats_desc"></p></span><input type="checkbox" id="stats-toggle" role="switch"></label>
+      </section>
+      <section class="sec">
+        <h3 data-t="privacy_title"></h3>
+        <ul class="privacy" id="privacy-list"></ul>
+      </section>
+      <section class="sec">
+        <h3 data-t="clear_title"></h3><p data-t="clear_desc"></p>
+        <button class="b warn" id="btn-clear" data-t="clear_btn"></button>
+      </section>
+      <p class="fine" id="ver"></p>
+    </div>
+  </main>
+  <footer class="k-foot">
+    <nav>
+      <a href="https://tools.knittinghiyori.com/" data-cta="footer_tools" data-cta-type="tool" data-google-vignette="false">工具總覽</a>
+      <a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article" data-google-vignette="false">編織日和部落格</a>
+      <a href="https://games.knittinghiyori.com/" data-cta="footer_games" data-cta-type="game" data-google-vignette="false">小遊戲</a>
+      <a href="https://knittinghiyori.com/privacy-policy/" data-google-vignette="false">隱私權政策</a>
+    </nav>
+    <p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics），這一頁沒有廣告。<a href="https://knittinghiyori.com/privacy-policy/" data-google-vignette="false">隱私權政策</a></p>
+  </footer>
+</div>
+
+<nav class="tabs" aria-label="分頁"><div>
+  <button data-tab="today" aria-current="page" data-t="tab_today"></button>
+  <button data-tab="jar" data-t="tab_jar"></button>
+  <button data-tab="set" data-t="tab_set"></button>
+</div></nav>
+
+<!-- 記一則 -->
+<dialog id="dlg-add" aria-labelledby="add-h"><form class="sheet" id="form-add" novalidate>
+  <div class="shead"><h2 id="add-h" data-t="add_title"></h2><button type="button" class="x" data-close aria-label="關閉">×</button></div>
+  <label class="f" for="f-text" data-t="f_text"></label>
+  <textarea id="f-text" rows="3" maxlength="200"></textarea>
+  <div class="count" id="f-count">0 / 140</div>
+  <label class="f" data-t="f_kind"></label>
+  <div class="chips" id="f-kind" role="group"></div>
+  <label class="f"><span data-t="f_photos"></span><small data-t="optional"></small></label>
+  <div class="photos" id="f-photos"></div>
+  <input type="file" id="f-file" accept="image/*" multiple hidden>
+  <label class="f" for="f-with"><span data-t="f_with"></span><small data-t="optional"></small></label>
+  <input type="text" id="f-with" maxlength="60" autocomplete="off">
+  <label class="f" for="f-detail"><span data-t="f_detail"></span><small data-t="optional"></small></label>
+  <textarea id="f-detail" rows="2" maxlength="300"></textarea>
+  <label class="f" for="f-date" data-t="f_date"></label>
+  <input type="date" id="f-date">
+  <p class="err" id="f-err" role="alert"></p>
+  <div class="acts"><button type="button" class="b quiet" data-close data-t="cancel"></button><button type="submit" class="b solid" id="f-save" data-t="save"></button></div>
+</form></dialog>
+
+<!-- 打開一則 -->
+<dialog id="dlg-open"><div class="sheet open" id="open-body"></div></dialog>
+
+<!-- 分享好消息卡 -->
+<dialog id="dlg-share" aria-labelledby="share-h"><div class="sheet">
+  <div class="shead"><h2 id="share-h" data-t="share_title"></h2><button type="button" class="x" data-close aria-label="關閉">×</button></div>
+  <p class="warnbox" data-t="share_sub"></p>
+  <div class="cardprev"><canvas id="card" width="1080" height="1350"></canvas></div>
+  <div class="styles" id="styles" role="group"></div>
+  <div class="acts"><button class="b" id="btn-inperson" data-t="share_inperson"></button><button class="b solid" id="btn-share" data-t="share_go"></button></div>
+  <p class="tip" id="share-tip" hidden data-t="share_tip"></p>
+</div></dialog>
+
+<!-- AI 匯入 -->
+<dialog id="dlg-ai" aria-labelledby="ai-h"><div class="sheet">
+  <div class="shead"><h2 id="ai-h" data-t="ai_title"></h2><button type="button" class="x" data-close aria-label="關閉">×</button></div>
+  <p class="warnbox" data-t="ai_privacy"></p>
+  <div class="step" id="ai-step1">
+    <h3><em>一</em><span data-t="ai_s1"></span></h3>
+    <div class="seg" id="ai-seg" role="group"></div>
+    <pre class="prompt" id="ai-prompt"></pre>
+    <div class="btns" style="margin-top:10px"><button class="b solid" id="btn-copy" data-t="ai_copy"></button></div>
+  </div>
+  <div class="step">
+    <h3><em>二</em><span data-t="ai_s2"></span></h3>
+    <p class="warnbox" data-t="ai_s2_sub"></p>
+  </div>
+  <div class="step">
+    <h3><em>三</em><span data-t="ai_s3"></span></h3>
+    <textarea id="ai-paste" spellcheck="false"></textarea>
+    <div class="btns" style="margin-top:10px"><button class="b" id="btn-check" data-t="ai_check"></button></div>
+    <p class="err" id="ai-err" role="alert"></p>
+    <div id="ai-preview"></div>
+  </div>
+</div></dialog>
+
+<!-- 想要 app 版 -->
+<dialog id="dlg-want" aria-labelledby="want-h"><div class="sheet">
+  <div class="shead"><h2 id="want-h" data-t="want_title"></h2><button type="button" class="x" data-close aria-label="關閉">×</button></div>
+  <div id="want-ask">
+    <p class="warnbox" data-t="want_body"></p>
+    <h3 style="margin-top:22px" data-t="want_q"></h3>
+    <div class="price" id="price"></div>
+    <div class="acts"><button class="b solid" id="btn-want-send" disabled data-t="want_send"></button></div>
+  </div>
+  <div id="want-thanks" hidden>
+    <p class="sum" data-t="want_thanks"></p>
+    <p class="warnbox" data-t="want_email"></p>
+    <div class="acts"><a class="b solid" id="want-link" target="_blank" rel="noopener" data-cta="app_waitlist_tool" data-cta-type="newsletter" data-google-vignette="false" style="display:flex;align-items:center;justify-content:center;text-decoration:none" data-t="want_sub"></a></div>
+  </div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+{
+/* ───────── 設定 ───────── */
+const APP = { id:"shiguang-hiyori", version:"0.2.0", platform:"web", plan:"free", ga:"G-ZQZHTYTRMQ" };
+const KINDS = ["joy","good_news","thanks","win"];
+const MAX_PER_DAY = 3, MAX_TEXT = 140, MAX_PHOTOS = 3, PHOTO_EDGE = 1600, PHOTO_Q = 0.8, REM_SECONDS = 60;
+/* 價格選項：假設值，用來看大家心中的合理價，Zoe 可改（open-decisions 第 8 項） */
+const PRICE_CHOICES = [ { id:"twd_190", price:"NT$190" }, { id:"twd_290", price:"NT$290" }, { id:"twd_590", price:"NT$590" } ];
+const WAITLIST_URL = "https://knittinghiyori.kit.com/9a62213d22";
+const CARD_STYLES = ["paper","night","sun"];
+
+/* ───────── 字串表（先做繁中，英日之後補） ───────── */
+const STR = { "zh-Hant": {
+  local_only:"內容只存在這台裝置",
+  tab_today:"今天", tab_jar:"拾光罐", tab_set:"設定",
+  today_q:"今天有什麼讓你嘴角上揚的事？",
+  today_sub:"記 1 到 3 件就好。一句話，一張照片，一個你想記住的細節。不用註冊，內容只存在這台裝置。",
+  add_first:"記下今天的第一則", add_more:"再記一則", add_count:"{n} / 3",
+  slot_left:"還可以再記 {n} 則",
+  today_full:"今天記滿 3 則了，明天見。",
+  past_label:"從罐子裡翻到的一則",
+  rem_link:"回味一分鐘", rem_link_sub:"挑一則，閉上眼睛回到那一刻",
+  ai_link:"用 AI 匯入舊日記", ai_link_sub:"把備忘錄、舊貼文整理成拾光",
+  want_link:"想要 app 版？", want_link_sub:"告訴我們你的想法",
+  export_note:"內容只存在這個瀏覽器，清除瀏覽器資料會一起清掉。記得偶爾到「設定」匯出備份。",
+  export_note_last:"上次匯出是 {d}。",
+  kind_joy:"小確幸", kind_good_news:"好消息", kind_thanks:"感謝", kind_win:"小成就",
+  add_title:"記一則拾光", f_text:"發生了什麼好事？一句話就好", f_kind:"這是哪一種？", f_photos:"照片，最多 3 張",
+  f_with:"和誰", f_with_ph:"媽媽、小安", f_detail:"你想記住哪個細節？", f_detail_ph:"她笑到把咖啡打翻", f_date:"日期",
+  f_text_ph:"下班路上看到一整片晚霞",
+  optional:"選填", add_photo:"＋ 照片", cancel:"取消", save:"收進罐子", saving:"處理中…",
+  err_text:"先寫一句話吧。", err_long:"一句話最多 140 字。", err_full:"這一天已經記滿 3 則了。", err_photo:"這張照片讀不出來，換一張試試。",
+  saved:"收好了", deleted:"已刪除這一則",
+  jar_title:"拾光罐", jar_sub:"罐子裡有 {n} 則拾光。每個光點是一則，點它就能打開。", jar_sub0:"每記一則，罐子裡就多一個光點。",
+  jar_empty:"罐子還是空的。", shake:"搖一搖，打開一則", shake_hint:"手機上也可以直接搖晃手機。",
+  month:"{y} 年 {m} 月", with_people:"和 {p}", photos_n:"{n} 張照片", detail_label:"想記住的細節",
+  del:"刪除這一則", del_confirm:"確定要刪除這一則拾光嗎？刪除後無法復原。", close:"關閉", another:"再搖一則",
+  rem_this:"回味這一則", share_this:"分享好消息",
+  set_title:"設定", set_sub:"備份、匯入，還有這個網頁怎麼對待你的資料。",
+  export_title:"匯出備份", export_desc:"把所有拾光存成一個檔案，放到雲端硬碟或寄給自己。換手機、換瀏覽器時可以匯入回來。",
+  export_text:"匯出文字", export_photos:"匯出含照片", exported:"已匯出 {n} 則",
+  import_title:"匯入", import_desc:"選之前匯出的備份檔，已經有的不會重複加入。也可以用 AI 把舊日記整理進來。", import_btn:"選擇備份檔",
+  imported:"匯入 {n} 則，略過 {s} 則重複的", import_bad:"看起來不是拾光日和的備份檔。",
+  stats_title:"匿名使用統計", stats_desc:"只記錄按了哪個功能和數量級距，用來決定 app 要做哪些功能。絕不記錄你寫的字、照片或人名。",
+  privacy_title:"隱私說明",
+  privacy:[
+    "你寫的文字、照片、人名只存在這台裝置的瀏覽器裡，這個網頁不會上傳它們。",
+    "不需要帳號。清除瀏覽器資料或換裝置時內容會不見，請定期匯出備份。",
+    "匿名統計只送功能名稱和數量級距，例如「存了一則、有照片」，可以在上面關掉。統計用 Google Analytics，會使用 cookie。",
+    "AI 匯入是你自己把文字複製到外面的 AI 工具，會照那個 AI 服務的規則處理。這個網頁不會呼叫任何 AI，照片也不會經過 AI。",
+    "「想要 app 版」的訂閱頁由 Kit 電子報服務處理，會收集你的 Email，只用來通知上架。",
+    "這是幫你留住好心情的練習工具，不是心理治療。"
+  ],
+  clear_title:"清除全部資料", clear_desc:"刪除這台裝置上所有拾光和照片。建議先匯出備份。", clear_btn:"清除全部",
+  clear_confirm:"確定要刪除全部 {n} 則拾光和照片嗎？刪除後無法復原。", cleared:"已清除",
+  onb_title:"收集每天發光的小時刻", onb_body:"每天記下 1 到 3 件讓你嘴角上揚的小事，收進拾光罐。想念的時候，搖一搖打開一則。",
+  onb_local:"你寫的內容只存在這台裝置，不需要帳號，也不會上傳。",
+  onb_stats:"幫忙匿名統計", onb_stats_sub:"只記按了哪個功能，不記內容。", onb_go:"開始",
+  version:"拾光日和 網頁版 v{v}",
+  wd:["日","一","二","三","四","五","六"],
+  /* 回味一分鐘 */
+  rem_ready:"準備好了，開始回味", rem_cancel:"先不要", rem_intro:"先看一眼這一則。接下來 60 秒，跟著文字閉上眼睛，回到那一刻。",
+  rem_end_early:"提早結束", rem_left:"還有 {n} 秒",
+  rem_steps:["閉上眼睛，慢慢吸一口氣。回到那一刻。","那時候你在哪裡？四周看起來是什麼樣子？","你聽到什麼聲音？空氣裡有什麼味道？","誰在你旁邊？他們的表情是什麼樣子？","那一刻，你的身體有什麼感覺？","再多停留一下，把這個感覺留住。"],
+  rem_open:"慢慢張開眼睛。", rem_q:"現在的心情，比剛才好嗎？",
+  rem_better:"好一點", rem_same:"差不多", rem_not:"沒有", rem_skip:"略過", rem_thanks:"謝謝你。這一則又亮了一點。",
+  rem_none:"罐子裡還沒有拾光，先記一則吧。",
+  /* 分享 */
+  share_title:"分享好消息", share_sub:"卡片上只有這一句話和日期，不會出現人名。",
+  style_paper:"紙", style_night:"夜", style_sun:"日",
+  share_go:"分享圖片", share_dl:"下載圖片", share_inperson:"當面給他看", share_tap:"點一下關閉",
+  share_tip:"朋友告訴你好消息時，具體問一句細節，會讓他更開心。", card_foot:"拾光日和",
+  /* AI 匯入 */
+  ai_title:"用 AI 匯入舊日記", ai_privacy:"你會把文字貼到自己選的 AI 工具，它會照那個服務的規則處理。這個網頁不會連到任何 AI。貼之前，先刪掉不想給別人看的內容。",
+  ai_s1:"複製提示詞", ai_s2:"貼到你的 AI，再貼上你的文字", ai_s2_sub:"舊日記、備忘錄、社群貼文、聊天紀錄裡自己的好消息都可以。AI 會回一段 JSON。",
+  ai_s3:"把 AI 的整段回覆貼回來", ai_check:"檢查", ai_copy:"複製提示詞", ai_copied:"已複製",
+  ai_sc_diary:"整理舊日記", ai_sc_photo:"幫照片寫一句話",
+  ai_not_json:"看起來不是拾光日和的格式。請確認有複製 AI 的整段回覆，或重新複製上面的提示詞給 AI。",
+  ai_too_many:"一次最多 200 則，這次有 {n} 則。請 AI 分批整理。",
+  ai_sum:"找到 {n} 則", ai_range:"{a} 到 {b}", ai_import_n:"匯入勾選的 {n} 則",
+  n_no_text:"沒有文字，略過", n_kind_fixed:"類型看不出來，先放小確幸", n_text_cut:"超過 140 字，已截短", n_bad_date:"日期格式不對，請選日期",
+  ai_done:"匯入 {n} 則",
+  ai_prompt_diary:"請幫我從下面的文字裡，找出讓我開心、感謝或有成就感的小時刻，整理成「拾光日和」的匯入格式。\n規則：\n- 只挑正面的時刻，一則一件事，用我的口吻寫一句話（140 字以內）。\n- 類型 kind 只能是 joy（小確幸）、good_news（好消息）、thanks（感謝）、win（小成就）。\n- 日期用 YYYY-MM-DD；文字裡看不出日期就填今天（{today}），並在 detail 寫「日期不確定」。\n- 有提到一起的人就放進 with，只寫我怎麼稱呼他們。\n- 不要編造文字裡沒有的內容。\n- 只輸出 JSON，第一行是 {\"format\":\"SHIGUANG-IMPORT\",\"version\":1,\"moments\":[ 開頭的完整 JSON。\n\n以下是我的文字：\n（貼在這裡）",
+  ai_prompt_photo:"我會列出幾張照片的日期和我記得的事。請幫每一張寫一句溫暖、具體的話，整理成「拾光日和」匯入格式。\n不要猜測我沒說的事，只輸出 JSON（format: SHIGUANG-IMPORT, version: 1，每一則有 date、text、kind，kind 只能是 joy、good_news、thanks、win）。\n\n照片清單：\n2026-10-12：和朋友去爬山，山頂有雲海\n（繼續列）",
+  /* 想要 app */
+  want_title:"想要 app 版嗎？", want_body:"我們在考慮做 iPhone app：主畫面小工具會跳出過去的拾光、可以用 Face ID 上鎖、照片備份更方便。內容一樣只存在你的手機，不用訂閱。",
+  want_q:"如果一次買斷，你覺得多少錢合理？", want_send:"送出", want_buyout:"一次買斷",
+  want_thanks:"謝謝你，我們收到了。", want_email:"想第一時間知道上架消息，可以訂閱電子報。訂閱頁由 Kit 處理，會收集你的 Email，只用來通知上架。",
+  want_sub:"訂閱上架通知"
+}};
+const LANG = "zh-Hant";
+function t(k, vars){ let s = STR[LANG][k]; if (s===undefined) return k;
+  if (vars && typeof s==="string") for (const [a,b] of Object.entries(vars)) s = s.split("{"+a+"}").join(b);
+  return s; }
+
+/* ───────── 小工具 ───────── */
+const $ = s => document.querySelector(s);
+function h(tag, attrs, ...kids){ const el=document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)){
+    if (v==null || v===false) continue;
+    if (k==="class") el.className=v; else if (k.startsWith("on")) el.addEventListener(k.slice(2),v);
+    else if (k==="text") el.textContent=v; else el.setAttribute(k, v===true?"":v); }
+  for (const c of kids.flat()) if (c!=null && c!==false) el.append(c.nodeType?c:document.createTextNode(String(c)));
+  return el; }
+const SVGNS="http://www.w3.org/2000/svg";
+function s(tag, attrs){ const el=document.createElementNS(SVGNS,tag); for (const [k,v] of Object.entries(attrs||{})) el.setAttribute(k,v); return el; }
+const pad = n => String(n).padStart(2,"0");
+function ymd(d){ d=d||new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function parts(str){ const [y,m,d]=str.split("-").map(Number); return { y, m, d, w:new Date(y,m-1,d).getDay() }; }
+function prettyDate(str){ const p=parts(str); return `${p.y} 年 ${p.m} 月 ${p.d} 日（${t("wd")[p.w]}）`; }
+function shortDate(str){ const p=parts(str); return `${p.y}.${pad(p.m)}.${pad(p.d)}`; }
+function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : "m-"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)); }
+let toastTimer; function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("on"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("on"),2400); }
+function splitPeople(str){ return (str||"").split(/[、，,;；\/]+/).map(x=>x.trim()).filter(Boolean).slice(0,10); }
+function kindSpan(k){ return h("span",{class:"k k-"+k,text:t("kind_"+k)}); }
+function cssVarUnused(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+/* ───────── 統計（只送事件名稱與分桶數字，絕不送內容） ───────── */
+const EVENT_PARAMS = {
+  app_opened:[], onboarding_completed:["research_opt_in"],
+  entry_created:["kind","has_photo","photo_count","has_detail","has_people","source"],
+  feature_used:["feature","result","trigger","with_photos","style","mode","count_bucket"],
+  app_interest_clicked:["price_choice"], cta_click:["cta_id","cta_type","link_url"]
+};
+const DEBUG = /[?&]hy_debug=1/.test(location.search);
+window.__sgEvents = [];
+function statsOn(){ return localStorage.getItem("sg_stats")!=="off"; }
+function loadGA(){
+  if (!statsOn() || window.gtag) return;
+  if (!/(^|\.)knittinghiyori\.com$/.test(location.hostname)) return; // 本機測試不送到正式資源
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("set", { content_group:"tool", tool_id:"shiguang_hiyori", page_lang:"zh-Hant", page_title:"工具|拾光日和|每天記三件好事" });
+  gtag("config", APP.ga);
+  const el=document.createElement("script"); el.async=true; el.src="https://www.googletagmanager.com/gtag/js?id="+APP.ga; document.head.appendChild(el);
+}
+function track(name, params){
+  try{
+    const allow = EVENT_PARAMS[name]; if (!allow) return;
+    const p = { app_id:APP.id, app_version:APP.version, platform:APP.platform, plan_type:APP.plan };
+    for (const k of allow) if (params && params[k]!==undefined){
+      const v = params[k];
+      if (k==="link_url" && typeof v==="string" && /^https:\/\/[a-z0-9.-]*knittinghiyori\.com\//.test(v)) { p[k]=v.split(/[?#]/)[0]; continue; } // 只收本站固定連結
+      if (typeof v==="boolean" || typeof v==="number" || (typeof v==="string" && /^[a-z0-9_+\-]{1,24}$/.test(v))) p[k]=v; // 只收代號，擋掉任何自由文字
+    }
+    window.__sgEvents.push({ name, params:p }); if (DEBUG) console.log("[hy_debug]", name, p);
+    if (statsOn() && window.gtag) gtag("event", name, p);
+  }catch(e){ /* 統計壞掉不能弄壞功能 */ }
+}
+
+/* ───────── IndexedDB ───────── */
+const DB = { db:null,
+  open(){ return new Promise((ok,no)=>{ const r=indexedDB.open("shiguang-hiyori",1);
+    r.onupgradeneeded=()=>{ const db=r.result;
+      if(!db.objectStoreNames.contains("moments")){ const st=db.createObjectStore("moments",{keyPath:"id"}); st.createIndex("date","date"); }
+      if(!db.objectStoreNames.contains("photos")) db.createObjectStore("photos",{keyPath:"id"}); };
+    r.onsuccess=()=>{ DB.db=r.result; ok(); }; r.onerror=()=>no(r.error); }); },
+  req(store, mode, fn){ return new Promise((ok,no)=>{ const tx=DB.db.transaction(store,mode); const out=fn(tx.objectStore(store));
+    tx.oncomplete=()=>ok(out && "result" in out ? out.result : undefined); tx.onerror=()=>no(tx.error); tx.onabort=()=>no(tx.error); }); },
+  all(){ return DB.req("moments","readonly",st=>st.getAll()); },
+  put(m){ return DB.req("moments","readwrite",st=>st.put(m)); },
+  putPhoto(p){ return DB.req("photos","readwrite",st=>st.put(p)); },
+  getPhoto(id){ return DB.req("photos","readonly",st=>st.get(id)); },
+  async remove(m){ await DB.req("moments","readwrite",st=>st.delete(m.id)); for (const pid of (m.photos||[])) await DB.req("photos","readwrite",st=>st.delete(pid)); },
+  clear(){ return Promise.all([DB.req("moments","readwrite",st=>st.clear()), DB.req("photos","readwrite",st=>st.clear())]); }
+};
+let moments = [];
+async function reload(){ moments = (await DB.all()).sort((a,b)=> (b.date+b.createdAt).localeCompare(a.date+a.createdAt)); }
+
+/* 照片：在瀏覽器裡縮到長邊 1600px、JPEG 0.8 */
+function loadImg(src){ return new Promise((ok,no)=>{ const img=new Image(); img.onload=()=>ok(img); img.onerror=()=>no(new Error("decode")); img.src=src; }); }
+async function resizePhoto(file){
+  const url=URL.createObjectURL(file);
+  try{ const img=await loadImg(url);
+    const sc=Math.min(1, PHOTO_EDGE/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*sc); c.height=Math.round(img.naturalHeight*sc);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    return await new Promise((ok,no)=>c.toBlob(b=> b?ok(b):no(new Error("toBlob")), "image/jpeg", PHOTO_Q));
+  } finally { URL.revokeObjectURL(url); }
+}
+const urlCache = new Map();
+async function photoURL(pid){ if (urlCache.has(pid)) return urlCache.get(pid); const p=await DB.getPhoto(pid); if(!p) return null;
+  const u=URL.createObjectURL(p.blob); urlCache.set(pid,u); return u; }
+
+/* ───────── AI 匯入解析（可單獨測試：tests/ai-import.test.mjs 會抽出這一段） ───────── */
+/* @ai-parser-start */
+const AI_IMPORT = { MAX_ITEMS:200, MAX_TEXT:140, KINDS:["joy","good_news","thanks","win"] };
+function extractJSON(raw){
+  const s = String(raw||"");
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence && fence[1].includes("{")) return fence[1].trim();
+  const a = s.indexOf("{"); if (a<0) return null;
+  // 從第一個 { 找到對應的 }（略過字串裡的括號），AI 在後面多說話也不影響
+  let depth=0, inStr=false, esc=false;
+  for (let i=a; i<s.length; i++){
+    const c=s[i];
+    if (inStr){ if (esc) esc=false; else if (c==="\\") esc=true; else if (c==='"') inStr=false; continue; }
+    if (c==='"') inStr=true; else if (c==="{") depth++; else if (c==="}" && --depth===0) return s.slice(a, i+1);
+  }
+  const b = s.lastIndexOf("}"); return b>a ? s.slice(a, b+1) : null;
+}
+function validDate(d){
+  if (typeof d!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const [y,m,dd] = d.split("-").map(Number); const x = new Date(Date.UTC(y,m-1,dd));
+  return x.getUTCFullYear()===y && x.getUTCMonth()===m-1 && x.getUTCDate()===dd;
+}
+/* 回傳 { ok:true, items:[{text,kind,date,with,detail,status:"ok"|"fix"|"skip",notes:[]}] }
+   或 { ok:false, error:"not_json"|"too_many", count } */
+function parseAIImport(raw){
+  const js = extractJSON(raw); if (!js) return { ok:false, error:"not_json" };
+  let data; try{ data = JSON.parse(js); }catch(e){ return { ok:false, error:"not_json" }; }
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.moments) ? data.moments : null);
+  if (!list || (data && !Array.isArray(data) && data.format && data.format!=="SHIGUANG-IMPORT")) return { ok:false, error:"not_json" };
+  if (list.length > AI_IMPORT.MAX_ITEMS) return { ok:false, error:"too_many", count:list.length };
+  const items = list.map(r=>{
+    const notes = []; r = (r && typeof r==="object") ? r : {};
+    let text = typeof r.text==="string" ? r.text.trim() : "";
+    if (!text) return { text:"", kind:"joy", date:"", with:[], detail:null, status:"skip", notes:["no_text"] };
+    if ([...text].length > AI_IMPORT.MAX_TEXT){ text = [...text].slice(0, AI_IMPORT.MAX_TEXT).join(""); notes.push("text_cut"); }
+    let kind = r.kind;
+    if (!AI_IMPORT.KINDS.includes(kind)){ kind = "joy"; notes.push("kind_fixed"); }
+    let who = Array.isArray(r.with) ? r.with : (typeof r.with==="string" ? r.with.split(/[、，,]+/) : []);
+    who = who.filter(x=>typeof x==="string").map(x=>x.trim()).filter(Boolean).slice(0,10);
+    const detail = typeof r.detail==="string" && r.detail.trim() ? r.detail.trim().slice(0,300) : null;
+    let status = "ok", date = r.date;
+    if (!validDate(date)){ status = "fix"; date = ""; notes.push("bad_date"); }
+    return { text, kind, date, with:who, detail, status, notes };
+  });
+  return { ok:true, items };
+}
+function countBucket(n){ return n<=5 ? "1-5" : n<=20 ? "6-20" : n<=50 ? "21-50" : "51+"; }
+/* @ai-parser-end */
+
+/* ───────── 今天 ───────── */
+function itemRow(m){
+  const img=h("img",{alt:"",hidden:true});
+  if (m.photos&&m.photos[0]) photoURL(m.photos[0]).then(u=>{ if(u){ img.src=u; img.hidden=false; } });
+  const meta=h("span",{class:"meta"}, kindSpan(m.kind),
+    m.with&&m.with.length? h("span",{text:t("with_people",{p:m.with.join("、")})}) : null);
+  return h("button",{class:"item",type:"button",onclick:()=>openMoment(m)}, h("span",{}, h("q",{text:m.text}), meta), img);
+}
+let pastShown = null;
+function renderToday(){
+  const today=ymd(), p=parts(today);
+  $("#t-day").textContent=p.d;
+  $("#t-meta").replaceChildren(h("b",{text:`${p.m} 月・星期${t("wd")[p.w]}`}), document.createTextNode(String(p.y)));
+  const list=moments.filter(m=>m.date===today).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+  const rows=list.map(itemRow);
+  if (list.length && list.length<MAX_PER_DAY) rows.push(h("div",{class:"slot",text:t("slot_left",{n:MAX_PER_DAY-list.length})}));
+  $("#today-list").replaceChildren(...rows);
+  $("#today-list").hidden = !list.length;
+  $("#add-lbl").textContent = list.length? t("add_more") : t("add_first");
+  $("#btn-add").hidden = list.length>=MAX_PER_DAY; $("#today-full").hidden = list.length<MAX_PER_DAY;
+  const past=moments.filter(m=>m.date<today); const box=$("#past");
+  if (!past.length){ box.replaceChildren(); }
+  else {
+    if (!pastShown || !past.some(m=>m.id===pastShown)){ pastShown = past[Math.floor(Math.random()*past.length)].id; track("feature_used",{feature:"resurface",trigger:"today_screen"}); }
+    const m=past.find(x=>x.id===pastShown);
+    box.replaceChildren(h("p",{class:"label",text:t("past_label")}),
+      h("button",{type:"button",onclick:()=>openMoment(m)}, h("q",{text:m.text}), h("div",{class:"meta"}, prettyDate(m.date), "　", kindSpan(m.kind))));
+  }
+  const last=localStorage.getItem("sg_last_export");
+  $("#export-note").textContent = t("export_note") + (last? " "+t("export_note_last",{d:last}) : "");
+}
+
+/* ───────── 拾光罐 ───────── */
+/* 罐子的形狀（viewBox 300 x 400），光點從罐底往上堆 */
+const JAR = { x0:42, x1:258, top:112, bottom:372 };
+function jarSVG(list){
+  const svg=s("svg",{viewBox:"0 0 300 400",role:"img","aria-label":t("jar_title")});
+  const body="M96 74 L96 94 C58 104 34 126 34 166 L34 344 C34 368 50 384 74 384 L226 384 C250 384 266 368 266 344 L266 166 C266 126 242 104 204 94 L204 74 Z";
+  svg.append(s("path",{d:body,class:"jar-glass"}));
+  const g=s("g",{}); svg.append(g);
+  const n=list.length;
+  if (n){
+    // 找一個剛好裝得下的光點大小
+    let r=12; const W=JAR.x1-JAR.x0, H=JAR.bottom-JAR.top;
+    while (r>2.5){ const step=r*2.5, per=Math.floor(W/step), rows=Math.ceil(n/per); if (rows*step*0.88<=H) break; r-=0.5; }
+    const step=r*2.5, per=Math.max(1,Math.floor(W/step)), rowH=step*0.88;
+    const ordered=list.slice().sort((a,b)=>(a.date+a.createdAt).localeCompare(b.date+b.createdAt)); // 最舊的在罐底
+    ordered.forEach((m,i)=>{
+      const row=Math.floor(i/per), col=i%per, off=(row%2)? step/2 : 0;
+      const jitter=((m.id.charCodeAt(0)+m.id.charCodeAt(m.id.length-1))%7-3)*r*0.08;
+      const cx=JAR.x0+step/2+col*step+off+jitter, cy=JAR.bottom-r-row*rowH;
+      const dot=s("g",{class:"dot k-"+m.kind,tabindex:"0",role:"button","aria-label":prettyDate(m.date)+"，"+t("kind_"+m.kind)});
+      dot.append(s("circle",{cx:cx.toFixed(1),cy:cy.toFixed(1),r:(r*2).toFixed(1),class:"h",fill:"var(--kc)"}));
+      dot.append(s("circle",{cx:cx.toFixed(1),cy:cy.toFixed(1),r:r.toFixed(1),class:"c",fill:"var(--kc)",style:`animation-delay:${((i*0.53)%3.6).toFixed(2)}s`}));
+      dot.addEventListener("click",()=>openMoment(m));
+      dot.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openMoment(m); } });
+      g.append(dot);
+    });
+  }
+  svg.append(s("path",{d:body,class:"jar-o"}));
+  svg.append(s("rect",{x:"86",y:"52",width:"128",height:"24",rx:"3",class:"jar-lid"}));
+  svg.append(s("path",{d:"M52 170 L52 330",stroke:"var(--bg)","stroke-width":"4","stroke-linecap":"round",opacity:".55"}));
+  return svg;
+}
+function renderJar(){
+  $("#jar-sub").textContent = moments.length? t("jar_sub",{n:moments.length}) : t("jar_sub0");
+  $("#jarwrap").replaceChildren(jarSVG(moments));
+  $("#jar-empty").hidden = !!moments.length;
+  $("#btn-shake").disabled = !moments.length;
+  $("#legend").replaceChildren(...KINDS.map(kindSpan));
+  $("#legend").hidden = !moments.length;
+  const groups=new Map(); for (const m of moments){ const k=m.date.slice(0,7); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(m); }
+  $("#months").replaceChildren(...[...groups].map(([k,arr])=>{ const [y,mo]=k.split("-");
+    return h("div",{class:"mrow"}, h("h3",{text:t("month",{y,m:Number(mo)})}),
+      h("div",{class:"mdots"}, arr.slice().reverse().map(m=>h("button",{type:"button",class:"k-"+m.kind,"aria-label":prettyDate(m.date),title:m.text,onclick:()=>openMoment(m)}))),
+      h("span",{class:"n",text:arr.length})); }));
+  $("#months").hidden = !moments.length;
+}
+let lastShakeId=null;
+function shakeOpen(trigger){
+  if (!moments.length) return;
+  const w=$("#jarwrap"); w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake");
+  const pool=moments.length>1? moments.filter(m=>m.id!==lastShakeId) : moments;
+  const m=pool[Math.floor(Math.random()*pool.length)]; lastShakeId=m.id;
+  track("feature_used",{feature:"resurface",trigger});
+  setTimeout(()=>openMoment(m,{fromShake:true}),520);
+}
+/* 手機搖晃（iOS 要在點按時先取得權限） */
+let motionReady=false, lastJolt=0;
+async function enableMotion(){
+  if (motionReady || typeof DeviceMotionEvent==="undefined") return;
+  try{ if (typeof DeviceMotionEvent.requestPermission==="function"){ const r=await DeviceMotionEvent.requestPermission(); if (r!=="granted") return; } }catch(e){ return; }
+  motionReady=true;
+  window.addEventListener("devicemotion",e=>{
+    const a=e.accelerationIncludingGravity; if(!a) return;
+    const g=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);
+    if (g>22 && Date.now()-lastJolt>1500 && current==="jar" && !document.querySelector("dialog[open]")){ lastJolt=Date.now(); shakeOpen("shake"); }
+  });
+}
+
+/* ───────── 打開一則 ───────── */
+async function openMoment(m, opt){
+  const body=$("#open-body"); const gal=h("div",{class:"gal"});
+  for (const pid of (m.photos||[])){ const u=await photoURL(pid); if(u) gal.append(h("img",{src:u,alt:""})); }
+  body.replaceChildren(
+    h("div",{class:"shead"}, h("div",{class:"when"}, h("span",{text:prettyDate(m.date)}), kindSpan(m.kind)),
+      h("button",{type:"button",class:"x","aria-label":t("close"),onclick:()=>$("#dlg-open").close()},"×")),
+    h("p",{class:"big reveal",text:m.text}),
+    gal.childElementCount? gal : null,
+    m.detail? h("div",{class:"detail"}, h("small",{text:t("detail_label")}), h("span",{text:m.detail})) : null,
+    m.with&&m.with.length? h("p",{class:"who",text:t("with_people",{p:m.with.join("、")})}) : null,
+    h("div",{class:"acts"},
+      h("button",{type:"button",class:"b",onclick:()=>{ $("#dlg-open").close(); startReminisce(m); }},t("rem_this")),
+      h("button",{type:"button",class:"b solid",onclick:()=>{ $("#dlg-open").close(); openShare(m); }},t("share_this"))),
+    opt&&opt.fromShake? h("div",{class:"acts",style:"margin-top:10px"}, h("button",{type:"button",class:"b quiet",onclick:()=>{ $("#dlg-open").close(); shakeOpen("shake_button"); }},t("another"))) : null,
+    h("button",{type:"button",class:"linkbtn",onclick:()=>delMoment(m)},t("del"))
+  );
+  if (!$("#dlg-open").open) $("#dlg-open").showModal();
+}
+async function delMoment(m){
+  if (!confirm(t("del_confirm"))) return;
+  await DB.remove(m); for (const pid of (m.photos||[])){ const u=urlCache.get(pid); if(u){ URL.revokeObjectURL(u); urlCache.delete(pid); } }
+  $("#dlg-open").close(); await reload(); renderAll(); toast(t("deleted"));
+}
+
+/* ───────── 記一則 ───────── */
+let draft = null;
+function openAdd(){
+  draft = { kind:"joy", photos:[] };
+  $("#f-text").value=""; $("#f-with").value=""; $("#f-detail").value=""; $("#f-date").value=ymd(); $("#f-date").max=ymd();
+  $("#f-err").textContent=""; updateCount(); renderKinds(); renderDraftPhotos();
+  $("#dlg-add").showModal(); setTimeout(()=>$("#f-text").focus(),60);
+}
+function updateCount(){ const n=[...$("#f-text").value.trim()].length; const c=$("#f-count"); c.textContent=n+" / "+MAX_TEXT; c.classList.toggle("over",n>MAX_TEXT); }
+function renderKinds(){ $("#f-kind").replaceChildren(...KINDS.map(k=>h("button",{type:"button",class:"chip k k-"+k,"aria-pressed":String(draft.kind===k),
+  onclick:()=>{ draft.kind=k; renderKinds(); }}, t("kind_"+k)))); }
+function renderDraftPhotos(){
+  const items=draft.photos.map((p,i)=>h("div",{class:"ph"}, h("img",{src:p.url,alt:""}), h("button",{type:"button","aria-label":"移除照片",onclick:()=>{ URL.revokeObjectURL(p.url); draft.photos.splice(i,1); renderDraftPhotos(); }},"×")));
+  if (draft.photos.length<MAX_PHOTOS) items.push(h("button",{type:"button",class:"addph",onclick:()=>$("#f-file").click()},t("add_photo")));
+  $("#f-photos").replaceChildren(...items);
+}
+async function onFiles(files){
+  for (const f of [...files].slice(0, MAX_PHOTOS-draft.photos.length)){
+    try{ const blob=await resizePhoto(f); draft.photos.push({blob,url:URL.createObjectURL(blob)}); }catch(e){ $("#f-err").textContent=t("err_photo"); }
+  }
+  renderDraftPhotos();
+}
+async function saveDraft(e){
+  e.preventDefault();
+  const text=$("#f-text").value.trim(), date=$("#f-date").value||ymd();
+  if (!text){ $("#f-err").textContent=t("err_text"); return; }
+  if ([...text].length>MAX_TEXT){ $("#f-err").textContent=t("err_long"); return; }
+  if (moments.filter(m=>m.date===date&&m.source==="manual").length>=MAX_PER_DAY){ $("#f-err").textContent=t("err_full"); return; }
+  const btn=$("#f-save"); btn.disabled=true; btn.textContent=t("saving");
+  try{
+    const photoIds=[];
+    for (const p of draft.photos){ const id=uid(); await DB.putPhoto({id,blob:p.blob}); photoIds.push(id); URL.revokeObjectURL(p.url); }
+    const m={ id:uid(), date, createdAt:new Date().toISOString(), text, kind:draft.kind,
+      with:splitPeople($("#f-with").value), detail:$("#f-detail").value.trim()||null, photos:photoIds, source:"manual" };
+    await DB.put(m);
+    track("entry_created",{kind:m.kind,has_photo:photoIds.length>0,photo_count:photoIds.length,has_detail:!!m.detail,has_people:m.with.length>0,source:"manual"});
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+    $("#dlg-add").close(); await reload(); renderAll(); toast(t("saved"));
+  }catch(err){ $("#f-err").textContent=String(err&&err.message||err); }
+  finally{ btn.disabled=false; btn.textContent=t("save"); }
+}
+
+/* ───────── 回味一分鐘 ───────── */
+let remState=null;
+function chime(ctx){ if(!ctx) return; try{ const now=ctx.currentTime;
+  for (const [f,d] of [[784,0],[1175,.18]]){ const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=f;
+    g.gain.setValueAtTime(0,now+d); g.gain.linearRampToValueAtTime(.18,now+d+.03); g.gain.exponentialRampToValueAtTime(.0001,now+d+2.2);
+    o.connect(g).connect(ctx.destination); o.start(now+d); o.stop(now+d+2.3); } }catch(e){} }
+function remClose(){ if(!remState) return; clearInterval(remState.timer); if (remState.ctx) remState.ctx.close().catch(()=>{}); remState.el.remove(); remState=null; document.body.style.overflow=""; }
+async function startReminisce(m){
+  if (!m){ if (!moments.length){ toast(t("rem_none")); return; }
+    const withPh=moments.filter(x=>x.photos&&x.photos.length); const pool=withPh.length&&Math.random()<.6? withPh : moments;
+    m=pool[Math.floor(Math.random()*pool.length)]; }
+  const el=h("div",{class:"rem",role:"dialog","aria-modal":"true","aria-label":t("rem_link")});
+  document.body.append(el); document.body.style.overflow="hidden";
+  remState={ el, m, timer:null, ctx:null };
+  const u = m.photos&&m.photos[0]? await photoURL(m.photos[0]) : null;
+  el.replaceChildren(
+    h("div",{class:"top"}, h("span",{text:t("rem_link")}), h("button",{type:"button",onclick:remClose},t("close"))),
+    h("div",{class:"mid"}, u? h("img",{src:u,alt:""}) : null, h("p",{class:"say reveal",text:m.text}),
+      m.detail? h("p",{class:"q",text:m.detail}) : null, h("p",{class:"sec2",text:t("rem_intro")})),
+    h("div",{class:"go"}, h("button",{type:"button",class:"solid",onclick:()=>remRun()},t("rem_ready")), h("button",{type:"button",class:"ghost",onclick:remClose},t("rem_cancel"))));
+}
+function remRun(){
+  const st=remState; if(!st) return;
+  try{ const AC=window.AudioContext||window.webkitAudioContext; if (AC) st.ctx=new AC(); }catch(e){}
+  const steps=t("rem_steps"), per=REM_SECONDS/steps.length;
+  const bar=h("i",{}), say=h("p",{class:"say",text:steps[0]}), left=h("span",{text:t("rem_left",{n:REM_SECONDS})});
+  st.el.replaceChildren(h("div",{class:"bar"},bar), h("div",{class:"top"}, left, h("button",{type:"button",onclick:()=>remAsk()},t("rem_end_early"))),
+    h("div",{class:"mid"}, say), h("div",{class:"go"}));
+  bar.style.transition="transform .25s linear";
+  const t0=Date.now(); let idx=0;
+  st.timer=setInterval(()=>{
+    const sec=(Date.now()-t0)/1000;
+    left.textContent=t("rem_left",{n:Math.max(0,Math.ceil(REM_SECONDS-sec))}); bar.style.transform=`scaleX(${Math.min(1,sec/REM_SECONDS).toFixed(4)})`;
+    const want=Math.min(steps.length-1,Math.floor(sec/per));
+    if (want!==idx){ idx=want; say.classList.add("fade"); setTimeout(()=>{ say.textContent=steps[idx]; say.classList.remove("fade"); },1200); }
+    if (sec>=REM_SECONDS){ chime(st.ctx); if (navigator.vibrate) navigator.vibrate(120); remAsk(true); }
+  },250);
+}
+function remAsk(finished){
+  const st=remState; if(!st) return; clearInterval(st.timer);
+  const answer=(result)=>{
+    track("feature_used",{feature:"reminisce",result});
+    st.m.lastRevisitedAt=new Date().toISOString(); DB.put(st.m).catch(()=>{});
+    if (result==="skipped"){ remClose(); return; }
+    st.el.replaceChildren(h("div",{class:"mid"}, h("p",{class:"say reveal",text:t("rem_thanks")})), h("div",{class:"go"}, h("button",{type:"button",class:"solid",onclick:remClose},t("close"))));
+  };
+  st.el.replaceChildren(h("div",{class:"bar"},h("i",{style:"transform:scaleX(1)"})), h("div",{class:"top"}, h("span",{text:finished? t("rem_open"):""}), h("span")),
+    h("div",{class:"mid"}, h("p",{class:"say reveal",text:t("rem_q")})),
+    h("div",{class:"go"},
+      h("button",{type:"button",class:"solid",onclick:()=>answer("better")},t("rem_better")),
+      h("button",{type:"button",onclick:()=>answer("same")},t("rem_same")),
+      h("button",{type:"button",onclick:()=>answer("not_better")},t("rem_not")),
+      h("button",{type:"button",class:"ghost",onclick:()=>answer("skipped")},t("rem_skip"))));
+}
+
+/* ───────── 分享好消息卡 ───────── */
+let shareM=null, shareStyle="paper";
+const CARD_FONT='"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",serif';
+const SANS_FONT='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+const NO_START="，。、！？）」』：；…,.!?)";
+function wrapText(ctx, text, maxW){
+  const toks=text.match(/[⺀-鿿豈-﫿＀-￯　-〿]|[^\s⺀-鿿豈-﫿＀-￯　-〿]+|\s+/g)||[];
+  const lines=[]; let cur="";
+  for (const tk of toks){
+    const next=cur+tk;
+    if (ctx.measureText(next).width<=maxW || !cur || NO_START.includes(tk[0])) cur=next;
+    else { lines.push(cur.trimEnd()); cur=tk.trimStart(); }
+  }
+  if (cur.trim()) lines.push(cur.trim());
+  return lines;
+}
+function cardPalette(style){
+  if (style==="night") return { bg:"#0f0e0d", ink:"#f3efe9", sub:"#8f877e", rule:"#34302c" };
+  if (style==="sun") return { bg:"#c8341e", ink:"#ffffff", sub:"#ffd9cf", rule:"#ef7a63" };
+  return { bg:"#ffffff", ink:"#141210", sub:"#7a726a", rule:"#e7e2dc" };
+}
+async function drawCard(){
+  const c=$("#card"), ctx=c.getContext("2d"), W=c.width, H=c.height, P=96, m=shareM, pal=cardPalette(shareStyle), d=parts(m.date);
+  const acc = shareStyle==="sun" ? "#ffffff" : "#c8341e";
+  const kc = shareStyle==="sun" ? "#ffffff" : ({joy:"#d48f14",good_news:"#c8341e",thanks:"#c4627d",win:"#4f8455"})[m.kind];
+  ctx.fillStyle=pal.bg; ctx.fillRect(0,0,W,H); ctx.textBaseline="alphabetic"; ctx.textAlign="left";
+  // 頁首：類型、年月
+  ctx.fillStyle=kc; ctx.beginPath(); ctx.arc(P+9,P+1,9,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=pal.ink; ctx.font=`600 34px ${SANS_FONT}`; ctx.fillText(t("kind_"+m.kind),P+32,P+13);
+  ctx.fillStyle=pal.sub; ctx.font=`400 34px ${SANS_FONT}`; ctx.textAlign="right"; ctx.fillText(`${d.y}.${pad(d.m)}`,W-P,P+13); ctx.textAlign="left";
+  ctx.fillStyle=pal.rule; ctx.fillRect(P,P+46,W-2*P,2);
+  // 大日期
+  ctx.fillStyle=pal.ink; ctx.font=`500 300px ${CARD_FONT}`;
+  const base=P+46+290; const dw=ctx.measureText(String(d.d)).width;
+  ctx.fillText(String(d.d),P-12,base);
+  ctx.fillStyle=pal.sub; ctx.font=`400 34px ${SANS_FONT}`; ctx.fillText("星期"+t("wd")[d.w],P+dw+18,base-8);
+  // 那句話：從頁尾往上排，自動找字級
+  const footTop=H-P-58, room=footTop-(base+90);
+  let size=88, lines, lh;
+  for (; size>=44; size-=4){ ctx.font=`500 ${size}px ${CARD_FONT}`; lines=wrapText(ctx,m.text,W-2*P); lh=Math.round(size*1.45); if (lines.length*lh<=room) break; }
+  ctx.fillStyle=pal.ink; ctx.font=`500 ${size}px ${CARD_FONT}`;
+  const yEnd=footTop-64; lines.forEach((ln,i)=>ctx.fillText(ln,P,yEnd-(lines.length-1-i)*lh));
+  // 頁尾
+  ctx.fillStyle=pal.rule; ctx.fillRect(P,footTop,W-2*P,2);
+  ctx.fillStyle=pal.ink; ctx.font=`600 34px ${CARD_FONT}`; ctx.fillText(t("card_foot"),P,H-P);
+  const fw=ctx.measureText(t("card_foot")).width;
+  ctx.fillStyle=acc; ctx.beginPath(); ctx.arc(P+fw+16,H-P-11,7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=pal.sub; ctx.font=`400 28px ${SANS_FONT}`; ctx.textAlign="right"; ctx.fillText("tools.knittinghiyori.com/little-glow-journal",W-P,H-P); ctx.textAlign="left";
+}
+function renderStyles(){ $("#styles").replaceChildren(...CARD_STYLES.map(k=>h("button",{type:"button","aria-pressed":String(shareStyle===k),onclick:()=>{ shareStyle=k; renderStyles(); drawCard(); }},t("style_"+k)))); }
+function canFileShare(){ try{ return !!(navigator.canShare && navigator.canShare({files:[new File([""],"a.png",{type:"image/png"})]})); }catch(e){ return false; } }
+async function openShare(m){
+  shareM=m; $("#share-tip").hidden=true; renderStyles();
+  $("#btn-share").textContent = canFileShare()? t("share_go") : t("share_dl");
+  $("#dlg-share").showModal(); await (document.fonts? document.fonts.ready : Promise.resolve()); drawCard();
+}
+async function doShare(){
+  const blob=await new Promise(r=>$("#card").toBlob(r,"image/png"));
+  const name=`shiguang-${shareM.date}.png`;
+  try{
+    if (canFileShare()){ await navigator.share({ files:[new File([blob],name,{type:"image/png"})] }); }
+    else { const a=h("a",{href:URL.createObjectURL(blob),download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+    track("feature_used",{feature:"share_card",result:"shared",style:shareStyle,mode:"share_sheet"});
+    shareM.sharedCount=(shareM.sharedCount||0)+1; DB.put(shareM).catch(()=>{});
+    $("#share-tip").hidden=false;
+  }catch(e){ track("feature_used",{feature:"share_card",result:"cancelled",style:shareStyle,mode:"share_sheet"}); }
+}
+function showInPerson(){
+  const pal=cardPalette(shareStyle);
+  const el=h("div",{class:"inperson",role:"dialog","aria-modal":"true",style:`background:${pal.bg};color:${pal.ink}`},
+    h("p",{text:shareM.text}), h("small",{text:t("share_tap")}));
+  const close=()=>{ el.remove(); if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); document.removeEventListener("keydown",esc); };
+  const esc=e=>{ if(e.key==="Escape") close(); };
+  el.addEventListener("click",close); document.addEventListener("keydown",esc);
+  document.body.append(el); if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+  track("feature_used",{feature:"share_card",result:"shared",style:shareStyle,mode:"in_person"});
+  $("#share-tip").hidden=false;
+}
+
+/* ───────── AI 匯入 ───────── */
+let aiScene="diary", aiParsed=null;
+function renderAISeg(){
+  $("#ai-seg").replaceChildren(...["diary","photo"].map(k=>h("button",{type:"button","aria-pressed":String(aiScene===k),onclick:()=>{ aiScene=k; renderAISeg(); }},t("ai_sc_"+k))));
+  $("#ai-prompt").textContent=t("ai_prompt_"+aiScene,{today:ymd()});
+}
+function openAI(){
+  aiParsed=null; $("#ai-err").textContent=""; $("#ai-preview").replaceChildren(); $("#ai-paste").value="";
+  renderAISeg(); $("#dlg-ai").showModal(); track("feature_used",{feature:"ai_import",result:"opened"});
+}
+async function copyPrompt(){
+  const text=$("#ai-prompt").textContent;
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($("#ai-prompt")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand("copy"); }
+  toast(t("ai_copied")); track("feature_used",{feature:"ai_import",result:"copied_prompt"});
+}
+function aiCheck(){
+  $("#ai-err").textContent=""; $("#ai-preview").replaceChildren();
+  const res=parseAIImport($("#ai-paste").value);
+  if (!res.ok){
+    $("#ai-err").textContent = res.error==="too_many"? t("ai_too_many",{n:res.count}) : t("ai_not_json");
+    track("feature_used",{feature:"ai_import",result:"failed"});
+    if (res.error==="not_json") $("#ai-step1").scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  aiParsed=res.items.map(it=>({ ...it, pick: it.status==="ok" }));
+  renderAIPreview();
+}
+function renderAIPreview(){
+  const usable=aiParsed.filter(i=>i.status!=="skip"); const dates=usable.map(i=>i.date).filter(Boolean).sort();
+  const picked=aiParsed.filter(i=>i.pick&&i.date).length;
+  const btn=h("button",{type:"button",class:"b solid",style:"width:100%;min-height:52px",disabled:!picked,onclick:aiImport},t("ai_import_n",{n:picked}));
+  $("#ai-preview").replaceChildren(
+    h("p",{class:"sum"}, t("ai_sum",{n:aiParsed.length}), dates.length? h("small",{style:"display:block;font-size:15px;color:var(--sub);font-family:var(--sans)"},
+      h("span",{class:"nw",text:shortDate(dates[0])}), " 到 ", h("span",{class:"nw",text:shortDate(dates[dates.length-1])})) : null),
+    h("div",{class:"prev"}, aiParsed.map((it,i)=>{
+      const notes=it.notes.map(n=>h("span",{class:(n==="bad_date"||n==="no_text")?"w":"i",text:t("n_"+n)}));
+      const cb=h("input",{type:"checkbox","aria-label":it.text||t("n_no_text"),disabled:it.status==="skip"||!it.date});
+      cb.checked=it.pick&&!!it.date; cb.addEventListener("change",()=>{ it.pick=cb.checked; renderAIPreview(); });
+      const dateIn = it.status==="fix"? h("input",{type:"date",value:it.date||"",max:ymd(),"aria-label":t("f_date")}) : null;
+      if (dateIn) dateIn.addEventListener("change",()=>{ it.date=dateIn.value; it.pick=!!dateIn.value; renderAIPreview(); });
+      return h("div",{class:"prow"+(it.status==="skip"?" skip":"")}, cb,
+        h("div",{}, h("div",{class:"t",text:it.text||"—"}),
+          h("div",{class:"m"}, it.date&&it.status!=="fix"? h("span",{text:it.date}) : null, it.status!=="skip"? kindSpan(it.kind) : null,
+            it.with.length? h("span",{text:t("with_people",{p:it.with.join("、")})}) : null, ...notes),
+          dateIn));
+    })),
+    h("div",{class:"acts"},btn));
+}
+async function aiImport(){
+  const pick=aiParsed.filter(i=>i.pick&&i.date&&i.status!=="skip");
+  for (const it of pick){
+    const m={ id:uid(), date:it.date, createdAt:new Date().toISOString(), text:it.text, kind:it.kind, with:it.with, detail:it.detail, photos:[], source:"ai_import" };
+    await DB.put(m);
+    track("entry_created",{kind:m.kind,has_photo:false,photo_count:0,has_detail:!!m.detail,has_people:m.with.length>0,source:"ai_import"});
+  }
+  track("feature_used",{feature:"ai_import",result:"imported",count_bucket:countBucket(pick.length)});
+  $("#dlg-ai").close(); await reload(); renderAll(); toast(t("ai_done",{n:pick.length}));
+}
+
+/* ───────── 想要 app 版 ───────── */
+let wantChoice=null, wantSent=false;
+function openWant(){
+  wantChoice=null; wantSent=false; $("#want-ask").hidden=false; $("#want-thanks").hidden=true; $("#btn-want-send").disabled=true;
+  $("#price").replaceChildren(...PRICE_CHOICES.map(p=>{ const r=h("input",{type:"radio",name:"price",value:p.id});
+    r.addEventListener("change",()=>{ wantChoice=p.id; $("#btn-want-send").disabled=false; });
+    return h("label",{}, h("span",{}, h("b",{text:p.price}), h("br"), h("span",{text:t("want_buyout")})), r); }));
+  $("#want-link").href=WAITLIST_URL;
+  $("#dlg-want").showModal();
+}
+function wantSend(){ if(!wantChoice) return; wantSent=true; track("app_interest_clicked",{price_choice:wantChoice}); $("#want-ask").hidden=true; $("#want-thanks").hidden=false; }
+
+/* ───────── 匯出、匯入 ───────── */
+function blobToDataURL(b){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=()=>no(r.error); r.readAsDataURL(b); }); }
+async function dataURLToBlob(u){ return (await fetch(u)).blob(); } // data: 網址只在本機解碼，不會連網
+async function doExport(withPhotos){
+  try{
+    const out={ format:"SHIGUANG-BACKUP", version:1, app_version:APP.version, exported_at:new Date().toISOString(), with_photos:withPhotos, moments:[] };
+    for (const m of moments.slice().reverse()){
+      const o={ id:m.id, date:m.date, createdAt:m.createdAt, text:m.text, kind:m.kind, with:m.with||[], detail:m.detail||null, source:m.source||"manual" };
+      if (withPhotos){ o.photos=[]; for (const pid of (m.photos||[])){ const p=await DB.getPhoto(pid); if(p) o.photos.push(await blobToDataURL(p.blob)); } }
+      out.moments.push(o);
+    }
+    const blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"});
+    const name=`shiguang-backup-${ymd()}${withPhotos?"-photos":""}.json`;
+    const a=h("a",{href:URL.createObjectURL(blob),download:name}); document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    localStorage.setItem("sg_last_export",ymd());
+    track("feature_used",{feature:"export",result:"completed",with_photos:withPhotos});
+    toast(t("exported",{n:out.moments.length})); renderToday();
+  }catch(e){ track("feature_used",{feature:"export",result:"failed",with_photos:withPhotos}); toast(String(e.message||e)); }
+}
+/* 解析備份檔：可單獨測試，不碰畫面 */
+function parseBackup(text){
+  let data; try{ data=JSON.parse(text); }catch(e){ return { ok:false }; }
+  if (!data || data.format!=="SHIGUANG-BACKUP" || !Array.isArray(data.moments)) return { ok:false };
+  const items=[];
+  for (const r of data.moments){
+    if (!r || typeof r.text!=="string" || !r.text.trim()) continue;
+    const date=/^\d{4}-\d{2}-\d{2}$/.test(r.date)? r.date : ymd();
+    items.push({ id: typeof r.id==="string"&&r.id? r.id : uid(), date, createdAt: typeof r.createdAt==="string"? r.createdAt : new Date().toISOString(),
+      text:[...r.text.trim()].slice(0,MAX_TEXT).join(""), kind: KINDS.includes(r.kind)? r.kind : "joy",
+      with: Array.isArray(r.with)? r.with.filter(x=>typeof x==="string").slice(0,10) : [],
+      detail: typeof r.detail==="string"&&r.detail.trim()? r.detail.trim() : null,
+      source: ["manual","ai_import","web_import"].includes(r.source)? r.source : "manual",
+      photoData: Array.isArray(r.photos)? r.photos.filter(x=>typeof x==="string"&&x.startsWith("data:image/")).slice(0,MAX_PHOTOS) : [] });
+  }
+  return { ok:true, items };
+}
+async function doImport(file){
+  const res=parseBackup(await file.text());
+  if (!res.ok){ toast(t("import_bad")); return; }
+  const have=new Set(moments.map(m=>m.id)); let n=0, sk=0;
+  for (const it of res.items){
+    if (have.has(it.id)){ sk++; continue; }
+    const photos=[]; for (const d of it.photoData){ try{ const id=uid(); await DB.putPhoto({id,blob:await dataURLToBlob(d)}); photos.push(id); }catch(e){} }
+    const { photoData, ...m } = it; m.photos=photos; await DB.put(m); n++;
+  }
+  await reload(); renderAll(); toast(t("imported",{n,s:sk}));
+}
+
+/* ───────── 設定 ───────── */
+function renderSettings(){
+  $("#stats-toggle").checked=statsOn();
+  $("#privacy-list").replaceChildren(...t("privacy").map(x=>h("li",{text:x})));
+  $("#ver").textContent=t("version",{v:APP.version});
+  $("#btn-clear").disabled=!moments.length;
+}
+async function clearAll(){
+  if (!moments.length) return;
+  if (!confirm(t("clear_confirm",{n:moments.length}))) return;
+  await DB.clear(); for (const u of urlCache.values()) URL.revokeObjectURL(u); urlCache.clear();
+  await reload(); renderAll(); toast(t("cleared"));
+}
+
+/* ───────── 開場說明 ───────── */
+function onboarding(){
+  if (localStorage.getItem("sg_onboarded")) return;
+  const cb=h("input",{type:"checkbox",id:"onb-stats",role:"switch"}); cb.checked=true;
+  const dlg=h("dialog",{id:"dlg-onb","aria-labelledby":"onb-h"}, h("div",{class:"sheet"},
+    h("div",{class:"mark",style:"margin-bottom:28px"},"拾光日和",h("b")),
+    h("h2",{id:"onb-h",text:t("onb_title")}), h("p",{style:"margin:14px 0 0;font-size:17px",text:t("onb_body")}),
+    h("p",{class:"warnbox",text:t("onb_local")}),
+    h("label",{class:"tog",for:"onb-stats",style:"margin:22px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"},
+      h("span",{}, h("b",{text:t("onb_stats")}), h("br"), h("small",{style:"color:var(--sub)",text:t("onb_stats_sub")})), cb),
+    h("div",{class:"acts"}, h("button",{class:"b solid",type:"button",onclick:()=>{
+      localStorage.setItem("sg_stats", cb.checked?"on":"off"); localStorage.setItem("sg_onboarded","1");
+      if (cb.checked) loadGA(); track("onboarding_completed",{research_opt_in:cb.checked}); dlg.close(); dlg.remove(); renderSettings(); }},t("onb_go")))));
+  dlg.addEventListener("cancel",e=>e.preventDefault());
+  document.body.append(dlg); dlg.showModal();
+}
+
+/* ───────── 分頁與啟動 ───────── */
+let current="today";
+function show(tab){
+  current=tab;
+  for (const v of ["today","jar","set"]) $("#v-"+v).hidden = v!==tab;
+  $("#about").hidden = tab!=="today";
+  document.querySelectorAll("nav.tabs button").forEach(b=>{ if (b.dataset.tab===tab) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  if (tab==="jar") renderJar();
+  window.scrollTo(0,0);
+}
+function renderAll(){ renderToday(); renderJar(); renderSettings(); }
+function applyStatic(){ document.querySelectorAll("[data-t]").forEach(el=>{ el.textContent=t(el.dataset.t); });
+  $("#f-with").placeholder=t("f_with_ph"); $("#f-detail").placeholder=t("f_detail_ph"); $("#f-text").placeholder=t("f_text_ph"); }
+
+async function start(){
+  applyStatic();
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
+  $("#btn-add").addEventListener("click",openAdd);
+  $("#form-add").addEventListener("submit",saveDraft);
+  $("#f-text").addEventListener("input",updateCount);
+  $("#f-file").addEventListener("change",e=>{ onFiles(e.target.files); e.target.value=""; });
+  document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+  $("#btn-shake").addEventListener("click",()=>{ enableMotion(); shakeOpen("shake_button"); });
+  $("#btn-rem").addEventListener("click",()=>startReminisce());
+  $("#btn-ai").addEventListener("click",openAI); $("#btn-ai2").addEventListener("click",openAI);
+  $("#btn-want").addEventListener("click",openWant);
+  $("#btn-want-send").addEventListener("click",wantSend);
+  $("#dlg-want").addEventListener("close",()=>{ if (!wantSent) track("app_interest_clicked",{price_choice:"none"}); wantSent=true; });
+  $("#btn-copy").addEventListener("click",copyPrompt);
+  $("#btn-check").addEventListener("click",aiCheck);
+  $("#btn-share").addEventListener("click",doShare);
+  $("#btn-inperson").addEventListener("click",showInPerson);
+  $("#btn-export").addEventListener("click",()=>doExport(false));
+  $("#btn-export-ph").addEventListener("click",()=>doExport(true));
+  $("#btn-import").addEventListener("click",()=>$("#file-import").click());
+  $("#file-import").addEventListener("change",e=>{ const f=e.target.files[0]; if(f) doImport(f); e.target.value=""; });
+  $("#stats-toggle").addEventListener("change",e=>{ localStorage.setItem("sg_stats", e.target.checked?"on":"off"); if (e.target.checked) loadGA(); });
+  $("#btn-clear").addEventListener("click",clearAll);
+  for (const d of document.querySelectorAll("dialog")) d.addEventListener("click",e=>{ if(e.target===d) d.close(); }); // 點背景關閉
+  document.addEventListener("keydown",e=>{ if (e.key==="Escape" && remState) remClose(); });
+  document.addEventListener("click",e=>{ const a=e.target.closest("a[data-cta]"); if (a) track("cta_click",{cta_id:a.dataset.cta,cta_type:a.dataset.ctaType||"other",link_url:a.href}); });
+  if ("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(()=>{}); // 離線也能打開
+  await DB.open(); await reload(); renderAll();
+  if (localStorage.getItem("sg_onboarded")) loadGA();
+  track("app_opened");
+  onboarding();
+}
+/* 測試用：把幾個函式掛到 window，方便在瀏覽器主控台檢查 */
+window.__sg = { DB, reload, renderAll, parseAIImport, parseBackup, doExport, doImport, uid, ymd, get moments(){ return moments; }, show, startReminisce, openShare, openAI, openWant };
+start().catch(e=>{ document.body.prepend(h("p",{style:"padding:14px;margin:0;background:var(--soft)",text:"這個瀏覽器無法儲存資料（"+(e&&e.message||e)+"）。請關掉無痕模式或換一個瀏覽器。"})); });
+}
+</script>
+</body>
+</html>
