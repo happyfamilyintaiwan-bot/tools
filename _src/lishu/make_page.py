@@ -19,11 +19,11 @@ BUNDLE = 'https://knittinghiyori.com/handwriting-worksheet-bundle/'
 E = html.escape
 
 TITLE = '隸書字帖產生器｜曹全碑、乙瑛碑、張遷碑等漢碑原拓臨摹字帖免費列印｜編織日和'
-DESC = ('用曹全碑、乙瑛碑、張遷碑、石門頌、史晨後碑的原拓集字做隸書字帖：整塊碑照順序臨摹、同一個字比較不同碑的寫法，或輸入自己的句子。'
+DESC = ('用曹全碑、乙瑛碑、張遷碑、石門頌、史晨前後碑的原拓集字做隸書字帖：整塊碑照順序臨摹、同一個字比較不同碑的寫法，或輸入自己的句子。'
         '米字格、田字格、九宮格、回宮格可選，描紅格數自己調，A4 免費列印或存成 PDF。')
 
 STEPS = [
-    ('選一種練法', '「全碑臨摹」照碑文順序一個字一個字練；「同字比較」把同一個字在五塊漢碑和教育部隸書的寫法排在一起；「自訂句子」輸入自己想寫的字。'),
+    ('選一種練法', '「全碑臨摹」照碑文順序一個字一個字練；「同字比較」把同一個字在六塊漢碑和教育部隸書的寫法排在一起；「自訂句子」輸入自己想寫的字。'),
     ('調格子與版面', '選米字格、田字格、九宮格或回宮格，格子大小選大、中、小，再決定每列描紅幾格。整篇排法可以改成直式，由右往左寫。'),
     ('看預覽、印出來', '右邊的預覽就是印出來的樣子。按「列印／存成 PDF」，在列印視窗選印表機，或選「另存為 PDF」存到手機、電腦。'),
     ('先描紅、再對臨、最後背臨', '先沿著淡色的字描，熟悉筆畫走向；再看著黑色範字在空格裡寫；最後蓋住範字，憑記憶寫一次，和原拓比一比差在哪。'),
@@ -32,13 +32,13 @@ STEPS = [
 FAQ = [
     ('source', '字帖上的字是從哪裡來的？可以免費印嗎？',
      '曹全碑、石門頌的字取自國立國會圖書館公開的舊拓複製本（1926 年、1942 年出版，保護期已滿），由「墨海」逐字切出並以 CC0 公開。'
-     '張遷碑取自早稻田大學圖書館公開的拓本（公有領域），乙瑛碑、史晨後碑取自國立故宮博物院開放資料（CC BY 4.0），這三塊由編織日和照釋文逐字切出、去掉底紋。'
+     '張遷碑取自早稻田大學圖書館公開的拓本（公有領域），乙瑛碑、史晨前碑、史晨後碑取自國立故宮博物院開放資料（CC BY 4.0），這四塊由編織日和照釋文逐字切出、去掉底紋。'
      '所有字形再清掉雜點、轉成向量。碑上沒有的字用教育部隸書補，教育部隸書以 CC BY-ND 3.0 臺灣授權公開。字帖可以免費列印給自己、學生或家人練習。'),
     ('moe', '為什麼有些格子右下角有一個「教」字？',
      '那個字在這塊碑上找不到，改用教育部隸書補上，讓整句還是寫得完。教育部隸書是現代整理的標準隸書，和漢碑原拓的味道不同；想練純正的碑帖寫法，可以挑沒有「教」字標記的句子，或用「全碑臨摹」照原碑練。'),
     ('count', '全碑臨摹每塊碑有幾個字？',
-     '工具收錄的是拓本上切得出來的字：曹全碑 740 字（不重複 469 字）、乙瑛碑 605 字（不重複 256 字）、張遷碑 567 字（不重複 381 字）、石門頌 524 字（不重複 358 字）、史晨後碑 425 字（不重複 300 字）。'
-     '原碑風化、拓本殘損看不清的字，全碑臨摹裡會用教育部隸書補上，格角標「教」。乙瑛碑拓本的下半段剝落較多、史晨後碑的拓本底紋較重，部分字形筆畫較殘，建議先從曹全碑或張遷碑練起。'),
+     '工具收錄的是拓本上切得出來的字：曹全碑 740 字（不重複 469 字）、乙瑛碑 605 字（不重複 256 字）、張遷碑 567 字（不重複 381 字）、石門頌 524 字（不重複 358 字）、史晨前碑 526 字（不重複 252 字）、史晨後碑 425 字（不重複 300 字）。'
+     '原碑風化、拓本殘損看不清的字，全碑臨摹裡會用教育部隸書補上，格角標「教」。乙瑛碑、史晨前碑拓本的下半段剝落較多，史晨後碑的拓本底紋較重，部分字形筆畫較殘，建議先從曹全碑或張遷碑練起。'),
     ('grid', '米字格、田字格、九宮格、回宮格差在哪？',
      '田字格有十字中線，適合抓左右、上下的比例；米字格再加兩條對角線，方便看撇捺的角度；九宮格把格子分成九等分，適合抓部件的位置；回宮格中間有一個小方框，幫你把字的重心收在中間。剛開始練隸書建議用米字格或田字格。'),
     ('brush', '用毛筆還是硬筆練？格子要選多大？',
@@ -48,7 +48,7 @@ FAQ = [
     ('pdf', '怎麼存成 PDF？手機可以嗎？',
      '按「列印／存成 PDF」後，電腦在列印視窗的「目的地」選「另存為 PDF」；iPhone 在分享選單選「列印」，再用兩指放大預覽就能存成 PDF；Android 在列印畫面選「儲存為 PDF」。列印時請選「實際大小」或縮放 100%，格子才不會變形。'),
     ('more', '之後還會加哪些碑？',
-     '禮器碑、史晨前碑正在整理，切好字、逐字檢查過後會加進來。'),
+     '禮器碑正在整理，切好字、逐字檢查過後會加進來。'),
     ('kaishu', '有楷書或硬筆字的字帖嗎？',
      '有。編織日和每週出一份繁體硬筆字帖，可以到字帖目錄免費下載；想一次練完整套，可以看字帖全集。'),
 ]
@@ -58,6 +58,7 @@ SHIMEN_PRESETS = ['億載世誦', '有勳有榮', '安危所歸']
 ZHANGQIAN_PRESETS = ['君子之德風', '千里之行', '溫故知新', '東西南北']
 YIYING_PRESETS = ['幽讚神明', '巍巍大聖', '天地神明', '奉弘先聖之禮']
 SHICHEN_PRESETS = ['雅歌吹笙', '春秋復禮', '稱壽相樂', '肅雍上下']
+SHICHENQ_PRESETS = ['汁光之精', '本國舊居', '綴紀撰書', '情所思惟']
 COMPARE_PRESETS = ['德和樂', '君子', '安寧', '仁義禮', '萬年']
 
 
@@ -106,7 +107,7 @@ def jsonld():
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
 
 
-STELE_SHORT = {'caoquan': '曹全', 'shimen': '石門', 'zhangqian': '張遷', 'shichen': '史晨', 'yiying': '乙瑛'}
+STELE_SHORT = {'caoquan': '曹全', 'shimen': '石門', 'zhangqian': '張遷', 'shichen': '史晨後', 'yiying': '乙瑛', 'shichenq': '史晨前'}
 
 
 def chips(items, stele=None):
@@ -127,7 +128,7 @@ def faq_answer_html(k, a):
     return a
 
 
-SERIF_TEXT = '0123456789・隸書字帖產生器曹全碑石門頌張遷史晨後乙瑛原拓臨摹'
+SERIF_TEXT = '0123456789・隸書字帖產生器曹全碑石門頌張遷史晨前後乙瑛原拓臨摹'
 
 
 def page():
@@ -137,6 +138,7 @@ def page():
     zq = ''.join(glyph_svg('zhangqian', c) for c in '君子之風')
     sc = ''.join(glyph_svg('shichen', c) for c in '春秋復禮')
     yy = ''.join(glyph_svg('yiying', c) for c in '天地神明')
+    sq = ''.join(glyph_svg('shichenq', c) for c in '建寧二年')
     return f'''<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -199,6 +201,7 @@ gtag("set",{{content_group:"tool",tool_id:"lishu_worksheet",page_lang:"zh-Hant",
             <option value="zhangqian">張遷碑（方整樸拙，筆力厚重）</option>
             <option value="yiying">乙瑛碑（端莊嚴整，廟堂典範）</option>
             <option value="shimen">石門頌（摩崖，奔放開張）</option>
+            <option value="shichenq">史晨前碑（工整典雅，下半較殘）</option>
             <option value="shichen">史晨後碑（端莊平和，拓本較殘）</option>
           </select>
           <div class="row2">
@@ -223,6 +226,7 @@ gtag("set",{{content_group:"tool",tool_id:"lishu_worksheet",page_lang:"zh-Hant",
           <label class="check"><input type="checkbox" id="lw-cs-zhangqian" checked><span>張遷碑</span></label>
           <label class="check"><input type="checkbox" id="lw-cs-yiying"><span>乙瑛碑</span></label>
           <label class="check"><input type="checkbox" id="lw-cs-shimen" checked><span>石門頌</span></label>
+          <label class="check"><input type="checkbox" id="lw-cs-shichenq"><span>史晨前碑</span></label>
           <label class="check"><input type="checkbox" id="lw-cs-shichen"><span>史晨後碑</span></label>
           <label class="check"><input type="checkbox" id="lw-cs-moe" checked><span>教育部隸書<small>現代標準隸書，對照用</small></span></label>
           <p class="note">每個字、每種字體各一列。碑上沒有的字，範字格會寫「碑上沒有」。</p>
@@ -232,10 +236,10 @@ gtag("set",{{content_group:"tool",tool_id:"lishu_worksheet",page_lang:"zh-Hant",
           <label class="lb" for="lw-custom">想寫的字（繁體，最多 300 字）</label>
           <textarea id="lw-custom" maxlength="600">家和萬事興</textarea>
           <label class="lb" for="lw-cstele">用哪塊碑的字</label>
-          <select id="lw-cstele"><option value="caoquan">曹全碑</option><option value="zhangqian">張遷碑</option><option value="yiying">乙瑛碑</option><option value="shimen">石門頌</option><option value="shichen">史晨後碑</option></select>
+          <select id="lw-cstele"><option value="caoquan">曹全碑</option><option value="zhangqian">張遷碑</option><option value="yiying">乙瑛碑</option><option value="shimen">石門頌</option><option value="shichenq">史晨前碑</option><option value="shichen">史晨後碑</option></select>
           <label class="check"><input type="checkbox" id="lw-fill"><span>缺字先用其他碑補<small>不勾就直接用教育部隸書補</small></span></label>
           <span class="lb">整句都是原拓的句子</span>
-          <div class="chips" id="lw-presets">{chips(CAOQUAN_PRESETS, 'caoquan')}{chips(ZHANGQIAN_PRESETS, 'zhangqian')}{chips(YIYING_PRESETS, 'yiying')}{chips(SHIMEN_PRESETS, 'shimen')}{chips(SHICHEN_PRESETS, 'shichen')}</div>
+          <div class="chips" id="lw-presets">{chips(CAOQUAN_PRESETS, 'caoquan')}{chips(ZHANGQIAN_PRESETS, 'zhangqian')}{chips(YIYING_PRESETS, 'yiying')}{chips(SHIMEN_PRESETS, 'shimen')}{chips(SHICHENQ_PRESETS, 'shichenq')}{chips(SHICHEN_PRESETS, 'shichen')}</div>
           <div class="cover" id="lw-cover" hidden></div>
         </div>
       </section>
@@ -310,7 +314,7 @@ gtag("set",{{content_group:"tool",tool_id:"lishu_worksheet",page_lang:"zh-Hant",
   </section>
 
   <section class="sec" id="steles">
-    <div class="sec-h"><h2>認識五塊漢碑</h2><span class="mono">Steles</span></div>
+    <div class="sec-h"><h2>認識六塊漢碑</h2><span class="mono">Steles</span></div>
     <div class="stele-cards">
       <div class="stele-card">
         <h3>曹全碑</h3>
@@ -337,10 +341,16 @@ gtag("set",{{content_group:"tool",tool_id:"lishu_worksheet",page_lang:"zh-Hant",
         <p>刻在陝西褒斜道石門隧道的崖壁上，是「摩崖」石刻，1970 年代修水庫時連同岩壁一起切下保存。筆畫細長、結體開張，寫得自在奔放，有「隸中草書」之稱，適合寫過曹全碑之後換換口味。</p>
       </div>
       <div class="stele-card">
+        <h3>史晨前碑</h3>
+        <p class="era">全名《魯相史晨祀孔子奏銘》・東漢建寧二年（169）・山東曲阜孔廟</p>
+        <div class="sample">{sq}</div>
+        <p>魯相史晨上奏朝廷，請求用公家經費按時祭祀孔子的奏章，後段是讚頌孔子的銘文。字形工整秀美、波磔含蓄，結構方正又不呆板，和乙瑛碑、禮器碑同屬「孔廟三碑」一路的廟堂隸書。拓本下半段剝落嚴重，上半段的字最完整。</p>
+      </div>
+      <div class="stele-card">
         <h3>史晨後碑</h3>
         <p class="era">又稱《史晨饗孔廟碑》・東漢建寧二年（169）・山東曲阜孔廟</p>
         <div class="sample">{sc}</div>
-        <p>記載魯相史晨到孔廟祭祀、整修孔子故宅的經過，和《史晨前碑》刻在同一塊石頭的兩面。字形端正、筆畫勻稱，有廟堂碑的平和氣象。拓本底紋較重，部分字筆畫較殘，練的時候可以和同字比較裡的其他碑對照著看。</p>
+        <p>記載魯相史晨到孔廟祭祀、整修孔子故宅的經過，和史晨前碑刻在同一塊石頭的兩面。字形端正、筆畫勻稱，有廟堂碑的平和氣象。拓本底紋較重，部分字筆畫較殘，練的時候可以和同字比較裡的其他碑對照著看。</p>
       </div>
     </div>
     <div class="tips">
@@ -403,7 +413,7 @@ gtag("set",{{content_group:"tool",tool_id:"lishu_worksheet",page_lang:"zh-Hant",
       <a href="https://games.knittinghiyori.com/" data-cta="footer_games" data-cta-type="game" data-google-vignette="false">小遊戲</a>
       <a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article" data-google-vignette="false">編織日和部落格</a>
     </nav>
-    <p class="kh-legal">字形來源：曹全碑、石門頌取自國立國會圖書館公開之舊拓複製本，切字由墨海（github.com/boku-kai）以 CC0 公開；張遷碑取自早稻田大學圖書館公開之拓本（公有領域）；乙瑛碑、史晨後碑取自國立故宮博物院（www.npm.gov.tw）開放資料，依 CC BY 4.0 授權使用，原圖經切字、去底紋與向量化修改；以上三碑由編織日和切字；補字用教育部隸書，著作權屬中華民國教育部（CC BY-ND 3.0 TW）。</p>
+    <p class="kh-legal">字形來源：曹全碑、石門頌取自國立國會圖書館公開之舊拓複製本，切字由墨海（github.com/boku-kai）以 CC0 公開；張遷碑取自早稻田大學圖書館公開之拓本（公有領域）；乙瑛碑、史晨前碑、史晨後碑取自國立故宮博物院（www.npm.gov.tw）開放資料，依 CC BY 4.0 授權使用，原圖經切字、去底紋與向量化修改；以上四碑由編織日和切字；補字用教育部隸書，著作權屬中華民國教育部（CC BY-ND 3.0 TW）。</p>
     <p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense），部分連結為聯盟連結。<a href="https://knittinghiyori.com/privacy-policy/" data-google-vignette="false">隱私權政策</a></p>
   </div>
 </footer>

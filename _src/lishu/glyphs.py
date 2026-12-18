@@ -5,7 +5,7 @@
   python3 _src/lishu/glyphs.py <碑代號>=<切字資料夾> [...] [--review <輸出檢查頁資料.json>]
   例：python3 _src/lishu/glyphs.py caoquan=../ext/sozenhi shimen=../ext/sekimonsho \
         zhangqian=../ext/cut-zhangqian shichen=../ext/cut-shichen
-  曹全碑、石門頌直接用墨海的切字 repo；張遷碑、史晨後碑先跑 cut.py 切出同樣格式的資料夾。
+  曹全碑、石門頌直接用墨海的切字 repo；張遷碑、史晨後碑、乙瑛碑、史晨前碑先跑 cut.py 切出同樣格式的資料夾。
 
 輸出：assets/tools/lishu/<碑代號>.json
   {"id","name","src",...,"seq":[[字,寬,高,"SVG path"],...],"best":{"字":seq 位置}}
@@ -43,6 +43,10 @@ STELES = {
                 'src': '國立故宮博物院《漢史晨後碑 軸》，CC BY 4.0（www.npm.gov.tw）',
                 'src_url': 'https://commons.wikimedia.org/wiki/File:NPM-%E6%95%85%E5%B8%96000124_%E6%BC%A2%E5%8F%B2%E6%99%A8%E5%BE%8C%E7%A2%91_%E8%BB%B8.pdf',
                 'credit': '切字、去底紋、描線：編織日和（原圖經修改）'},
+    'shichenq': {'name': '史晨前碑', 'era': '東漢 建寧二年（169）',
+                 'src': '國立故宮博物院《漢史晨前碑 軸》，CC BY 4.0（www.npm.gov.tw）',
+                 'src_url': 'https://commons.wikimedia.org/wiki/File:NPM-%E6%95%85%E5%B8%96000123_%E6%BC%A2%E5%8F%B2%E6%99%A8%E5%89%8D%E7%A2%91_%E8%BB%B8.pdf',
+                 'credit': '切字、去底紋、描線：編織日和（原圖經修改）'},
 }
 CREDIT = '切字：墨海（github.com/boku-kai，CC0）'
 GAP = '〓'  # 釋文裡讀不出的字：保留位置、不當成字形

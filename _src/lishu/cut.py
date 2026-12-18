@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""自己切字的碑（張遷碑、史晨後碑、乙瑛碑）：照 cells/<碑代號>.json 的框，從整頁圖切出每個字，
+"""自己切字的碑（張遷碑、史晨後碑、乙瑛碑、史晨前碑）：照 cells/<碑代號>.json 的框，從整頁圖切出每個字，
 輸出成跟墨海切字 repo 一樣的格式（<輸出資料夾>/glyphs/glyphs.json＋PNG），再交給 glyphs.py。
 
 用法：
@@ -8,6 +8,9 @@
   python3 _src/lishu/cut.py yiying    <乙瑛碑圖的資料夾> <輸出資料夾>
     乙瑛碑用 Commons《NPM-故帖000111 漢乙瑛碑 軸.pdf》第 6 頁（整碑），下載 3840px 寬的頁面圖存成 006.jpg
     （upload.wikimedia.org/wikipedia/commons/thumb/1/12/<檔名>/page6-3840px-<檔名>.jpg）
+  python3 _src/lishu/cut.py shichenq  <史晨前碑圖的資料夾> <輸出資料夾>
+    史晨前碑用 Commons《NPM-故帖000123 漢史晨前碑 軸.pdf》第 1 頁（整碑），下載 3840px 寬的頁面圖存成 001.jpg
+    （upload.wikimedia.org/wikipedia/commons/thumb/0/09/<檔名>/page1-3840px-<檔名>.jpg）
 
 cells/<碑代號>.json：
   images：整頁圖的資料夾（相對於第二個參數）
@@ -15,7 +18,7 @@ cells/<碑代號>.json：
   glyphs：照碑文順序，每個字 {char, page（圖檔名）, box（[左,上,右,下]，原圖座標）}
 框是怎麼來的：張遷碑剪裱本照半頁、直行、每行字數切格；史晨後碑在整碑圖上排 14 行 × 36 字的格子、
 再用 SIFT 對到放大圖；乙瑛碑在整碑圖上排 18 行 × 40 字的格子（遇到抬頭另起一行，
-第 7、8 行下方是官員署名，「制」字這份拓本看不到所以略過）。每一行都對過墨海的釋文（kundoku.json），人工看過逐字配對。
+第 7、8 行下方是官員署名，「制」字這份拓本看不到所以略過）；史晨前碑在整碑圖上排 17 行 × 36 字、字距 144px 的格子（「尚書」「朝廷」抬頭另起一行，第 14 行「尚書」下空三格）。每一行都對過墨海的釋文（kundoku.json），人工看過逐字配對。
 """
 import json, pathlib, sys
 import numpy as np

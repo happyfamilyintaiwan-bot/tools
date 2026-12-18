@@ -19,9 +19,11 @@ var CFG = {
     yiying: {name: "乙瑛碑", mark: "乙", file: "yiying.json", era: "東漢 153 年",
               credit: "乙瑛碑：國立故宮博物院藏拓本，CC BY 4.0（www.npm.gov.tw），編織日和切字、去底紋"},
     shichen: {name: "史晨後碑", mark: "晨", file: "shichen.json", era: "東漢 169 年",
-              credit: "史晨後碑：國立故宮博物院藏拓本，CC BY 4.0（www.npm.gov.tw），編織日和切字、去底紋"}
+              credit: "史晨後碑：國立故宮博物院藏拓本，CC BY 4.0（www.npm.gov.tw），編織日和切字、去底紋"},
+    shichenq: {name: "史晨前碑", mark: "前", file: "shichenq.json", era: "東漢 169 年",
+              credit: "史晨前碑：國立故宮博物院藏拓本，CC BY 4.0（www.npm.gov.tw），編織日和切字、去底紋"}
   },
-  order: ["caoquan", "zhangqian", "yiying", "shimen", "shichen"],
+  order: ["caoquan", "zhangqian", "yiying", "shimen", "shichenq", "shichen"],
   moe: {file: "moe-li-3.00.ttf", chars: "moe-chars.txt", family: "TWMoeLiTool", mark: "教",
         credit: "補字：教育部隸書（中華民國教育部，CC BY-ND 3.0 TW）"}
 };
@@ -50,7 +52,7 @@ var S = {
   start: 1,               /* 全碑：從第幾字開始（1 起） */
   pages: 1,               /* 全碑：印幾張；0＝到碑文結尾 */
   compare: "德和樂",
-  cmpStyles: {caoquan: true, shimen: true, zhangqian: true, yiying: false, shichen: false, moe: true},
+  cmpStyles: {caoquan: true, shimen: true, zhangqian: true, yiying: false, shichenq: false, shichen: false, moe: true},
   custom: "家和萬事興",
   customStele: "caoquan",
   fillOther: false,
@@ -514,7 +516,7 @@ window.addEventListener("afterprint", function(){ $("print-root").innerHTML = ""
 
 /* 分享（core §3-2：附出處網址） */
 function bindShare(){
-  var text = "隸書字帖產生器：曹全碑、乙瑛碑、張遷碑等五塊漢碑原拓集字，免費印臨摹字帖";
+  var text = "隸書字帖產生器：曹全碑、乙瑛碑、張遷碑等六塊漢碑原拓集字，免費印臨摹字帖";
   var nat = $("s-native");
   if (nat) nat.addEventListener("click", function(){
     if (navigator.share) navigator.share({title: document.title, text: text, url: CFG.url}).then(function(){ track("share", {method: "native", content_type: "tool"}); }, function(){ track("share_cancel", {method: "native", content_type: "tool"}); });
