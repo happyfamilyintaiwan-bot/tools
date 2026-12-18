@@ -2,12 +2,14 @@
 """隸書字帖產生器：把碑帖切字（墨海 boku-kai 的 glyphs/，CC0）轉成網頁用的向量字形。
 
 用法（需要 numpy、scipy、pillow、potracer）：
-  python3 _src/lishu/glyphs.py <碑代號>=<墨海 repo 的資料夾> [...] [--review <輸出檢查頁資料.json>]
-  例：python3 _src/lishu/glyphs.py caoquan=../ext/sozenhi shimen=../ext/sekimonsho
+  python3 _src/lishu/glyphs.py <碑代號>=<切字資料夾> [...] [--review <輸出檢查頁資料.json>]
+  例：python3 _src/lishu/glyphs.py caoquan=../ext/sozenhi shimen=../ext/sekimonsho \
+        zhangqian=../ext/cut-zhangqian shichen=../ext/cut-shichen
+  曹全碑、石門頌直接用墨海的切字 repo；張遷碑、史晨後碑先跑 cut.py 切出同樣格式的資料夾。
 
 輸出：assets/tools/lishu/<碑代號>.json
-  {"id","name","src",...,"g":{"字":[寬,高,"SVG path"],...}}
-  座標是整數、字形的長邊縮放到 1000。
+  {"id","name","src",...,"seq":[[字,寬,高,"SVG path"],...],"best":{"字":seq 位置}}
+  seq 照碑文順序；座標是整數、字形的長邊縮放到 1000。
 
 每個切字的處理：
   1. 灰階、拉對比、去雜點，用大津法切黑白（拓本是黑底白字，白＝筆畫）
@@ -31,8 +33,18 @@ STELES = {
                 'src': '國立國會圖書館《旧拓漢曹景完碑》（1926）', 'src_url': 'https://dl.ndl.go.jp/pid/967077'},
     'shimen': {'name': '石門頌', 'era': '東漢 建和二年（148）',
                'src': '國立國會圖書館《石門頌》（1942）', 'src_url': 'https://dl.ndl.go.jp/pid/1139191'},
+    # 以下兩塊是自己切的（_src/lishu/cut.py＋cells/），拓本影像取自墨海整理的公開圖
+    'zhangqian': {'name': '張遷碑', 'era': '東漢 中平三年（186）',
+                  'src': '早稻田大學圖書館《蕩陰令張遷碑》（公有領域）',
+                  'src_url': 'https://commons.wikimedia.org/wiki/File:WUL-chi06_03759_%E8%95%A9%E9%99%B0%E4%BB%A4%E5%BC%B5%E9%81%B7%E7%A2%91.pdf',
+                  'credit': '切字：編織日和（照墨海釋文配字）'},
+    'shichen': {'name': '史晨後碑', 'era': '東漢 建寧二年（169）',
+                'src': '國立故宮博物院《漢史晨後碑 軸》，CC BY 4.0（www.npm.gov.tw）',
+                'src_url': 'https://commons.wikimedia.org/wiki/File:NPM-%E6%95%85%E5%B8%96000124_%E6%BC%A2%E5%8F%B2%E6%99%A8%E5%BE%8C%E7%A2%91_%E8%BB%B8.pdf',
+                'credit': '切字、去底紋、描線：編織日和（原圖經修改）'},
 }
 CREDIT = '切字：墨海（github.com/boku-kai，CC0）'
+GAP = '〓'  # 釋文裡讀不出的字：保留位置、不當成字形
 
 
 def otsu(a):
@@ -48,6 +60,8 @@ def clean(path):
     im = Image.open(path).convert('L')
     im = ImageOps.autocontrast(im, cutoff=1).filter(ImageFilter.MedianFilter(3))
     a = np.asarray(im)
+    if a.max() - a.min() < 30:      # 整格沒有字（例如破損處）
+        return None
     ink = a > max(otsu(a), 60)
     h, w = ink.shape
     lab, n = ndimage.label(ink)
@@ -153,7 +167,7 @@ def build(sid, repo, overrides, review):
     for i, x in enumerate(gl):
         ch = x['char']
         k = occ.get(ch, 0); occ[ch] = k + 1
-        r = None if (ov.get(ch) == 'x' or ov.get(f'#{i}') == 'x') else clean(repo / x['file'])
+        r = None if (ch == GAP or ov.get(ch) == 'x' or ov.get(f'#{i}') == 'x') else clean(repo / x['file'])
         if not r:
             seq.append([ch, 0, 0, '']); continue
         seq.append([ch] + list(to_path(r[0])))
@@ -163,14 +177,24 @@ def build(sid, repo, overrides, review):
         want = ov.get(ch)
         pick = next((c for c in cs if c[0] == want), None) if isinstance(want, int) else None
         best[ch] = (pick or max(cs, key=lambda c: c[1]))[2]
-    meta = dict(STELES[sid], id=sid, credit=CREDIT, count=len(best), total=len(seq))
+    meta = dict({'credit': CREDIT}, **STELES[sid], id=sid, count=len(best), total=len(seq))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f'{sid}.json').write_text(json.dumps(dict(meta, seq=seq, best=best), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     if review is not None:
         review[sid] = dict(meta, seq=seq, best=best,
                            score={str(c[2]): round(c[1], 2) for cs in cand.values() for c in cs},
-                           page=[x['page'] for x in gl])
+                           page=[src_page(sid, x['page']) for x in gl])
     print(f'{sid}: 全碑 {len(seq)} 字、不重複 {len(best)} 字 → {OUT / (sid + ".json")}')
+
+
+def src_page(sid, page):
+    """檢查頁「看原圖」的連結：原本就是網址就照用；PDF 拆出來的 002.jpg 就連到 Commons 那一頁。"""
+    page = str(page)
+    if page.startswith('http'):
+        return page
+    m = re.match(r'(\d+)\.(jpg|png)$', page)
+    url = STELES[sid]['src_url']
+    return f'{url}?page={int(m.group(1))}' if m and url.endswith('.pdf') else url
 
 
 def main():

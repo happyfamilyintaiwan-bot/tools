@@ -13,9 +13,13 @@ var CFG = {
     caoquan: {name: "曹全碑", mark: "曹", file: "caoquan.json", era: "東漢 185 年",
               credit: "曹全碑：國立國會圖書館藏 1926 年舊拓複製本，墨海切字（CC0）"},
     shimen:  {name: "石門頌", mark: "石", file: "shimen.json", era: "東漢 148 年",
-              credit: "石門頌：國立國會圖書館藏 1942 年複製本，墨海切字（CC0）"}
+              credit: "石門頌：國立國會圖書館藏 1942 年複製本，墨海切字（CC0）"},
+    zhangqian: {name: "張遷碑", mark: "張", file: "zhangqian.json", era: "東漢 186 年",
+              credit: "張遷碑：早稻田大學圖書館藏拓本（公有領域），編織日和切字"},
+    shichen: {name: "史晨後碑", mark: "晨", file: "shichen.json", era: "東漢 169 年",
+              credit: "史晨後碑：國立故宮博物院藏拓本，CC BY 4.0（www.npm.gov.tw），編織日和切字、去底紋"}
   },
-  order: ["caoquan", "shimen"],
+  order: ["caoquan", "zhangqian", "shimen", "shichen"],
   moe: {file: "moe-li-3.00.ttf", chars: "moe-chars.txt", family: "TWMoeLiTool", mark: "教",
         credit: "補字：教育部隸書（中華民國教育部，CC BY-ND 3.0 TW）"}
 };
@@ -44,7 +48,7 @@ var S = {
   start: 1,               /* 全碑：從第幾字開始（1 起） */
   pages: 1,               /* 全碑：印幾張；0＝到碑文結尾 */
   compare: "德和樂",
-  cmpStyles: {caoquan: true, shimen: true, moe: true},
+  cmpStyles: {caoquan: true, shimen: true, zhangqian: true, shichen: false, moe: true},
   custom: "家和萬事興",
   customStele: "caoquan",
   fillOther: false,
@@ -120,7 +124,8 @@ function buildItems(){
     var a = Math.max(1, Math.min(S.start, total)), b = Math.min(total, a + n - 1);
     for (var i = a - 1; i < b; i++) {
       var g = d.seq[i];
-      items.push(g[3] ? {ch: g[0], src: S.stele, gi: i} : fromFont(g[0]));
+      /* 這一張切壞了就用同一塊碑這個字最好的那張，再不行才用教育部隸書 */
+      items.push(g[3] ? {ch: g[0], src: S.stele, gi: i} : (fromStele(S.stele, g[0]) || fromFont(g[0])));
     }
     title = CFG.steles[S.stele].name + "　臨摹";
     meta = "第 " + a + "–" + b + " 字（共 " + total + " 字）";
@@ -414,7 +419,7 @@ function syncUI(){
   $("lw-custom").value = S.custom;
   $("lw-compare").value = S.compare;
   $("lw-pagesel").value = String(S.pages);
-  ["caoquan", "shimen", "moe"].forEach(function(k){ $("lw-cs-" + k).checked = !!S.cmpStyles[k]; });
+  CFG.order.concat("moe").forEach(function(k){ $("lw-cs-" + k).checked = !!S.cmpStyles[k]; });
   updateRange();
   var chips = document.querySelectorAll("#lw-presets .chip");
   for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-text") === S.custom && chips[i].getAttribute("data-stele") === S.customStele ? "true" : "false");
@@ -465,10 +470,10 @@ function bind(){
   var tm;
   $("lw-custom").addEventListener("input", function(){ var v = this.value; clearTimeout(tm); tm = setTimeout(function(){ S.custom = v; syncChipsOnly(); render(); }, 350); });
   $("lw-compare").addEventListener("input", function(){ var v = this.value; clearTimeout(tm); tm = setTimeout(function(){ S.compare = v; render(); }, 350); });
-  ["caoquan", "shimen", "moe"].forEach(function(k){
+  CFG.order.concat("moe").forEach(function(k){
     $("lw-cs-" + k).addEventListener("change", function(){
       S.cmpStyles[k] = this.checked;
-      if (!S.cmpStyles.caoquan && !S.cmpStyles.shimen && !S.cmpStyles.moe) { S.cmpStyles[k] = true; this.checked = true; toast("至少要選一種字體"); return; }
+      if (!CFG.order.concat("moe").some(function(id){ return S.cmpStyles[id]; })) { S.cmpStyles[k] = true; this.checked = true; toast("至少要選一種字體"); return; }
       render();
     });
   });
@@ -507,7 +512,7 @@ window.addEventListener("afterprint", function(){ $("print-root").innerHTML = ""
 
 /* 分享（core §3-2：附出處網址） */
 function bindShare(){
-  var text = "隸書字帖產生器：曹全碑、石門頌原拓集字，免費印臨摹字帖";
+  var text = "隸書字帖產生器：曹全碑、石門頌、張遷碑、史晨後碑原拓集字，免費印臨摹字帖";
   var nat = $("s-native");
   if (nat) nat.addEventListener("click", function(){
     if (navigator.share) navigator.share({title: document.title, text: text, url: CFG.url}).then(function(){ track("share", {method: "native", content_type: "tool"}); }, function(){ track("share_cancel", {method: "native", content_type: "tool"}); });

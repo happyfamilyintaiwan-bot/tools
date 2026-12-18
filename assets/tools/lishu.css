@@ -61,6 +61,8 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--red);outline-off
 .chip{font:inherit;font-size:14px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer;color:var(--ink)}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+.chip small{font-size:11px;color:var(--label);margin-left:5px}
+.chip[aria-pressed=true] small{color:inherit}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:44px;padding-top:8px;font-size:15px}
 .check input{width:20px;height:20px;accent-color:var(--red);margin:3px 0 0;flex:none}
