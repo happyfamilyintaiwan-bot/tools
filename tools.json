@@ -664,6 +664,30 @@
     "拾光日和",
     "毎日3つのいいことを記録して、光のびんに集め、振ってふり返る日記"
    ]
+  },
+  {
+   "id": "lishu_worksheet",
+   "cats": [
+    "learn"
+   ],
+   "url": "https://tools.knittinghiyori.com/lishu-calligraphy-worksheet/",
+   "ui": [
+    "zh"
+   ],
+   "page": "lishu-calligraphy-worksheet",
+   "new": true,
+   "zh": [
+    "隸書字帖產生器",
+    "曹全碑、石門頌原拓集字，全碑臨摹、同字比較、自訂句子"
+   ],
+   "en": [
+    "Chinese Clerical Script Worksheets",
+    "Trace and copy Han dynasty steles: Cao Quan and Shimen Song"
+   ],
+   "ja": [
+    "隷書練習シート作成",
+    "曹全碑・石門頌の拓本から臨書用シートを作る"
+   ]
   }
  ]
 }

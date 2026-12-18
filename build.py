@@ -27,6 +27,7 @@ js_json = lambda o: json.dumps(o, ensure_ascii=False).replace('&', '\\u0026')  #
 # 每個工具的線條圖示（24×24，stroke 繪製）
 ICONS = {
   'led_banner': '<rect x="2.6" y="6" width="18.8" height="12" rx="2.6"/><path d="M6.4 10h.01M9.2 10h.01M6.4 14h.01M9.2 14h.01M12 12h.01" stroke-width="2"/><path d="M14.6 9.4l3 2.6-3 2.6"/>',
+  'lishu_worksheet': '<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 3.5v17M3.5 12h17" stroke-dasharray="1.4 2" stroke-width="1"/><path d="M6.6 9.2c1.6-.5 3.4-.6 5.4-.4M6.4 15.2c3-1.1 7-1.2 10.6.4l.9-1"/>',
   'kaomoji': '<path d="M9 9.6C7.6 6.4 7.7 2.6 9.1 2.6s2.4 3.6 2 6.7"/><path d="M15 9.6c1.4-3.2 1.3-7-.1-7s-2.4 3.6-2 6.7"/><ellipse cx="12" cy="15.2" rx="7.2" ry="6"/><path d="M9.3 14.4h.01M14.7 14.4h.01" stroke-width="2.6"/><path d="M10.8 17.3q1.2.9 2.4 0"/>',
   'travel_split': '<path d="M3.6 8.4h15.6M15.6 4.8l3.6 3.6-3.6 3.6"/><path d="M20.4 15.6H4.8M8.4 12l-3.6 3.6 3.6 3.6"/>',
   'bill_split': '<path d="M6 2.8h12v18.6l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z"/><path d="M9 7.5h6M9 11h6M9 14.5h3.5"/>',
