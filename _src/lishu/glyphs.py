@@ -38,6 +38,7 @@ STELES = {
                   'src': '早稻田大學圖書館《蕩陰令張遷碑》（公有領域）',
                   'src_url': 'https://commons.wikimedia.org/wiki/File:WUL-chi06_03759_%E8%95%A9%E9%99%B0%E4%BB%A4%E5%BC%B5%E9%81%B7%E7%A2%91.pdf',
                   'credit': '切字：編織日和（照墨海釋文配字）'},
+    'yiying': {'name': '乙瑛碑', 'era': '東漢 永興元年（153）', 'src': '國立故宮博物院《漢乙瑛碑 軸》，CC BY 4.0（www.npm.gov.tw）', 'src_url': 'https://commons.wikimedia.org/wiki/File:NPM-%E6%95%85%E5%B8%96000111_%E6%BC%A2%E4%B9%99%E7%91%9B%E7%A2%91_%E8%BB%B8.pdf', 'credit': '切字、去底紋、描線：編織日和（原圖經修改）'},
     'shichen': {'name': '史晨後碑', 'era': '東漢 建寧二年（169）',
                 'src': '國立故宮博物院《漢史晨後碑 軸》，CC BY 4.0（www.npm.gov.tw）',
                 'src_url': 'https://commons.wikimedia.org/wiki/File:NPM-%E6%95%85%E5%B8%96000124_%E6%BC%A2%E5%8F%B2%E6%99%A8%E5%BE%8C%E7%A2%91_%E8%BB%B8.pdf',
