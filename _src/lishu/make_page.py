@@ -134,7 +134,7 @@ SERIF_TEXT = '0123456789・隸書字帖產生器曹全碑石門頌張遷史晨�
 def page():
     steps = '\n'.join(f'      <li><span class="n">{i:02d}</span><h3>{E(n)}</h3><p>{E(t)}</p></li>' for i, (n, t) in enumerate(STEPS, 1))
     cq = ''.join(glyph_svg('caoquan', c) for c in '君子之風')
-    sm = ''.join(glyph_svg('shimen', c) for c in '惟川澤有')
+    sm = ''.join(glyph_svg('shimen', c) for c in '安危所歸')
     zq = ''.join(glyph_svg('zhangqian', c) for c in '君子之風')
     sc = ''.join(glyph_svg('shichen', c) for c in '春秋復禮')
     yy = ''.join(glyph_svg('yiying', c) for c in '天地神明')
