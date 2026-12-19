@@ -9,13 +9,16 @@ var CFG = {
   url: "https://tools.knittinghiyori.com/lishu-calligraphy-worksheet/",
   short: "tools.knittinghiyori.com/lishu-calligraphy-worksheet",
   base: "/assets/tools/lishu/",
+  dataVersion: 2,  // 字形 JSON 改過就加 1，讓瀏覽器重新抓
   steles: {
     caoquan: {name: "曹全碑", mark: "曹", file: "caoquan.json", era: "東漢 185 年",
               credit: "曹全碑：國立國會圖書館藏 1926 年舊拓複製本，墨海切字（CC0）"},
     shimen:  {name: "石門頌", mark: "石", file: "shimen.json", era: "東漢 148 年",
               credit: "石門頌：國立國會圖書館藏 1942 年複製本，墨海切字（CC0）"},
     zhangqian: {name: "張遷碑", mark: "張", file: "zhangqian.json", era: "東漢 186 年",
-              credit: "張遷碑：早稻田大學圖書館藏拓本（公有領域），編織日和切字"},
+              credit: "張遷碑：國立國會圖書館藏《昭和新選碑法帖大観》（公有領域），編織日和切字"},
+    liqi: {name: "禮器碑", mark: "禮", file: "liqi.json", era: "東漢 156 年",
+              credit: "禮器碑：國立國會圖書館藏《昭和新選碑法帖大観》（公有領域），編織日和切字、去剝落"},
     yiying: {name: "乙瑛碑", mark: "乙", file: "yiying.json", era: "東漢 153 年",
               credit: "乙瑛碑：國立故宮博物院藏拓本，CC BY 4.0（www.npm.gov.tw），編織日和切字、去底紋"},
     shichen: {name: "史晨後碑", mark: "晨", file: "shichen.json", era: "東漢 169 年",
@@ -23,7 +26,7 @@ var CFG = {
     shichenq: {name: "史晨前碑", mark: "前", file: "shichenq.json", era: "東漢 169 年",
               credit: "史晨前碑：國立故宮博物院藏拓本，CC BY 4.0（www.npm.gov.tw），編織日和切字、去底紋"}
   },
-  order: ["caoquan", "zhangqian", "yiying", "shimen", "shichenq", "shichen"],
+  order: ["caoquan", "zhangqian", "liqi", "yiying", "shimen", "shichenq", "shichen"],
   moe: {file: "moe-li-3.00.ttf", chars: "moe-chars.txt", family: "TWMoeLiTool", mark: "教",
         credit: "補字：教育部隸書（中華民國教育部，CC BY-ND 3.0 TW）"}
 };
@@ -52,7 +55,7 @@ var S = {
   start: 1,               /* 全碑：從第幾字開始（1 起） */
   pages: 1,               /* 全碑：印幾張；0＝到碑文結尾 */
   compare: "德和樂",
-  cmpStyles: {caoquan: true, shimen: true, zhangqian: true, yiying: false, shichenq: false, shichen: false, moe: true},
+  cmpStyles: {caoquan: true, shimen: true, zhangqian: true, liqi: false, yiying: false, shichenq: false, shichen: false, moe: true},
   custom: "家和萬事興",
   customStele: "caoquan",
   fillOther: false,
@@ -75,7 +78,7 @@ function toast(t){ var e = $("lw-toast"); e.textContent = t; e.classList.add("on
 function loadStele(id){
   if (DATA[id]) return Promise.resolve(DATA[id]);
   if (LOADING[id]) return LOADING[id];
-  LOADING[id] = fetch(CFG.base + CFG.steles[id].file).then(function(r){ return r.json(); }).then(function(d){ DATA[id] = d; return d; });
+  LOADING[id] = fetch(CFG.base + CFG.steles[id].file + "?v=" + CFG.dataVersion).then(function(r){ return r.json(); }).then(function(d){ DATA[id] = d; return d; });
   return LOADING[id];
 }
 function loadMoeChars(){
@@ -516,7 +519,7 @@ window.addEventListener("afterprint", function(){ $("print-root").innerHTML = ""
 
 /* 分享（core §3-2：附出處網址） */
 function bindShare(){
-  var text = "隸書字帖產生器：曹全碑、乙瑛碑、張遷碑等六塊漢碑原拓集字，免費印臨摹字帖";
+  var text = "隸書字帖產生器：曹全碑、禮器碑、張遷碑等七塊漢碑原拓集字，免費印臨摹字帖";
   var nat = $("s-native");
   if (nat) nat.addEventListener("click", function(){
     if (navigator.share) navigator.share({title: document.title, text: text, url: CFG.url}).then(function(){ track("share", {method: "native", content_type: "tool"}); }, function(){ track("share_cancel", {method: "native", content_type: "tool"}); });
