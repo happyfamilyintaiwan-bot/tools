@@ -137,6 +137,9 @@ var HY_TOOL_LANG = function(){ return LANG; };
      W×H 是「橫著看」的寬高。LED：先把字畫成幾十列高的小圖，再放大蓋上燈珠網格，
      捲動時一次移動一整格，長句子也不會吃掉記憶體。 */
   var ROWS = 36;
+  /* 漢字、韓文筆畫多（嫁、應、결혼해），36 排會擠成一團：改用 48 排燈珠。字的大小不變，只是燈珠變密（2026-12-20，跟 App 一致） */
+  var DENSE_ROWS = 48;
+  function rowsFor(t) { return /[\u3400-\u9fff\uf900-\ufaff\uac00-\ud7a3]/.test(t) ? DENSE_ROWS : ROWS; }
   function chars(t) { try { if (window.Intl && Intl.Segmenter) return Array.from(new Intl.Segmenter().segment(t), function (s) { return s.segment; }); } catch (e) {} return Array.from(t); }
   function mix(a, b, k) {
     var r = '#', i, x, y;
@@ -161,7 +164,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
       var t = it.t.trim() ? it.t : ' ', led = it.look === 'led';
       /* 靜止的 LED 用比較細的燈珠，多行才看得清楚 */
       var still = it.mode === 'still', lines = still ? t.split('\n') : [t.replace(/\s*\n\s*/g, '  ')];
-      var rows = led ? (still ? Math.min(72, Math.max(ROWS, lines.length * 30)) : ROWS) : H;
+      var base = rowsFor(t), rows = led ? (still ? Math.min(72, Math.max(base, lines.length * 30)) : base) : H;
       var px = led ? H / rows : 1, vw = Math.ceil(W / px), vh = led ? rows : H;
       var c = D.createElement('canvas'), k = c.getContext('2d'), fs, wide = 0;
       function width() { k.font = font(fs); wide = 0; lines.forEach(function (l) { wide = Math.max(wide, k.measureText(l).width); }); return wide; }
