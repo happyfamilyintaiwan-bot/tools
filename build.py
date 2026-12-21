@@ -206,6 +206,7 @@ def head(L, title, desc, canonical, extra='', glyphs='', page_title='工具|工�
     alts = ''.join(f'<link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE}{LANGS[l]["path"]}">' for l in ORDER)
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/">'
     ga = '' if GA_ID.startswith('G-XXXX') else (
+        f'<script>(function(c,l,a,r,i,t,y){{if(!/(^|\\.)knittinghiyori\\.com$/.test(location.hostname))return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zwkk7wkdvq");</script>'
         f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
         f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());'
         f'gtag("set",{{content_group:"tool",tool_id:"hub",page_lang:"{L["ga_lang"]}",page_title:"{page_title}"}});'
