@@ -71,8 +71,8 @@
 
 /* App 功能投票（cta_id app_feature，option＝功能 id）＋上線通知 */
 .lb-app{border-top:1px dashed var(--line2);padding-top:18px}
-.lb-feat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lb .feat{font-size:.86em;text-align:left;min-height:48px;padding:6px 10px;border:1px dashed var(--line2);border-radius:12px;background:#fff;color:var(--ink2);display:flex;align-items:center;gap:8px;line-height:1.35}
+.lb-feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:0;padding:0}
+.lb .feat{font-size:.86em;text-align:left;min-height:48px;padding:6px 10px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink2);display:flex;align-items:center;gap:8px;line-height:1.35}
 .lb .feat:hover{border-color:var(--shu);color:var(--ink)}
 .lb .feat:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
 .lb .feat[aria-pressed=true]{border-style:solid;border-color:var(--shu);background:var(--shu-soft);color:var(--ink)}
