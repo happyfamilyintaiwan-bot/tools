@@ -1,0 +1,2 @@
+# GitHub Pages 用 Jekyll 發布，預設會略過點開頭的資料夾；這行讓 /.well-known/ 能被讀到（Universal Links 設定檔）
+include: [".well-known"]

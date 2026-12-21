@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2S543TB96D.hiyori.cheerlight"],
+        "components": [
+          {
+            "/": "/led-banner/",
+            "#": "s=*",
+            "comment": "日和應援燈：朋友傳來的分享連結（#s=）有裝 App 就直接開 App；一般打開網頁版不受影響"
+          }
+        ]
+      }
+    ]
+  }
+}
