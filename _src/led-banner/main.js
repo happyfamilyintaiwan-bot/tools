@@ -351,7 +351,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
   function usable() { return S.items.filter(function (o) { return o.t.trim(); }); }
   $('lb-send').addEventListener('click', function () {
     var a = usable(); if (!a.length) { toast('先打一句再分享'); return; }
-    var url = TOOL_URL + '#s=' + pack(a), text = '我排好的應援跑馬燈，點開就能用：';
+    var url = TOOL_URL + '?openExternalBrowser=1#s=' + pack(a), text = '我排好的應援跑馬燈，點開就能用：';
     if (navigator.share) {
       navigator.share({ title: '手機跑馬燈', text: text, url: url }).then(function () { hyTool.share('native', 'result', { item_count: a.length }); }).catch(function () { hyTool.event('share_cancel', { method: 'native', content_type: 'result' }); });
       return;
@@ -478,5 +478,8 @@ var HY_TOOL_LANG = function(){ return LANG; };
 
   fit(); paint(true); requestAnimationFrame(loop);
   if (window.LB_SHARED) incoming(window.LB_SHARED);
-  window.addEventListener('hashchange', function () { if (location.hash.indexOf('#s=') === 0) { var h = location.hash.slice(3); history.replaceState(null, '', location.pathname + location.search); incoming(h); } });
+  window.addEventListener('hashchange', function () { if (location.hash.indexOf('#s=') === 0) { var h = location.hash.slice(3); history.replaceState(null, '', location.pathname + cleanSearch()); incoming(h); } });
+  // openExternalBrowser=1 是給 LINE 看的，網址裡不留
+  function cleanSearch() { return location.search.replace(/[?&]openExternalBrowser=1/, '').replace(/^&/, '?'); }
+
 })();
