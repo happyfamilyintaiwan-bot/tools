@@ -688,6 +688,30 @@
     "隷書練習シート作成",
     "曹全碑・礼器碑・張遷碑など漢碑7種の拓本から臨書用シートを作る"
    ]
+  },
+  {
+   "id": "yoshuku",
+   "cats": [
+    "life"
+   ],
+   "url": "https://tools.knittinghiyori.com/yoshuku-future-diary/",
+   "ui": [
+    "zh"
+   ],
+   "page": "yoshuku-future-diary",
+   "new": true,
+   "zh": [
+    "預祝日和",
+    "未來日記範例 80 句，線上寫、描寫、下載字帖，附感恩日記範例"
+   ],
+   "en": [
+    "Yoshuku: Future Diary",
+    "Write tomorrow as if it already happened, trace it by hand and note ten thanks before bed"
+   ],
+   "ja": [
+    "予祝日和",
+    "叶った未来を日記に書いて、なぞって、寝る前に感謝を10個書くツール"
+   ]
   }
  ]
 }
