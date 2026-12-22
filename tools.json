@@ -624,7 +624,9 @@
    ],
    "url": "https://tools.knittinghiyori.com/led-banner/",
    "ui": [
-    "zh"
+    "zh",
+    "en",
+    "ja"
    ],
    "new": true,
    "zh": [
@@ -632,12 +634,21 @@
     "演唱會應援燈牌、接機牌，附韓日文應援句，全螢幕無廣告"
    ],
    "en": [
-    "LED Banner for Fans",
+    "LED Banner Online",
     "Turn your phone into a scrolling LED sign for concerts and airport pickups"
    ],
    "ja": [
     "スマホ電光掲示板",
     "ライブの応援や空港のお出迎えに使える、流れる文字の電光掲示板"
+   ],
+   "alt": {
+    "en": "https://tools.knittinghiyori.com/en/led-banner/",
+    "ja": "https://tools.knittinghiyori.com/ja/led-banner/",
+    "ko": "https://tools.knittinghiyori.com/ko/led-banner/"
+   },
+   "ko": [
+    "LED 전광판 만들기",
+    "콘서트 응원과 공항 마중에 쓰는 휴대폰 전광판"
    ],
    "src": "led-banner"
   },

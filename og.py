@@ -13,7 +13,7 @@ import build as B
 
 ROOT = B.ROOT
 LOGO = base64.b64encode((ROOT / 'icons' / 'logo-knitting-240.webp').read_bytes()).decode()
-GO = {'zh': '免費使用 →', 'en': 'Free to use →', 'ja': '無料で使う →'}
+GO = {'zh': '免費使用 →', 'en': 'Free to use →', 'ja': '無料で使う →', 'ko': '무료로 사용 →'}
 HUB = {
     'zh': ('免費線上小工具', '分帳、比價、QR Code、顏文字，一頁找齊'),
     'en': ('Free online tools', 'Split bills, compare prices, make QR codes — all in one place'),
@@ -46,7 +46,7 @@ h1{font:900 82px/1.15 "Noto Serif CJK TC","Noto Serif TC",serif;margin-top:18px;
 
 def bar(lang, url):
     return (f'<div class="bar"><div class="brand"><img src="data:image/webp;base64,{LOGO}">'
-            f'{html.escape(B.BRAND[lang])}</div><div class="url">{html.escape(url)}</div></div>')
+            f'{html.escape('編織日和' + B.BRAND_SUB[lang])}</div><div class="url">{html.escape(url)}</div></div>')
 
 
 def card(lang, title, sub, url, no=''):

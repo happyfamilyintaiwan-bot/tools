@@ -1,5 +1,9 @@
 /* 手機跑馬燈（tool_id=led_banner）。外框與色票用 assets/site.css 的 k-tool */
 .lb{font-family:var(--sans);color:var(--ink);line-height:1.7;font-size:16px;padding:0 0 40px;-webkit-tap-highlight-color:transparent}
+.lb:lang(ja){--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif}
+.lb:lang(ko){--sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.lb:lang(ja) h1,.lb:lang(ja) h2,.lb:lang(ja) .btn{word-break:auto-phrase}
+.lb:lang(ja) h1 .hl{display:inline-block}
 .lb [hidden]{display:none!important}
 .lb p{margin:0 0 .8em}
 .lb button,.lb input,.lb textarea{font:inherit;color:inherit;margin:0}
@@ -69,18 +73,30 @@
 .lb-got{border:1.5px solid var(--shu);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--shu-soft)}
 .lb-got p{margin:0 0 10px;overflow-wrap:anywhere}
 
-/* App 功能投票（cta_id app_feature，option＝功能 id）＋上線通知 */
+/* App 下載區 */
 .lb-app{border-top:1px dashed var(--line2);padding-top:18px}
-.lb-feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:0;padding:0}
-.lb .feat{font-size:.86em;text-align:left;min-height:48px;padding:6px 10px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink2);display:flex;align-items:center;gap:8px;line-height:1.35}
-.lb .feat:hover{border-color:var(--shu);color:var(--ink)}
-.lb .feat:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
-.lb .feat[aria-pressed=true]{border-style:solid;border-color:var(--shu);background:var(--shu-soft);color:var(--ink)}
-.lb .feat .tag{flex:none;font:500 10px var(--mono);letter-spacing:.08em;color:#a82a17;background:var(--shu-soft);border:1px solid var(--shu);border-radius:6px;padding:1px 5px}
-.lb-wl{margin-top:12px;border-radius:14px;background:var(--wash);padding:14px}
-.lb-wl p{margin:0 0 10px;font-size:.92em}
-.lb-wl p b{display:block;margin-bottom:2px}
-.lb-wl .btn{width:100%;border-color:var(--shu);color:#a82a17}
+.lb-appc{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 14px}
+.lb-appc img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.lb-free{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.94em;line-height:1.5}
+.lb-free li{position:relative;padding-left:24px}
+.lb-free li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.lb details.lb-pro{margin-top:12px}
+.lb-pro summary{font-size:.92em}
+.lb-pro ul{margin:0 0 10px;padding-left:1.3em}
+.lb .hint a{color:#a82a17;text-underline-offset:3px;display:inline-block;padding:6px 0}
+.lb small:empty{display:none}
+.lb:lang(en) #lb-tline,.lb:lang(ko) #lb-tline{display:none}
+.lb:lang(en) .share3,.lb:lang(ko) .share3{grid-template-columns:1fr 1fr}
+
+/* 播完的 App 小卡 */
+.lb-card{position:fixed;z-index:9000;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--line2);border-radius:20px;padding:18px 16px 16px;box-shadow:0 12px 40px rgba(22,18,15,.22);animation:lb-up .28s ease-out}
+.lb-card h2{font-size:1.12em;font-weight:800;margin:0 0 6px;line-height:1.4}
+.lb-card p{font-size:.94em;margin:0 0 10px;line-height:1.6}
+.lb-card p.s{font-size:.82em;color:var(--ink2)}
+.lb-card .lb-two{grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin-top:12px}
+.lb-card .btn.go{min-height:46px;font-size:1em}
+@keyframes lb-up{from{transform:translateY(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lb-card{animation:none}}
 
 /* 播放畫面 */
 .lb-play{position:fixed;inset:0;z-index:2147483000;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}

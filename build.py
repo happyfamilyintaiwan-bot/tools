@@ -161,6 +161,14 @@ LANGS = {
 }
 
 
+# 只給個別工具頁用的語言（總覽頁沒有這個語言，回總覽的連結改去英文版）
+LANGS['ko'] = dict(
+    path='/ko/', hub='/en/', html_lang='ko', hreflang='ko', ga_lang='ko', og_locale='ko_KR', cls='l-ko', desc='',
+    cats=dict(all='전체', travel='여행', learn='학습', life='취미·생활', social='텍스트·SNS', money='돈·투자', work='업무·마케팅'),
+    legal='이 사이트는 방문 분석(Google Analytics, Microsoft Clarity)과 광고(Google AdSense)를 위해 쿠키를 사용하며, 일부 링크는 제휴 링크입니다.',
+    back='블로그로 돌아가기', games='게임', privacy='개인정보 처리방침')
+
+
 for _L in LANGS.values():
     _L['desc'] = _L['desc'].format(n=len(DATA))
 
@@ -255,7 +263,8 @@ def head(L, title, desc, canonical, extra='', glyphs='', page_title='工具|工�
 # 品牌列：正式 logo＋「編織日和・小工具」，點了回 tools 首頁（data-cta=brand_hub）；400px 以下藏站名
 BRAND_SUB = {'zh': '・小工具', 'en': ' · Tools', 'ja': '・ツール'}
 BRAND = {l: '編織日和' + v for l, v in BRAND_SUB.items()}
-CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール'}
+BRAND_SUB['ko'] = ' · Tools'
+CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール', 'ko': '도구'}
 LOGO = '/icons/logo-knitting-120.webp'   # 正式 logo（與 games /icons/ 同一份）
 BRAND_STYLE = ('<style>.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}'
                '.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16120f;text-decoration:none;'
@@ -278,7 +287,7 @@ def og_tags(img_path, alt, lang='zh'):
     if not (ROOT / img_path.lstrip('/')).exists():
         return '<meta name="twitter:card" content="summary">'
     u = SITE + img_path
-    a = E(BRAND[lang] + '｜' + alt)
+    a = E('編織日和' + BRAND_SUB[lang] + '｜' + alt)
     return (f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n'
             f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{a}">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{u}">')
@@ -291,7 +300,7 @@ def tool_no(tool_id):
 
 def brand_link(lang):
     L = LANGS[lang]
-    return (f'<a class="kh-brand" href="{L["path"]}" data-cta="brand_hub" data-cta-type="tool" data-google-vignette="false">'
+    return (f'<a class="kh-brand" href="{L.get("hub", L["path"])}" data-cta="brand_hub" data-cta-type="tool" data-google-vignette="false">'
             f'<img src="{LOGO}" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub">{BRAND_SUB[lang]}</span></span></a>')
 
 
@@ -304,8 +313,8 @@ def tool_head(lang, tool_id, name, after_crumb=''):
             f'{BRAND_STYLE}<header class="k-head kh-brand-row">{brand_link(lang)}'
             f'<span class="k-label">No.{tool_no(tool_id):02d} · {cat}</span></header>\n'
             f'<div class="k-crumbrow" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px">'
-            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang == "en" else "パンくずリスト")}">'
-            f'<a href="{L["path"]}" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">{CRUMB_HOME[lang]}</a> / {cat} / {E(name)}</nav>'
+            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang in ("en", "ko") else "パンくずリスト")}">'
+            f'<a href="{L.get("hub", L["path"])}" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">{CRUMB_HOME[lang]}</a> / {cat} / {E(name)}</nav>'
             f'{after_crumb}</div>\n<!--k-head:end-->')
 
 
@@ -657,9 +666,9 @@ def main():
     def url_group(paths, x_default):
         alts = ''
         if len(paths) > 1:
-            alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE}{paths[l]}"/>' for l in ORDER if l in paths)
+            alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE}{paths[l]}"/>' for l in LANGS if l in paths)
             alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{x_default}"/>'
-        return ''.join(f'<url><loc>{SITE}{paths[l]}</loc><lastmod>{today}</lastmod>{alts}</url>' for l in ORDER if l in paths)
+        return ''.join(f'<url><loc>{SITE}{paths[l]}</loc><lastmod>{today}</lastmod>{alts}</url>' for l in LANGS if l in paths)
     urls = url_group({l: LANGS[l]['path'] for l in ORDER}, '/')
     for g in groups:
         urls += url_group(g['paths'], g['paths']['zh'])

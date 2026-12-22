@@ -1,8 +1,10 @@
 /* 手機跑馬燈的離線功能：開過一次，場內沒網路也能打開。只管 __PATH__ 這一頁。
    頁面：先連網路，2.5 秒沒回應就用手機裡存的。其他檔案：先用存的，背景更新。
    廣告與追蹤不存。 */
-var CACHE = 'led-banner-__VER__';
+var CACHE = 'led-banner-__LANG__-__VER__';
 var PAGE = '__PATH__';
+/* 每種語言各存各的：只清自己這個語言的舊版（中文順便清加語言代號之前的舊名字） */
+function mineOld(k) { return k !== CACHE && (k.indexOf('led-banner-__LANG__-') === 0 || ('__LANG__' === 'zh' && /^led-banner-[0-9a-f]{10}$/.test(k))); }
 var FILES = [PAGE, PAGE + 'manifest.webmanifest', '/assets/tools/led-banner.css?v=__VER__', '/assets/tools/led-banner.js?v=__VER__',
   '/assets/site.css?v=__VER__', '/icons/logo-knitting-120.webp', '/icons/icon-192.png'];
 var FONT = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap';
@@ -16,7 +18,7 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.map(function (k) { return k.indexOf('led-banner-') === 0 && k !== CACHE ? caches.delete(k) : null; }));
+    return Promise.all(ks.map(function (k) { return mineOld(k) ? caches.delete(k) : null; }));
   }).then(function () { return self.clients.claim(); }));
 });
 function page(req) {

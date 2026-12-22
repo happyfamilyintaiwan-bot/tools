@@ -1,6 +1,7 @@
 /* 手機跑馬燈（tool_id=led_banner，前綴 led_）
    使用者打的字只存在 localStorage 與分享連結的 # 後面，不送任何追蹤。 */
-var TOOL_URL = 'https://tools.knittinghiyori.com/led-banner/';
+var SHARE_BASE = 'https://tools.knittinghiyori.com/led-banner/';   /* 分享句子一律用這個網址，App 的 Universal Links 只認它；其他語言加 ?hl= */
+var TOOL_URL = 'https://tools.knittinghiyori.com' + ((window.TS_PATHS || {})[window.TS_PAGE_LANG] || '/led-banner/');
 var LANG = 'zh';
 
 /* ===== 編織日和工具｜GA4 統一追蹤 v1.2 =====
@@ -86,8 +87,34 @@ var HY_TOOL_LANG = function(){ return LANG; };
   'use strict';
   var D = document, $ = function (id) { return D.getElementById(id); };
   var KEY = 'hy-led-banner-v1', MAX = 12, LEN = 120;
-  var FONT = '"PingFang TC","Apple SD Gothic Neo","Hiragino Sans","Noto Sans TC","Noto Sans CJK TC","Noto Sans KR","Noto Sans JP","Microsoft JhengHei","Malgun Gothic",sans-serif';
-  var DEF = { t: '정한아 사랑해', mode: 'scroll', look: 'led', sp: 4, fg: '#ff6fb5', bg: '#000000', bl: 0 };
+  var PL = /^(en|ja|ko)$/.test(window.TS_PAGE_LANG) ? window.TS_PAGE_LANG : 'zh';
+  /* 介面文字：HTML 裡的在 i18n.json，程式裡才出現的在這裡 */
+  var T = {
+    zh: { demo: '정한아 사랑해', plang: 'ko', tip: '手機橫著拿就好，不用解除直向鎖定。', tipEmpty: '先打字，或從應援句點一句。', tipSmall: '字變小了，台上不容易看清楚。少幾個字，或改成「捲動」。', tipLong: '跑完一次要 {n} 秒，台上的人可能只看到一半。縮短一點，或調快速度。',
+      blank: '（還沒打字）', up: '第 {n} 句往前移', del: '刪除第 {n} 句', shareNone: '先打一句再分享', shareText: '我排好的應援跑馬燈，點開就能用：', name: '手機跑馬燈', copied: '已複製連結，貼給朋友就好', copyFail: '無法複製，請換瀏覽器試試',
+      full: '順序已經滿 12 句，先刪掉幾句', part: '放得下 {n} 句，其他沒有加入', added: '加好了，按全螢幕播放', bad: '這個分享連結不完整，請朋友重新傳一次', playing: '跑馬燈播放中', end: '✕ 結束', dim: '低調', flip: '上下顛倒', prev: '上一句', next: '下一句', pause: '暫停',
+      urlCopied: '已複製網址', urlFail: '無法複製，請長按網址列', toolText: '手機變成應援燈牌，有韓文日文應援句，全螢幕沒有廣告', off: '<b class="ok">✓ 已存到這支手機，沒網路也能打開。</b>字只存在你的瀏覽器裡，不會上傳。',
+      cardH: '現場怕不夠亮？', cardP: '「日和應援燈」App 會自動把亮度調到最高，播完再調回來。免費，沒有廣告。', cardC: '按下載時，會順便複製你打的句子。打開 App，按「連結」→「貼上朋友的連結」就能帶進去。', cardY: '免費下載 App', cardN: '不用了' },
+    en: { demo: 'LOVE YOU', plang: 'en', tip: 'Just hold your phone sideways. You can leave rotation lock on.', tipEmpty: 'Type something, or tap a phrase below.', tipSmall: 'The text is getting small and may be hard to read from the stage. Use fewer words, or switch to Scroll.', tipLong: 'One full pass takes {n} seconds, so people may only catch half of it. Shorten it or speed it up.',
+      blank: '(empty)', up: 'Move line {n} up', del: 'Delete line {n}', shareNone: 'Type a line first', shareText: 'Here’s my LED banner lineup. Open it and it’s ready to use: ', name: 'LED Banner Online', copied: 'Link copied. Paste it to your friend', copyFail: 'Couldn’t copy. Please try another browser',
+      full: 'Your lineup already has 12 lines. Delete some first', part: 'Only {n} more fit, so the rest were left out', added: 'Added. Tap Play full screen', bad: 'This link is incomplete. Ask your friend to send it again', playing: 'LED banner playing', end: '✕ Done', dim: 'Dim', flip: 'Flip', prev: 'Previous line', next: 'Next line', pause: 'Pause',
+      urlCopied: 'Link copied', urlFail: 'Couldn’t copy. Long-press the address bar', toolText: 'Turn your phone into a scrolling LED sign, with Korean and Japanese fan phrases', off: '<b class="ok">✓ Saved on this phone. It opens without internet.</b> Your text stays in this browser and is never uploaded.',
+      cardH: 'Need it brighter at the show?', cardP: 'The Hiyori Cheer Light app turns brightness all the way up while it plays, then puts it back. Free, no ads.', cardC: 'Tapping download also copies the lines you made. In the app, tap Link → Paste a friend’s link to bring them in.', cardY: 'Get the free app', cardN: 'No thanks' },
+    ja: { demo: '大好き！', plang: 'ja', tip: 'スマホを横に持つだけ。画面の縦向きロックは解除しなくて大丈夫です。', tipEmpty: '文字を入力するか、下のフレーズをタップしてください。', tipSmall: '文字が小さくなり、ステージから読みにくくなります。文字数を減らすか「スクロール」にしてください。', tipLong: '一周に {n} 秒かかり、途中までしか読まれないかもしれません。短くするか、速度を上げてください。',
+      blank: '（未入力）', up: '{n} 番目を上へ', del: '{n} 番目を削除', shareNone: '先に文字を入力してください', shareText: '応援の電光掲示板を作ったよ。開くだけで使えます：', name: 'スマホ電光掲示板', copied: 'リンクをコピーしました', copyFail: 'コピーできません。別のブラウザでお試しください',
+      full: '順番はもう 12 個です。先にいくつか削除してください', part: '入るのはあと {n} 個までのため、残りは追加していません', added: '追加しました。「全画面で表示」を押してください', bad: 'リンクが途中で切れています。もう一度送ってもらってください', playing: '電光掲示板を表示中', end: '✕ 終了', dim: '控えめ', flip: '上下反転', prev: '前へ', next: '次へ', pause: '一時停止',
+      urlCopied: 'URL をコピーしました', urlFail: 'コピーできません。アドレスバーを長押ししてください', toolText: 'スマホが応援用の電光掲示板に。韓国語・日本語フレーズつき、全画面中は広告なし', off: '<b class="ok">✓ このスマホに保存しました。電波がなくても開けます。</b>文字はブラウザの中だけに保存され、アップロードされません。',
+      cardH: '会場で明るさは足りそう？', cardP: '「ひより応援ライト」アプリなら、表示中は自動で最大の明るさに。終わると元に戻ります。無料、広告なし。', cardC: 'ダウンロードを押すと、作った文字も一緒にコピーされます。アプリで「リンク」→「友だちのリンクを貼り付け」を選ぶと取り込めます。', cardY: '無料アプリを入手', cardN: '今はいい' },
+    ko: { demo: '사랑해', plang: 'ko', tip: '휴대폰을 옆으로 들기만 하세요. 세로 고정을 풀지 않아도 돼요.', tipEmpty: '글자를 입력하거나 아래 문구를 탭하세요.', tipSmall: '글자가 작아져서 무대에서 잘 안 보일 수 있어요. 글자 수를 줄이거나 ‘스크롤’로 바꿔 보세요.', tipLong: '한 번 지나가는 데 {n}초 걸려서 절반만 보일 수 있어요. 짧게 줄이거나 속도를 올려 보세요.',
+      blank: '(비어 있음)', up: '{n}번째 문구 위로', del: '{n}번째 문구 삭제', shareNone: '먼저 글자를 입력해 주세요', shareText: '응원 전광판을 만들었어요. 열면 바로 쓸 수 있어요: ', name: 'LED 전광판 만들기', copied: '링크를 복사했어요. 친구에게 붙여 넣으세요', copyFail: '복사할 수 없어요. 다른 브라우저로 열어 보세요',
+      full: '순서가 이미 12개예요. 먼저 몇 개 지워 주세요', part: '{n}개까지만 들어가서 나머지는 추가하지 않았어요', added: '추가했어요. 전체 화면으로 보기를 누르세요', bad: '링크가 잘렸어요. 친구에게 다시 보내 달라고 해 주세요', playing: '전광판 재생 중', end: '✕ 종료', dim: '은은하게', flip: '위아래 뒤집기', prev: '이전 문구', next: '다음 문구', pause: '일시정지',
+      urlCopied: '링크를 복사했어요', urlFail: '복사할 수 없어요. 주소창을 길게 눌러 주세요', toolText: '휴대폰이 응원 전광판으로. 한국어·일본어 문구 포함, 전체 화면 광고 없음', off: '<b class="ok">✓ 이 휴대폰에 저장했어요. 인터넷이 없어도 열려요.</b> 글자는 브라우저에만 저장되고 업로드되지 않아요.',
+      cardH: '현장에서 충분히 밝을까요?', cardP: '‘히요리 응원등’ 앱은 재생하는 동안 자동으로 최대 밝기로 바꾸고, 끝나면 원래대로 돌려놔요. 무료, 광고 없음.', cardC: '다운로드를 누르면 만든 문구도 함께 복사돼요. 앱에서 ‘링크’ → ‘친구 링크 붙여 넣기’를 누르면 가져올 수 있어요.', cardY: '무료 앱 다운로드', cardN: '괜찮아요' }
+  }[PL];
+  function tn(s, n) { return s.replace('{n}', n); }
+  var FONT = { ja: '"Hiragino Sans","Noto Sans JP",', ko: '"Apple SD Gothic Neo","Noto Sans KR",' }[PL] || '';
+  FONT += '"PingFang TC","Apple SD Gothic Neo","Hiragino Sans","Noto Sans TC","Noto Sans CJK TC","Noto Sans KR","Noto Sans JP","Microsoft JhengHei","Malgun Gothic",sans-serif';
+  var DEF = { t: T.demo, mode: 'scroll', look: 'led', sp: 4, fg: '#ff6fb5', bg: '#000000', bl: 0 };
   var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion:reduce)').matches : false;
 
   /* ---------- 資料 ---------- */
@@ -104,7 +131,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
       bl: o.bl ? 1 : 0
     };
   }
-  var S = { items: [clean(DEF)], cur: 0, who: '', voc: 1, lang: 'ko', demo: 1 };
+  var S = { items: [clean(DEF)], cur: 0, who: '', voc: 1, lang: T.plang, demo: 1 };
   try {
     var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (raw && Array.isArray(raw.items) && raw.items.length) {
@@ -112,8 +139,9 @@ var HY_TOOL_LANG = function(){ return LANG; };
       S.cur = Math.min(Math.max(0, raw.cur | 0), S.items.length - 1);
       S.who = String(raw.who || '').slice(0, 24);
       S.voc = raw.voc === 0 ? 0 : 1;
-      S.lang = /^(ko|ja|en|zh)$/.test(raw.lang) ? raw.lang : 'ko';
+      S.lang = /^(ko|ja|en|zh)$/.test(raw.lang) ? raw.lang : T.plang;
       S.demo = raw.demo ? 1 : 0;
+      if (S.demo && S.items.length === 1) { S.items = [clean(DEF)]; S.lang = T.plang; }   /* 還沒改過範例：換語言時範例跟著換 */
     }
   } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -249,11 +277,11 @@ var HY_TOOL_LANG = function(){ return LANG; };
   window.addEventListener('resize', function () { fit(); tip(); });
 
   function tip() {
-    var el = $('lb-tip'), i = view.info(), m = '手機橫著拿就好，不用解除直向鎖定。', w = false;
-    if (!cur().t.trim()) { m = '先打字，或從應援句點一句。'; }
+    var el = $('lb-tip'), i = view.info(), m = T.tip, w = false;
+    if (!cur().t.trim()) { m = T.tipEmpty; }
     else if (i) {
-      if (i.still) { if (i.big < 0.42) { w = true; m = '字變小了，台上不容易看清楚。少幾個字，或改成「捲動」。'; } }
-      else if (i.sec > 12) { w = true; m = '跑完一次要 ' + Math.round(i.sec) + ' 秒，台上的人可能只看到一半。縮短一點，或調快速度。'; }
+      if (i.still) { if (i.big < 0.42) { w = true; m = T.tipSmall; } }
+      else if (i.sec > 12) { w = true; m = tn(T.tipLong, Math.round(i.sec)); }
     }
     el.textContent = m; el.classList.toggle('warn', w);
     $('lb-go').disabled = !S.items.some(function (o) { return o.t.trim(); });
@@ -281,15 +309,15 @@ var HY_TOOL_LANG = function(){ return LANG; };
     S.items.forEach(function (o, i) {
       var li = D.createElement('li'), b = D.createElement('button'), n = D.createElement('i'), s = D.createElement('span');
       if (i === S.cur) li.className = 'on';
-      b.type = 'button'; b.className = 'it'; b.setAttribute('aria-label', '編輯第 ' + (i + 1) + ' 句：' + (o.t || '還沒打字'));
+      b.type = 'button'; b.className = 'it';
       if (i === S.cur) b.setAttribute('aria-current', 'true');
-      n.textContent = i + 1; s.textContent = o.t.replace(/\n/g, ' ') || '（還沒打字）';
+      n.textContent = i + 1; s.textContent = o.t.replace(/\n/g, ' ') || T.blank;
       b.appendChild(n); b.appendChild(s); b.onclick = function () { S.cur = i; paint(true); };
       li.appendChild(b);
       if (S.items.length > 1) {
-        [['↑', '往前移', i === 0, function () { move(i, i - 1); }], ['✕', '刪除', false, function () { del(i); }]].forEach(function (a) {
+        [['↑', T.up, i === 0, function () { move(i, i - 1); }], ['✕', T.del, false, function () { del(i); }]].forEach(function (a) {
           var x = D.createElement('button'); x.type = 'button'; x.className = 'ic'; x.textContent = a[0];
-          x.setAttribute('aria-label', a[1] + '第 ' + (i + 1) + ' 句'); x.disabled = a[2]; x.onclick = a[3]; li.appendChild(x);
+          x.setAttribute('aria-label', tn(a[1], i + 1)); x.disabled = a[2]; x.onclick = a[3]; li.appendChild(x);
         });
       }
       ol.appendChild(li);
@@ -349,14 +377,15 @@ var HY_TOOL_LANG = function(){ return LANG; };
   function pack(a) { var b = new TextEncoder().encode(JSON.stringify(a)), s = ''; b.forEach(function (c) { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unpack(s) { var b = atob(s.replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return JSON.parse(new TextDecoder().decode(u)); }
   function usable() { return S.items.filter(function (o) { return o.t.trim(); }); }
+  function deepLink(a) { return SHARE_BASE + '?openExternalBrowser=1' + (PL === 'zh' ? '' : '&hl=' + PL) + '#s=' + pack(a); }
   $('lb-send').addEventListener('click', function () {
-    var a = usable(); if (!a.length) { toast('先打一句再分享'); return; }
-    var url = TOOL_URL + '?openExternalBrowser=1#s=' + pack(a), text = '我排好的應援跑馬燈，點開就能用：';
+    var a = usable(); if (!a.length) { toast(T.shareNone); return; }
+    var url = deepLink(a), text = T.shareText;
     if (navigator.share) {
-      navigator.share({ title: '手機跑馬燈', text: text, url: url }).then(function () { hyTool.share('native', 'result', { item_count: a.length }); }).catch(function () { hyTool.event('share_cancel', { method: 'native', content_type: 'result' }); });
+      navigator.share({ title: T.name, text: text, url: url }).then(function () { hyTool.share('native', 'result', { item_count: a.length }); }).catch(function () { hyTool.event('share_cancel', { method: 'native', content_type: 'result' }); });
       return;
     }
-    copy(text + url).then(function (ok) { toast(ok ? '已複製連結，貼給朋友就好' : '無法複製，請換瀏覽器試試'); if (ok) hyTool.share('copy_link', 'result', { item_count: a.length }); });
+    copy(text + url).then(function (ok) { toast(ok ? T.copied : T.copyFail); if (ok) hyTool.share('copy_link', 'result', { item_count: a.length }); });
   });
   function incoming(h) {
     try {
@@ -367,21 +396,46 @@ var HY_TOOL_LANG = function(){ return LANG; };
       $('lb-got').hidden = false; hyTool.event('open_shared', { item_count: got.length }); hyTool.start('shared');
       $('lb-got-y').onclick = function () {
         var mine = S.demo ? [] : usable(), room = MAX - mine.length;
-        if (room <= 0) { toast('順序已經滿 12 句，先刪掉幾句'); return; }
+        if (room <= 0) { toast(T.full); return; }
         S.items = mine.concat(got.slice(0, room)); S.cur = mine.length; S.demo = 0; $('lb-got').hidden = true; paint(true);
-        toast(got.length > room ? '放得下 ' + room + ' 句，其他沒有加入' : '加好了，按全螢幕播放');
+        toast(got.length > room ? tn(T.part, room) : T.added);
       };
       $('lb-got-x').onclick = function () { $('lb-got').hidden = true; };
-    } catch (e) { toast('這個分享連結不完整，請朋友重新傳一次'); }
+    } catch (e) { toast(T.bad); }
+  }
+
+  /* ---------- App 小卡：播完才出現，只給 iPhone／iPad ----------
+     按「不用了」7 天不再出現，按下載 30 天不再出現；這一次打開頁面最多出現一次。
+     句子只在按下載的那一刻複製，不寫進網頁裡（追蹤程式讀不到）。 */
+  var AK = 'hy-led-app-card', card = null, offered = false;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (/Android/i.test(navigator.userAgent)) [].forEach.call(all('.lb-ios'), function (e) { e.hidden = true; });
+  function quiet(days) { try { localStorage.setItem(AK, String(Date.now() + days * 864e5)); } catch (e) {} }
+  function offer(sec) {
+    var until = 0; try { until = +localStorage.getItem(AK) || 0; } catch (e) {}
+    if (!ios || offered || sec < 3 || navigator.onLine === false || Date.now() < until) return;
+    offered = true;
+    var link = D.querySelector('#lb-app a[data-cta="app_download_tool"]'), mine = !S.demo;
+    if (!link) return;
+    card = D.createElement('section'); card.className = 'lb-card'; card.setAttribute('aria-labelledby', 'lb-card-h');
+    card.innerHTML = '<h2 id="lb-card-h">' + T.cardH + '</h2><p>' + T.cardP + '</p>' + (mine ? '<p class="s">' + T.cardC + '</p>' : '') +
+      '<div class="lb-two"><button type="button" class="btn">' + T.cardN + '</button><a class="btn go" target="_blank" rel="noopener" data-cta="app_after_play" data-cta-type="other">' + T.cardY + '</a></div>';
+    var no = card.querySelector('button'), yes = card.querySelector('a');
+    yes.href = link.href;
+    yes.addEventListener('click', function () { var a = usable(); if (mine && a.length) copy(deepLink(a)); quiet(30); card.hidden = true; });
+    no.addEventListener('click', function () { quiet(7); card.hidden = true; hyTool.event('led_app_card', { option: 'dismiss' }); });
+    $('lb-app').appendChild(card);
+    hyTool.event('led_app_card', { option: 'show' });
   }
 
   /* ---------- 全螢幕播放 ---------- */
   function play() {
     var items = usable(); if (!items.length || playing) return;
+    if (card) card.hidden = true;
     var at = Math.max(0, items.indexOf(cur())), flip = 0, stop = false, dim = false, lock = null, hideT, ended = false, pushed = false, t0 = Date.now();
-    var box = D.createElement('div'); box.className = 'lb-play'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '跑馬燈播放中');
-    box.innerHTML = '<canvas></canvas><div class="lb-ui"><div class="a"><button type="button" data-k="x">✕ 結束</button><span><button type="button" data-k="dim" aria-pressed="false">低調</button> <button type="button" data-k="flip">上下顛倒</button></span></div>' +
-      '<div class="b"><button type="button" data-k="prev" aria-label="上一句">‹</button><span class="c"></span><button type="button" data-k="next" aria-label="下一句">›</button><button type="button" data-k="stop" aria-pressed="false">暫停</button></div></div>';
+    var box = D.createElement('div'); box.className = 'lb-play'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T.playing);
+    box.innerHTML = '<canvas></canvas><div class="lb-ui"><div class="a"><button type="button" data-k="x">' + T.end + '</button><span><button type="button" data-k="dim" aria-pressed="false">' + T.dim + '</button> <button type="button" data-k="flip">' + T.flip + '</button></span></div>' +
+      '<div class="b"><button type="button" data-k="prev" aria-label="' + T.prev + '">‹</button><span class="c"></span><button type="button" data-k="next" aria-label="' + T.next + '">›</button><button type="button" data-k="stop" aria-pressed="false">' + T.pause + '</button></div></div>';
     D.body.appendChild(box); D.body.classList.add('lb-lock');
     var cv = box.firstChild, ui = box.lastChild, scr = new Screen(cv), back = D.activeElement;
     playing = true;
@@ -414,7 +468,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
       box.remove(); D.body.classList.remove('lb-lock'); if (pushed) { skipPop++; history.back(); }
       try { back.focus({ preventScroll: true }); } catch (e) {}
       hyTool.event('led_play_end', { duration_sec: Math.round((Date.now() - t0) / 1000), item_count: items.length });
-      fit();
+      fit(); offer((Date.now() - t0) / 1000);
     }
     function act(k) {
       if (k === 'x') return end();
@@ -456,13 +510,13 @@ var HY_TOOL_LANG = function(){ return LANG; };
 
   /* ---------- 分享工具、FAQ ---------- */
   try {
-    [].forEach.call(all('details'), function (d, i) { d.addEventListener('toggle', function () { if (d.open) hyTool.event('faq_open', { option: 'q' + (i + 1) }); }); });
+    [].forEach.call(all('#faq details'), function (d, i) { d.addEventListener('toggle', function () { if (d.open) hyTool.event('faq_open', { option: 'q' + (i + 1) }); }); });
     $('lb-tline').addEventListener('click', function () { hyTool.share('line', 'tool'); });
-    var cpUrl = function () { copy(TOOL_URL).then(function (ok) { toast(ok ? '已複製網址' : '無法複製，請長按網址列'); }); hyTool.share('copy_link', 'tool'); };
+    var cpUrl = function () { copy(TOOL_URL).then(function (ok) { toast(ok ? T.urlCopied : T.urlFail); }); hyTool.share('copy_link', 'tool'); };
     $('lb-tcopy').addEventListener('click', cpUrl);
     $('lb-tshare').addEventListener('click', function () {
       if (!navigator.share) { cpUrl(); return; }
-      navigator.share({ title: '手機跑馬燈', text: '手機變成應援燈牌，有韓文日文應援句，全螢幕沒有廣告', url: TOOL_URL }).then(function () { hyTool.share('native', 'tool'); }).catch(function () { hyTool.event('share_cancel', { method: 'native', content_type: 'tool' }); });
+      navigator.share({ title: T.name, text: T.toolText, url: TOOL_URL }).then(function () { hyTool.share('native', 'tool'); }).catch(function () { hyTool.event('share_cancel', { method: 'native', content_type: 'tool' }); });
     });
   } catch (e) {}
 
@@ -470,8 +524,8 @@ var HY_TOOL_LANG = function(){ return LANG; };
   try {
     if (standalone()) hyTool.event('open_saved_shortcut', { option: 'home_screen' });
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/led-banner/sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function () {
-        $('lb-off').innerHTML = '<b class="ok">✓ 已存到這支手機，沒網路也能打開。</b>字只存在你的瀏覽器裡，不會上傳。';
+      navigator.serviceWorker.register(((window.TS_PATHS || {})[PL] || '/led-banner/') + 'sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function () {
+        $('lb-off').innerHTML = T.off;
       }).catch(function () {});
     }
   } catch (e) {}

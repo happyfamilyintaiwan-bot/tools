@@ -3,18 +3,36 @@
  "slug": "led-banner",
  "cat": "life",
  "root": "lb",
- "langs": ["zh"],
+ "langs": [
+  "zh",
+  "en",
+  "ja",
+  "ko"
+ ],
  "pwa": true,
  "app_category": "EntertainmentApplication",
  "page_title": "工具|手機跑馬燈|演唱會應援燈牌與接機牌",
  "old_url": "https://tools.knittinghiyori.com/led-banner/",
- "updated": "2026-12-04",
- "more_h": {"zh": "追星、發限動也用得到"},
- "related": ["concert_trip", "kaomoji", "ig_symbols", "phone_wallpaper"],
+ "updated": "2026-12-23",
+ "more_h": {
+  "zh": "追星、發限動也用得到",
+  "en": "More for fans and stories",
+  "ja": "推し活・ストーリーズに使えるツール",
+  "ko": "팬 활동과 스토리에 쓰기 좋은 도구"
+ },
+ "related": [
+  "concert_trip",
+  "kaomoji",
+  "ig_symbols",
+  "phone_wallpaper"
+ ],
  "blog": [
   {
    "url": "https://knittinghiyori.com/overseas-concert-tickets-guide/",
-   "zh": "海外演唱會門票怎麼買？Ticketmaster、日本 e+、韓國 NOL World、大陸大麥購票教學"
+   "zh": "海外演唱會門票怎麼買？Ticketmaster、日本 e+、韓國 NOL World、大陸大麥購票教學",
+   "en": "Buying overseas concert tickets: Ticketmaster, e+, NOL World and Damai",
+   "ja": "海外ライブのチケットの買い方：Ticketmaster・e+・NOL World・大麦",
+   "ko": "해외 콘서트 티켓 구매 방법: Ticketmaster, e+, NOL World, 다마이"
   }
  ],
  "aff": {},
@@ -36,7 +54,66 @@
     "開過一次後離線可用",
     "輸入的文字不上傳"
    ],
-   "howto": "手機跑馬燈怎麼用"
+   "howto": "手機跑馬燈怎麼用",
+   "short": "應援跑馬燈",
+   "pwa_name": "手機跑馬燈：應援燈牌、接機牌"
+  },
+  "en": {
+   "name": "LED Banner Online",
+   "short": "LED Banner",
+   "pwa_name": "LED Banner: scrolling sign for fans",
+   "title": "LED Banner Online: Free Scrolling LED Sign for Your Phone, No Ads in Full Screen",
+   "desc": "Turn your phone into a scrolling LED sign for concerts, airport pickups and parties. Free in your browser, with Korean and Japanese fan phrases. No sign-up, and it works offline.",
+   "app_desc": "Turn a phone into an LED banner. Type a message or pick a Korean, Japanese, English or Chinese fan phrase, set the color and speed, and play it full screen. Save up to 12 lines, swipe between them, and use it offline after the first visit.",
+   "features": [
+    "LED dot and bold text styles",
+    "Scrolling or still text",
+    "43 fan phrases in Korean, Japanese, English and Chinese",
+    "Adds 아 or 야 to Korean names automatically",
+    "Up to 12 lines, swipe to change",
+    "No ads in full screen, and the screen stays awake",
+    "Works offline after the first visit",
+    "Text is not uploaded"
+   ],
+   "howto": "How to make an LED banner on your phone"
+  },
+  "ja": {
+   "name": "スマホ電光掲示板",
+   "short": "電光掲示板",
+   "pwa_name": "スマホ電光掲示板：推し活・お出迎え",
+   "title": "スマホ電光掲示板｜推し活・ライブ応援の流れる文字を無料作成、アプリ不要",
+   "desc": "文字を打つだけでスマホが LED 電光掲示板に。韓国語・日本語の応援フレーズつきで、推しの名前も自動で入ります。ライブの応援や空港のお出迎えに。登録不要、オフライン対応、全画面中は広告なし。",
+   "app_desc": "スマホを LED 電光掲示板にする無料ツール。文字を入力するか、日本語・韓国語・英語・中国語の応援フレーズを選び、色や速度を決めて全画面で表示します。最大12個を並べてスワイプで切り替えられ、一度開けばオフラインでも使えます。",
+   "features": [
+    "LEDドットと太字の2種類",
+    "スクロールと静止",
+    "日本語・韓国語・英語・中国語の応援フレーズ43種",
+    "韓国語の名前に 아／야 を自動で付ける",
+    "最大12個を並べてスワイプで切り替え",
+    "全画面中は広告なし、画面も消えない",
+    "一度開けばオフラインで使える",
+    "入力した文字はアップロードされない"
+   ],
+   "howto": "スマホ電光掲示板の使い方"
+  },
+  "ko": {
+   "name": "LED 전광판 만들기",
+   "short": "LED 전광판",
+   "pwa_name": "LED 전광판: 콘서트 응원·공항 마중",
+   "title": "LED 전광판 만들기 | 콘서트 응원용 휴대폰 전광판, 앱 설치 없이 무료",
+   "desc": "글자만 입력하면 휴대폰이 LED 전광판으로 바뀌어요. 한국어·일본어 응원 문구 포함, 최애 이름도 자동으로 들어가요. 콘서트, 팬미팅, 공항 마중에. 가입 없이 무료, 오프라인 사용 가능.",
+   "app_desc": "휴대폰을 LED 전광판으로 바꾸는 무료 도구입니다. 글자를 입력하거나 한국어·일본어·영어·중국어 응원 문구를 고르고 색과 속도를 정해 전체 화면으로 보여 줍니다. 최대 12개를 미리 정해 밀어서 바꿀 수 있고, 한 번 열어 두면 오프라인에서도 쓸 수 있습니다.",
+   "features": [
+    "LED 도트와 굵은 글씨",
+    "스크롤과 고정",
+    "한국어·일본어·영어·중국어 응원 문구 43개",
+    "한국어 이름에 아／야 자동으로 붙이기",
+    "최대 12개, 밀어서 바꾸기",
+    "전체 화면 광고 없음, 화면 꺼짐 방지",
+    "한 번 열면 오프라인 사용",
+    "입력한 글자는 업로드되지 않음"
+   ],
+   "howto": "휴대폰 LED 전광판 사용법"
   }
  }
 }
