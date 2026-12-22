@@ -1,0 +1,23 @@
+{
+  "name": "LED Banner: scrolling sign for fans",
+  "short_name": "LED Banner",
+  "id": "/en/led-banner/",
+  "start_url": "/en/led-banner/?from=home",
+  "scope": "/en/led-banner/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
