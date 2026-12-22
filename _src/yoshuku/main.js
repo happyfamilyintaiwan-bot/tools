@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var HASH=location.hash;if(/^#(try|thx)=/.test(HASH))history.replaceState(null,"",location.pathname+location.search);
 var D=JSON.parse($("#ys-data").textContent), URL_="https://tools.knittinghiyori.com/yoshuku-future-diary/", FONT='"LXGW WenKai TC","Kaiti TC","BiauKai",serif', RED="#c8341e", INK="#16120f";
 function el(tag,props,kids){var e=document.createElement(tag);Object.keys(props||{}).forEach(function(k){if(k==="on")Object.keys(props.on).forEach(function(n){e.addEventListener(n,props.on[n])});else if(k in e)e[k]=props[k];else e.setAttribute(k,props[k])});(kids||[]).forEach(function(c){e.append(c)});return e}
 function pad(n){return String(n).padStart(2,"0")}
@@ -133,6 +134,15 @@ function drawDates(){chips("#dates",[["0","今天"],["3m","三個月後"],["1y",
 $("#d-pick").onchange=setDate;
 
 $$("[data-thx]").forEach(function(b){b.onclick=function(){tab("thanks");start();var i=$$("#thx input"),t=b.dataset.thx;if(i.some(function(x){return x.value.trim()===t}))return toast("這句已經放進去了");var e=i.filter(function(x){return !x.value.trim()})[0];if(!e)return toast("今天的 10 件都寫滿了");e.value=t;e.dispatchEvent(new Event("input"));toast("放進今天的感謝了")}});
+
+/* 從情境頁帶一句過來：#try=情境|句子、#thx=感謝。今天已經寫過就只放進建議，不蓋掉 */
+function arrive(){var m=/^#(try|thx)=(.*)$/.exec(HASH);if(!m)return;var v="";try{v=decodeURIComponent(m[2])}catch(e){return}
+  if(m[1]==="thx"){tab("thanks",true);v=str(v,40);if(!v)return;var i=$$("#thx input");if(i.some(function(x){return x.value.trim()===v}))return toast("這句已經放進去了");var f=i.filter(function(x){return !x.value.trim()})[0];if(!f)return toast("今天的 10 件都寫滿了");f.value=v;f.dispatchEvent(new Event("input"));toast("放進今天的感謝了");return}
+  var p=v.indexOf("|"),id=v.slice(0,p),t=str(v.slice(p+1),60);if(p<0||!t)return;tab("future");
+  if(D.scenes.some(function(s){return s.id===id})){scene=id;drawScenes();shown=[];suggest()}
+  if(!cur()){use(t,"example");if(!id){cur().s="";save();drawBook()}return}
+  if(cur().t.trim()===t)return;
+  $("#sug").prepend(el("li",{},[el("button",{type:"button",textContent:t,on:{click:function(){use(t,"example")}}})]));$("#sug").scrollIntoView({block:"center"});toast("今天寫過了，點一下這句才會換掉")}
 
 /* ── 分頁 ── */
 function tab(n,focus){["future","thanks","pins"].forEach(function(x){var on=x===n,b=$("#tab-"+x);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;$("#p-"+x).hidden=!on});if(focus)$(".tabs").scrollIntoView({block:"start"})}
@@ -275,6 +285,6 @@ function all(){today=key(new Date());var c=cur();$("#entry").value=c?c.t:"";if(c
 /* 放著過了半夜再回來：換成新的一天 */
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&!T.on&&key(new Date())!==today)all()});
 drawScenes();chips("#tones",[["","都可以"]].concat(Object.keys(D.tones).map(function(k){return[k,D.tones[k].name]})),"",function(v){tone=v;shown=[];start();suggest()});suggest();
-openDB().then(readDB).then(function(o){var c=o?clean(o):null;if(c)S=c;all();if(new Date().getHours()>=19)tab("thanks");document.documentElement.dataset.ready="1"});
+openDB().then(readDB).then(function(o){var c=o?clean(o):null;if(c)S=c;all();if(new Date().getHours()>=19)tab("thanks");arrive();document.documentElement.dataset.ready="1"});
 loadGA();
 })();
