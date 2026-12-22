@@ -50,46 +50,42 @@ function clean(o){
   var r={v:1,wishes:[],won:[],diary:{},thanks:{}};if(!o||typeof o!=="object")return null;if(!o.diary&&!o.wishes&&!o.thanks)return null;
   (Array.isArray(o.wishes)?o.wishes:[]).slice(0,10).forEach(function(w){if(w)r.wishes.push({t:str(w.t,30),done:isDay(w.done)?w.done:""})});
   (Array.isArray(o.won)?o.won:[]).slice(0,500).forEach(function(w){if(w&&str(w.t,30))r.won.push({t:str(w.t,30),done:isDay(w.done)?w.done:""})});
-  Object.keys(o.diary||{}).forEach(function(k){var e=o.diary[k];if(isDay(k)&&e&&str(e.t,60)){r.diary[k]={t:str(e.t,60),f:isDay(e.f)?e.f:k,ink:cleanStrokes(e.ink),done:isDay(e.done)?e.done:""}}});
+  Object.keys(o.diary||{}).forEach(function(k){var e=o.diary[k];if(isDay(k)&&e&&str(e.t,60)){r.diary[k]={t:str(e.t,60),f:isDay(e.f)?e.f:k,s:D.scenes.some(function(x){return x.id===e.s})?e.s:"",ink:cleanStrokes(e.ink),done:isDay(e.done)?e.done:""}}});
   Object.keys(o.thanks||{}).forEach(function(k){var a=o.thanks[k];if(isDay(k)&&Array.isArray(a)){a=a.slice(0,10).map(function(x){return str(x,40)});if(a.some(Boolean))r.thanks[k]=a}});
   return r}
 
-/* ── 球瓶 ── */
-var POS=[[165,196],[131,150],[199,150],[97,110],[165,110],[233,110],[63,76],[131,76],[199,76],[267,76]];
-var BODY="M0 0C-9 0-13-10-13-22C-13-36-5-42-5-52C-5-58-7-61-7-66C-7-73-4-77 0-77C4-77 7-73 7-66C7-61 5-58 5-52C5-42 13-36 13-22C13-10 9 0 0 0Z", STRIPE="M-5.4-55H5.4M-5.2-50H5.2";
-function drawPins(){
-  var s='<svg viewBox="40 14 250 190" role="img" aria-label="'+pinText()+'">';
-  for(var i=9;i>=0;i--){var w=S.wishes[i],k=.62+POS[i][1]/520;s+='<g transform="translate('+POS[i][0]+' '+POS[i][1]+') scale('+k.toFixed(2)+')"><g class="pin'+(w&&w.t?"":" empty")+(w&&w.done?" down":"")+'"><path class="b" d="'+BODY+'"/><path class="s" d="'+STRIPE+'"/></g></g>'}
-  $("#pins").innerHTML=s+"</svg>";
-  var h=S.wishes[0],p=$("#head-line");p.textContent="";
-  if(h&&h.t){p.append(h.done?"一號瓶倒下了":"一號瓶",el("b",{textContent:h.t}))}else p.append(el("button",{type:"button",className:"txt",textContent:"先選一個一號瓶願望",on:{click:function(){tab("pins",true);if(!S.wishes.length)addWish();else $("#wishes input").focus()}}}));
-  $("#btn-head").hidden=!(h&&h.t&&!h.done);
-}
-function pinText(){var n=S.wishes.filter(function(w){return w.t}).length,d=S.wishes.filter(function(w){return w.t&&w.done}).length;return "10 支保齡球瓶，放了 "+n+" 個願望，倒下 "+d+" 支"}
+/* ── 攤開的日記本：右頁是今天寫的，左頁是祝福 ── */
+function kan(n){var d="〇一二三四五六七八九";return n<10?d[n]:n<20?"十"+(n%10?d[n%10]:""):d[Math.floor(n/10)]+"十"+(n%10?d[n%10]:"")}
+function kdate(k){var d=parse(k);return String(d.getFullYear()).split("").map(function(c){return kan(+c)}).join("")+"年"+kan(d.getMonth()+1)+"月"+kan(d.getDate())+"日"}
+function bless(){var c=cur(),s=c&&c.s&&D.scenes.filter(function(x){return x.id===c.s})[0],L=s?s.bless:D.bless;return L[parse(today).getDate()%L.length]}
+function firstWish(){var h=S.wishes[0];return h&&h.t.trim()&&!h.done?h.t.trim():""}
+function drawBook(){var c=cur(),t=c?c.t.trim():"今天拿到新家的鑰匙，我很開心。",n=t.length,b=$("#b-text");
+  $("#book").classList.toggle("eg",!c);b.textContent=t;b.className="b-text"+(n>40?" s":n>24?" m":"");$("#b-date").textContent=c?kdate(c.f):"範例";$("#b-bless").textContent=bless();
+  var w=firstWish();$("#b-wish").textContent=w?"願望　"+w:"";$("#btn-head").hidden=!w}
 function addWish(){if(S.wishes.length>=10)return;S.wishes.push({t:"",done:""});drawWishes();var a=$$("#wishes input");a[a.length-1].focus()}
 function drawWishes(){
   var L=$("#wishes");L.textContent="";
   S.wishes.forEach(function(w,i){
-    var inp=el("input",{type:"text",value:w.t,maxLength:30,placeholder:i?"下一個願望":"例：每天早起半小時"});inp.setAttribute("aria-label",(i+1)+" 號瓶的願望");
-    inp.addEventListener("input",function(){w.t=inp.value;if(!w.t.trim())w.done="";start();save();drawPins();ops()});
-    var box=el("div",{className:"ops"}),li=el("li",{className:(i?"":"head")+(w.done?" done":"")},[el("div",{className:"top"},[el("span",{className:"no",textContent:i+1}),inp]),box]);
+    var inp=el("input",{type:"text",value:w.t,maxLength:30,placeholder:i?"下一個願望":"例：每天早起半小時"});inp.setAttribute("aria-label","第 "+(i+1)+" 個願望");
+    inp.addEventListener("input",function(){w.t=inp.value;if(!w.t.trim())w.done="";start();save();drawBook();ops()});
+    var box=el("div",{className:"ops"}),li=el("li",{className:(i?"":"head")+(w.done?" done":"")},[el("div",{className:"top"},[el("span",{className:"no",textContent:w.done?"祝":i+1}),inp]),box]);
     function ops(){var ks=[];
-      if(w.t.trim())ks.push(el("button",{type:"button",className:"txt",textContent:w.done?"扶起來":"實現了，推倒",on:{click:function(){w.done=w.done?"":key(new Date());save();drawWishes();if(w.done){track("feature_used",{feature:"first_pin",result:i?"pin_down":"head_down"});toast(allDown()?"全倒！10 個願望都實現了":i?"倒下一支，恭喜你":"一號瓶倒下了，恭喜你")}}}}));
-      if(i&&!w.done&&w.t.trim())ks.push(el("button",{type:"button",className:"txt",textContent:"設為一號瓶",on:{click:function(){head(i)}}}));
-      ks.push(el("button",{type:"button",className:"txt",textContent:"拿掉","aria-label":"拿掉 "+(i+1)+" 號瓶",on:{click:function(){S.wishes.splice(i,1);save();drawWishes()}}}));
+      if(w.t.trim())ks.push(el("button",{type:"button",className:"txt",textContent:w.done?"取消蓋章":"實現了，蓋章",on:{click:function(){w.done=w.done?"":key(new Date());save();drawWishes();if(w.done){track("feature_used",{feature:"wish",result:"came_true"});toast(allDown()?"10 個願望都實現了，恭喜你":"蓋好章了，恭喜你")}}}}));
+      if(i&&!w.done&&w.t.trim())ks.push(el("button",{type:"button",className:"txt",textContent:"放到最前面",on:{click:function(){head(i)}}}));
+      ks.push(el("button",{type:"button",className:"txt",textContent:"拿掉","aria-label":"拿掉第 "+(i+1)+" 個願望",on:{click:function(){S.wishes.splice(i,1);save();drawWishes()}}}));
       box.replaceChildren.apply(box,ks)}
     ops();L.append(li)});
   $("#btn-add").hidden=S.wishes.length>=10;$("#btn-new").hidden=!allDown();
   $("#btn-pick").disabled=open_().length<2;
   $("#won").hidden=!S.won.length;$("#won-n").textContent=S.won.length;$("#won-l").replaceChildren.apply($("#won-l"),S.won.map(function(w){return el("li",{},[el("q",{textContent:w.t}),el("small",{textContent:w.done?nice(w.done)+" 實現":""})])}));
-  drawPins()}
+  drawBook()}
 function open_(){return S.wishes.filter(function(w){return w.t.trim()&&!w.done})}
 function allDown(){return S.wishes.length===10&&S.wishes.every(function(w){return w.t.trim()&&w.done})}
 function head(i){var w=S.wishes.splice(i,1)[0];S.wishes.unshift(w);save();drawWishes()}
 $("#btn-add").onclick=addWish;
 $("#btn-new").onclick=function(){S.won=S.wishes.concat(S.won);S.wishes=[];save();drawWishes()};
 
-/* 幫我選一號瓶 */
+/* 幫我選第一個 */
 var pickW=null,TIPS={"作息":"從固定睡覺或起床的時間開始。","身體":"從每天走一小段路開始。","心態":"從睡前寫感謝開始。","學習":"從每天 10 分鐘開始。"};
 $("#btn-pick").onclick=function(){pickW=null;$("#pick-ok").disabled=true;$("#pick-small").hidden=true;$("#pick-t").value="";$("#pick-tip").textContent="";$$('input[name=small]').forEach(function(r){r.checked=false});
   $("#pick-l").replaceChildren.apply($("#pick-l"),open_().map(function(w){return el("label",{className:"radio"},[el("input",{type:"radio",name:"pw",on:{change:function(){pickW=w;$("#pick-ok").disabled=false}}}),el("span",{textContent:w.t})])}));
@@ -97,7 +93,7 @@ $("#btn-pick").onclick=function(){pickW=null;$("#pick-ok").disabled=true;$("#pic
 $$('input[name=small]').forEach(function(r){r.onchange=function(){$("#pick-small").hidden=r.value!=="no"}});
 $("#pick-ok").onclick=function(){var t=$("#pick-small").hidden?"":$("#pick-t").value.trim();var i=S.wishes.indexOf(pickW);if(i<0)return;
   if(t){if(S.wishes.length<10)S.wishes.unshift({t:t,done:""});else{pickW.t=t;head(i)}save();drawWishes()}else head(i);
-  $("#dlg-pick").close();track("feature_used",{feature:"first_pin",result:"picked"});toast("一號瓶選好了")};
+  $("#dlg-pick").close();track("feature_used",{feature:"wish",result:"picked"});toast("放到最前面了")};
 
 /* ── 寫未來 ── */
 var today=key(new Date()), scene=D.scenes[0].id, tone="", dsel="0", shown=[], cur=function(){return S.diary[today]};
@@ -111,7 +107,7 @@ function suggest(){
   var pick=[];while(pick.length<3)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
   shown=shown.concat(pick.map(function(l){return l[0]}));
   $("#sug").replaceChildren.apply($("#sug"),pick.map(function(l){var t=sentence(l,tone);return el("li",{},[el("button",{type:"button",textContent:t,on:{click:function(){use(t,"generator")}}})])}))}
-function use(t,src){var e=$("#entry");e.value=t;e.dispatchEvent(new Event("input"));e.focus({preventScroll:true});$(".page").scrollIntoView({block:"center"});track("feature_used",{feature:"future_diary",result:src})}
+function use(t,src){var e=$("#entry");e.value=t;e.dispatchEvent(new Event("input"));if(src!=="wish"&&cur()){cur().s=scene;save();drawBook()}e.focus({preventScroll:true});$(".page").scrollIntoView({block:innerWidth<960?"center":"nearest"});track("feature_used",{feature:"future_diary",result:src})}
 function start(){trackOnce("start","tool_start",{entry_point:"direct"})}
 function setEntry(t){
   t=t.replace(/\n/g,"");var c=cur();
@@ -124,17 +120,19 @@ function drawEntry(){
   $("#saved").textContent=c?(memOnly?"這個瀏覽器不能存檔":"已存在這台裝置"):"";
   ["#btn-trace","#btn-pdf","#btn-card"].forEach(function(s){$(s).disabled=!t.trim()});
   var im=$("#mine");if(c&&c.ink.length){im.src=inkImage(c);im.hidden=false}else im.hidden=true;$("#btn-trace").textContent=c&&c.ink.length?"再描寫一次":"描寫一遍";
-  drawPast()}
+  drawBook();drawPast()}
 function drawPast(){var ks=Object.keys(S.diary).filter(function(k){return k!==today}).sort().reverse();$("#past-n").textContent=ks.length;
   $("#past").replaceChildren.apply($("#past"),ks.map(function(k){var e=S.diary[k];return el("li",{},[el("q",{textContent:e.t}),el("small",{textContent:nice(k)+" 寫"+(e.f!==k?"，給 "+nice(e.f):"")}),el("button",{type:"button",className:"txt",textContent:e.done?"取消實現":"實現了",on:{click:function(){e.done=e.done?"":key(new Date());save();drawPast();if(e.done)track("feature_used",{feature:"future_diary",result:"came_true"})}}}),e.done?el("span",{className:"done-l",textContent:" "+nice(e.done)+" 實現"}):""])}))}
 $("#entry").addEventListener("input",function(){start();if(/\n/.test(this.value))this.value=this.value.replace(/\n/g,"");setEntry(this.value);if(this.value.trim())trackOnce("result","tool_result",{option:"future_diary",source:scene})});
 $("#btn-more").onclick=function(){start();suggest()};
-$("#btn-head").onclick=function(){start();use(("今天「"+S.wishes[0].t.trim()+"」實現了，我很開心。").slice(0,60),"head_pin")};
+$("#btn-head").onclick=function(){start();use(("今天「"+S.wishes[0].t.trim()+"」實現了，我很開心。").slice(0,60),"wish")};
 $$("[data-use]").forEach(function(b){b.onclick=function(){var p=b.dataset.use.split(":"),s=D.scenes.filter(function(x){return x.id===p[0]})[0];scene=p[0];drawScenes();shown=[];suggest();tab("future");start();use(sentence(s.lines[+p[1]]),"example")}});
 function drawScenes(){chips("#scenes",D.scenes.map(function(s){return[s.id,s.name]}),scene,function(id){scene=id;shown=[];start();suggest()})}
 function setDate(){var c=cur();if(c){c.f=futureDay();save()}drawEntry()}
 function drawDates(){chips("#dates",[["0","今天"],["3m","三個月後"],["1y","一年後"],["pick","自己選"]],dsel,function(v){dsel=v;$("#d-pick").hidden=v!=="pick";if(v==="pick"&&!$("#d-pick").value)$("#d-pick").value=plus(1,0);setDate()})}
 $("#d-pick").onchange=setDate;
+
+$$("[data-thx]").forEach(function(b){b.onclick=function(){tab("thanks");start();var i=$$("#thx input"),t=b.dataset.thx;if(i.some(function(x){return x.value.trim()===t}))return toast("這句已經放進去了");var e=i.filter(function(x){return !x.value.trim()})[0];if(!e)return toast("今天的 10 件都寫滿了");e.value=t;e.dispatchEvent(new Event("input"));toast("放進今天的感謝了")}});
 
 /* ── 分頁 ── */
 function tab(n,focus){["future","thanks","pins"].forEach(function(x){var on=x===n,b=$("#tab-"+x);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;$("#p-"+x).hidden=!on});if(focus)$(".tabs").scrollIntoView({block:"start"})}
@@ -200,7 +198,7 @@ $("#t-small").onclick=function(){T.cell-=12;layout()};$("#t-big").onclick=functi
 $("#t-prev").onclick=function(){T.page--;layout()};$("#t-next").onclick=function(){T.page++;layout()};
 addEventListener("resize",function(){if(T.on){act=null;layout()}});
 document.addEventListener("keydown",function(e){if(T.on&&e.key==="Escape")$("#t-close").click()});
-function drawInk(x,c,X,Y,W,s,col){var n=Array.from(c.t.trim()).length,cols=Math.floor(W/s);c.ink.forEach(function(k){if(k.c<n)stroke(x,k,X+(k.c%cols)*s,Y+Math.floor(k.c/cols)*s,s,col)});return Math.ceil(n/cols)*s}
+function drawInk(x,c,X,Y,W,s){var n=Array.from(c.t.trim()).length,cols=Math.floor(W/s);c.ink.forEach(function(k){if(k.c<n)stroke(x,k,X+(k.c%cols)*s,Y+Math.floor(k.c/cols)*s,s)})}
 function inkImage(c){var n=Array.from(c.t.trim()).length,s=72,cols=Math.min(9,n),v=el("canvas",{width:cols*s,height:Math.ceil(n/cols)*s});drawInk(v.getContext("2d"),c,0,0,cols*s,s);return v.toDataURL()}
 
 /* ── A4 字帖：畫成圖再包成 PDF，不用外部套件 ── */
@@ -213,7 +211,7 @@ function pdf(jpg,w,h){var enc=new TextEncoder(),parts=[],len=0,off=[];function p
   var x=len;put("xref\n0 6\n0000000000 65535 f \n");for(var i=1;i<6;i++)put(String(off[i]).padStart(10,"0")+" 00000 n \n");put("trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n"+x+"\n%%EOF");return new Blob(parts,{type:"application/pdf"})}
 function sheet(c){var W=1654,H=2339,v=el("canvas",{width:W,height:H}),x=v.getContext("2d"),s=156,cols=9,X=(W-cols*s)/2,Y=250,ch=Array.from(c.t.trim()),k=Math.ceil(ch.length/cols),rows=Math.floor((H-Y-130)/s);
   x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle=INK;x.textBaseline="alphabetic";x.textAlign="left";x.font="700 58px "+FONT;x.fillText("我的未來日記",X,150);x.font="36px "+FONT;x.fillStyle="#5a524e";x.fillText(nice(c.f),X,208);
-  x.textAlign="right";x.fillText("描寫日期：　　　　　　",X+cols*s,208);
+  seal(x,X+cols*s-76,76,70);x.fillStyle="#5a524e";x.font="36px "+FONT;x.textBaseline="alphabetic";x.textAlign="right";x.fillText("描寫日期：　　　　　　",X+cols*s,208);
   for(var r=0;r<rows;r++){var b=Math.floor(r/k),blank=b%2===1;for(var i=0;i<cols;i++){var q=(r%k)*cols+i;cellBox(x,X+i*s,Y+r*s,s,ch[q],blank?"":b===0?"#8d8480":"#d5cdc8")}}
   x.fillStyle="#6f6764";x.font="28px "+FONT;x.textAlign="center";x.fillText("預祝日和・編織日和  "+URL_.replace("https://","").replace(/\/$/,""),W/2,H-56);return v}
 function saveBlob(b,name){var a=el("a",{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000)}
@@ -223,22 +221,26 @@ $("#btn-pdf").onclick=function(){var c=cur(),b=this;if(!c)return;b.disabled=true
 
 /* ── 分享圖 ── */
 var cardKind="diary",logo=new Image();logo.src="/icons/logo-knitting-240.webp";
-function wrap(x,t,w){var L=[""];Array.from(t).forEach(function(ch){var l=L[L.length-1]+ch;if(x.measureText(l).width>w){if(/[，。！？、」）]/.test(ch)){L[L.length-1]=l;return}L.push(ch)}else L[L.length-1]=l});return L}
-function pin2d(x,X,Y,k,w){x.save();x.translate(X,Y);x.scale(k,k);if(w&&w.t&&w.done){x.globalAlpha=.5;x.rotate(1.43)}var b=new Path2D(BODY);x.lineWidth=1.6;if(w&&w.t){x.fillStyle="#fff";x.fill(b);x.strokeStyle=INK;x.stroke(b);x.strokeStyle=RED;x.lineWidth=2.6;x.stroke(new Path2D(STRIPE))}else{x.strokeStyle="#cfc6c1";x.setLineDash([3,3]);x.stroke(b)}x.restore()}
-function pins2d(x,X,Y,k){for(var i=9;i>=0;i--)pin2d(x,X+POS[i][0]*k,Y+POS[i][1]*k,k*(.62+POS[i][1]/520),S.wishes[i])}
-function drawCard(){var v=$("#card"),x=v.getContext("2d"),c=cur();x.setLineDash([]);x.globalAlpha=1;x.fillStyle="#fff";x.fillRect(0,0,1080,1350);x.fillStyle=RED;x.fillRect(0,0,1080,14);x.fillRect(0,24,1080,5);x.textAlign="left";x.textBaseline="alphabetic";
-  if(cardKind==="diary"&&c){x.fillStyle="#5a524e";x.font="38px "+FONT;x.fillText(nice(c.f),90,170);
-    if(c.ink.length&&$("#hand").checked){var n=Array.from(c.t.trim()).length,s=150;while(Math.ceil(n/Math.floor(900/s))*s>720)s-=6;drawInk(x,c,90,230,900,s)}
-    else{x.fillStyle=INK;var fs=78;do{x.font="700 "+fs+"px "+FONT;var L=wrap(x,c.t.trim(),900);fs-=4}while(L.length*fs*1.65>720);fs+=4;L.forEach(function(l,i){x.fillText(l,90,300+i*fs*1.6)})}
-    if(S.wishes.some(function(w){return w.t}))pins2d(x,740,960,.8)}
-  else{x.fillStyle=INK;x.font="700 70px "+FONT;x.fillText("我的 10 支球瓶",90,190);var d=S.wishes.filter(function(w){return w.t&&w.done}).length;x.fillStyle="#5a524e";x.font="40px "+FONT;x.fillText(d?"已經倒下 "+d+" 支":"準備投出第一球",90,256);pins2d(x,95,330,2.7);
-    var h=S.wishes[0];if(h&&h.t){x.textAlign="center";x.fillStyle=RED;x.font="36px "+FONT;x.fillText("一號瓶",540,1000);x.fillStyle=INK;x.font="700 54px "+FONT;wrap(x,h.t,900).slice(0,2).forEach(function(l,i){x.fillText(l,540,1072+i*70)});x.textAlign="left"}}
-  x.strokeStyle="#e4deda";x.lineWidth=2;x.beginPath();x.moveTo(90,1206);x.lineTo(990,1206);x.stroke();if(logo.complete&&logo.naturalWidth)x.drawImage(logo,90,1230,76,76);x.fillStyle=INK;x.font="700 34px "+FONT;x.fillText("預祝日和・編織日和",186,1262);x.fillStyle="#5a524e";x.font="26px "+FONT;x.fillText("tools.knittinghiyori.com/yoshuku-future-diary",186,1300)}
+var VF={"「":"﹁","」":"﹂","『":"﹃","』":"﹄","（":"︵","）":"︶"};
+/* 直書：每行 n 個字，由右往左；標點不放在行首。回傳每個字的位置 */
+function vpos(chars,n){var o=[],c=0,r=0;chars.forEach(function(ch){if(r>=n&&!/[，。！？、；：」』）]/.test(ch)){c++;r=0}o.push([c,r]);r++});return o}
+function vtext(x,t,X,Y,H,fs,lh,col){var a=Array.from(t),p=vpos(a,Math.max(1,Math.floor(H/(fs*1.1))));x.fillStyle=col;x.textAlign="center";x.textBaseline="middle";a.forEach(function(ch,i){x.fillText(VF[ch]||ch,X-fs/2-p[i][0]*fs*lh,Y+fs*.55+p[i][1]*fs*1.1)});return p.length?p[p.length-1][0]+1:0}
+function seal(x,X,Y,s){x.save();x.translate(X+s/2,Y+s/2);x.rotate(-.07);x.fillStyle=RED;x.beginPath();if(x.roundRect)x.roundRect(-s/2,-s/2,s,s,s*.1);else x.rect(-s/2,-s/2,s,s);x.fill();x.fillStyle="#fff";x.font="700 "+s*.66+"px "+FONT;x.textAlign="center";x.textBaseline="middle";x.fillText("祝",0,s*.03);x.restore()}
+function knot(x,X,Y,k){x.save();x.translate(X,Y);x.scale(k,k);x.lineCap="butt";x.lineJoin="round";D.knot.forEach(function(q){x.strokeStyle=q[1];x.lineWidth=q[2];x.stroke(new Path2D(q[0]))});x.restore()}
+function drawCard(){var v=$("#card"),x=v.getContext("2d"),c=cur();x.setLineDash([]);x.globalAlpha=1;x.fillStyle="#dfe8e5";x.fillRect(0,0,1080,1350);
+  x.fillStyle="#fff";x.strokeStyle="#b9c8c3";x.lineWidth=2;x.fillRect(82,82,940,1100);x.strokeRect(82,82,940,1100);x.fillRect(70,70,940,1100);x.strokeRect(70,70,940,1100);
+  if(cardKind==="diary"&&c){x.font="30px "+FONT;vtext(x,kdate(c.f),950,140,960,30,1.6,"#5a524e");var t=c.t.trim(),a=Array.from(t);
+    if(c.ink.length&&$("#hand").checked){var s=150,p;do{s-=4;p=vpos(a,Math.floor(900/s))}while((p[p.length-1][0]+1)*s*1.1>600);x.save();x.beginPath();x.rect(260,90,650,1060);x.clip();c.ink.forEach(function(k){if(p[k.c])stroke(x,k,870-s-p[k.c][0]*s*1.1,136+p[k.c][1]*s,s)});x.restore()}
+    else{var fs=82;while((vpos(a,Math.floor(900/(fs*1.1))).pop()[0]+1)*fs*1.6>600)fs-=2;x.font="700 "+fs+"px "+FONT;vtext(x,t,870,136,900,fs,1.6,INK)}
+    x.font="36px "+FONT;vtext(x,bless(),240,140,700,36,1.7,"#5a524e");knot(x,100,900,1.7);seal(x,300,1040,84)}
+  else{x.font="700 72px "+FONT;vtext(x,"願望清單",940,140,900,72,1.3,INK);var W=S.wishes.filter(function(w){return w.t.trim()}),step=Math.min(100,680/Math.max(1,W.length));
+    W.forEach(function(w,i){var n=Array.from(w.t.trim()).length,f=Math.min(44,step*.7,820/(n*1.1)),X=800-i*step;x.font=(i?"":"700 ")+f+"px "+FONT;vtext(x,w.t.trim(),X,144,900,f,1,INK);if(w.done)seal(x,X-f/2-26,160+n*f*1.1,52);x.strokeStyle="#e4deda";x.lineWidth=1.5;x.beginPath();x.moveTo(X+(step-f)/2,140);x.lineTo(X+(step-f)/2,1090);x.stroke()});if(W.length<8)knot(x,100,900,1.7)}
+  x.textAlign="left";x.textBaseline="alphabetic";if(logo.complete&&logo.naturalWidth)x.drawImage(logo,70,1226,80,80);x.fillStyle=INK;x.font="700 34px "+FONT;x.fillText("預祝日和・編織日和",170,1260);x.fillStyle="#5a524e";x.font="26px "+FONT;x.fillText("tools.knittinghiyori.com/yoshuku-future-diary",170,1299)}
 /* 每個字都描到了，才預設用手寫的字 */
 function traced(c){var got={};c.ink.forEach(function(s){got[s.c]=1});return Array.from(c.t.trim()).every(function(ch,i){return got[i]||/[\s，。！？、；：「」『』（）,.!?]/.test(ch)})}
-function openCard(k){cardKind=k;var c=cur();$("#hand").checked=!!c&&traced(c);$("#hand-row").hidden=!(k==="diary"&&c&&c.ink.length);$("#dlg-card").showModal();drawCard();fontReady((c?c.t:"")+S.wishes.map(function(w){return w.t}).join("")+"我的支球瓶已經倒下準備投出第一號預祝日和編織年月星期").then(drawCard)}
+function openCard(k){cardKind=k;var c=cur();$("#hand").checked=!!c&&traced(c);$("#hand-row").hidden=!(k==="diary"&&c&&c.ink.length);$("#dlg-card").showModal();drawCard();fontReady((c?c.t:"")+S.wishes.map(function(w){return w.t}).join("")+bless()+"願望清單預祝日和編織年月日〇一二三四五六七八九十").then(drawCard)}
 logo.onload=function(){if($("#dlg-card").open)drawCard()};$("#hand").onchange=drawCard;$("#btn-card").onclick=function(){openCard("diary")};$("#btn-pincard").onclick=function(){openCard("pins")};
-function cardText(){var c=cur(),h=S.wishes[0];return(cardKind==="diary"&&c?nice(c.f)+"\n"+c.t.trim():h&&h.t?"我的一號瓶願望："+h.t:"我的 10 支球瓶")+"\n\n預祝日和 "+URL_}
+function cardText(){var c=cur(),h=S.wishes[0];return(cardKind==="diary"&&c?nice(c.f)+"\n"+c.t.trim()+"\n"+bless():h&&h.t?"我最先想實現的願望："+h.t:"我的願望清單")+"\n\n預祝日和 "+URL_}
 $("#card-copy").onclick=function(){copy(cardText())};
 $("#card-save").onclick=function(){blob($("#card"),"image/png").then(function(b){saveBlob(b,"yoshuku-card.png");track("export",{method:"image"});$("#dlg-card").close();after("圖片存好了")}).catch(function(){toast("圖片沒存成功，請再試一次")})};
 $("#card-share").onclick=function(){blob($("#card"),"image/png").then(function(b){var f=new File([b],"yoshuku-card.png",{type:"image/png"}),o={files:[f],text:cardText()};
