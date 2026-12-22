@@ -710,6 +710,7 @@
     "zh"
    ],
    "page": "yoshuku-future-diary",
+   "subpages": "_src/yoshuku/scenes.zh.json",
    "new": true,
    "zh": [
     "預祝日和",

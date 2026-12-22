@@ -349,6 +349,11 @@ def stamp_icons_og(page, og_img, alt):
     return page[:pos] + og_tags(og_img, alt) + '\n' + page[pos:]
 
 
+def subpages(t):
+    """工具底下的情境頁清單（tools.json 的 "subpages" 指到原始 JSON，每筆要有 slug、h1、small）"""
+    return json.loads((ROOT / t['subpages']).read_text(encoding='utf-8')) if t.get('subpages') else []
+
+
 def stamp_page_heads():
     """只有中文、直接放進 repo 的工具頁（tools.json 有 "page"）：把頁首換成共用版"""
     pat = re.compile(r'(?:<!--k-head:start.*?<!--k-head:end-->|<header class="k-head">.*?</header>\s*<nav class="k-crumb"[^>]*>.*?</nav>)', re.S)
@@ -372,6 +377,15 @@ def stamp_page_heads():
             f.write_text(new, encoding='utf-8')
         else:
             print('⚠ 沒找到頁首可替換：', f)
+        for sp in subpages(t):  # 情境頁：麵包屑多一層，連回工具主頁
+            f = ROOT / t['page'] / sp['slug'] / 'index.html'
+            s = f.read_text(encoding='utf-8')
+            head = tool_head('zh', t['id'], sp['h1']).replace(f' / {E(sp["h1"])}</nav>', f' / <a href="/{t["page"]}/" data-cta="back_tool" data-cta-type="tool" data-google-vignette="false">{E(t["zh"][0])}</a> / {E(sp["h1"])}</nav>')
+            new, n = pat.subn(lambda m: head, s, count=1)
+            new = re.sub(r'<meta name="spec-version"[^>]*>', meta, new, count=1)
+            new = stamp_icons_og(new, f'/{t["page"]}/{sp["slug"]}/og.png', sp['h1'])
+            assert n and '/' + sp['slug'] + '/og.png' in new, f
+            f.write_text(new, encoding='utf-8')
 
 
 def header(lang):
@@ -676,6 +690,7 @@ def main():
     for t in DATA:
         if t.get('page'):
             urls += f'<url><loc>{SITE}/{t["page"]}/</loc><lastmod>{today}</lastmod></url>'
+            urls += ''.join(f'<url><loc>{SITE}/{t["page"]}/{sp["slug"]}/</loc><lastmod>{today}</lastmod></url>' for sp in subpages(t))
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '</urlset>\n', encoding='utf-8')

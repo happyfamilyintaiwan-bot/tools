@@ -45,6 +45,9 @@ for i, s in enumerate(data['scenes']):
     lis = ''.join(f'<li>{html.escape(sentence(l))} <button type="button" class="txt" data-use="{s["id"]}:{n}">用這句</button></li>' for n, l in enumerate(s['lines']))
     ex += f'<details class="scn" id="ex-{s["id"]}"{" open" if i == 0 else ""}><summary>{s["h"]}</summary><p class="bl">{s["bless"][0]}{s["bless"][1]}</p><ol>{lis}</ol></details>\n'
 
+scene_pages = json.loads((SRC / 'scenes.zh.json').read_text(encoding='utf-8'))
+SX = ''.join(f'<a href="/{SLUG}/{s["slug"]}/" data-cta="related" data-cta-type="tool">{s["h1"]}</a>' for s in scene_pages)
+
 text = lambda x: html.unescape(re.sub(r'<[^>]+>', '', x)).strip()
 faq = re.search(r'<section class="sec faq".*?</section>', page, re.S).group(0)
 qa = [(text(q), text(a)) for q, a in re.findall(r'<summary>(.*?)</summary><p>(.*?)</p>', faq, re.S)]
@@ -67,7 +70,7 @@ shutil.copyfile(SRC / 'style.css', assets / 'yoshuku.css')
 shutil.copyfile(SRC / 'main.js', assets / 'yoshuku.js')
 ver = hashlib.sha1((SRC / 'style.css').read_bytes() + (SRC / 'main.js').read_bytes()).hexdigest()[:10]
 dump = lambda o: json.dumps(o, ensure_ascii=False).replace('<', '\\u003c').replace('&', '\\u0026')
-for k, v in {'URL': URL, 'VER': ver, 'EXAMPLES': ex, 'KNOT': KNOT, 'THANKS': TH, 'LD': dump(ld), 'DATA': dump({'tones': data['tones'], 'scenes': data['scenes'], 'bless': data['bless'], 'knot': K})}.items():
+for k, v in {'URL': URL, 'VER': ver, 'EXAMPLES': ex, 'SCENES': SX, 'KNOT': KNOT, 'THANKS': TH, 'LD': dump(ld), 'DATA': dump({'tones': data['tones'], 'scenes': data['scenes'], 'bless': data['bless'], 'knot': K})}.items():
     page = page.replace('{{' + k + '}}', v)
 assert '{{' not in page
 page = re.sub(r'<a (?![^>]*data-google-vignette)', '<a data-google-vignette="false" ', page)
