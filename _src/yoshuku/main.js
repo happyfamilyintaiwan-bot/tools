@@ -260,10 +260,13 @@ $("#file").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if
 $("#btn-clear").onclick=function(){$("#dlg-clear").showModal()};
 $("#clear-ok").onclick=function(){S={v:1,wishes:[],won:[],diary:{},thanks:{}};write();all();$("#after").hidden=true;$("#dlg-clear").close();toast("都清除了")};
 $("#stats").checked=statsOn();$("#stats").onchange=function(){ls("ys_stats",this.checked?"on":"off");if(this.checked)loadGA()};
-var sent=false;$("#btn-want").onclick=function(){sent=false;$$("input[name=price]").forEach(function(r){r.checked=false});$("#want-send").disabled=true;$("#want-ask").hidden=false;$("#want-ok").hidden=true;$("#dlg-want").showModal()};
-$$("input[name=price]").forEach(function(r){r.onchange=function(){$("#want-send").disabled=false}});
-$("#want-send").onclick=function(){track("app_interest_clicked",{price_choice:$("input[name=price]:checked").value});sent=true;$("#want-ask").hidden=true;$("#want-ok").hidden=false};
-$("#dlg-want").addEventListener("close",function(){if(!sent)track("app_interest_clicked",{price_choice:"none"})});
+/* 定價投票：自己填的只送一個整數，每台裝置算一票 */
+function own(){var n=$("#want-n").value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[^0-9]/g,"");return n?+n:0}
+function wantState(){var p=$("input[name=price]:checked"),o=!!p&&p.value==="other";$("#want-own").hidden=!o;$("#want-send").disabled=!p||(o&&!own())}
+$$("input[name=price]").forEach(function(r){r.onchange=function(){wantState();if(r.value==="other")$("#want-n").focus()}});
+$("#want-n").oninput=wantState;
+$("#want-send").onclick=function(){if(!statsOn())return toast("你關掉了使用統計，要先打開才能投票");var o={price_choice:$("input[name=price]:checked").value};if(o.price_choice==="other")o.price_choice="twd_"+own();track("app_interest_clicked",o);ls("ys_voted","1");$("#want-ask").hidden=true;$("#want-ok").hidden=false;$("#want-ok").focus()};
+wantState();if(ls("ys_voted")==="1"){$("#want-ask").hidden=true;$("#want-ok").hidden=false}
 $$("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
 document.addEventListener("click",function(e){var a=e.target.closest("[data-cta]");if(a)track("cta_click",{cta_id:a.dataset.cta,cta_type:a.dataset.ctaType,link_url:a.href})});
 $$(".faq details").forEach(function(d,i){d.addEventListener("toggle",function(){if(d.open)trackOnce("faq"+i,"faq_open",{option:"q"+(i+1)})})});

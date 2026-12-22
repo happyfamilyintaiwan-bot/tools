@@ -28,7 +28,7 @@
 <header class="k-head"></header><nav class="k-crumb"></nav>
 <main>
 <div class="hero"><div class="hero-in">
-  <div class="ttl"><h1>預祝日和<small>未來日記範例與線上日記本</small></h1><p>先替未來的自己慶祝，再慢慢走過去。</p></div>
+  <div class="ttl"><h1>預祝日和<small>未來日記範例與線上日記本</small></h1><p>先替未來的自己慶祝，再慢慢走過去。</p><a class="soon" href="#want">App 版準備中，來投定價</a></div>
   <div class="book" id="book">
     <div class="pg r"><p class="b-date" id="b-date"></p><p class="b-text" id="b-text"></p><span class="seal" aria-hidden="true">祝</span></div>
     <div class="pg l"><p class="b-bless" id="b-bless"></p><p class="b-wish" id="b-wish"></p>{{KNOT}}</div>
@@ -104,6 +104,27 @@
     </aside>
 </div>
 
+<section class="want" id="want">
+  <h2>之後會有 App 版，價格想請你一起決定</h2>
+  <div class="want-in">
+  <div>
+    <table class="cmp"><caption>網頁版和 App 版預計的差別</caption><thead><tr><td></td><th scope="col">網頁版</th><th scope="col">App 版（預計）</th></tr></thead><tbody><tr><th scope="row">提醒</th><td>沒有</td><td>早上寫未來、睡前寫感謝，各提醒一次</td></tr><tr><th scope="row">備份</th><td>自己下載備份檔</td><td>自動備份，換手機也還在</td></tr><tr><th scope="row">主畫面</th><td>沒有</td><td>小工具每天顯示願望和祝福</td></tr><tr><th scope="row">字帖</th><td>1 種字型，一次一張</td><td>多種字型和紙張，可以做成整本</td></tr><tr><th scope="row">描寫</th><td>一天一頁</td><td>不限頁數，可以重播筆跡</td></tr><tr><th scope="row">回顧</th><td>翻以前寫的</td><td>一年後的今天提醒你，整年匯出成 PDF</td></tr><tr><th scope="row">廣告</th><td>有</td><td>沒有</td></tr><tr><th scope="row">價格</th><td>免費</td><td>一次買斷，不用訂閱</td></tr></tbody></table>
+    <p class="note">這是目前的規劃，上架時可能會調整。網頁版會繼續免費。</p>
+  </div>
+  <div>
+    <div id="want-ask"><fieldset><legend>App 版一次買斷，你覺得多少錢合理？</legend>
+    <label class="radio"><input type="radio" name="price" value="usd_2999"><span>約 NT$990 <small>US$29.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_3999"><span>約 NT$1,290 <small>US$39.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_4999"><span>約 NT$1,690 <small>US$49.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="other"><span>其他，我自己填</span></label>
+    </fieldset>
+    <div id="want-own" hidden><label class="lbl" for="want-n">我覺得合理的價格（台幣）</label><div class="own"><span>NT$</span><input type="text" inputmode="numeric" id="want-n" maxlength="5" autocomplete="off" placeholder="例：390"></div></div>
+    <div class="acts"><button type="button" class="b main" id="want-send" disabled>送出我的價格</button></div></div>
+    <div id="want-ok" hidden tabindex="-1"><h3>收到了，謝謝你</h3><p>想在 App 上架時收到通知，可以留下 Email。</p><a class="b main lk" href="https://knittinghiyori.kit.com/9a62213d22" target="_blank" rel="noopener" data-cta="app_waitlist_tool" data-cta-type="newsletter">留下 Email</a></div>
+  </div>
+  </div>
+</section>
+
 <section class="sec" id="examples">
   <h2>未來日記範例</h2>
   <div class="bd">
@@ -147,12 +168,6 @@
 </section>
 
 <aside class="kh-ad-wrap" aria-label="廣告"><div class="kh-ad"><p class="kh-ad-l">廣告</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="3114811513" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></aside>
-
-<section class="want" id="want">
-  <h2>想要 App 版嗎？</h2>
-  <p>我們正在考慮做 App：早晚提醒、自動備份、主畫面小工具、更多字型和整本字帖。一次買斷，不用訂閱。你覺得多少錢合理？</p>
-  <button type="button" class="b main" id="btn-want">告訴我們合理的價格</button>
-</section>
 
 <section class="sec faq" id="faq">
   <h2>常見問題</h2>
@@ -219,16 +234,6 @@
   <canvas id="card" width="1080" height="1350"></canvas>
   <label class="tog" id="hand-row"><input type="checkbox" id="hand" checked><span>用我描寫的字</span></label>
   <div class="acts"><button type="button" class="b main" id="card-share">分享</button><button type="button" class="b" id="card-save">存成圖片</button><button type="button" class="b" id="card-copy">複製文字</button></div>
-</div></dialog>
-
-<dialog id="dlg-want" aria-labelledby="want-h"><div class="sheet"><div class="hd"><h2 id="want-h">多少錢合理？</h2><button type="button" class="x" data-close aria-label="關閉">×</button></div>
-  <div id="want-ask"><p class="note">一次買斷，不用訂閱。台幣是大約金額。</p>
-  <label class="radio"><input type="radio" name="price" value="usd_2999"><span>US$29.99 <small>約 NT$990</small></span></label>
-  <label class="radio"><input type="radio" name="price" value="usd_3999"><span>US$39.99 <small>約 NT$1,290</small></span></label>
-  <label class="radio"><input type="radio" name="price" value="usd_4999"><span>US$49.99 <small>約 NT$1,690</small></span></label>
-  <label class="radio"><input type="radio" name="price" value="too_high"><span>都太貴了</span></label>
-  <div class="acts"><button type="button" class="b main" id="want-send" disabled>送出</button></div></div>
-  <div id="want-ok" hidden><p>收到了，謝謝你。想在上架時收到通知，可以留下 Email。</p><div class="acts"><a class="b main" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://knittinghiyori.kit.com/9a62213d22" target="_blank" rel="noopener" data-cta="app_waitlist_tool" data-cta-type="newsletter">留下 Email</a></div></div>
 </div></dialog>
 
 <dialog id="dlg-clear" aria-labelledby="clear-h"><div class="sheet"><h2 id="clear-h">清除全部內容？</h2><p>日記、感謝、願望和筆跡都會刪掉，沒辦法復原。</p><div class="acts"><button type="button" class="b" data-close>先不要</button><button type="button" class="b main" id="clear-ok">全部清除</button></div></div></dialog>

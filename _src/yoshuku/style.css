@@ -115,7 +115,19 @@ input[type=date],input[type=text]{min-height:46px;border:1px solid var(--line2);
 .steps{padding-left:1.4em;max-width:42em}.steps li{padding:5px 0}
 @media(min-width:960px){.bd>p:first-child{margin-top:0}}.faq details{border-bottom:1px solid var(--line)}.faq details p{margin:0 0 16px;color:var(--sub);max-width:42em}
 .want{background:var(--cover);border-radius:4px;padding:24px 20px;margin-top:56px}
-.want p{margin:8px 0 16px;max-width:40em}
+.want-in{display:grid;gap:26px;margin-top:18px}
+@media(min-width:960px){.want{padding:36px 40px}.want-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px}}
+.cmp{width:100%;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.55}
+.cmp caption{text-align:left;font-weight:600;padding-bottom:8px}
+.cmp th,.cmp td{border:1px solid #b9c8c3;padding:9px 10px;text-align:left;vertical-align:top;font-weight:400}
+.cmp th{font-weight:600}.cmp tbody th{width:5.6em}.cmp td:last-child{width:46%}
+.want fieldset{border:0;padding:0;margin:0}.want legend{font-weight:600;padding:0 0 2px}
+.want .radio{background:#fff}.want .radio:has(input:checked){background:var(--red-l)}
+.own{display:flex;align-items:center;gap:10px}.own input{max-width:180px}
+.b.lk{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:14px}
+#want-ok:focus{outline:0}
+.soon{display:inline-block;margin-top:4px;padding:10px 0;color:var(--red-d);font-size:15px;text-underline-offset:4px}
+@media(min-width:960px){.soon{writing-mode:vertical-rl;margin:4px 0 0;padding:0 10px;letter-spacing:.1em}}
 .set{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.set .b{min-height:46px;font-size:15px}
 .tog{display:flex;gap:10px;align-items:center;margin-top:14px;min-height:44px}.tog input{width:22px;height:22px;accent-color:var(--red)}
 .k-foot{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 48px;font-size:14px}
