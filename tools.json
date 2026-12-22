@@ -688,6 +688,30 @@
     "隷書練習シート作成",
     "曹全碑・礼器碑・張遷碑など漢碑7種の拓本から臨書用シートを作る"
    ]
+  },
+  {
+    "id": "pack_weight",
+    "cats": [
+      "travel"
+    ],
+    "url": "https://tools.knittinghiyori.com/backpack-weight-calculator/",
+    "ui": [
+      "zh"
+    ],
+    "page": "backpack-weight-calculator",
+    "new": true,
+    "zh": [
+      "背包重量計算機",
+      "朝聖之路、熊野古道背包要幾公斤？勾裝備算重量，比較寄行李費用"
+    ],
+    "en": [
+      "Backpack Weight Calculator",
+      "Check your pack against body weight for the Camino and other long walks"
+    ],
+    "ja": [
+      "バックパック重量計算",
+      "巡礼路や熊野古道の荷物が体重の何％か計算、減らし方も提案"
+    ]
   }
- ]
+]
 }
