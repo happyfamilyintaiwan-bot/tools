@@ -38,6 +38,10 @@ TABLE = [
 ]
 REL = [('color_palette', '從照片抓出色碼，再拿來配毛線'), ('knitting_needles', '出國前，先查棒針能不能帶上飛機'), ('phone_wallpaper', '用喜歡的顏色做一張手機桌布'), ('qr_code', '幫作品或教學做一個 QR Code')]
 
+BLOG = [('mustknowknittingpatterns', '織圖哪裡找？10 個織圖網站', '棒針、鉤針都有，含免費織圖和中日英關鍵字'),
+        ('yarn-shop-map', '台北東京毛線店推薦', '75 家毛線店地圖，附一日散步路線'),
+        ('001-favorite-knitting-patterns-katharina-kuntz', '吉普力＋美少女戰士雙面編織圍巾', '兩色圍巾的織圖介紹、用線量和技法')]
+
 E = html.escape
 src = (ROOT / 'handwriting-before-after' / 'index.html').read_text(encoding='utf-8')
 base = re.search(r'<style>\n(:root\{.*?)</style>\n</head>', src, re.S).group(1)
@@ -58,6 +62,7 @@ tbl = ''.join(f'<tr><th scope="row">{n}</th><td>{c}</td><td>{t}</td></tr>\n' for
 tools = {t['id']: t for t in B.DATA}
 rel = ''.join(f'<a class="card" href="{tools[i]["url"]}" data-cta="related" data-cta-type="tool" data-option="{i}" data-google-vignette="false"><span class="mono">{tools[i]["cats"][0]}</span><b>{E(tools[i]["zh"][0])}</b><span class="d">{E(d)}</span></a>\n' for i, d in REL)
 V = 'data-google-vignette="false"'
+blog = ''.join(f'<a class="card" href="{B.BLOG}{s}/" data-cta="blog_read" data-cta-type="article" {V}><b>{E(n)}</b><span class="d">{E(d)}</span></a>\n' for s, n, d in BLOG)
 
 page = f'''<!doctype html>
 <html lang="zh-Hant-TW">
@@ -185,6 +190,12 @@ gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"zh-Hant",page_title
     <div class="sec-h"><h2>相關工具</h2></div>
     <div class="cards four">
 {rel}    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>編織延伸閱讀</h2></div>
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+{blog}    </div>
   </section>
 
   <section class="sec">
