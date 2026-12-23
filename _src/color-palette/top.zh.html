@@ -1,4 +1,4 @@
-<span class="kick">設計工具・最後更新 2026-11-25</span>
+<span class="kick">設計工具・最後更新 2026-12-23</span>
 <h1>照片<span class="hl">配色色票</span>產生器：上傳照片，自動抓出主色</h1>
 <p class="lead"><strong>一句話說明：</strong>上傳一張喜歡的照片，自動抓出主色色票，HEX、RGB、HSL、CMYK 一次看。拖曳照片上的圓點就能微調，一鍵匯入 Procreate。照片只在你的瀏覽器裡分析，不會上傳。</p>
 <div class="pills"><span>拖曳圓點換色</span><span>匯入 Procreate</span><span>CSS 變數</span><span>IG／限動色票卡</span><span>免費、免註冊</span></div>
@@ -17,6 +17,7 @@
     </div>
     <p class="hint">拖曳照片上的圓點，就能換成那裡的顏色；點下面的色條直接複製色碼</p>
     <div class="pal-strip" id="pal-strip" role="group" aria-label="色條，點一下複製色碼"></div>
+    <div class="pal-for" id="pal-for" hidden><p>放一張喜歡的照片，抓到的色系可以整組帶回去。</p><a class="btn coral" id="pal-back" href="/yarn-color-palette/" data-cta="color_back" data-cta-type="tool" data-option="yarn_palette" data-yarn="帶這組顏色回毛線配色 →" data-chart="帶這組顏色回織圖換色 →" data-google-vignette="false" hidden>帶這組顏色回毛線配色 →</a></div>
     <div class="pal-pick">
       <label class="btn coral">選擇照片<input type="file" id="pal-file" accept="image/*" aria-label="選擇照片"></label>
       <button type="button" class="btn ghost" id="pal-add">＋ 加一色</button>
@@ -68,7 +69,8 @@
           <button type="button" class="btn ghost" id="pal-css">複製 CSS 變數</button>
         </div>
       </div>
-      <p style="margin:12px 0 0"><a class="btn ghost" id="pal-yarn" href="/yarn-color-palette/" data-cta="related" data-cta-type="tool" data-option="yarn_palette" data-google-vignette="false">用這組顏色配毛線 →</a></p>
+      <p class="lb" style="margin:14px 0 6px">編織時怎麼用這組顏色</p>
+      <div class="pal-ex"><a class="btn" id="pal-yarn" href="/yarn-color-palette/" data-cta="related" data-cta-type="tool" data-option="yarn_palette" data-google-vignette="false">用這組顏色配毛線 →</a><a class="btn ghost" id="pal-chart" href="/knitting-chart-maker/" data-cta="related" data-cta-type="tool" data-option="knit_chart" data-google-vignette="false">用這組顏色換織圖 →</a></div>
       <p class="hint" style="margin-top:10px">色碼是照片上的螢幕色（sRGB）；CMYK 是簡易換算，印刷前請跟印刷廠確認。</p>
       <div class="app-feat">
         <p class="lb" style="margin:14px 0 6px">App 版功能（製作中）</p>

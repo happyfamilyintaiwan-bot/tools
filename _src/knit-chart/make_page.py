@@ -75,6 +75,11 @@ def make(lang):
       <div class="chips" id="works" role="group" aria-label="{E(S["works"])}"></div>
       <div class="kc-row"><b>{S["big"]}</b><span class="chips" id="size" role="group" aria-label="{E(S["big"])}"></span><button type="button" class="chip" id="grey" aria-pressed="false">{S["grey"]}</button></div>
       <p class="note warn" id="check" role="status" hidden></p>
+      <div class="from-photo"><b>{S["fp_h"]}</b><p class="sub">{S["fp_p"]}</p>
+        <label class="btn primary photo">{S["photo"]}<input type="file" id="photo" accept="image/*"></label>
+        <div id="photo-r" hidden><p class="sub">{S["photo_p"]}</p><div class="pcs" id="photo-c" role="group" aria-label="{S["photo_l"]}"></div></div>
+        <a class="own-chart" id="to-photo" href="{p}color-palette-from-photo/#for=chart" data-cta="color_photo" data-cta-type="tool" data-option="color_palette" {V}>{S["fp_a"]}</a>
+        <p class="sub fine">{S["photo_n"]}</p></div>
       <ul class="sw" id="pal"></ul>
       <p class="sub" style="margin-top:14px">{S["dir"]}</p>
       <div class="chips" id="schemes" role="group" aria-label="{E(S["dir"])}"></div>

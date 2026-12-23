@@ -7,13 +7,8 @@
  "app_category": "DesignApplication",
  "page_title": "tools|工具|照片配色色票產生器|上傳照片抓配色色碼",
  "old_url": "https://tools.knittinghiyori.com/color-palette-from-photo/",
- "updated": "2026-11-25",
- "related": [
-  "phone_wallpaper",
-  "handwriting_compare",
-  "kaomoji",
-  "ig_symbols"
- ],
+ "updated": "2026-12-23",
+ "related": ["yarn_palette", "knit_chart", "phone_wallpaper", "ig_symbols"],
  "blog": [],
  "aff": {},
  "base": {},

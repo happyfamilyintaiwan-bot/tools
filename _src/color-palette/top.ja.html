@@ -1,4 +1,4 @@
-<span class="kick">デザインツール・最終更新 2026-11-25</span>
+<span class="kick">デザインツール・最終更新 2026-12-23</span>
 <h1>写真から<span class="hl">カラーパレット</span>作成：画像の配色をそのまま抽出</h1>
 <p class="lead"><strong>ひとことで：</strong>好きな写真をアップすると、メインの色を自動で抽出してカラーパレットに。HEX・RGB・HSL・CMYK をまとめて表示します。写真の上の丸をドラッグして微調整、Procreate へもそのまま読み込めます。写真はブラウザの中だけで処理し、アップロードしません。</p>
 <div class="pills"><span>丸をドラッグして色を選ぶ</span><span>Procreate に読み込み</span><span>CSS 変数</span><span>インスタ用パレット画像</span><span>無料・登録不要</span></div>
@@ -17,6 +17,7 @@
     </div>
     <p class="hint">写真の上の丸をドラッグすると、その場所の色に変わります。下のカラーバーをタップするとカラーコードをコピー。</p>
     <div class="pal-strip" id="pal-strip" role="group" aria-label="カラーバー。タップでカラーコードをコピー"></div>
+    <div class="pal-for" id="pal-for" hidden><p>好きな写真を選ぶと、見つけた色をまとめて持ち帰れます。</p><a class="btn coral" id="pal-back" href="/ja/yarn-color-palette/" data-cta="color_back" data-cta-type="tool" data-option="yarn_palette" data-yarn="この色を毛糸の配色に使う →" data-chart="この色を編み図に使う →" data-google-vignette="false" hidden>この色を毛糸の配色に使う →</a></div>
     <div class="pal-pick">
       <label class="btn coral">写真を選ぶ<input type="file" id="pal-file" accept="image/*" aria-label="写真を選ぶ"></label>
       <button type="button" class="btn ghost" id="pal-add">＋ 色を追加</button>
@@ -68,7 +69,8 @@
           <button type="button" class="btn ghost" id="pal-css">CSS 変数をコピー</button>
         </div>
       </div>
-      <p style="margin:12px 0 0"><a class="btn ghost" id="pal-yarn" href="/ja/yarn-color-palette/" data-cta="related" data-cta-type="tool" data-option="yarn_palette" data-google-vignette="false">この色で毛糸の配色を作る →</a></p>
+      <p class="lb" style="margin:14px 0 6px">この色で編み物をする</p>
+      <div class="pal-ex"><a class="btn" id="pal-yarn" href="/ja/yarn-color-palette/" data-cta="related" data-cta-type="tool" data-option="yarn_palette" data-google-vignette="false">この色で毛糸の配色を作る →</a><a class="btn ghost" id="pal-chart" href="/ja/knitting-chart-maker/" data-cta="related" data-cta-type="tool" data-option="knit_chart" data-google-vignette="false">この色で編み図の色を変える →</a></div>
       <p class="hint" style="margin-top:10px">カラーコードは写真の画面上の色（sRGB）です。CMYK は簡易換算なので、印刷前に印刷所に確認してください。</p>
       <div class="app-feat">
         <p class="lb" style="margin:14px 0 6px">App 版の機能（制作中）</p>

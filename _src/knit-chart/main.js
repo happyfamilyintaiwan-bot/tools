@@ -22,7 +22,10 @@ function start(){ if (startSent) return; startSent = true; track("tool_start", {
 function result(){ start(); if (resultSent) return; resultSent = true; track("tool_result", {option:T.from, source:T.work, item_count:T.n}); }
 function picked(kind, v){ start(); track("chart_pick", {source:kind, option:String(v)}); }
 
-var T = {from:"sample", tpl:"", lock:false, blank:true, img:null, w:0, h:0, pts:[], F:null, gx:null, gy:null, R:null, use:[], cols:[], n:3, scheme:"contrast", seed:0, favI:0, work:PL === "en" ? "sweater" : "hat", st:2, grey:false, G:null, tool:"see", pen:1, mir:false, zoom:1, undo:[], redo:[], under:false, focus:-1};
+var T = {from:"sample", tpl:"", lock:false, blank:true, img:null, w:0, h:0, pts:[], F:null, gx:null, gy:null, R:null, use:[], cols:[], n:3, scheme:"contrast", fam:null, famI:0, byFam:false, seed:0, favI:0, work:PL === "en" ? "sweater" : "hat", st:2, grey:false, G:null, tool:"see", pen:1, mir:false, zoom:1, undo:[], redo:[], under:false, focus:-1};
+/* 照片色系：有的話，新開的織圖都從這組挑顏色 */
+function famCols(i){ T.byFam = true; var F = T.fam, o = spread([F[i]].concat(F.filter(function(_, q){ return q !== i; })), T.n); return o.length < T.n ? scheme(T.scheme, o.slice(0,3), T.n, T.seed, "fairisle") : o; }
+function newCols(f){ if (T.fam) T.cols = famCols(T.famI); else mixCols(f); }
 function cname(i){ return i ? f_(U.acc, i) : U.main; }
 $("file").addEventListener("change", function(){
   var f = $("file").files[0]; if (!f) return; start(); toast(U.busy);
@@ -81,10 +84,10 @@ function analyse(fresh){
   /* 出現最多的當底色，其他依序是配色；超過 5 種先併到底色 */
   var ord = G.map(function(o, i){ return i; }).sort(function(a, b){ return G[b].n-G[a].n; }); T.use = []; ord.forEach(function(g, i){ T.use[g] = i < 5 ? i : 0; });
   T.isCol = coloured > 0;
-  if (T.isCol) { T.cols = ord.slice(0,T.n).map(function(g){ return r2h(G[g].rgb); }); while (T.cols.length < T.n) T.cols.push("#3b3d42"); } else if (T.cols.length !== T.n) mixCols(T.cols.slice(0,1));
+  if (T.isCol) { T.cols = ord.slice(0,T.n).map(function(g){ return r2h(G[g].rgb); }); while (T.cols.length < T.n) T.cols.push("#3b3d42"); } else if (T.cols.length !== T.n) newCols(T.cols.slice(0,1));
   draw1(); groups(); paint(); keep();
 }
-function mixCols(f){ T.cols = scheme(T.scheme, f || [T.cols[0] || CHART[30][1]], T.n, T.seed, "fairisle"); }
+function mixCols(f){ T.byFam = false; T.cols = scheme(T.scheme, f || [T.cols[0] || CHART[30][1]], T.n, T.seed, "fairisle"); }
 /* 從原圖（沒縮小過的）裁出一格，順便拉正 */
 function thumb(c, k){
   var f = Chart.homo(T.pts), z = 168, m = -0.05, col = k % T.gx.n, row = Math.floor(k/T.gx.n), g = c.getContext("2d"), K = T.im.naturalWidth/T.w, sh = T.R.off(col, row);
@@ -167,12 +170,12 @@ function draw2(){
 
 /* 存在這台裝置，下次可以接著改 */
 var KEY = "hy_chart_draft"; /* 只存每格的顏色編號，不存照片 */
-function pack(){ var a = ""; for (var r = 0; r < T.G.h; r++) for (var c = 0; c < T.G.w; c++) a += at(r,c); return JSON.stringify({w:T.G.w, h:T.G.h, a:a, c:T.cols, p:T.lock ? 1 : 0}); }
+function pack(){ var a = ""; for (var r = 0; r < T.G.h; r++) for (var c = 0; c < T.G.w; c++) a += at(r,c); return JSON.stringify({w:T.G.w, h:T.G.h, a:a, c:T.cols, p:T.lock ? 1 : 0, t:T.tpl}); }
 /* 只看範例、還沒動手改時不存，免得蓋掉上次的織圖 */
 function keep(){ if (T.tpl) return; try{ localStorage.setItem(KEY, pack()); }catch(e){} }
 function draft(txt){ try{ var d = JSON.parse(txt || localStorage.getItem(KEY)); if (!d) return null; if (!/^[0-4]+$/.test(d.a)) return null; if (d.a.length !== d.w*d.h) return null; if (!Array.isArray(d.c)) return null; if (d.c.length < 2) return null; if (d.c.length > 5) return null; return d.c.every(function(h){ return /^#[0-9a-f]{6}$/.test(h); }) ? d : null; }catch(e){ return null; } }
 function open_(w, h, a, cols, from, tool, lock){ T.blank = true; T.lock = !!lock; T.isCol = false; T.from = from; T.n = cols.length; T.cols = cols.slice(); T.G = {w:w, h:h, src:a.map(function(){ return -1; }), col:a}; T.undo = []; T.redo = []; T.same = false; T.focus = -1; T.tool = tool; T.pen = 1; T.tpl = ""; groups(); paint(); }
-$("blank").addEventListener("click", function(){ var a = []; T.n = 3; mixCols(); while (a.length < 24*24) a.push(0); open_(24, 24, a, T.cols, "blank", "pen"); picked("begin", "blank"); $("read").scrollIntoView({block:"center", behavior:calm()}); });
+$("blank").addEventListener("click", function(){ var a = []; T.n = 3; newCols(); while (a.length < 24*24) a.push(0); open_(24, 24, a, T.cols, "blank", "pen"); picked("begin", "blank"); $("read").scrollIntoView({block:"center", behavior:calm()}); });
 $("resume").addEventListener("click", function(){ var d = draft(); if (!d) return; open_(d.w, d.h, d.a.split("").map(Number), d.c, "draft", "see", d.p); picked("begin", "resume"); });
 /* 範例花樣：都是常見的傳統幾何圖案，自己畫的 */
 var HEART = ["..........",".xx...xx..","xxxx.xxxx.","xxxxxxxxx.","xxxxxxxxx.",".xxxxxxx..","..xxxxx...","...xxx....","....x.....",".........."];
@@ -184,7 +187,7 @@ var SAMPLES = {
   hound:[16, 16, 2, function(r, c){ var up = (((c - r) % 4) + 4) % 4 < 2; return (up ? c % 8 : r % 8) < 4 ? 0 : 1; }],
   tree:[24, 13, 3, function(r, c){ return {x:1, o:2}[TREE[r].charAt(c % 12)] || 0; }]
 };
-function sample(k, f){ var s = SAMPLES[k], a = []; for (var r = 0; r < s[1]; r++) for (var c = 0; c < s[0]; c++) a.push(s[3](r, c)); T.n = s[2]; mixCols(f); open_(s[0], s[1], a, T.cols, "sample", "see"); T.tpl = k; press($("tpl"), k); }
+function sample(k, f){ var s = SAMPLES[k], a = []; for (var r = 0; r < s[1]; r++) for (var c = 0; c < s[0]; c++) a.push(s[3](r, c)); T.n = s[2]; newCols(f); open_(s[0], s[1], a, T.cols, "sample", "see"); T.tpl = k; press($("tpl"), k); }
 
 /* ===== 4. 作品預覽 ===== */
 function draw3(){
@@ -205,7 +208,7 @@ function draw3(){
   $("dlc").hidden = T.lock; /* 從照片讀的織圖不提供整張下載：著作權是設計師的 */
   $("to-pal").href = $("to-pal").getAttribute("href").split("#")[0] + "#k=" + T.cols.slice(0,3).map(function(h){ return h.slice(1); }).join("-");
   cv.setAttribute("aria-label", TX[PL].works[T.work].n + (PL === "en" ? ": " : "：") + nm.join(U.sep));
-  press($("works"), T.work); press($("schemes"), T.scheme); press($("size"), T.st); $("grey").setAttribute("aria-pressed", T.grey ? "true" : "false");
+  press($("works"), T.work); press($("schemes"), T.byFam ? "" : T.scheme); famPress(); press($("size"), T.st); $("grey").setAttribute("aria-pressed", T.grey ? "true" : "false");
   $("prompt").value = U.prompt.join("\n").replace("{0}", TX[PL].works[T.work].p).replace("{1}", T.cols.map(function(h, i){ return T.share[i] ? f_(U.pline, cname(i), nm[i], h.toUpperCase(), Math.max(1, pct[i])) : ""; }).filter(Boolean).join("\n"));
 }
 function press(box, v){ [].forEach.call(box.querySelectorAll("[data-v]"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === String(v) ? "true" : "false"); }); }
@@ -228,8 +231,24 @@ chipsTo($("schemes"), SCHEMES.map(function(s){ return [s, TX[PL].schemes[s]]; })
 chipsTo($("size"), U.sizes, function(s){ T.st = +s; draw3(); picked("size", {"2.8":"large", "2":"medium", "1.4":"small"}[s]); });
 chipsTo($("tools"), U.tools, function(t){ T.tool = t; draw2(); picked("tool", t); });
 chipsTo($("zooms"), [["1","1×"],["2","2×"],["3","3×"]], function(z){ T.zoom = +z; draw2(); picked("zoom", z); });
-$("shuffle").addEventListener("click", function(){ T.seed = (T.seed+1) % 6; T.favI = (T.favI+7) % 36; mixCols([CHART[T.favI][1]]); groups(); paint(); keep(); result(); picked("shuffle", T.scheme); });
+$("shuffle").addEventListener("click", function(){ if (T.fam) { useFam((T.famI+1) % T.fam.length); picked("shuffle", "photo"); return; } T.seed = (T.seed+1) % 6; T.favI = (T.favI+7) % 36; mixCols([CHART[T.favI][1]]); groups(); paint(); keep(); result(); picked("shuffle", T.scheme); });
 $("grey").addEventListener("click", function(){ T.grey = !T.grey; draw3(); picked("grey", T.grey ? "on" : "off"); });
+
+/* 照片色系：點一個當底色，其他顏色從同一組裡重新分配 */
+function useFam(i){ T.famI = i; T.cols = famCols(i); groups(); paint(); keep(); result(); }
+function famPress(){ [].forEach.call($("photo-c").children, function(b, i){ b.setAttribute("aria-pressed", b.getAttribute("data-h") === (T.byFam ? T.cols[0] : "") ? "true" : "false"); }); }
+function setFam(cs){
+  var box = $("photo-c"), nm = names(cs); T.fam = cs; T.famI = 0; box.textContent = "";
+  cs.forEach(function(h, i){ var b = mk("button", "kc-dot"); b.type = "button"; b.style.setProperty("--c", h); b.setAttribute("data-h", h); b.setAttribute("aria-label", nm[i]); b.title = nm[i]; b.addEventListener("click", function(){ useFam(i); picked("photo", "main"); }); box.appendChild(b); });
+  $("photo-r").hidden = false;
+}
+$("photo").addEventListener("change", function(){
+  var f = $("photo").files[0]; if (!f) return; start();
+  readPhoto(f, function(cs){ setFam(cs); useFam(0); toast(f_(U.photoDone, cs.length)); picked("photo", "add"); }, function(){ toast(U.bad); });
+  $("photo").value = "";
+});
+var BK = "hy_chart_back";
+$("to-photo").addEventListener("click", function(){ try{ sessionStorage.setItem(BK, pack()); }catch(e){} });
 
 /* ===== 匯出 ===== */
 function send(cv, name, info, done){
@@ -274,7 +293,14 @@ var LK = "hy_chart_lang";
   var had = draft(), lang = null, q = /^#c=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,2})$/i.exec(location.hash);
   try{ lang = sessionStorage.getItem(LK); sessionStorage.removeItem(LK); }catch(e){}
   $("resume").hidden = !had;
-  var go = lang ? draft(lang) : null; if (go) { open_(go.w, go.h, go.a.split("").map(Number), go.c, "draft", "see", go.p); return; }
+  var open = function(d){ open_(d.w, d.h, d.a.split("").map(Number), d.c, "draft", "see", d.p); if (SAMPLES[d.t]) { T.from = "sample"; T.tpl = d.t; press($("tpl"), d.t); } };
+  var go = lang ? draft(lang) : null; if (go) { open(go); return; }
+  var fam = famHash(), back = null;
+  if (fam) { /* 從照片選色工具回來：接著用剛才的織圖，換上新的色系 */
+    entry = "color_palette"; setFam(fam); try{ back = sessionStorage.getItem(BK); }catch(e){}
+    back = back ? draft(back) : null; if (back) { open(back); T.cols = famCols(0); groups(); paint(); keep(); } else sample(U.tpl[0][0]);
+    return;
+  }
   if (q) entry = "yarn_palette";
   sample(U.tpl[0][0], q ? q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }) : [{zh:"#b8272d", en:"#22314f", ja:"#264d3b"}[PL]]);
 })();

@@ -88,3 +88,8 @@ button:focus-visible,.yarn:focus-within,textarea:focus-visible,input:focus-visib
 }
 @media (max-width:899px){.toast{bottom:140px;width:max-content;max-width:calc(100% - 40px)}.view{margin-bottom:28px}.tool{display:flex;flex-direction:column}.view{order:-1}}
 .own-chart{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:700}
+.from-photo{padding:16px;margin:0 0 18px;border:1.5px solid var(--red);border-radius:16px;background:var(--red-bg)}
+.from-photo>b{display:block;font-size:17px;margin-bottom:4px}
+.from-photo .fine{margin:4px 0 0}
+.from-photo .sub{color:#4a423e}
+.from-photo .pcs{padding-bottom:4px}

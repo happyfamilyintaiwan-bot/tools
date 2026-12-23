@@ -1,4 +1,4 @@
-<span class="kick">Design tool · Updated Nov 25, 2026</span>
+<span class="kick">Design tool · Updated Dec 23, 2026</span>
 <h1>Color Palette from Photo: <span class="hl">pull the colors</span> out of any picture</h1>
 <p class="lead"><strong>In short:</strong> upload a photo you love and get its main colors as a palette, with HEX, RGB, HSL and CMYK codes. Drag the dots on the photo to fine-tune, then send it to Procreate, Figma or your CSS. The photo never leaves your browser.</p>
 <div class="pills"><span>Drag-to-pick dots</span><span>Procreate import</span><span>CSS variables</span><span>Instagram-size cards</span><span>Free, no sign-up</span></div>
@@ -17,6 +17,7 @@
     </div>
     <p class="hint">Drag a dot on the photo to pick the color under it. Tap a stripe below to copy its code.</p>
     <div class="pal-strip" id="pal-strip" role="group" aria-label="Color stripes. Tap one to copy its code"></div>
+    <div class="pal-for" id="pal-for" hidden><p>Add a photo you love, then take the whole palette back with you.</p><a class="btn coral" id="pal-back" href="/en/yarn-color-palette/" data-cta="color_back" data-cta-type="tool" data-option="yarn_palette" data-yarn="Take these colors back to my yarn palette →" data-chart="Take these colors back to my chart →" data-google-vignette="false" hidden>Take these colors back to my yarn palette →</a></div>
     <div class="pal-pick">
       <label class="btn coral">Choose a photo<input type="file" id="pal-file" accept="image/*" aria-label="Choose a photo"></label>
       <button type="button" class="btn ghost" id="pal-add">+ Add a color</button>
@@ -68,7 +69,8 @@
           <button type="button" class="btn ghost" id="pal-css">Copy CSS variables</button>
         </div>
       </div>
-      <p style="margin:12px 0 0"><a class="btn ghost" id="pal-yarn" href="/en/yarn-color-palette/" data-cta="related" data-cta-type="tool" data-option="yarn_palette" data-google-vignette="false">Use these colors for yarn →</a></p>
+      <p class="lb" style="margin:14px 0 6px">Knitting with this palette</p>
+      <div class="pal-ex"><a class="btn" id="pal-yarn" href="/en/yarn-color-palette/" data-cta="related" data-cta-type="tool" data-option="yarn_palette" data-google-vignette="false">Use these colors for yarn →</a><a class="btn ghost" id="pal-chart" href="/en/knitting-chart-maker/" data-cta="related" data-cta-type="tool" data-option="knit_chart" data-google-vignette="false">Recolor a knitting chart →</a></div>
       <p class="hint" style="margin-top:10px">Codes are the on-screen (sRGB) colors from your photo. CMYK is a rough conversion, so check with your printer before printing.</p>
       <div class="app-feat">
         <p class="lb" style="margin:14px 0 6px">Coming in the app</p>
