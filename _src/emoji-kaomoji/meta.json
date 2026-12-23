@@ -1,0 +1,150 @@
+{
+ "tool_id": "emoji_kaomoji",
+ "slug": "emoji-kaomoji",
+ "langs": [
+  "zh",
+  "en",
+  "ja",
+  "es",
+  "th",
+  "id"
+ ],
+ "cat": "social",
+ "root": "ek",
+ "aff_var": "EK_AFF",
+ "app_category": "UtilitiesApplication",
+ "page_title": "tools|工具|emoji 顏文字組合|選臉配emoji",
+ "old_url": "https://knittinghiyori.com/tools/emoji-kaomoji/",
+ "updated": "2026-12-23",
+ "more_h": {
+  "zh": "排版、裝飾也用得到",
+  "en": "More for captions and bios",
+  "ja": "文字まわりで使えるツール",
+  "es": "Más para tus redes",
+  "th": "ตัวช่วยอื่นสำหรับโพสต์และไบโอ",
+  "id": "Alat lain buat postingan dan bio"
+ },
+ "related": [
+  "kaomoji",
+  "ig_symbols",
+  "post_formatter",
+  "phone_wallpaper"
+ ],
+ "blog": [
+  {
+   "url": "https://knittinghiyori.com/line-hidden-features-tips/",
+   "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀",
+   "en": "5 hidden LINE features worth knowing",
+   "ja": "LINEの隠れた便利機能5選",
+   "es": "5 funciones ocultas de LINE que vale la pena conocer",
+   "th": "5 ฟีเจอร์ลับใน LINE ที่ควรรู้",
+   "id": "5 fitur tersembunyi LINE yang berguna"
+  },
+  {
+   "url": "https://knittinghiyori.com/chatgpt-image-2-line-sticker-guide/",
+   "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架",
+   "en": "Making LINE stickers with ChatGPT, start to finish",
+   "ja": "ChatGPTでLINEスタンプを作って販売するまで",
+   "es": "Cómo crear stickers de LINE con ChatGPT, de principio a fin",
+   "th": "ทำสติกเกอร์ LINE ด้วย ChatGPT ตั้งแต่ต้นจนวางขาย",
+   "id": "Bikin stiker LINE pakai ChatGPT, dari awal sampai terbit"
+  },
+  {
+   "url": "https://knittinghiyori.com/how-to-make-stickers-die-cut-round-seal/",
+   "zh": "自己送印貼紙：刀模貼紙、圓形貼紙、封口貼怎麼選",
+   "en": "Printing your own stickers: die-cut, round or seal",
+   "ja": "オリジナルステッカーの作り方：型抜き・丸型・封かんシール",
+   "es": "Cómo mandar a imprimir tus stickers: troquelados, redondos o de sello",
+   "th": "สั่งพิมพ์สติกเกอร์เอง: ไดคัท วงกลม หรือสติกเกอร์ปิดผนึก",
+   "id": "Cetak stiker sendiri: die-cut, bulat, atau segel"
+  }
+ ],
+ "aff": {},
+ "i18n_fixes": {},
+ "lang": {
+  "zh": {
+   "name": "emoji 顏文字組合產生器",
+   "title": "emoji 顏文字組合產生器｜愛心、手勢、貓咪、咖啡可愛表情一鍵複製",
+   "desc": "免費 emoji 顏文字組合產生器：20 張臉配 81 個 emoji，做出比愛心、比讚、抱貓掌的可愛小人，還有三個一組的 emoji 組合，共 155 個現成款式，點一下就複製，LINE、IG、Threads、Dcard 都能貼。",
+   "app_desc": "免費線上 emoji 顏文字組合產生器：選臉、選 emoji、選位置與膚色，點一下就複製。",
+   "features": [
+    "20 張臉 × 81 個 emoji",
+    "五種放法：左、右、兩邊、抱住、放後面",
+    "手勢可換膚色",
+    "155 個現成款式",
+    "免註冊、點一下就複製"
+   ],
+   "howto": "如何做出 emoji 顏文字並複製"
+  },
+  "en": {
+   "name": "Kaomoji with Emoji Maker",
+   "title": "Kaomoji with Emoji Maker: Cute Emoji Combos to Copy & Paste",
+   "desc": "Make kaomoji with emoji: 20 faces, over 80 emoji, five positions, then tap to copy. Plus 103 ready-made picks, from hug and cat kaomoji to cute emoji combos for your Instagram bio. Free, no sign-up.",
+   "app_desc": "Free online maker for kaomoji with emoji. Pick a face, an emoji and a position, then tap to copy. Includes ready-made emoji combos.",
+   "features": [
+    "20 faces",
+    "Five positions: left, right, both, hug, after",
+    "Skin tones for hand emoji",
+    "103 ready-made picks",
+    "No sign-up, tap to copy"
+   ],
+   "howto": "How to make a kaomoji with emoji"
+  },
+  "ja": {
+   "name": "絵文字つき顔文字メーカー",
+   "title": "絵文字つき顔文字メーカー｜かわいい組み合わせをタップでコピペ",
+   "desc": "顔と絵文字を選んで、かわいい顔文字を作れる無料メーカー。いいね、ホビ垢・量産型、ねこ、うさぎの顔文字から、おしゃれな絵文字の組み合わせ3つセットまで、コピペできる 96 個もそろっています。登録不要。",
+   "app_desc": "顔・絵文字・位置を選んで、絵文字つきの顔文字を作れる無料オンラインツール。タップでコピーできます。",
+   "features": [
+    "顔 20種類",
+    "位置は5通り（左・右・両側・ぎゅっ・後ろ）",
+    "手の絵文字は肌の色を変更可",
+    "そのまま使える 96 個",
+    "登録不要・タップでコピー"
+   ],
+   "howto": "絵文字つき顔文字の作り方"
+  },
+  "es": {
+   "name": "Combinaciones de emojis y caritas",
+   "title": "Combinaciones de emojis para copiar y pegar: aesthetic y por color",
+   "desc": "Combinaciones de emojis aesthetic por color (rosa, negro, azul, rojo, café) para tu bio de Instagram o WhatsApp, y caritas con emojis que armas tú: elige carita, emoji y lugar, y toca para copiar. 101 listas, gratis y sin registro.",
+   "app_desc": "Creador gratuito de combinaciones de emojis y caritas. Elige una carita, un emoji y el lugar, y toca para copiar.",
+   "features": [
+    "20 caritas",
+    "5 formas de colocar el emoji",
+    "Tonos de piel para las manos",
+    "101 listos para copiar",
+    "Sin registro"
+   ],
+   "howto": "Cómo combinar una carita con un emoji"
+  },
+  "th": {
+   "name": "อิโมจิน่ารักๆ ผสม kaomoji",
+   "title": "อิโมจิน่ารักๆ ผสม kaomoji ก็อปวางลงไอจี แคปชั่น ไบโอ",
+   "desc": "อิโมจิน่ารักๆ ก็อปวางได้เลย 97 แบบ ทั้งอิโมจิแคปชั่นไอจีแยกตามธีม ทะเล คาเฟ่ ดอกไม้ มินิฮาร์ท แมว หัวใจ หรือเลือกหน้ากับอิโมจิมาผสมเป็น kaomoji ของตัวเอง ฟรี ไม่ต้องสมัคร",
+   "app_desc": "เครื่องมือออนไลน์ฟรี เลือกหน้า เลือกอิโมจิ เลือกตำแหน่ง แล้วแตะเพื่อก็อป",
+   "features": [
+    "หน้า 20 แบบ",
+    "วางอิโมจิได้ 5 ตำแหน่ง",
+    "เปลี่ยนสีผิวของมือได้",
+    "แบบสำเร็จ 97 แบบ",
+    "ฟรี ไม่ต้องสมัคร"
+   ],
+   "howto": "วิธีทำ kaomoji ผสมอิโมจิ"
+  },
+  "id": {
+   "name": "Emot Lucu & Kombinasi Emoji",
+   "title": "Emot Lucu & Kombinasi Emoji Aesthetic, Copy Paste ke WA & IG",
+   "desc": "Emot lucu buat WA dan kombinasi emoji aesthetic buat bio IG: pink, coklat, biru, pantai, sampai yang keren. Bisa racik sendiri dari 20 muka, atau ambil dari 105 yang siap copy paste. Gratis, tanpa daftar.",
+   "app_desc": "Alat online gratis: pilih muka, emoji, dan posisi, lalu ketuk untuk menyalin.",
+   "features": [
+    "20 muka",
+    "5 posisi emoji",
+    "Warna kulit untuk emoji tangan",
+    "105 emot siap salin",
+    "Gratis, tanpa daftar"
+   ],
+   "howto": "Cara bikin emot lucu dari muka dan emoji"
+  }
+ }
+}

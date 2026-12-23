@@ -18,7 +18,7 @@ meta.json 可選欄位（沒寫就用旅費分帳的預設值）：
   "aff_var"        聯盟連結放進哪個 window 變數（預設 "<ROOT>_AFF"，例 TS_AFF、BS_AFF）
   "app_category"   JSON-LD applicationCategory（預設 "TravelApplication"）
   "i18n_fixes"     執行時才填、沒有 data-t 的字：{"選擇器": "i18n 鍵"}
-  "langs"          先做哪幾種語言（可加 "ko"、"es"，這兩種只有個別工具頁、沒有總覽頁；預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
+  "langs"          先做哪幾種語言（可加 "ko"、"es"、"th"、"id"，這四種只有個別工具頁、沒有總覽頁；預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
   "more_h"         相關工具區的標題（{"zh": "…"}，預設「旅行時也用得到」）
   "pwa"            true 時支援離線與加入主畫面：複製 manifest.webmanifest、sw.js 到 /<slug>/，
                    並在 <head> 放 head.html（放在 Drive 後面、其他外部程式前面）
@@ -48,8 +48,16 @@ SHELL = {
              blog_note='Los artículos del blog están en chino tradicional.', blog_more='Ver más artículos del blog', hub_l='All tools', hub_t='Ver las {n} herramientas gratis', hub_s='Dividir gastos, comparar precios, códigos QR y más (en inglés).',
              games_l='Games', games_t='Un descanso: aprende japonés jugando', games_s='La florería de Hiyori: kana, nombres de flores y romaji.', go='Abrir →',
              keep_l='Guardar y compartir', updated='Actualizado', ui_ok='En inglés', ui_zh='En chino', ad='Publicidad', crumb='Breadcrumb'),
+  'th': dict(tools='เครื่องมือ', more_l='More tools', more_h='เครื่องมืออื่นที่น่าลอง', blog_l='From the blog', blog_h='บทความในบล็อก',
+             blog_note='บทความในบล็อกเป็นภาษาจีนตัวเต็ม', blog_more='ดูบทความอื่นในบล็อก', hub_l='All tools', hub_t='ดูเครื่องมือฟรีทั้งหมด {n} อย่าง', hub_s='หารค่าใช้จ่าย เทียบราคา ทำ QR Code และอื่นๆ (หน้าภาษาอังกฤษ)',
+             games_l='Games', games_t='พักสักหน่อย เล่นเกมเรียนภาษาญี่ปุ่น', games_s='ร้านดอกไม้ฮิโยริ: คานะ ชื่อดอกไม้ และโรมาจิ', go='เปิด →',
+             keep_l='Save & share', updated='อัปเดต', ui_ok='ภาษาอังกฤษ', ui_zh='ภาษาจีน', ad='โฆษณา', crumb='Breadcrumb'),
+  'id': dict(tools='Alat', more_l='More tools', more_h='Alat lain yang berguna', blog_l='From the blog', blog_h='Artikel di blog',
+             blog_note='Artikel blog ditulis dalam bahasa Mandarin tradisional.', blog_more='Lihat artikel lain di blog', hub_l='All tools', hub_t='Lihat {n} alat gratis', hub_s='Patungan, bandingkan harga, bikin QR code, dan lainnya (dalam bahasa Inggris).',
+             games_l='Games', games_t='Istirahat dulu: belajar bahasa Jepang lewat game', games_s='Toko bunga Hiyori: kana, nama bunga, dan romaji.', go='Buka →',
+             keep_l='Save & share', updated='Diperbarui', ui_ok='Bahasa Inggris', ui_zh='Bahasa Mandarin', ad='Iklan', crumb='Breadcrumb'),
 }
-LANG_NAME = {'zh': '中', 'en': 'EN', 'ja': '日', 'ko': '한', 'es': 'ES'}
+LANG_NAME = {'zh': '中', 'en': 'EN', 'ja': '日', 'ko': '한', 'es': 'ES', 'th': 'ไทย', 'id': 'ID'}
 
 
 CLARITY = r'''<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)knittinghiyori\.com$/.test(location.hostname))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zwkk7wkdvq");</script>'''
@@ -173,7 +181,7 @@ def build_tool(B, tool):
                 tag = f'<em class="ok">{S["ui_ok"]}</em>' if native else f'<em>{S["ui_zh"]}</em>'
             cards += (f'<a class="k-card" href="{B.E(B.url_for(r, rl))}" data-cta="related" data-cta-type="tool">'
                       f'<svg viewBox="0 0 24 24" aria-hidden="true">{B.ICONS.get(rid, "")}</svg>'
-                      f'<span><b>{B.E(r.get(lang, r["en"])[0])}</b><small>{B.E(r.get(lang, r["en"])[1])}</small>{tag}</span></a>')
+                      f'<span><b>{B.E(B.names(r, lang)[0])}</b><small>{B.E(B.names(r, lang)[1])}</small>{tag}</span></a>')
         blog = ''.join(f'<li><a href="{B.E(b["url"])}" data-cta="blog_read" data-cta-type="article">{B.E(b[lang])}</a></li>' for b in M['blog'])
         blog += f'<li><a href="{B.BLOG}" data-cta="blog_home" data-cta-type="article">{S["blog_more"]}</a></li>'
         note = f'<p class="k-note">{S["blog_note"]}</p>' if S['blog_note'] else ''
