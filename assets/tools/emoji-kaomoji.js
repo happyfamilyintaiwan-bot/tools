@@ -4,7 +4,7 @@
   var $=function(s){return root.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(root.querySelectorAll(s))};
   var out=$('#ek-out'), warn=$('#ek-warn'), toastEl=$('#ek-toast'), tid;
   var NEW15=/[\u{1FAF7}\u{1FAF8}\u{1FA77}\u{1FA75}]/u, NEW14=/[\u{1FAF6}\u{1FAF0}\u{1FAF5}\u{1FAE7}]/u;
-  var st={f:"'-'",e:'🧶',hand:false,p:'left',t:'\u{1F3FB}'};
+  var st={f:"'-'",e:'🧶',hand:false,p:'left',t:'\u{1F3FB}',a:'💗'};
 
   function tone(e){return st.hand&&st.t?e.replace(/\uFE0F/g,'')+st.t:e}
   function compose(){
@@ -12,6 +12,7 @@
     if(st.p==='left') return '('+e+f+' )';
     if(st.p==='right') return '( '+f+' '+e+')';
     if(st.p==='both') return '('+e+f+e+')';
+    if(st.p==='after') return '('+f+')'+e+st.a;
     var a=st.e, b=st.e;
     if(a==='🫷'||a==='🫸'){a='🫸';b='🫷'}
     return tone(a)+')'+f+'('+tone(b);
@@ -23,7 +24,8 @@
     press('[data-p]',function(b){return b.dataset.p===st.p});
     press('[data-e]',function(b){return b.dataset.e===st.e});
     press('[data-tone]',function(b){return b.dataset.tone===st.t});
-    $('#ek-tone').hidden=!st.hand;
+    press('[data-a]',function(b){return b.dataset.a===st.a});
+    $('#ek-tone').hidden=!st.hand; $('#ek-acc').hidden=st.p!=='after';
     var v=NEW15.test(out.textContent)?'16.4':NEW14.test(out.textContent)?'15.4':'';
     warn.hidden=!v;
     warn.textContent=v?'這個 emoji 比較新，對方的 iPhone 要 iOS '+v+' 以上才看得到。':'';
@@ -61,7 +63,7 @@
       $$('.ek-list .on').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
       return copy(b.textContent,b.closest('.ek-list').dataset.sec);
     }
-    if(d.f) st.f=d.f; else if(d.p) st.p=d.p; else if(d.e) setEmoji(b); else if('tone' in d) st.t=d.tone; else return;
+    if(d.f) st.f=d.f; else if(d.p) st.p=d.p; else if(d.e) setEmoji(b); else if('tone' in d) st.t=d.tone; else if('a' in d) st.a=d.a; else return;
     draw();
   });
   $('.ek-tabs').addEventListener('keydown',function(ev){

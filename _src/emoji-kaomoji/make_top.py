@@ -13,7 +13,9 @@ TONE = '\U0001F3FB'
 TONES = [('', '預設黃'), ('\U0001F3FB', '淺膚色'), ('\U0001F3FC', '中淺膚色'), ('\U0001F3FD', '中膚色'), ('\U0001F3FE', '中深膚色'), ('\U0001F3FF', '深膚色')]
 
 FACES = [("'-'", '淡定'), ("'ᵕ'", '微笑'), ("˶'ᵕ'˶", '害羞'), ('˙༥˙', '發呆'), ('•ᴗ•', '開心'), ('˘ᵕ˘', '滿足'),
-         ('˘³˘', '親親'), ('>ᴗ<', '興奮'), (';ᴗ;', '感動'), ("'o'", '驚訝'), ('-_-', '無言'), ("'^'", '不服氣')]
+         ('˘³˘', '親親'), ('>ᴗ<', '興奮'), (';ᴗ;', '感動'), ("'o'", '驚訝'), ('-_-', '無言'), ("'^'", '不服氣'),
+         ('⸝⸝> ̫ <⸝⸝', '害羞到瞇眼'), ('˶ᵔᵕᵔ˶', '笑到臉紅'), ('>⩊<', '用力笑'), ('ᐢ•ᴗ•ᐢ', '兔兔耳'), ('^•ﻌ•^', '貓貓'), ('òᴗó', '加油'), ('´꒳`', '療癒'), ('ᴗ ̫ ᴗ', '睡著')]
+ACCENTS = [('💗', '愛心'), ('✨', '亮晶晶'), ('💫', '星星'), ('💭', '想想'), ('🎀', '蝴蝶結'), ('🎶', '音符'), ('', '不加')]
 
 # Emoji 14（iOS 15.4 起）與 Emoji 15（iOS 16.4 起）比較新，舊手機會變方框
 NEW = set('🫶🫰🫵🫧🫷🫸🩷🩵')
@@ -28,19 +30,28 @@ GROUPS = [
 HAND = GROUPS[0][2].split()
 tone = lambda e, t=TONE: e.replace(VS, '') + t if e in HAND and t else e
 
-# 四種放法；main.js 的 compose() 用同一套規則
+# 五種放法；main.js 的 compose() 用同一套規則
 def left(e, f): return f'({tone(e)}{f} )'
 def right(e, f): return f'( {f} {tone(e)})'
 def hug(e, f):
     a, b = ('🫸', '🫷') if e in ('🫷', '🫸') else (e, e)
     return f'{tone(a)}){f}({tone(b)}'
 def peek(e, f): return f'{f}({tone(e)}'      # 只有一邊，像從旁邊伸手
+def after(e, f, a='💗'): return f'({f}){tone(e)}{a}'   # 日本流行的「臉＋手＋點綴」
 def push(e, f): return f'{tone(e)}){f}'
 def both(e, f): return f'({tone(e)}{f}{tone(e)})'
 
-N, S, SHY, DOZE, J, C, K, X, M, O, B, P = [f for f, _ in FACES]
+N, S, SHY, DOZE, J, C, K, X, M, O, B, P, KYU, HEHE, W, BUN, CAT, GO, SOFT, ZZZ = [f for f, _ in FACES]
 BLUSH = "'-'˶"  # 只有半邊腮紅，圖鑑專用
+TRIOS = '''🎀🕯️🪞 🧶☕📖 🧺🌿🤍 🌷🤍🧺 🍓🥛🎀 🌙⭐☁️ 🐈🧶🕯️ 🥐☕📰 🧸🤎🍪 🍵🌿📖 🌸🍡🎐 🐚🌊🤍
+🍒💌🎀 🎧🌧️🩶 🕰️📖☕ 🐇🌷🥛 🫖🍰🌼 📷🍂🤎 🪡🧵🤍 🍋🌼💛 🐾🐈🤎 🍑🩰🎀 🌲❄️🕯️ 🎄🧦🎁 🧧🍊✨ 🎂🕯️💐 ✈️🗺️☁️ 🌻☀️💛 🦢🩰🤍 🍄🌿🐿️'''.replace('🩶', '🖤').split()
 CATALOG = [
+    ('hobby', '日系流行：臉＋手＋愛心', '日本 X 上很多人這樣回覆。臉在前面，手和小點綴接在後面。', [
+        after('🫶', KYU), after('👍', S), after('🫰', W), after('✌️', BUN, '💫'), after('👏', HEHE, '✨'), after('🙏', M, '✨'),
+        after('👍', GO, '✨'), after('👋', J, '🎶'), after('🫶', BUN), after('☝️', SOFT, '💫'), after('👌', C, '✨'), after('🤙', X, '🎶'),
+        after('💪', GO, '💫'), after('🙌', KYU, '✨'), after('✊', "'-'", '💫'), after('🫵', W), after('🐾', CAT, '🎀'), after('☕', SOFT, '💭'),
+        after('🧶', HEHE), after('🌙', ZZZ, '💭')]),
+    ('trio', 'emoji 組合：三個一組', '放在 IG 自介、限動或貼文最後一行，挑同色系的三個就很有味道。', TRIOS),
     ('hand', '手勢顏文字：比愛心、比讚、比耶', '回訊息最常用的一組。預設淺膚色，要換膚色到上面的組合器選。', [
         left('🫶', SHY), right('🫶', S), left('🫰', N), right('🫰', J), left('👍', N), right('👍', N), right('👎', N), left('✌️', N),
         both('✌️', X), left('🤞', N), left('🤟', J), left('🤘', N), left('🤙', N), left('👌', S), left('☝️', N), left('🫵', N), left('🖐️', N), right('✋', N),
@@ -83,7 +94,8 @@ def build():
         bs = ''.join(chip(e, f' data-e="{e}"' + (' data-hand' if g == 'hand' else '') + f' aria-pressed="{str(e == "🧶").lower()}"') for e in es.split())
         panels += f'<div class="ek-em" role="tabpanel" id="ek-p-{g}" aria-labelledby="ek-t-{g}"{"" if g == "cafe" else " hidden"}>{bs}</div>'
     tones = ''.join(f'<button type="button" data-tone="{t}" aria-pressed="{str(t == TONE).lower()}" aria-label="{n}">✋{t}</button>' for t, n in TONES)
-    poses = ''.join(f'<button type="button" data-p="{p}" aria-pressed="{str(p == "left").lower()}">{n}</button>' for p, n in (('left', '放左邊'), ('right', '放右邊'), ('both', '兩邊都放'), ('hug', '抱住')))
+    poses = ''.join(f'<button type="button" data-p="{p}" aria-pressed="{str(p == "left").lower()}">{n}</button>' for p, n in (('left', '放左邊'), ('right', '放右邊'), ('both', '兩邊都放'), ('hug', '抱住'), ('after', '放後面')))
+    accs = ''.join(f'<button type="button" data-a="{a}" aria-pressed="{str(a == "💗").lower()}" aria-label="點綴：{n}">{a or "不加"}</button>' for a, n in ACCENTS)
     cat = ''.join(f'''
 <section class="ek-sec" id="{g}" aria-labelledby="ek-h-{g}">
   <div class="ek-hd"><h2 id="ek-h-{g}">{h}</h2><p>{d}</p></div>
@@ -105,7 +117,7 @@ def build():
   </div>
   <div class="ek-ctl">
     <div class="ek-row"><p class="ek-l" id="ek-lf">臉</p><div class="ek-faces" role="group" aria-labelledby="ek-lf">{faces}</div></div>
-    <div class="ek-row"><p class="ek-l" id="ek-lp">位置</p><div class="ek-pos" role="group" aria-labelledby="ek-lp">{poses}</div></div>
+    <div class="ek-row"><p class="ek-l" id="ek-lp">位置</p><div><div class="ek-pos" role="group" aria-labelledby="ek-lp">{poses}</div><div class="ek-tone" id="ek-acc" role="group" aria-label="點綴" hidden><span>點綴</span>{accs}</div></div></div>
     <div class="ek-row"><p class="ek-l">emoji</p><div><div class="ek-tabs" role="tablist" aria-label="emoji 分類">{tabs}</div>{panels}
       <div class="ek-tone" id="ek-tone" role="group" aria-label="膚色" hidden><span>膚色</span>{tones}</div></div></div>
   </div>

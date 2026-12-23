@@ -18,7 +18,7 @@
 .ek-faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .ek-faces button,.ek-pos button,.ek-em button,.ek-tone button{min-height:44px;border:1px solid transparent;border-radius:4px;background:none;padding:0 4px;font-family:var(--kao);white-space:nowrap}
 .ek-faces button{font-size:18px}
-.ek-pos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.ek-pos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .ek-pos button{font-size:14px;border-color:var(--hair)}
 .ek-em{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin-top:10px}
 .ek-em button{position:relative;font-size:24px;line-height:1}
@@ -36,7 +36,7 @@
   .ek-ctl{padding:4px 0 10px 32px}
   .ek-row{display:grid;grid-template-columns:56px minmax(0,1fr)}
   .ek-l{margin:12px 0 0}
-  .ek-faces{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ek-faces{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 .ek-intro{margin:26px 0 0;color:var(--sub);font-size:14px;max-width:680px}
 .ek-sec{padding:26px 0 22px;border-bottom:1px solid var(--hair);scroll-margin-top:16px}
@@ -70,3 +70,5 @@
   .ek .ek-copy,.ek .ek-rand{min-height:48px}
   .ek-warn{margin-top:8px}
 }
+.ek-list[data-sec="hobby"] button{font-size:16px}
+.ek-tone button[data-a=""]{font-size:13px}
