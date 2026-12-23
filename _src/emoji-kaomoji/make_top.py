@@ -1,5 +1,5 @@
 """emoji 顏文字組合：由這裡的資料產生 top.<語言>.html，並把款式數量寫進 meta.json。
-中文內容在這個檔案，英日西泰在 locales.py（各自在地化，不是翻譯）。
+中文內容在這個檔案，英日西泰印尼在 locales.py（各自在地化，不是翻譯）。
 
 臉、emoji、圖鑑都只寫在這個檔案，產生後就是網頁原始碼裡的按鈕；
 main.js 只讀按鈕上的字，沒有第二份資料。
@@ -19,7 +19,7 @@ FACES = [("'-'", '淡定'), ("'ᵕ'", '微笑'), ("˶'ᵕ'˶", '害羞'), ('˙�
 ACCENTS = [('💗', '愛心'), ('✨', '亮晶晶'), ('💫', '星星'), ('💭', '想想'), ('🎀', '蝴蝶結'), ('🎶', '音符'), ('', '不加')]
 
 # Emoji 14（iOS 15.4 起）與 Emoji 15（iOS 16.4 起）比較新，舊手機會變方框
-NEW = set('🫶🫰🫵🫧🪷🫷🫸🩷🩵')
+NEW = set('🫡🫶🫰🫵🫧🪷🫷🫸🩷🩵')
 GROUPS = [
     ('hand', '手勢', '🫶 🫰 👍 👎 ✌️ 🤞 🤟 🤘 🤙 👌 ☝️ 🫵 👋 ✋ 🖐️ 🫷 🫸 ✊ 👏 🙌 🙏 💪'),
     ('heart', '愛心', '🩷 ❤️ 🧡 💛 💚 🩵 💙 💜 🤎 🤍 💕 💌'),
@@ -94,7 +94,8 @@ def new(e): return any(c in NEW for c in e)
 
 
 def chip(text, tag=''):
-    return f'<button type="button"{f' data-v="{E(tag)}"' if tag and new(text) else ""}>{E(text)}</button>'
+    mark = f' data-v="{E(tag)}"' if tag and new(text) else ''
+    return f'<button type="button"{mark}>{E(text)}</button>'
 
 
 def flat(items):
@@ -178,10 +179,10 @@ def build():
     plain = locales.build(me)
     DEF = TONE
     light = locales.build(me)
-    pages = {'zh': (ZH, TONE), 'en': (plain['en'], ''), 'ja': (light['ja'], TONE), 'es': (plain['es'], ''), 'th': (plain['th'], '')}
+    pages = {'zh': (ZH, TONE), 'en': (plain['en'], ''), 'ja': (light['ja'], TONE), 'es': (plain['es'], ''), 'th': (plain['th'], ''), 'id': (plain['id'], '')}
     mp = HERE / 'meta.json'
     M = json.loads(mp.read_text(encoding='utf-8'))
-    M['langs'] = ['zh']  # 待辦：en/ja/es/th 補好 art.<語言>.html 與 build.py 的 es、th 設定後，改成 list(pages)
+    M['langs'] = list(pages)
     for lang, (L, t) in pages.items():
         n, out = page(L, t)
         (HERE / f'top.{lang}.html').write_text(out, encoding='utf-8')

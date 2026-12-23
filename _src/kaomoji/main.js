@@ -1,7 +1,56 @@
-/* 大型顏文字產生器（kaomoji）三語
+/* 大型顏文字產生器（kaomoji）四語
    由 WordPress 線上版搬來（2026-10-25）：中文、英文沿用原本的程式，日文依原版翻譯。
    頁面語言由 window.TS_PAGE_LANG 決定（tool_pages.py 產生）。 */
 (function(){
+/* ---------- 四語共用的大型圖案（2026-12-23） ----------
+   全部是自己畫的點字圖。空白用 U+2800，全形空白前面也先放一個 U+2800，貼到 IG 才不會被吃掉、每行位移也一樣。
+   t 是圖案，其他欄位是各語言的名稱。 */
+const BIG={
+  xmas:[
+    {zh:"點點聖誕樹",en:"Dotted tree",ja:"ドットのツリー",es:"Árbol de puntos",t:"⠀⠀⠀⠀⠀⠀⣀⣠⣧⣀⡀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠠⠛⠙⠣⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⢀⣴⣷⣄⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⣠⣿⣏⣹⣿⣧⡀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠈⢉⣽⣿⣿⡿⢍⠉⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⣰⠛⣿⣿⣿⣷⣾⣷⡀⠀⠀⠀⠀\n⠀⠀⠠⠾⠿⣿⣿⣿⣧⣼⣿⡿⠿⠦⠀⠀⠀\n⠀⠀⠀⢀⣾⣿⠛⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀\n⠀⢀⡴⢿⣿⣿⣿⡿⢿⣿⣧⣼⣿⠷⣄⠀⠀\n⠠⠾⠷⠾⠿⠿⠿⣷⣾⡿⠿⠿⠿⠶⠿⠦⠀\n⠀⠀⠀⠀⠀⠀⠀⠿⠿⠇⠀⠀⠀⠀⠀⠀⠀"},
+    {zh:"線條聖誕樹",en:"Outline tree",ja:"線のツリー",es:"Árbol en línea",t:"⠀⠀⠀⠀⠀⠀⣀⣠⣧⣀⡀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠠⠛⠙⠣⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⢀⠔⠑⢄⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⡠⠃⠰⠆⠀⠣⡀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠈⢉⠝⠀⠀⢘⣍⠉⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⡰⣥⠀⠀⠀⠈⠁⠱⡀⠀⠀⠀⠀\n⠀⠀⠠⠮⠤⡄⠀⠀⠘⠃⠀⡤⠬⠦⠀⠀⠀\n⠀⠀⠀⢀⠎⠀⣤⠀⠀⠀⠀⠈⢆⠀⠀⠀⠀\n⠀⢀⢔⡁⠀⠀⠀⢀⡀⠀⠘⠃⠀⣑⢄⠀⠀\n⠠⠮⠬⠥⠤⠤⠤⡌⠁⡤⠤⠤⠤⠭⠬⠦⠀\n⠀⠀⠀⠀⠀⠀⠀⠧⠤⠇⠀⠀⠀⠀⠀⠀⠀"},
+    {zh:"下雪聖誕樹",en:"Snowy tree",ja:"雪のツリー",es:"Árbol con nieve",t:"⠀⠀⠀⠀⠀⠀⣀⣠⣧⣀⡀⠀⠀⠀⣤⠀⠀\n⠀⠘⠃⠀⢀⠀⠠⠛⠙⠣⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⢀⣴⣷⣄⠀⠀⠁⠀⠀⠠⠀\n⠀⠀⠀⠐⠀⣠⣿⣏⣹⣿⣧⡀⠀⢠⡄⠀⠀\n⠀⠀⠀⠀⠈⢉⣽⣿⣿⡿⢍⠉⠀⠀⠀⠀⠀\n⢠⡄⠀⠀⣰⠛⣿⣿⣿⣷⣾⣷⡀⠀⠀⠀⠀\n⠀⠀⠠⠾⠿⣿⣿⣿⣧⣼⣿⡿⠿⠦⠀⠀⠁\n⡀⠀⠀⢀⣾⣿⠛⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀\n⠀⢀⡴⢿⣿⣿⣿⡿⢿⣿⣧⣼⣿⠷⣄⠀⠀\n⠠⠾⠷⠾⠿⠿⠿⣷⣾⡿⠿⠿⠿⠶⠿⠦⠀\n⠀⠀⠀⠀⠀⠀⠀⠿⠿⠇⠀⠀⠀⠀⠀⠀⠀"},
+    {zh:"迷你點點樹",en:"Mini tree",ja:"ミニツリー",es:"Mini árbol",t:"⠀⠀⠀⠺⠂⠀⠀⠀\n⠀⠀⣠⡾⣦⡀⠀⠀\n⠀⣠⡾⣿⡿⣦⡀⠀\n⠈⠉⠉⣿⡏⠉⠉⠀"},
+    {zh:"掛滿吊飾的樹",en:"Tree with baubles",ja:"飾りつきツリー",es:"Árbol con esferas",t:"⠀　　　☆\n⠀　　／＊＼\n⠀　／ｏ＊ｏ＼\n⠀／＊ｏ＊ｏ＊＼\n⠀　　　口"},
+    {zh:"星星堆成的樹",en:"Star tree",ja:"星のツリー",es:"Árbol de estrellas",t:"⠀　　　☆\n⠀　　　＊\n⠀　　＊＊＊\n⠀　＊＊＊＊＊\n⠀＊＊＊＊＊＊＊\n⠀　　　口"},
+    {zh:"兔兔抱聖誕樹",en:"Bunny hugging a tree",ja:"ツリーを抱くうさぎ",es:"Conejito con árbol",t:" (\\_/)\n( •ᴗ•)\n/> 🎄<\\"},
+    {zh:"兔兔在樹下",en:"Bunny under the tree",ja:"ツリーの下のうさぎ",es:"Conejito bajo el árbol",t:"⠀　　☆\n⠀　／＊＼\n⠀／ｏ＊ｏ＼\n⠀　　口　(\\_/)\n⠀　　　　( •ᴗ•)♡"}
+  ],
+  cat:[
+    {zh:"貓貓臉",en:"Cat face",ja:"ねこの顔",es:"Cara de gato",t:"⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀\n⠀⠀⡿⠙⠦⣄⠀⠀⠀⠀⠀⠀⠀⠀⣠⠴⠋⢹\n⠀⠀⡇⠀⠀⠈⠓⠶⠶⠶⠶⠶⠶⠚⠁⠀⠀⢸\n⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸\n⠀⢠⡇⠀⠀⢀⣤⡀⠀⠀⠀⠀⢀⣤⡀⠀⠀⢸⡇\n⠐⠚⡧⠤⠄⠈⠛⠁⠀⠀⠀⠀⠈⠛⠁⠀⠤⢾⠓⠂\n⢀⡤⠽⣤⠄⠀⠀⢀⡀⣸⡇⠀⡀⠀⠀⠀⣤⠯⠤⡄\n⠀⠀⠀⠘⠢⣄⠀⠀⠉⠁⠈⠉⠀⠀⣠⠔⠃\n⠀⠀⠀⠀⠀⠀⠉⠒⠦⢤⡤⠴⠒⠉⠁"},
+    {zh:"坐著的貓",en:"Sitting cat",ja:"おすわりねこ",es:"Gato sentado",t:"⠀⠀⢸⣦⡀⠀⠀⠀⢀⣴⡇\n⠀⠀⣾⣿⣿⣶⣶⣶⣿⣿⣿\n⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿\n⠀⠀⠈⢻⣿⣿⣿⣿⣿⡟⠁\n⠀⠀⣰⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⣀\n⠀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠀⠀⢸⣿\n⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⢸⣿\n⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⣿\n⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣰⣿\n⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⠿⠃\n⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁"},
+    {zh:"睡成一團",en:"Sleeping cat",ja:"まるくなって寝るねこ",es:"Gato dormido",t:"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⠶⡶⠀⢨⣏\n⠀⢠⡀⠀⠀⠀⠀⠀⠀⠀⢀⡄⢀⣀⠀⠀⠀⢠⣮⣤\n⠀⢸⣿⣷⣄⡀⣀⠀⣠⣾⣿⡇⢿⣿⣿⣿⣿⣶⣤⣀\n⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⣿⣿⣿⣿⣷⡄\n⢀⣿⡿⣿⣿⢿⣿⡿⣿⣿⢿⣿⡈⣿⣿⣿⣿⣿⣿⣿⣿⣿\n⠘⣿⣷⣬⣥⣾⠿⣷⣬⣥⣾⣿⢃⣿⣿⣿⣿⣿⣿⣿⣿⣿\n⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⡿⣫⣾⣿⣿⣿⣿⣿⣿⠿⣻⡿\n⠀⠀⠀⠈⠉⠙⠛⠋⠉⠑⢺⣿⣿⣿⣿⣿⣿⣿⡷⠿⠋"},
+    {zh:"繫蝴蝶結的貓",en:"Cat with a bow",ja:"リボンのねこ",es:"Gato con lazo",t:"⢀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀\n⢸⠋⠓⢦⣀⣀⣀⣀⣀⣀⡴⠚⠉⡇\n⢸⠀⠀⠀⠈⠉⠉⠉⠉⠁⠀⠀⠀⡇\n⣸⠀⠀⢀⡀⠀⠀⠀⠀⢀⡀⠀⠀⣧\n⢿⠀⠀⠺⠟⠀⠀⠀⠀⠺⠟⠀⠀⡿\n⠘⣆⠀⠀⠀⢄⡸⢇⡠⠀⠀⠀⣰⠃\n⠀⠈⠳⢤⣀⠀⠀⠀⠀⣀⡤⠞⠁\n⠀⠀⣿⣶⣬⣉⣽⣯⣉⣥⣶⣿\n⠀⠀⣿⡿⠟⠋⠛⠛⠉⠻⢿⣿\n⠀⢠⡏⠀⠀⠀⠀⠀⠀⠀⠀⢹⡄\n⠀⢸⡀⠀⠀⠀⠀⡇⠀⠀⠀⢀⡇\n⠀⠀⠙⠲⠶⠶⠶⠷⠶⠶⠖⠋"},
+    {zh:"貓掌印",en:"Paw print",ja:"肉球",es:"Huella de gato",t:"⠀⠀⠀⢀⣤⡀⠀⣠⣄\n⠀⠀⠀⣿⣿⣿⢸⣿⣿⡇\n⢠⣾⣷⡌⠛⠁⠀⠙⠋⣴⣿⣦\n⠘⢿⡿⢃⣴⣾⣿⣶⣄⠻⣿⠟\n⠀⠀⢀⣾⣿⣿⣿⣿⣿⣆\n⠀⠀⠘⣿⣿⣿⣿⣿⣿⡟\n⠀⠀⠀⠀⠉⠉⠉⠉⠁"}
+  ],
+  star:[
+    {zh:"實心大星星",en:"Solid star",ja:"大きな星",es:"Estrella rellena",t:"⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀\n⠀⠀⠀⠀⠀⠀⠀⠀⣾⣷\n⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣧\n⣀⣀⣀⣠⣤⣤⣴⣿⣿⣿⣿⣦⣤⣤⣄⣀⣀⣀\n⠈⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠁\n⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋\n⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⡇\n⠀⠀⠀⠀⣾⣿⣿⡿⠟⠻⢿⣿⣿⣷\n⠀⠀⠀⢰⠿⠛⠁⠀⠀⠀⠀⠈⠛⠿⡆"},
+    {zh:"線條星星",en:"Outline star",ja:"線の星",es:"Estrella en línea",t:"⠀⠀⠀⠀⠀⠀⠀⠀⢠⡄\n⠀⠀⠀⠀⠀⠀⠀⢀⡞⢳⡀\n⠀⠀⠀⠀⠀⠀⠀⡼⠀⠀⢧\n⣀⣀⣠⣤⣤⠤⠼⠁⠀⠀⠈⠧⠤⣤⣤⣄⣀⣀\n⠈⠳⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡤⠞⠁\n⠀⠀⠀⠙⢦⡀⠀⠀⠀⠀⠀⠀⢀⡴⠋\n⠀⠀⠀⠀⢸⠃⠀⠀⠀⠀⠀⠀⠘⡇\n⠀⠀⠀⠀⡟⠀⢀⡤⠖⠳⢤⡀⠀⢻\n⠀⠀⠀⢸⡷⠚⠉⠀⠀⠀⠀⠉⠓⢾⡇"},
+    {zh:"閃亮亮",en:"Sparkles",ja:"キラキラ",es:"Destellos",t:"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣿⣄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠋\n⠀⠀⠀⠀⣶\n⠀⠀⠀⣰⣿⣆\n⣀⣠⣾⣿⣿⣿⣷⣄⣀\n⠉⠙⢿⣿⣿⣿⡿⠋⠉\n⠀⠀⠀⠹⣿⠏\n⠀⠀⠀⠀⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⡷"},
+    {zh:"流星",en:"Shooting star",ja:"流れ星",es:"Estrella fugaz",t:"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⣀⣀⣀⣼⣿⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠈⠻⣿⣿⣿⣿⣷⣤⣄⡀\n⠀⠀⠀⠀⠀⢀⡠⠔⠊⠁⠀⠀⠀⣰⣿⣿⣿⣿⡿⠛⠉\n⠀⢀⡠⠔⠊⠁⠀⠀⠀⢀⡠⠖⠰⠛⠋⠉⠻⣿⡇\n⠈⠁⠀⠀⠀⠀⢀⡤⠖⠉⠀⠀⣠⠄⠀⠀⠀⠈⠃\n⠀⠀⠀⢀⡤⠞⠉⠀⠀⣀⡴⠊⠁\n⠀⠀⠚⠉⠀⠀⢀⡤⠞⠁\n⠀⠀⠀⠀⠀⠀⠉"},
+    {zh:"月亮抱星星",en:"Moon and star",ja:"月と星",es:"Luna y estrella",t:"⠀⠀⠀⢀⣠⣶⡾⠋\n⠀⠀⣴⣿⣿⡿⠁⠀⠀⠀⠀⠀⠀⣰⣇\n⠀⣼⣿⣿⣿⡇⠀⠀⠀⠀⠀⠺⣿⣿⣿⣿⠗\n⢰⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⣾⠿⠿⣷\n⢸⣿⣿⣿⣿⣷⠀⠀⠀⠀⠀⠀⠁⠀⠀⠈\n⠈⣿⣿⣿⣿⣿⣷⣄\n⠀⠘⣿⣿⣿⣿⣿⣿⣷⣦⣤⣄⣠⣤⣴⠂⠀⠰⠆\n⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁\n⠀⠀⠀⠀⠀⠉⠙⠛⠛⠛⠋⠉"},
+    {zh:"迷你星星",en:"Mini star",ja:"ミニ星",es:"Mini estrella",t:"⠀⠀⠀⠀⣶\n⠠⢤⣤⣾⣿⣷⣤⡤⠄\n⠀⠀⢹⣿⣿⣿⡏\n⠀⠀⠾⠋⠉⠙⠷"}
+  ],
+  bow:[
+    {zh:"實心蝴蝶結",en:"Solid bow",ja:"リボン",es:"Lazo relleno",t:"⠀⠀⢀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⡀\n⠀⣴⣿⣿⣿⣿⣿⣷⣤⡀⠀⠀⠀⠀⢀⣤⣾⣿⣿⣿⣿⣿⣦\n⢰⣿⣿⣿⣿⣟⡻⠿⣿⣿⢂⣴⣦⡐⣿⣿⠿⢟⣻⣿⣿⣿⣿⡆\n⠘⣿⣿⣿⣿⣿⣿⣿⣶⣦⠸⣿⣿⠇⣴⣶⣿⣿⣿⣿⣿⣿⣿⠃\n⠀⠹⣿⣿⣿⣿⣿⠿⠛⠉⢠⡎⢱⡄⠉⠛⠿⣿⣿⣿⣿⣿⠏\n⠀⠀⠀⠈⠁⠀⠀⠀⠀⢠⣿⠃⠘⣿⡄⠀⠀⠀⠀⠈⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⣰⣿⡏⠀⠀⢹⣿⣆\n⠀⠀⠀⠀⠀⠀⢀⣼⣿⣿⠃⠀⠀⠘⣿⣿⣧⡀\n⠀⠀⠀⠀⠀⢀⣾⠿⢿⣿⠀⠀⠀⠀⣿⡿⠿⣷⡀\n⠀⠀⠀⠀⠀⠈⠀⠀⠀⠈⠀⠀⠀⠀⠁⠀⠀⠀⠁"},
+    {zh:"線條蝴蝶結",en:"Outline bow",ja:"線のリボン",es:"Lazo en línea",t:"⠀⠀⣀⣠⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣤⣄⣀\n⢀⡞⠁⠀⠀⠀⠈⠙⠦⣄⠀⠀⠀⠀⣠⠴⠋⠁⠀⠀⠀⠈⢳⡀\n⢸⠀⠀⠀⠀⠀⠠⣀⡀⠈⢳⠖⠲⡞⠁⢀⣀⠄⠀⠀⠀⠀⠀⡇\n⢸⡀⠀⠀⠀⠀⠀⠀⠈⠉⣻⡀⢀⣟⠉⠉⠀⠀⠀⠀⠀⠀⢀⡇\n⠈⢧⣀⠀⠀⢀⣀⡤⠔⠋⣹⣿⣿⣏⠙⠢⢤⣀⡀⠀⠀⣀⡼⠁\n⠀⠀⠈⠉⠉⠉⠁⠀⠀⡰⢣⡇⢸⡜⢆⠀⠀⠈⠉⠉⠉⠁\n⠀⠀⠀⠀⠀⠀⠀⢀⡜⠁⡼⠀⠀⣧⠈⢣⡀\n⠀⠀⠀⠀⠀⠀⢠⠞⠀⢀⡇⠀⠀⢸⠀⠀⠱⡄\n⠀⠀⠀⠀⠀⢠⣏⣤⣀⢸⠃⠀⠀⢸⡇⣀⢤⣹⡄\n⠀⠀⠀⠀⠀⠉⠁⠀⠈⠙⠀⠀⠀⠀⠋⠀⠀⠈⠁"},
+    {zh:"長緞帶",en:"Long ribbon",ja:"長いリボン",es:"Lazo largo",t:"⠀⢀⣠⣤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣤⣄⡀\n⢠⠏⠀⠀⠀⠈⠙⢦⡀⠀⠀⢀⡴⠋⠁⠀⠀⠀⠹⡄\n⢸⠀⠀⠀⠀⠐⠤⣀⣹⠋⠙⣏⣀⠤⠂⠀⠀⠀⠀⡇\n⢸⡄⠀⠀⠀⠀⠀⢀⡽⣄⣠⣯⡀⠀⠀⠀⠀⠀⢠⡇\n⠀⠑⠦⠤⠤⠴⠚⠉⢰⣿⣿⡇⠉⠓⠦⠤⠤⠴⠊\n⠀⠀⠀⠀⠀⠀⠀⠀⣸⡟⣿⣇\n⠀⠀⠀⠀⠀⠀⠀⢀⡇⡇⢸⢸⡀\n⠀⠀⠀⠀⠀⠀⠀⣸⢱⡇⢸⡄⣇\n⠀⠀⠀⠀⠀⠀⢠⡇⢸⠀⠈⡇⠸⡄\n⠀⠀⠀⠀⠀⠀⣼⠀⢸⠀⠀⡇⠀⢧\n⠀⠀⠀⠀⠀⢠⠇⠀⡿⠀⠀⣷⠀⠸⡆\n⠀⠀⠀⠀⠀⡼⠀⠀⡇⠀⠀⢻⠀⠀⢧\n⠀⠀⠀⠀⢠⣇⠦⡀⡇⠀⠀⢸⢀⠴⣸⡄\n⠀⠀⠀⠀⠸⠃⠀⠙⠇⠀⠀⠸⠋⠀⠘⠇"},
+    {zh:"迷你蝴蝶結",en:"Mini bow",ja:"ミニリボン",es:"Mini lazo",t:"⢠⣤⣀⠀⠀⠀⠀⠀⢀⣤⡆\n⢸⣿⣿⣷⣶⣶⣶⣾⣿⣿⡇\n⢸⡿⠟⠋⣼⠛⢧⠉⠻⢿⡇\n⠀⠀⢠⡞⠁⠀⠈⢳⡄"}
+  ]
+};
+function bigGrid(host,lang,key,label,tip,onCopy){
+  if(label){ const l=document.createElement("span"); l.className="lbl"; l.style.marginTop="26px"; l.textContent=label; host.appendChild(l); }
+  const g=document.createElement("div"); g.className="pose-grid"; if(label) g.style.marginTop="10px";
+  BIG[key].forEach(p=>{
+    const b=document.createElement("button"); b.className="pose"; b.title=tip;
+    b.innerHTML=`<pre style="font-family:var(--kao);text-align:left"></pre><span class="nm"></span>`;
+    b.querySelector("pre").textContent=p.t; b.querySelector(".nm").textContent=p[lang];
+    b.onclick=()=>onCopy(p.t,p[lang]); g.appendChild(b);
+  });
+  host.appendChild(g);
+}
+/* 12 月聖誕樹排在第一區後面，其他月份排在最後；星星和蝴蝶結固定在動物後面 */
+function placeBig(seq,big,tree){ seq[seq.length-1].after(big); (new Date().getMonth()===11?seq[0]:big).after(tree); }
 const RUN={
 zh:function(){
   const $=s=>document.querySelector(s);
@@ -69,7 +118,7 @@ zh:function(){
     {n:"兩隻一起", f:e=>` (\\_/) (\\_/)\n( •×•)${e}(•×• )`}
   ];
   const EMOS=[
-    "♥️","🎁","💌","✨","🌙","⭐","🔥","☂️","🎀","🫧",
+    "♥️","🎁","🎄","💌","✨","🌙","⭐","🔥","☂️","🎀","🫧",
     "☕","🍵","🧋","🍷","🍺","🍶","🥂","🍾","🥤","🍹",
     "🍰","🎂","🍪","🍩","🍫","🍡","🍓","🍎","🍌","🥐",
     "🍞","🍟","🌭","🍜","🍙","📚","📖","📕","📗","📓",
@@ -342,6 +391,15 @@ zh:function(){
   });
   drawCat();
 
+  /* 點點貓咪、聖誕樹、星星與蝴蝶結（圖案資料在檔案最上面的 BIG） */
+  bigGrid(catSec,"zh","cat","點點貓咪圖案","點一下複製",(t,n)=>copy(t,n,"大型顏文字-點點貓咪"));
+  const treeSec=mk("sec-xmas","CHRISTMAS TREE","聖誕樹顏文字・聖誕符號","點點聖誕樹適合貼在限動照片上，吊飾樹和星星樹適合傳 LINE 或發 Threads。點一下直接複製。想讓兔兔、貓咪拿聖誕樹，在牠們「手上的東西」選 🎄 就可以。");
+  bigGrid(treeSec,"zh","xmas","","點一下複製",(t,n)=>copy(t,n,"大型顏文字-聖誕樹"));
+  const bigSec=mk("sec-big","STARS & BOWS","大型星星・蝴蝶結顏文字","用點點畫成的大圖案，有星星、流星、月亮和蝴蝶結。適合貼在 IG 限動照片上；聊天室比較窄的話，用迷你款比較不會跑版。點一下直接複製。");
+  bigGrid(bigSec,"zh","star","星星","點一下複製",(t,n)=>copy(t,n,"大型顏文字-星星"));
+  bigGrid(bigSec,"zh","bow","蝴蝶結","點一下複製",(t,n)=>copy(t,n,"大型顏文字-蝴蝶結"));
+  sub(bigSec,"一行就好的蝴蝶結符號",["୨୧","⋈","꒰ ୨୧ ꒱","♡ ୨୧ ♡","‧₊˚ ୨୧ ˚₊‧","⋆｡˚ ୨୧ ˚｡⋆","ʚ🎀ɞ","·˚ 🎀 ˚·"],"蝴蝶結符號");
+
   /* dog 拿東西（2026-11-18） */
   const DOG=[{n:"經典狗",f:e=>`૮ ˶ᵔ ᵕ ᵔ˶ ა\n  /> ${e} >`},{n:"柴犬",f:e=>`▼・ᴥ・▼\n /> ${e} >`},{n:"垂耳狗",f:e=>`U・ᴥ・U\n /> ${e} <\\`},{n:"搖尾巴",f:e=>`૮ ･ﻌ･ ა\n( ${e} )～♪`},{n:"想睡覺",f:e=>`૮ ˘ ﻌ ˘ ა zZ\n  /> ${e} >`},{n:"兩隻一起",f:e=>`૮ ･ﻌ･ ა ${e} ૮ ･ﻌ･ ა`}];
   let dogEmo=0;
@@ -583,6 +641,7 @@ zh:function(){
     if(!GROUPS[a]) a="bunny";
     const seq=[a].concat(ORDER.filter(x=>x!==a)).flatMap(x=>GROUPS[x]).map(id=>document.getElementById(id)).filter(Boolean);
     for(let i=seq.length-1;i>=0;i--) body.prepend(seq[i]);
+    placeBig(seq,bigSec,treeSec);
     pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===a));
     sortSecs(); buildNav();
     if(user){
@@ -946,6 +1005,15 @@ en:function(){
   });
   drawCat();
 
+  /* 點點貓咪、聖誕樹、星星與蝴蝶結（圖案資料在檔案最上面的 BIG） */
+  bigGrid(catSec,"en","cat","Cat dot art","Tap to copy",(t,n)=>copy(t,n,"Cat dot art"));
+  const treeSec=mk("sec-xmas","CHRISTMAS TREE","Christmas tree text art","The dotted trees look best over a Story photo. The bauble and star trees are better for chats and posts. Tap to copy.");
+  bigGrid(treeSec,"en","xmas","","Tap to copy",(t,n)=>copy(t,n,"Christmas trees"));
+  const bigSec=mk("sec-big","STARS & BOWS","Star & bow dot art","Big stars, sparkles, a moon and coquette bows, drawn in dots. Made for Story photos. In a narrow chat, the mini ones hold their shape better. Tap to copy.");
+  bigGrid(bigSec,"en","star","Stars","Tap to copy",(t,n)=>copy(t,n,"Star dot art"));
+  bigGrid(bigSec,"en","bow","Bows","Tap to copy",(t,n)=>copy(t,n,"Bow dot art"));
+  sub(bigSec,"One-line bow symbols",["୨୧","⋈","꒰ ୨୧ ꒱","♡ ୨୧ ♡","‧₊˚ ୨୧ ˚₊‧","⋆｡˚ ୨୧ ˚｡⋆","ʚ🎀ɞ","·˚ 🎀 ˚·"],"Bow symbols");
+
   /* dog 拿東西（2026-11-18） */
   const DOG=[{n:"Classic",f:e=>`૮ ˶ᵔ ᵕ ᵔ˶ ა\n  /> ${e} >`},{n:"Shiba",f:e=>`▼・ᴥ・▼\n /> ${e} >`},{n:"Floppy ears",f:e=>`U・ᴥ・U\n /> ${e} <\\`},{n:"Wagging",f:e=>`૮ ･ﻌ･ ა\n( ${e} )～♪`},{n:"Sleepy",f:e=>`૮ ˘ ﻌ ˘ ა zZ\n  /> ${e} >`},{n:"Together",f:e=>`૮ ･ﻌ･ ა ${e} ૮ ･ﻌ･ ა`}];
   let dogEmo=0;
@@ -1187,6 +1255,7 @@ en:function(){
     if(!GROUPS[a]) a="bunny";
     const seq=[a].concat(ORDER.filter(x=>x!==a)).flatMap(x=>GROUPS[x]).map(id=>document.getElementById(id)).filter(Boolean);
     for(let i=seq.length-1;i>=0;i--) body.prepend(seq[i]);
+    placeBig(seq,bigSec,treeSec);
     pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===a));
     sortSecs(); buildNav();
     if(user){
@@ -1550,6 +1619,15 @@ ja:function(){
   });
   drawCat();
 
+  /* 點點貓咪、聖誕樹、星星與蝴蝶結（圖案資料在檔案最上面的 BIG） */
+  bigGrid(catSec,"ja","cat","ねこのドット絵","タップしてコピー",(t,n)=>copy(t,n,"AA-ねこのドット絵"));
+  const treeSec=mk("sec-xmas","CHRISTMAS TREE","クリスマスツリーのAA","ドットのツリーはストーリーの写真の上に、飾りつきツリーと星のツリーは LINE や投稿にぴったり。タップでそのままコピー。");
+  bigGrid(treeSec,"ja","xmas","","タップしてコピー",(t,n)=>copy(t,n,"AA-クリスマスツリー"));
+  const bigSec=mk("sec-big","STARS & BOWS","星・リボンのドット絵","星、流れ星、月、リボンを点で描いた大きめのAA。ストーリーの写真に重ねるのがおすすめです。幅のせまいトークでは、ミニサイズのほうが崩れにくいです。タップでコピー。");
+  bigGrid(bigSec,"ja","star","星","タップしてコピー",(t,n)=>copy(t,n,"AA-星"));
+  bigGrid(bigSec,"ja","bow","リボン","タップしてコピー",(t,n)=>copy(t,n,"AA-リボン"));
+  sub(bigSec,"1行のリボン記号",["୨୧","⋈","꒰ ୨୧ ꒱","♡ ୨୧ ♡","‧₊˚ ୨୧ ˚₊‧","⋆｡˚ ୨୧ ˚｡⋆","ʚ🎀ɞ","·˚ 🎀 ˚·"],"リボン記号");
+
   /* dog 拿東西（2026-11-18） */
   const DOG=[{n:"定番いぬ",f:e=>`૮ ˶ᵔ ᵕ ᵔ˶ ა\n  /> ${e} >`},{n:"しばいぬ",f:e=>`▼・ᴥ・▼\n /> ${e} >`},{n:"たれみみ",f:e=>`U・ᴥ・U\n /> ${e} <\\`},{n:"しっぽふりふり",f:e=>`૮ ･ﻌ･ ა\n( ${e} )～♪`},{n:"ねむいぬ",f:e=>`૮ ˘ ﻌ ˘ ა zZ\n  /> ${e} >`},{n:"ふたりで",f:e=>`૮ ･ﻌ･ ა ${e} ૮ ･ﻌ･ ა`}];
   let dogEmo=0;
@@ -1791,6 +1869,621 @@ ja:function(){
     if(!GROUPS[a]) a="bunny";
     const seq=[a].concat(ORDER.filter(x=>x!==a)).flatMap(x=>GROUPS[x]).map(id=>document.getElementById(id)).filter(Boolean);
     for(let i=seq.length-1;i>=0;i--) body.prepend(seq[i]);
+    placeBig(seq,bigSec,treeSec);
+    pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===a));
+    sortSecs(); buildNav();
+    if(user){
+      try{localStorage.setItem("km-animal",a);}catch(e){}
+      try{ if(window.gtag) gtag("event","kao_animal",{option:a}); }catch(e){}
+      document.getElementById(GROUPS[a][0]).scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }
+  pick.querySelectorAll("button").forEach(b=>b.onclick=()=>setAnimal(b.dataset.a,true));
+  let first="bunny";
+  try{ first=new URLSearchParams(location.search).get("a")||localStorage.getItem("km-animal")||"bunny"; }catch(e){}
+  setAnimal(first,false);
+
+  /* 導覽：buildNav() 在上面的動物選擇裡 */
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        const i=secs.findIndex(s=>s.id===e.target.id);
+        nav.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i));
+      }
+    });
+  },{rootMargin:"-15% 0px -75% 0px"});
+  secs.forEach(s=>io.observe(document.getElementById(s.id)));
+},
+es:function(){
+  const $=s=>document.querySelector(s);
+
+  
+  /* ---------- 頁面設定 ---------- */
+  const PAGE="ES";            // 子頁代號，GA 的區塊名稱會加上這個前綴；主頁留空以延續既有數據
+  const FONT_AT="read";     // 特殊字型區塊插在哪個分類之前；空字串＝放在最後
+  const FONT_T="Letras bonitas para Instagram";
+  const FONT_N="Escribe tu nombre o una frase y copia el estilo que más te guste. Solo cambian las letras de la A a la Z y los números: la ñ y las vocales con tilde se quedan normales. En Instagram funcionan en el campo «Nombre», no en el nombre de usuario.";
+  const MOODS=["read","ask","sorry","tired","happy","thanks","angry","shy","cry","speechless","sleep","eat","go"];
+
+  /* ---------- 字型對照表（每組須為 62 字：26+26+10） ---------- */
+  const U="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const UA=[...U];
+  const FONTS=[
+    {n:"Normal",  m:null},
+    {n:"Cursiva",  m:"𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789"},
+    {n:"Itálica",  m:"𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧0123456789"},
+    {n:"Negrita",  m:"𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗"},
+    {n:"Hueca",  m:"𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡"},
+    {n:"Gótica",  m:"𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟0123456789"},
+    {n:"Versalitas",m:"ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ0123456789"},
+    {n:"Círculos",  m:"ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ⓪①②③④⑤⑥⑦⑧⑨"},
+    {n:"Cuadros",  m:"🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉0123456789"},
+    {n:"Ancha",  m:"ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９"},
+    {n:"Mini",  m:"ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁⱽᵂˣʸᶻᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ⁰¹²³⁴⁵⁶⁷⁸⁹"}
+  ];
+  const conv=(t,f)=>{if(!f.m)return t;const M=[...f.m];return [...t].map(c=>{const i=UA.indexOf(c);return i<0?c:M[i];}).join("");};
+
+  /* ---------- 版型 ---------- */
+  const TPL=[
+    {n:"Lazo", f:(a,b,c)=>`୨୧ ${a} ୨୧\n${b}\n${c}`},
+    {n:"Polvo de estrellas", f:(a,b,c)=>`‧₊˚ ${a} ˚₊‧\n✧ ${b}\n${c} ⋆`},
+    {n:"Separador", f:(a,b,c)=>`${a}\n୨୧┈┈┈┈┈୨୧\n${b}\n${c}`},
+    {n:"Corazones", f:(a,b,c)=>`♡ ${a}\n⸝⸝ ${b} ⸝⸝\n${c} ♡`},
+    {n:"Sencillo", f:(a,b,c)=>`${a}\n· ${b} ·\n${c}`},
+    {n:"Flores", f:(a,b,c)=>`ꕥ ${a} ꕥ\n${b}\n✿ ${c}`},
+    {n:"Café", f:(a,b,c)=>`${a}\n☕ ${b}\n୨୧⌒⌒⌒⌒୨୧\n${c}`},
+    {n:"Colgante", f:(a,b,c)=>`${a}\n　⌇\n${b}\n　⌇\n${c}`},
+    {n:"Música", f:(a,b,c)=>`♪ ${a}\n${b}\n${c} ♫`}
+  ];
+  let tpl=0, fnt=1;
+
+  /* ---------- 兔兔圖 ----------
+     台日韓網路社群流傳的兔子顏文字，{E} 為手上物品的插入點       */
+  const POSES=[
+    {n:"Clásico",   f:e=>` (\\_/)\n( •_•)\n/> ${e} >`},
+    {n:"Orejas largas", f:e=>`  {\\__/}\n  ( • - •)\nc /> ${e} <\\`},
+    {n:"Toma, es para ti", f:e=>`  {\\__/}\n  ( • - •)\nc /> ${e} >`},
+    {n:"Ojos brillantes", f:e=>`  {\\__/}\n (⌯¤̴̶̷̀ω¤̴̶̷́)\nc />　　> ${e}`},
+    {n:"Angelito", f:e=>`  {\\_/}\n  (*ˊᵕˋ)\n*ଘ/ ੭${e}੭*✩‧₊˚`},
+    {n:"Besito", f:e=>` (\\_(\\\n (๑´³\`) ෆ\n /> ${e} >`},
+    {n:"Muy feliz", f:e=>` (\\__ /)\n (⁎˃ᴗ˂⁎)◞♡\n />  ${e} <\\`},
+    {n:"¿Jugamos?", f:e=>` {\\___/}\n (๑❛ᴗ❛๑)\nc / >${e}>`},
+    {n:"¡Ay, no!", f:e=>`  {\\__/}\n꜆꜄꜆( ´O\`)꜆꜄꜆\n  < ${e} <\\ ɔ`},
+    {n:"Susto", f:e=>` {\\__/}\nΣ(ʘ△ʘ)|||\n  <${e}<\\ ɔ`},
+    {n:"En shock", f:e=>` (\\___/)\n (◔ д◔)\nc /> ${e} >`},
+    {n:"Enojado", f:e=>` /) /)\n(-\`д´-)\n /> ${e} >`},
+    {n:"Patitas", f:e=>`  /) /)\n(ฅ• . •ฅ)\n /> ${e} >`},
+    {n:"Tímido", f:e=>` (\\_(\\\n (; ›ω‹)\n /> ${e} >`},
+    {n:"Con corona", f:e=>` (\\ ♚ /)\n (ฅ×ฅ)\n /> ${e} >`},
+    {n:"Carita redonda", f:e=>` ꒰\\_/꒱\n ꒰•ᵕ•꒱\n /> ${e} >`},
+    {n:"Ojitos felices", f:e=>` ꒰\\⑅/꒱ ✧\n ꒰◔ᵕ◔꒱\n /> ${e} >`},
+    {n:"Juntos", f:e=>` (\\_/) (\\_/)\n( •×•)${e}(•×• )`}
+  ];
+  const EMOS=[
+    "♥️","🎁","💌","✨","🌙","⭐","🔥","☂️","🎀","🫧",
+    "☕","🧉","🧋","🍷","🍺","🌮","🥂","🍾","🥤","🍹",
+    "🍰","🎂","🍪","🍩","🍫","🥑","🍓","🍎","🍌","🥐",
+    "🍞","🍟","🌭","🍕","🌶️","📚","📖","⚽","🎮","📓",
+    "✏️","🎉","🧶","🌵","🎄","✈️","🧳","📷","🎧","🌸"
+  ];
+  let emo=0;
+
+  /* ---------- 符號資料 ---------- */
+  const DATA=[
+    {id:"border", en:"DIVIDERS", t:"Separadores y bordes bonitos", s:"Para enmarcar una frase o separar párrafos en tu bio, tus historias o tus publicaciones. Un separador completo ocupa unos 13 caracteres, así que revisa cuántos te quedan.", wide:1, items:[
+      "୨୧┈┈┈┈┈┈┈┈┈୨୧","୨୧⌒⌒⌒⌒⌒⌒⌒⌒୨୧","ꔫ･–･ꔫ･–･ꔫ･–･ꔫ","･･⋈･-･･–･⋈･-･･–･⋈･･",
+      "∴∵∴ ୨୧ ∴∵∴ ୨୧ ∴∵∴","꙳✧˖°⌖꙳✧˖°⌖꙳✧˖°⌖꙳","╭┈┈┈┈┈┈┈┈┈╮","╰┈┈┈┈┈┈┈┈┈╯",
+      "✿ ⋆ ✿ ⋆ ✿ ⋆ ✿","♡ ⋆｡˚ ♡ ⋆｡˚ ♡","‧₊˚ ✧ ˚₊‧ ✧ ‧₊˚","─── ⋆⋅☆⋅⋆ ───",
+      "꒰ ꒱ ꒰ ꒱ ꒰ ꒱","˚ · . ˚ · . ˚ · .","▸▸▸▸▸▸▸▸▸","━━━━━━━━━",
+      "⋆ ˚｡⋆୨୧˚ ⋆ ˚｡⋆","·˚ ༘ ⋆｡˚ ⋆｡˚ ༘ ·","♪♫*•♪♪♫*•♪♫*•♪","˚₊‧ ✩ ‧₊˚ ✩ ‧₊˚"
+    ]},
+    {id:"story", en:"STORY", t:"Decoraciones para historias", s:"Ponlas arriba o abajo del texto, en una esquina de la foto o al inicio de la descripción. Se copian completas.", wide:1, items:[
+      "✩ ♬ ₊.🎧⋆☾⋆⁺₊✧ *ੈ✩‧₊˚","✩ ♬ ₊.⋆☾⋆⁺₊✧ *ੈ✩‧₊˚","₊·.°.⋆🫧•˚₊‧⋆.","⋆｡☁︎｡⋆｡ ﾟ☾ ﾟ｡⋆",
+      "⋆.˚✮🎧✮˚.⋆","₊·.°.⋆✮⋆.°.‧₊","๋࣭ ⭑⚝๋࣭ ⭑⚝","⫘⫘⫘⫘⫘⫘"
+    ], risky:[
+      "⋆.𐙚 ̊. ⋆˚𝜗𝜚˚⋆ 𝜗ৎ ^ྀི","୨ৎ ⋆𐙚 ̊. ⋆⑅°₊ ⋆౨ৎ°⟡˖ ࣪",".˚₊⊹♡ ♫ ⋅˚₊‧ 𐙚 ‧₊˚ ⋅","⋅°₊ • ୨୧ ‧₊° ⋅  𓆝 𓆟 𓆞 𓆝 𓆟",
+      "𓆉𓆝 𓆟 𓆞 𓆝 𓆟𓇼","⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖","🫧𓇼𓏲*ੈ✩·🐚ᝰ.ᐟ","✮ ⋆ ˚｡𖦹 ⋆｡°✩",
+      "ִׄ˚ • 𖥔 ࣪˖ ⭑ ₊ ⭒ *ೃ༄"
+    ]},
+    {id:"star", en:"STARS", t:"Símbolos de estrellas y brillitos", s:"Con uno o dos al final de la frase basta.", items:[
+      "★","☆","✦","✧","⋆","✩","✪","✫",
+      "✬","✭","✮","✯","✰","⍟","࿐","˚₊·",
+      "⁺˖","⊹","✵","✶","✷","✸","❋","✺",
+      "｡･:*:･ﾟ★","˚ ✦","⋆｡°✩","· ˚ ✧","༄˖°","꙳","☄","⭑"
+    ]},
+    {id:"deco", en:"ORNAMENTS", t:"Símbolos de corazones y flores", s:"El adorno que menos ocupa: casi siempre es un solo carácter.", items:[
+      "♡","♥","❤︎","ღ","꒰ ♡ ꒱","⸝⸝ ♡ ⸝⸝","♡̶","♡⃛",
+      "ෆ","❥","♡*｡","˗ˏˋ ♡ ˎˊ˗","✿","❀","ꕥ","❁",
+      "✾","♧","☘","༄","☾","☁︎","៚","⌇",
+      "ᐝ","ᰔ","𖤣","⑅","◞♡","♡‧₊˚","⋆⑅˚₊","꒰♡꒱"
+    ]},
+    {id:"bracket", en:"BRACKETS", t:"Corchetes y marcos", s:"Para encerrar un título o una categoría.", items:[
+      "꒰ ꒱","「 」","『 』","【 】","〔 〕","〖 〗","《 》","〈 〉",
+      "≡ ≡","༺ ༻","꧁ ꧂","⟢ ⟣","⌜ ⌝","⌞ ⌟","▛ ▟","┌ ┐"
+    ]},
+    {id:"music", en:"MUSIC", t:"Símbolos de notas musicales", s:"Para playlists, letras de canciones o lo que estás escuchando. Los últimos ocho son los que están de moda: se ven bien en iPhone, pero en algunos Android aparecen como cuadritos. Revísalos antes de publicar.", items:[
+      "♪","♫","♬","♩","♭","♮","♯","🎵",
+      "🎶","🎼","🎧","🎤","🎸","🎹","🥁","🎺",
+      "♪♫","♫♪","♪⋆","✧♬","˚♪ ₊","♫*•","♪~","･ﾟ♪",
+      "୨♪୧","⌒♪⌒","♪♪♪","˖♬°","♩‧₊˚","₊˚♪","♬⋆｡˚","˚♫₊·",
+      "ᕷ˖°♪.¸","¸♬•*✩","¨*•.♫","⸝♬ ͟͟͞͞➳❥⁎",
+      "♪ .⩇⩇:⩇⩇","ıllıılıılı ♫♪ ༘⋆","˖ ࣪⊹♫⸝⸝꙳","🎧𖥦 ♪ ༘",
+      "♪ 𓂃 𓈒𓏸","♪⨾ 𓂃 ࣪⋆","၊၊||၊ ♪⊹","♪⨾ ᡣ𐭩"
+    ]},
+    {id:"number", en:"NUMBERS", t:"Números en círculo", s:"Para listas, pasos o reglas: en círculo, rellenos, entre paréntesis, romanos y más.", items:[
+      "①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩",
+      "⓵","⓶","⓷","⓸","⓹","⓺","⓻","⓼","⓽","⓾",
+      "❶","❷","❸","❹","❺","❻","❼","❽","❾","❿",
+      "⑴","⑵","⑶","⑷","⑸","⑹","⑺","⑻","⑼","⑽",
+      "⒈","⒉","⒊","⒋","⒌","⒍","⒎","⒏","⒐","⒑",
+      "🄁","🄂","🄃","🄄","🄅","🄆","🄇","🄈","🄉","🄊",
+      "Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ","Ⅵ","Ⅶ","Ⅷ","Ⅸ","Ⅹ",
+      "㊀","㊁","㊂","㊃","㊄","㊅","㊆","㊇","㊈","㊉"
+    ]},
+    {id:"dot", en:"DOTS & LINES", t:"Puntos, líneas y figuras", s:"Para listas, fechas u horarios.", items:[
+      "·","•","◦","‧","⋅","∙","◌","○",
+      "▪︎","▫︎","◆","◇","▸","▹","➤","→",
+      "︙","⋮","│","┊","┆","╎","⌁","〰"
+    ]},
+    {id:"read", en:"AWKWARD", t:"Me dejó en visto", s:"Incómodo, esperando respuesta", items:[
+      "(´・ω・｀)","(・_・;)","( ˘•ω•˘ )","(；´д｀)","(．．;)","(´-ω-｀)","( ˇωˇ )","(・∀・;)"
+    ]},
+    {id:"ask", en:"PLEASE", t:"Porfis", s:"Para pedir un favor", items:[
+      "(＞人＜;)","(っ˘ω˘ς )","(人◕‿◕)","(´･ω･｀)ﾉ","(つ✧ω✧)つ","(๑•̀ㅂ•́)ﾉ","(人´∀｀)","( ˘ ³˘)♡"
+    ]},
+    {id:"sorry", en:"SORRY", t:"Perdón", s:"Lo siento, fue mi culpa", items:[
+      "m(_ _)m","<(_ _)>","(*_ _)人","(⌒_⌒;)","(´；ω；｀)","(・_・;)ゞ","ｍ(￣ ￣)ｍ","(＿ ＿*)"
+    ]},
+    {id:"tired", en:"EXHAUSTED", t:"Ya no puedo más", s:"Cansancio, flojera, mente en blanco", items:[
+      "(´-ω-｀)","( ˘_˘ )","_(:3」∠)_","(=____=)","(＿ ＿)zzz","( ×ω× )","(￣ω￣;)","o(_ _)o"
+    ]},
+    {id:"happy", en:"JOY", t:"¡Qué emoción!", s:"Feliz, de fiesta", items:[
+      "(≧▽≦)","٩(◕‿◕)۶","＼(^o^)／","(๑>ᴗ<๑)","ヽ(´▽｀)/","(*^▽^*)","♪(´▽｀)","o(≧∀≦)o"
+    ]},
+    {id:"thanks", en:"THANK YOU", t:"Mil gracias", s:"Con cariño", items:[
+      "(*´꒳｀*)","(ღ˘⌣˘ღ)","(´｡• ᵕ •｡｀)","(o´∀｀o)","♡( ◡‿◡ )","(*ᴗ͈ˬᴗ͈)","( ´ ▽ ` )ﾉ","(⁄ ⁄•⁄ω⁄•⁄ ⁄)"
+    ]},
+    {id:"angry", en:"ANNOYED", t:"Enojo tierno", s:"De malas, haciendo berrinche", items:[
+      "(｀^´)","(・`ω´・)","(¬､¬)","(＃`д´)","(｀ε´)","(╬ Ò﹏Ó)","ヽ(`Д´)ﾉ","(╯°□°）╯︵ ┻━┻"
+    ]},
+    {id:"shy", en:"BLUSH", t:"Qué pena", s:"Sonrojo, timidez", items:[
+      "(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)","(*/ω＼*)","(〃▽〃)","(♡ω♡ )","(*ﾉ▽ﾉ)","(´,,•ω•,,)♡","(///▽///)","(⁄ ⁄◕⁄ω⁄◕⁄ ⁄)"
+    ]},
+    {id:"cry", en:"TEARS", t:"Con ganas de llorar", s:"Triste, con el corazón roto", items:[
+      "(ಥ﹏ಥ)","(｡•́︿•̀｡)","(´；ω；｀)","(╥﹏╥)","(っ˘̩╭╮˘̩)っ","ﾟ(つд｀)ﾟ","(个_个)","(TдT)"
+    ]},
+    {id:"speechless", en:"SPEECHLESS", t:"Sin palabras", s:"En serio…, no sé qué decir", items:[
+      "¯\\_(ツ)_/¯","(¬_¬)","( ˙-˙ )","(・_・)","( ಠ ʖ̯ ಠ)","(-_-;)","(￣▽￣)\"","(・∀・)"
+    ]},
+    {id:"sleep", en:"GOOD NIGHT", t:"Buenos días y buenas noches", s:"Sueño, saludos", items:[
+      "(´-ω-｀)zZ","(∪｡∪)｡｡｡zzz","( ˘ω˘ )ｽﾔｧ","(=˘ω˘=)","(-, - )~zZ","☆.｡.:*(*´꒳｀*)","(u_u)","(o´ω｀o)ﾉ"
+    ]},
+    {id:"eat", en:"CAFE", t:"Cafecito y antojos", s:"Comer, beber, merendar", items:[
+      "(っ˘ڡ˘ς)","( ˘ ³˘)☕","（｀・ω・´）旦","( ￣▽￣)旦~~","٩(๑´3｀๑)۶","(*´ч｀*)","☕(๑´ڡ｀๑)","(๑´ㅂ｀๑)"
+    ]},
+    {id:"go", en:"CHEER UP", t:"¡Tú puedes!", s:"Ánimo, échale ganas", items:[
+      "(๑•̀ㅂ•́)و✧","٩( 'ω' )و","(ง •̀_•́)ง","o(*￣▽￣*)ブ","(ﾉ>ω<)ﾉ","＼(๑❛ᴗ❛๑)⁄","(*•̀ᴗ•́*)و","ᕦ(ò_óˇ)ᕤ"
+    ]},
+    {id:"animal", en:"CREATURES", t:"Gatos y otros animales", s:"Gatos, perros, osos, pájaros, peces y pingüinos hechos con paréntesis y signos.", wide:1, items:[
+      " /\\_/\\\n( o.o )\n > ^ <"," ╱|、\n(˚ˎ 。7\n |、˜〵\n じしˍ,)ノ"," ∧,,,∧\n( ̳• · • ̳)\n/    づ♡","(=^･ω･^=)","(=^･ｪ･^=)","ฅ(^•ω•^ฅ)","ฅ^•ﻌ•^ฅ","/ᐠ｡ꞈ｡ᐟ\\","≽^•⩊•^≼","(=①ω①=)","(=`ω´=)",
+      "ʕ•ᴥ•ʔ","ʕ ᵔᴥᵔ ʔ","ʕ·ᴥ·ʔ","ʕ￫ᴥ￩ʔ","ʕ；•`ᴥ•´ʔ","ʕ•ᴥ•ʔﾉ♡","U^ェ^U","▽･ω･▽",
+      "ᐡ ᐧ ﻌ ᐧ ᐡ","૮ ˶ᵔ ᵕ ᵔ˶ ა","(・θ・)","(･ө･)","ᕕ( ᐛ )ᕗ","(๑･ө･๑)","＜(￣︶￣)＞","(・_・)ゞ",
+      ">°))))彡","ϵ( 'Θ' )϶","><(((*>","≧🐟≦","(°ㅅ°)","ˏ₍•ɞ•₎ˎ","(｡･ω･｡)","(＾• ω •＾)",
+      "( ˘ ³˘)","(・ω・)ﾉ","ʕ￫ᴥ￩ʔ♡","(=ﾟωﾟ)ﾉ","(ↀᴥↀ)","(ΦωΦ)","(ф ω ф)","(=✧ω✧=)"
+    ]}
+  ];
+
+  /* ---------- 複製 ---------- */
+  /* 複製事件追蹤：對複製工具來說，「複製」才是真正的成功指標。
+     沒有這行，GA 只看得到停留時間，分不出「找到了就走」和「找不到就走」。 */
+  function track(item,section){
+    if(PAGE) section=PAGE+"-"+section;
+    try{
+      if(window.gtag) gtag("event","copy_symbol",{symbol_item:item,symbol_section:section});
+      if(window.dataLayer) window.dataLayer.push({event:"copy_symbol",symbol_item:item,symbol_section:section});
+    }catch(e){}
+  }
+
+  let tid;
+  function toast(msg){
+    const t=$("#k-toast"); t.textContent=msg; t.classList.add("on");
+    clearTimeout(tid); tid=setTimeout(()=>t.classList.remove("on"),1500);
+  }
+  function copy(txt,label,section){
+    const done=()=>{window.dispatchEvent(new CustomEvent("km-copy",{detail:{txt:txt,label:label,section:section}}));
+      toast(label?"Copiado　"+label:"Copiado");
+      track(label||txt.slice(0,20), section||"Otro");
+    };
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(done).catch(fb);
+    } else fb();
+    function fb(){
+      const ta=document.createElement("textarea");
+      ta.value=txt; ta.style.cssText="position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy");done();}catch(e){toast("No se pudo copiar. Selecciónalo a mano");}
+      ta.remove();
+    }
+  }
+
+  /* ---------- 產生器 ---------- */
+  const build=()=>TPL[tpl].f(conv($("#k-l1").value,FONTS[fnt]),$("#k-l2").value,$("#k-l3").value);
+  function render(){
+    const out=build();
+    $("#k-pv").textContent=out;
+    const n=Array.from(out).length;          // 避免補充平面字元被算成兩個
+    const max=+$("#k-plat").value;
+    $("#k-cnt").textContent=n;
+    const m=$("#k-meter"), note=$("#k-note");
+    if(!max){                                 // Dcard、LINE、FB 沒有短上限
+      $("#k-max").textContent="caracteres";
+      m.style.visibility="hidden";
+      note.classList.remove("over");
+      note.textContent="Aquí el límite es muy amplio: decora con libertad. Los saltos de línea también cuentan.";
+      return;
+    }
+    m.style.visibility="visible";
+    $("#k-max").textContent="/ "+max;
+    m.querySelector("i").style.width=Math.min(100,n/max*100)+"%";
+    m.classList.toggle("over",n>max);
+    note.classList.toggle("over",n>max);
+    note.textContent = n>max
+      ? `Te pasaste por ${n-max}. Si quitas un separador recuperas unos 13 caracteres.`
+      : `Te quedan ${max-n} caracteres. Los saltos de línea también cuentan.`;
+  }
+  function chipset(host,arr,get,set){
+    arr.forEach((o,i)=>{
+      const b=document.createElement("button");
+      b.className="chip"; b.textContent=o.n; b.setAttribute("aria-pressed",i===get());
+      b.onclick=()=>{set(i);host.querySelectorAll(".chip").forEach((x,j)=>x.setAttribute("aria-pressed",j===i));render();};
+      host.appendChild(b);
+    });
+  }
+  chipset($("#k-tpl"),TPL,()=>tpl,i=>tpl=i);
+  chipset($("#k-fnt"),FONTS,()=>fnt,i=>fnt=i);
+  ["#k-l1","#k-l2","#k-l3"].forEach(s=>$(s).addEventListener("input",render));
+  $("#k-plat").addEventListener("change",render);
+  $("#k-copy").onclick=()=>copy(build(),"Bio completa","Bio");
+  render();
+
+  /* ---------- 組裝 ---------- */
+  const body=$("#k-body"), nav=$("#k-nav");
+  const secs=[{id:"sec-gen",t:"Bio de Instagram con contador"}];
+  const mk=(id,en,t,note)=>{
+    const s=document.createElement("section"); s.id=id;
+    s.innerHTML=`<div class="sec-en">${en}</div><h2>${t}</h2><p class="sec-note">${note}</p>`;
+    body.appendChild(s); secs.push({id,t}); return s;
+  };
+
+  /* 兔兔合成器 */
+  const mixSec=mk("sec-mix","BIG KAOMOJI","Conejitos kaomoji con algo en las patitas",
+    "Un corazón, un café, un taco… Elige qué sostiene y los 18 conejitos cambian a la vez. Toca el que te guste y ya está copiado.");
+  const emoWrap=document.createElement("div");
+  emoWrap.innerHTML=`<span class="lbl" style="margin-top:24px">¿Qué sostiene?</span><div class="emo-grid" id="k-emo"></div>`;
+  mixSec.appendChild(emoWrap);
+  const poseWrap=document.createElement("div");
+  poseWrap.className="pose-grid"; poseWrap.id="k-pose";
+  mixSec.appendChild(poseWrap);
+
+  function drawMix(){
+    $("#k-emo").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===emo));
+    $("#k-pose").querySelectorAll(".pose").forEach((b,i)=>{
+      b.querySelector("pre").textContent=POSES[i].f(EMOS[emo]);
+    });
+  }
+  EMOS.forEach((e,i)=>{
+    const b=document.createElement("button");
+    b.className="emo"; b.textContent=e; b.title="Poner "+e;
+    b.onclick=()=>{emo=i;drawMix();};
+    $("#k-emo").appendChild(b);
+  });
+  POSES.forEach((p,i)=>{
+    const b=document.createElement("button");
+    b.className="pose"; b.title="Toca para copiar";
+    b.innerHTML=`<pre></pre><span class="nm"></span>`;
+    b.querySelector(".nm").textContent=p.n;
+    b.onclick=()=>copy(POSES[i].f(EMOS[emo]),p.n,"Conejitos con algo");
+    poseWrap.appendChild(b);
+  });
+  drawMix();
+
+  /* 兔兔圖鑑：不拿東西、單純可愛的兔子 */
+  const BUNNIES=[
+    " ꒰\\_/꒱\n ꒰•ᵕ•꒱"," ꒰\\⑅/꒱ ✧\n ꒰◔ᵕ◔꒱"," ꒰\\_/꒱\n ꒰•﹏•꒱"," /꒱/꒱\n｡･×･꒱ ♡",
+    " /꒱/꒱\n꒰-`д´-꒱"," /) /)\n(-`д´-)"," /) /) ♡\n*( ･×･)"," /) /)\n(>д<)",
+    " /) /)\n(ฅ• . •ฅ)"," (\\_(\\\n(=･ω･)"," (\\＿(\\*゜\n (ÒㅅÓ)"," /) ＿ /)\n(ฅ・×･)ฅ",
+    " (\\♚/)\n (ฅ×ฅ)"," (\\ ♚ /)\n(◍ ′⅄‵ ◍)"," (\\_(\\\n(; ›ω‹)"," (\\_(\\\n (•- •)",
+    " /)/)\n( . .)"," /)/) (\\(\\\n( . .)(. . )"," (\\(\\\n( -.-)"," (\\_/)\n( •_•)",
+    " {\\__/}\n ( • ᴗ•)"," (\\__ /)\n(⁎˃ᴗ˂⁎)◞♡"," (\\_/) (\\_/)\n( •×•)♡(•×• )"," ꒰\\_/꒱\n꒰ ˶• ᴗ •˶ ꒱"
+  ];
+  const bunSec=mk("sec-bunny","BUNNY","Conejitos kaomoji sencillos",
+    "Conejitos de dos líneas para cerrar un mensaje o empezar una publicación. Toca para copiar.");
+  const bunGrid=document.createElement("div");
+  bunGrid.className="pose-grid";
+  BUNNIES.forEach(b=>{
+    const btn=document.createElement("button");
+    btn.className="pose"; btn.title="Toca para copiar";
+    btn.style.minHeight="96px";
+    btn.innerHTML=`<pre></pre>`;
+    btn.querySelector("pre").textContent=b;
+    btn.onclick=()=>copy(b,b.replace(/\s+/g," ").trim(),"Conejitos sencillos");
+    bunGrid.appendChild(btn);
+  });
+  bunSec.appendChild(bunGrid);
+  /* 貓咪拿東西（2026-11-18）：跟兔兔一樣先選手上的東西 */
+  const CATS=[{n:"Clásico",f:e=>` /\\_/\\\n( o.o )\n > ${e} <`},{n:"Hecho bolita",f:e=>` ╱|、\n(˚ˎ 。7\n |、˜〵\n じしˍ,)ノ ${e}`},{n:"Para ti",f:e=>` ∧,,,∧\n(  • · •  )\n/    づ${e}`},{n:"Abrazo",f:e=>` ∧＿∧\n(=･ω･=)\n(っ${e}c)`},{n:"Tímido",f:e=>` /\\_/\\\n( ˶•ᴗ•˶)\n/> ${e} <\\`},{n:"Con sueño",f:e=>` /\\_/\\\n( -.- ) zZ\n > ${e} <`},{n:"Juntos",f:e=>` /\\_/\\   /\\_/\\\n( o.o )${e}( o.o )`}];
+  let catEmo=0;
+  const catSec=mk("sec-cat","BIG CAT","Gatitos kaomoji con algo en las patitas","Elige qué sostiene y los siete gatitos cambian a la vez. Toca uno para copiarlo.");
+  const catEmoWrap=document.createElement("div");
+  catEmoWrap.innerHTML=`<span class="lbl" style="margin-top:24px">¿Qué sostiene?</span><div class="emo-grid" id="k-cemo"></div>`;
+  catSec.appendChild(catEmoWrap);
+  const catGrid=document.createElement("div"); catGrid.className="pose-grid"; catSec.appendChild(catGrid);
+  function drawCat(){
+    document.querySelectorAll("#k-cemo button").forEach((b,i)=>b.setAttribute("aria-pressed",i===catEmo));
+    catGrid.querySelectorAll(".pose").forEach((b,i)=>{ b.querySelector("pre").textContent=CATS[i].f(EMOS[catEmo]); });
+  }
+  EMOS.forEach((e,i)=>{
+    const b=document.createElement("button"); b.className="emo"; b.textContent=e; b.title="Poner "+e;
+    b.onclick=()=>{catEmo=i;drawCat();}; document.getElementById("k-cemo").appendChild(b);
+  });
+  CATS.forEach((p,i)=>{
+    const b=document.createElement("button"); b.className="pose"; b.title="Toca para copiar";
+    b.innerHTML=`<pre></pre><span class="nm"></span>`; b.querySelector(".nm").textContent=p.n;
+    b.onclick=()=>copy(CATS[i].f(EMOS[catEmo]),p.n,"Gatitos con algo"); catGrid.appendChild(b);
+  });
+  drawCat();
+
+  /* 點點貓咪、聖誕樹、星星與蝴蝶結（圖案資料在檔案最上面的 BIG） */
+  bigGrid(catSec,"es","cat","Gatos con puntos","Toca para copiar",(t,n)=>copy(t,n,"Gatos con puntos"));
+  const treeSec=mk("sec-xmas","CHRISTMAS TREE","Árbol de Navidad para copiar y pegar","Los árboles de puntos quedan bien sobre la foto de una historia. Los de esferas y estrellas, en chats y publicaciones. Toca para copiar.");
+  bigGrid(treeSec,"es","xmas","","Toca para copiar",(t,n)=>copy(t,n,"Árbol de Navidad"));
+  const bigSec=mk("sec-big","STARS & BOWS","Estrellas y lazos con puntos","Estrellas grandes, destellos, una luna y lazos coquette hechos con puntos. Quedan bien sobre las fotos de tus historias. En un chat angosto, los mini se deforman menos. Toca para copiar.");
+  bigGrid(bigSec,"es","star","Estrellas","Toca para copiar",(t,n)=>copy(t,n,"Estrellas con puntos"));
+  bigGrid(bigSec,"es","bow","Lazos","Toca para copiar",(t,n)=>copy(t,n,"Lazos con puntos"));
+  sub(bigSec,"Símbolos de lazos en una línea",["୨୧","⋈","꒰ ୨୧ ꒱","♡ ୨୧ ♡","‧₊˚ ୨୧ ˚₊‧","⋆｡˚ ୨୧ ˚｡⋆","ʚ🎀ɞ","·˚ 🎀 ˚·"],"Símbolos de lazos");
+
+  /* dog 拿東西（2026-11-18） */
+  const DOG=[{n:"Clásico",f:e=>`૮ ˶ᵔ ᵕ ᵔ˶ ა\n  /> ${e} >`},{n:"Shiba",f:e=>`▼・ᴥ・▼\n /> ${e} >`},{n:"Orejas caídas",f:e=>`U・ᴥ・U\n /> ${e} <\\`},{n:"Moviendo la cola",f:e=>`૮ ･ﻌ･ ა\n( ${e} )～♪`},{n:"Con sueño",f:e=>`૮ ˘ ﻌ ˘ ა zZ\n  /> ${e} >`},{n:"Juntos",f:e=>`૮ ･ﻌ･ ა ${e} ૮ ･ﻌ･ ა`}];
+  let dogEmo=0;
+  const dogSec=mk("sec-dog","BIG DOG","Perritos kaomoji con algo en las patitas","Elige qué sostiene y los seis perritos cambian a la vez. Toca uno para copiarlo.");
+  const dogWrap=document.createElement("div");
+  dogWrap.innerHTML=`<span class="lbl" style="margin-top:24px">¿Qué sostiene?</span><div class="emo-grid" id="k-demo"></div>`;
+  dogSec.appendChild(dogWrap);
+  const dogGrid=document.createElement("div"); dogGrid.className="pose-grid"; dogSec.appendChild(dogGrid);
+  const draw_dog=()=>{
+    document.querySelectorAll("#k-demo button").forEach((b,i)=>b.setAttribute("aria-pressed",i===dogEmo));
+    dogGrid.querySelectorAll(".pose").forEach((b,i)=>{ b.querySelector("pre").textContent=DOG[i].f(EMOS[dogEmo]); });
+  };
+  EMOS.forEach((e,i)=>{
+    const b=document.createElement("button"); b.className="emo"; b.textContent=e; b.title="Poner "+e;
+    b.onclick=()=>{dogEmo=i;draw_dog();}; document.getElementById("k-demo").appendChild(b);
+  });
+  DOG.forEach((p,i)=>{
+    const b=document.createElement("button"); b.className="pose"; b.title="Toca para copiar";
+    b.innerHTML=`<pre></pre><span class="nm"></span>`; b.querySelector(".nm").textContent=p.n;
+    b.onclick=()=>copy(DOG[i].f(EMOS[dogEmo]),p.n,"Perritos con algo"); dogGrid.appendChild(b);
+  });
+  draw_dog();
+
+  { const lb=document.createElement("span"); lb.className="lbl"; lb.style.marginTop="26px"; lb.textContent="Perritos de una línea"; dogSec.appendChild(lb);
+    const g=grid(["U・ᴥ・U","૮ ・ﻌ・ა","໒・ﻌ・७","૮ – ﻌ–ა","૮ ˙ ﻌ˙ ა","▽・ᴥ・▽","૮ฅ・ﻌ・აฅ","｡:ﾟ૮ ˶ˆ ﻌ ˆ˶ ა ﾟ:｡","૮ ⚆ﻌ⚆ა"],false,"Perritos kaomoji"); g.style.marginTop="10px"; dogSec.appendChild(g); }
+
+  /* whale 拿東西（2026-11-18） */
+  const WHALE=[{n:"Clásico",f:e=>`ㅤ\nㅤ\nㅤ\n•_________________•`},{n:"Echando agua",f:e=>`ㅤㅤㅤㅤㅤㅤ${e}\nㅤ\nㅤ\n•_________________•`},{n:"Con algo en la boca",f:e=>`ㅤ\nㅤ\nㅤ\n•________${e}________•`},{n:"Sonrisa",f:e=>`ㅤ\nㅤ\nㅤ\n•‿‿‿‿‿‿‿‿‿‿‿‿‿•`},{n:"Sonrojo",f:e=>`ㅤ\nㅤ\nㅤ\n˶•_______________•˶`},{n:"Ballenita",f:e=>`ㅤ\n•_______•`},{n:"Persiguiendo",f:e=>`ㅤ\nㅤ\nㅤ\n•_________________•  ≋ ${e}`}];
+  let whaleEmo=0;
+  const whaleSec=mk("sec-whale","BIG WHALE","Ballena kaomoji para el chat","Mándala por WhatsApp o Messenger y el globo del chat se convierte en el cuerpo de la ballena. Las líneas vacías llevan caracteres invisibles para que no se borren. Elige un detalle y toca para copiar.");
+  const whaleWrap=document.createElement("div");
+  whaleWrap.innerHTML=`<span class="lbl" style="margin-top:24px">¿Qué sostiene?</span><div class="emo-grid" id="k-wemo"></div>`;
+  whaleSec.appendChild(whaleWrap);
+  const whaleGrid=document.createElement("div"); whaleGrid.className="pose-grid"; whaleSec.appendChild(whaleGrid);
+  const draw_whale=()=>{
+    document.querySelectorAll("#k-wemo button").forEach((b,i)=>b.setAttribute("aria-pressed",i===whaleEmo));
+    whaleGrid.querySelectorAll(".pose").forEach((b,i)=>{ b.querySelector("pre").textContent=WHALE[i].f(EMOS[whaleEmo]); });
+  };
+  EMOS.forEach((e,i)=>{
+    const b=document.createElement("button"); b.className="emo"; b.textContent=e; b.title="Poner "+e;
+    b.onclick=()=>{whaleEmo=i;draw_whale();}; document.getElementById("k-wemo").appendChild(b);
+  });
+  WHALE.forEach((p,i)=>{
+    const b=document.createElement("button"); b.className="pose"; b.title="Toca para copiar";
+    b.innerHTML=`<pre class="wh"></pre><span class="nm"></span>`; b.querySelector(".nm").textContent=p.n;
+    b.onclick=()=>copy(WHALE[i].f(EMOS[whaleEmo]),p.n,"Ballena"); whaleGrid.appendChild(b);
+  });
+  draw_whale();
+
+
+  /* 表情組合器：眼睛 × 嘴巴 */
+  const EYES=[
+    ["ˊ","ˋ"],["ˇ","ˇ"],["⏑","⏑"],["´","｀"],
+    ["◞","◟"],["◜","◝"],["◝","◜"],["¬","¬"],
+    [".ܸ",".ܸ"],["◡","◡"],["_","_"],[".","."],
+    ["•","•"],["•̀","•́"],["•́","•̀"],["߹","߹"],
+    ["›","‹"],["^","^"],["⊳","⊲"],["՞","՞"],
+    ["ಥ","ಥ"],["ᵒ̴̶̷̥́","ᵒ̴̶̷̣̥̀"],["⋆","⋆"],["ಠ","ಠ"],
+    ["≧","≦"],["ꈍ","ꈍ"],["˃̶̤́","˂̶̤̀"],["ᴗ͈","ᴗ͈"],
+    ["≻","≺"],["➤","◄"],["˃","˂"],["˃̵","˂̵"],
+    ["=˃","˂="],["ˋ◔","◔ˊ"],["◕","◕"],["ㅇ","ㅇ"]
+  ];
+  const MOUTHS=["ᵕ","⤙","ᴖ","Ⱉ","△","࿁","ꕀ","‸",
+                "༝","‿","⌓","⩊","⌑","｡","ㅁ","⇀",
+                "ㅅ","֊","᎔","ᗜ","Д","³","ᯅ","ˬ",
+                "▬","∩","ʌ","ᴥ","ω","ᗢ","▭","ᨓ"];
+  let eye=12;
+  const face=(i,m)=>"("+EYES[i][0]+m+EYES[i][1]+")";
+
+  const faceSec=mk("sec-face","MIX A FACE","Crea tu propio kaomoji",
+    "En :) y :( lo que cambia es la boca. En los kaomoji casi todo lo dicen los ojos: (^_^) está feliz y (;_;) está triste. Elige unos ojos y abajo verás cómo quedan con cada boca: 36 × 32 = 1152 caritas. Toca una para copiarla.");
+  const fWrap=document.createElement("div");
+  fWrap.innerHTML=`<span class="lbl" style="margin-top:24px">Ojos</span><div class="eye-grid" id="k-eye"></div>
+                   <span class="lbl" style="margin-top:26px">Con cada boca　toca para copiar</span><div class="grid" id="k-face"></div>`;
+  faceSec.appendChild(fWrap);
+
+  function drawFace(){
+    $("#k-eye").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===eye));
+    $("#k-face").querySelectorAll("button").forEach((b,i)=>{
+      const t=face(eye,MOUTHS[i]);
+      b.textContent=t; b.onclick=()=>copy(t,t,"Crear kaomoji");
+    });
+  }
+  EYES.forEach((e,i)=>{
+    const b=document.createElement("button");
+    b.className="eye"; b.textContent=e[0]+"　"+e[1]; b.title="Usar estos ojos";
+    b.onclick=()=>{eye=i;drawFace();};
+    $("#k-eye").appendChild(b);
+  });
+  MOUTHS.forEach(()=>{
+    const b=document.createElement("button");
+    b.className="cell"; b.title="Toca para copiar";
+    $("#k-face").appendChild(b);
+  });
+  drawFace();
+
+  /* 隱形空白
+     U+3164 韓文填充、U+2800 點字空方都不被判定為空白字元，
+     所以能通過 Instagram 的空白修剪。全形空白 U+3000 會被吃掉。 */
+  const FILL="\u3164", BR="\u2800";
+  const BLANKS=[
+    {l:"Un espacio", v:FILL,                          d:"Un carácter que no se ve"},
+    {l:"Sangría",    v:FILL.repeat(4),                d:"Cuatro espacios al inicio"},
+    {l:"Salto de línea",v:"\n"+FILL,                     d:"El más usado"},
+    {l:"Párrafo", v:"\n"+FILL+"\n"+FILL,           d:"Entre párrafos"},
+    {l:"Espacio grande",   v:"\n"+FILL+"\n"+FILL+"\n"+FILL, d:"Para esconder los hashtags"},
+    {l:"Espacio braille", v:BR,                        d:"De repuesto, más estable en algunas apps"},
+    {l:"Salto braille", v:"\n"+BR,                   d:"Si el otro se borra"},
+    {l:"Ancho cero", v:"\u200B",                     d:"No ocupa lugar. Sirve para cortar enlaces largos"}
+  ];
+  const blankSec=mk("sec-blank","INVISIBLE","Espacio invisible para Instagram",
+    "A veces Instagram, Facebook o Threads quitan los espacios del inicio y las líneas vacías, y tu texto queda todo pegado. La solución es un carácter que parece un espacio, pero que la app no reconoce como tal: U+3164 o U+2800.");
+  const bg2=document.createElement("div");
+  bg2.className="grid wide";
+  BLANKS.forEach(b=>{
+    const btn=document.createElement("button");
+    btn.className="cell blank-cell";
+    btn.innerHTML=`<span class="bl-l"></span><span class="bl-d"></span>`;
+    btn.querySelector(".bl-l").textContent=b.l;
+    btn.querySelector(".bl-d").textContent=b.d;
+    btn.title="Toca para copiar (lo que copias es invisible)";
+    btn.onclick=()=>copy(b.v,b.l,"Espacio invisible");
+    bg2.appendChild(btn);
+  });
+  blankSec.appendChild(bg2);
+  const guide=document.createElement("div");
+  guide.className="guide";
+  guide.innerHTML=`<div class="g-title">Cómo se usa</div>
+    <ol><li>Toca «Salto de línea» para copiarlo.</li>
+    <li>Vuelve a Instagram, Facebook o Threads y pégalo donde quieras el salto.</li>
+    <li>Si quieres más espacio, pégalo dos veces o usa «Párrafo».</li>
+    <li>Revisa cómo quedó antes de publicar. También sirve al editar una publicación.</li></ol>
+    <div class="g-title">Ten en cuenta</div>
+    <ul><li>Aunque no se vean, cuentan. La bio de Instagram tiene 150 caracteres.</li>
+    <li>Los lectores de pantalla pueden leerlos raro. No abuses de ellos.</li>
+    <li>Si se borra, prueba «Salto braille». Cada app los trata distinto.</li>
+    <li>En WhatsApp, X y Discord normalmente basta con el salto de línea de siempre.</li></ul>`;
+  blankSec.appendChild(guide);
+
+  /* 符號與顏文字 */
+  function grid(items,wide,section){
+    const g=document.createElement("div");
+    g.className="grid"+(wide?" wide":"");
+    items.forEach(it=>{
+      const b=document.createElement("button");
+      b.className="cell"+(it.includes("\n")?" art":"");
+      b.textContent=it; b.title="Toca para copiar";
+      b.onclick=()=>copy(it,it.replace(/\s+/g," ").trim(),section);
+      g.appendChild(b);
+    });
+    return g;
+  }
+  function sub(s,label,items,section){
+    const lb=document.createElement("span");
+    lb.className="lbl"; lb.style.marginTop="26px"; lb.textContent=label;
+    s.appendChild(lb);
+    const g=grid(items,true,section); g.style.marginTop="10px";
+    s.appendChild(g);
+  }
+  let fontDone=false;
+  function addFont(){
+    if(fontDone) return; fontDone=true;
+    const fs=mk("sec-font","FONT",FONT_T,FONT_N);
+    const f=document.createElement("div");
+    f.innerHTML=`<div class="field" style="margin-top:24px;max-width:340px"><input type="text" id="k-fin" value="hiyori" maxlength="30" placeholder="Escribe letras o números"></div><div id="k-fout"></div>`;
+    fs.appendChild(f);
+  }
+  let moodSec=null;
+  DATA.forEach(d=>{
+    if(FONT_AT && d.id===FONT_AT) addFont();
+
+    /* 情境顏文字：十三類收進同一區，點開才展開，手機不用滑那麼長 */
+    if(MOODS.includes(d.id)){
+      if(!moodSec) moodSec=mk("sec-mood","MOODS","Kaomoji según tu ánimo","Me dejó en visto, perdón, ya no puedo más, con ganas de llorar… 13 momentos. Toca uno para abrirlo.");
+      const det=document.createElement("details"); det.className="mood";
+      const sm=document.createElement("summary");
+      sm.innerHTML=`<span class="m-t"></span><span class="m-s"></span><span class="m-p"></span>`;
+      sm.querySelector(".m-t").textContent=d.t;
+      sm.querySelector(".m-s").textContent=d.s;
+      sm.querySelector(".m-p").textContent=d.items.slice(0,2).join("　");
+      det.appendChild(sm);
+      const g=grid(d.items,false,d.t); g.style.marginTop="14px";
+      det.appendChild(g);
+      moodSec.appendChild(det);
+      return;
+    }
+
+    const s=mk("sec-"+d.id,d.en,d.t,d.s);
+    s.appendChild(grid(d.items,d.wide,d.t));
+    if(d.risky) sub(s,"De moda　se ven bien en la mayoría de los iPhone; en algunos Android salen cuadritos. Revísalos antes de publicar",d.risky,d.t+"-de-moda");
+    (d.more||[]).forEach(m=>sub(s,m.lbl,m.items,d.t+"-"+m.tag));
+    if(d.link){
+      const a=document.createElement("a");
+      a.className="xlink"; a.href=d.link.href; a.textContent=d.link.text+"　→";
+      s.appendChild(a);
+    }
+  });
+  addFont();
+
+  function renderFonts(){
+    const v=$("#k-fin").value||"hiyori";
+    const out=$("#k-fout"); out.innerHTML="";
+    const row=(name,txt)=>{
+      const r=document.createElement("button");
+      r.className="font-row";
+      r.innerHTML=`<b>${name}</b><span></span><em>COPIAR</em>`;
+      r.querySelector("span").textContent=txt;
+      r.onclick=()=>copy(txt,name,"Letras bonitas");
+      out.appendChild(r);
+    };
+    FONTS.slice(1).forEach(f=>row(f.n,conv(v,f)));
+    [["Tachada","\u0336"],["Subrayada","\u0332"]].forEach(([n,c])=>row(n,[...v].map(ch=>ch+c).join("")));
+  }
+  $("#k-fin").addEventListener("input",renderFonts);
+  renderFonts();
+
+  /* 版面順序：八成以上的搜尋是衝著大型顏文字來的，所以兔兔放最前面；
+     排版產生器只有少數人用，移到表情組合器之後。 */
+  const genSec=document.getElementById("sec-gen"), afterSec=document.getElementById("sec-face");
+  if(genSec&&afterSec){ afterSec.after(genSec); genSec.style.paddingTop=""; }
+  
+  /* 先選喜歡的動物（2026-11-18）：選到的動物排最前面，其他依序往後；記在這台裝置，網址 ?a=cat 也可以指定 */
+  const GROUPS={bunny:["sec-mix","sec-bunny"],cat:["sec-cat","sec-animal"],dog:["sec-dog"],whale:["sec-whale"]};
+  const ORDER=["bunny","cat","dog","whale"];
+  const pick=document.createElement("div"); pick.className="pick"; pick.id="km-pick";
+  pick.innerHTML=`<p class="pick-q">¿Qué animalito te gusta más?</p><p class="pick-s">Elige uno y sus kaomoji aparecerán primero. La próxima vez lo recordaremos.</p><div class="pick-row" role="group" aria-label="¿Qué animalito te gusta más?"><button type="button" data-a="bunny"><b>🐰</b><span>Conejito</span></button><button type="button" data-a="cat"><b>🐱</b><span>Gatito</span></button><button type="button" data-a="dog"><b>🐶</b><span>Perrito</span></button><button type="button" data-a="whale"><b>🐳</b><span>Ballena</span></button></div>`;
+  body.before(pick);
+  function buildNav(){
+    nav.innerHTML="";
+    secs.forEach(s=>{
+      const b=document.createElement("button");
+      b.textContent=s.t;
+      b.onclick=()=>document.getElementById(s.id).scrollIntoView({behavior:"smooth",block:"start"});
+      nav.appendChild(b);
+    });
+  }
+  function sortSecs(){ secs.sort((x,y)=>document.getElementById(x.id).compareDocumentPosition(document.getElementById(y.id))&Node.DOCUMENT_POSITION_FOLLOWING?-1:1); }
+  function setAnimal(a,user){
+    if(!GROUPS[a]) a="bunny";
+    const seq=[a].concat(ORDER.filter(x=>x!==a)).flatMap(x=>GROUPS[x]).map(id=>document.getElementById(id)).filter(Boolean);
+    for(let i=seq.length-1;i>=0;i--) body.prepend(seq[i]);
+    placeBig(seq,bigSec,treeSec);
     pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===a));
     sortSecs(); buildNav();
     if(user){

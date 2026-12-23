@@ -24,7 +24,7 @@
 .ek-em button{position:relative;font-size:24px;line-height:1}
 .ek button[aria-pressed="true"]{background:var(--sel);border-color:var(--tea)}
 .ek-tabs{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 -6px}
-.ek-tabs button{min-height:44px;border:0;border-bottom:2px solid transparent;background:none;padding:0 6px;font-size:14px;color:var(--sub)}
+.ek-tabs button{min-height:44px;min-width:44px;border:0;border-bottom:2px solid transparent;background:none;padding:0 6px;font-size:14px;color:var(--sub)}
 .ek-tabs button[aria-selected="true"]{color:var(--tea-d);border-color:var(--tea);font-weight:700}
 .ek-tone{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin-top:10px}
 .ek-tone span{font-size:13px;color:var(--sub);margin-right:6px}
@@ -50,6 +50,8 @@
 .ek-sub{margin:16px 0 2px;font-size:14px;font-weight:700;color:var(--tea-d)}
 .ek-ex{white-space:nowrap}
 .ek:lang(th) *{letter-spacing:0}
+/* 日文用日文字型，句讀點才會靠左下 */
+.ek:lang(ja){--sans:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;--kao:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-family:var(--sans)}
 .ek>.art{margin-top:30px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
 .ek .card h3,.ek .card h2.t{margin:0 0 10px;font-size:1.15em}
 .ek>.art ol{padding-left:1.3em;margin:0}

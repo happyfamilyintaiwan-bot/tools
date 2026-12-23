@@ -13,7 +13,7 @@ import build as B
 
 ROOT = B.ROOT
 LOGO = base64.b64encode((ROOT / 'icons' / 'logo-knitting-240.webp').read_bytes()).decode()
-GO = {'zh': '免費使用 →', 'en': 'Free to use →', 'ja': '無料で使う →', 'ko': '무료로 사용 →'}
+GO = {'zh': '免費使用 →', 'en': 'Free to use →', 'ja': '無料で使う →', 'ko': '무료로 사용 →', 'es': 'Gratis →', 'th': 'ใช้ฟรี →', 'id': 'Gratis →'}
 HUB = {
     'zh': ('免費線上小工具', '分帳、比價、QR Code、顏文字，一頁找齊'),
     'en': ('Free online tools', 'Split bills, compare prices, make QR codes — all in one place'),
@@ -73,7 +73,7 @@ def jobs():
                 L = M['lang'][lang]
                 cat = B.LANGS[lang]['cats'][t['cats'][0]]
                 yield (ROOT / 'assets' / 'og' / f'{t["id"]}-{lang}.png', lang,
-                       card(lang, L['name'], t[lang][1], host + B.LANGS[lang]['path'] + M['slug'] + '/',
+                       card(lang, L['name'], B.names(t, lang)[1], host + B.LANGS[lang]['path'] + M['slug'] + '/',
                             f'No.{B.tool_no(t["id"]):02d} · {cat}'))
         elif t.get('page'):
             for lang in list(B.page_paths(t))[1:]:  # 英日：<page>/og-en.png → og-en-2.png

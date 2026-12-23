@@ -1,10 +1,11 @@
-"""emoji 顏文字組合：英、日、西、泰文版內容。
+"""emoji 顏文字組合：英、日、西、泰、印尼文版內容。
 
 不是中文版的翻譯。每種語言的分區、例子和用字，依 2026-12-23 查到的 Google 建議字與搜尋趨勢各自寫：
   英文：kaomoji with emoji、emoji combos、kaomoji hug；讀者含菲律賓、新加坡、美國
   日文：いいね 顔文字、ホビ垢、量産型、絵文字 組み合わせ（おしゃれ、3つ、意味）；過年用門松、日出，不用紅包
-  西文：主打 kaomojis（拉丁美洲搜尋量遠高於西班牙）；emoji 組合照顏色搜（negros、rosa、azules）；十二顆葡萄、mate
+  西文：主打 combinaciones de emojis，照顏色搜（negros、rosa、azules）；「kaomoji para copiar y pegar」留給 /es/kaomoji-symbols/；十二顆葡萄、mate
   泰文：主打 อิโมจิน่ารัก，IG 文案照主題搜（ทะเล、คาเฟ่、ดอกไม้）；ไหว้、潑水節、水燈節
+  印尼文：主打 emot lucu、kombinasi emoji（aesthetic、照顏色、pantai）、WA 回覆、peluk jauh、buat pacar；Lebaran 用月亮和清真寺（沒有 ketupat emoji）
 圖鑑項目可以是字串，或 (小標, [字串…])。
 """
 
@@ -116,9 +117,9 @@ def build(k):
             howto='絵文字つき顔文字の作り方'))
 
     es = dict(
-        h1='<span class="hl">Kaomojis con emojis</span> para copiar y pegar',
+        h1='<span class="hl">Combinaciones de emojis</span> y caritas para copiar',
         lead='Elige una carita, súmale un emoji y toca para copiar. Salen cositas como {ex}.',
-        copy='Copiar', rand='Al azar', aria_copy='Copiar este kaomoji', copied='Copiado', fail='No se pudo copiar. Mantén presionado para seleccionarlo',
+        copy='Copiar', rand='Al azar', aria_copy='Copiar esta carita', copied='Copiado', fail='No se pudo copiar. Mantén presionado para seleccionarlo',
         warn='Este emoji es algo nuevo. La otra persona necesita Android {a} o iOS {i} para verlo.',
         face='Carita', pos='Lugar', emoji='Emoji', tone='Tono de piel', accent='Extra', none='Nada', tag='emoji nuevo', tabs_aria='Tipos de emoji',
         poses=['Izq.', 'Der.', 'Ambos', 'Abrazo', 'Al final'],
@@ -130,12 +131,6 @@ def build(k):
         accents=['corazón', 'brillitos', 'estrella', 'nube de pensamiento', 'moño', 'música', 'nada'],
         intro='¿Prefieres algo listo? Aquí van {n}: toca y se copia. Los que dicen “emoji nuevo” pueden salir como un cuadrito en celulares viejos.',
         cats=[
-            ('cute', 'Kaomojis cute para responder', 'Para cuando un “ok” suena muy seco.', [
-                ('Gracias', [after('🫶', KYU), left('🙏', M), after('💐', HEHE, '✨'), right('💌', S)]),
-                ('Suerte y ánimo', [after('💪', GO, '✨'), left('🤞', N), after('🍀', J, '✨'), both('👏', X)]),
-                ('Sí, dale, de una', [left('👍', N), after('👍', S), right('💯', GO), after('🤙', X, '🎶')]),
-                ('Buenas noches', [after('🌙', ZZZ, '💭'), hug('🧸', ZZZ), right('⭐', C), left('☁️', ZZZ)]),
-            ]),
             ('trio', 'Combinaciones de emojis por color', 'Para la bio o el feed de Instagram: tres emojis del mismo tono y listo.', [
                 ('Rosa', '🎀🌷💗 🍓🧁🎀 🌸🦩💕 🩰🎀🦢'.split()),
                 ('Negro', '🖤🕷️🌙 🎱🎧🖤 🐈‍⬛🕯️🖤 🥀🖤🔗'.split()),
@@ -145,10 +140,16 @@ def build(k):
                 ('Verde', '🌿🍵💚 🥑🌱💚 🌵🍋💚'.split()),
                 ('Playa', '🌴🥥🌊 🐚☀️🤍 🌅🍹🌺'.split()),
             ]),
-            ('love', 'Kaomojis de amor', 'Cambia el corazón por su color favorito.', [
+            ('cute', 'Caritas con emojis para responder', 'Para cuando un “ok” suena muy seco.', [
+                ('Gracias', [after('🫶', KYU), left('🙏', M), after('💐', HEHE, '✨'), right('💌', S)]),
+                ('Suerte y ánimo', [after('💪', GO, '✨'), left('🤞', N), after('🍀', J, '✨'), both('👏', X)]),
+                ('Sí, dale, de una', [left('👍', N), after('👍', S), right('💯', GO), after('🤙', X, '🎶')]),
+                ('Buenas noches', [after('🌙', ZZZ, '💭'), hug('🧸', ZZZ), right('⭐', C), left('☁️', ZZZ)]),
+            ]),
+            ('love', 'Caritas de amor con emojis', 'Cambia el corazón por su color favorito.', [
                 left('❤️', J), left('💜', C), right('🤍', N), left('🖤', B), both('💕', K), left('💌', SHY), right('🌹', SHY), left('🫶', SHY), left('🫰', N),
                 hug('❤️', C), after('💋', K), right('❤️', BLUSH)]),
-            ('sad', 'Kaomojis tristes y abrazos', 'Para acompañar cuando no sabes qué decir.', [
+            ('sad', 'Caritas tristes y abrazos', 'Para acompañar cuando no sabes qué decir.', [
                 right('💔', M), left('🥀', M), after('🌧️', M, '💭'), left('🩹', "'^'"), hug('🫂', M), hug('🧸', C), hug('🫂', C), hug('🫸', DOZE),
                 push('🫸', DOZE), peek('🫷', DOZE), hug('🤍', C), hug('🐾', M)]),
             ('animal', 'Gatitos y conejitos', 'Con una patita de cada lado parece que te abraza un gato.', [
@@ -162,15 +163,15 @@ def build(k):
                 both('🎉', X), left('💀', N), right('🌵', S)]),
         ],
         meta=dict(
-            name='Kaomojis con emojis',
-            title='Kaomojis con emojis para copiar y pegar: cute, de amor, tristes',
-            desc='Crea kaomojis con emojis gratis: elige carita, emoji y lugar, y toca para copiar. También hay {n} listos para pegar: kaomojis cute, de amor y tristes, gatitos y combinaciones de emojis por color para Instagram.',
-            app_desc='Creador gratuito de kaomojis con emojis. Elige una carita, un emoji y el lugar, y toca para copiar.',
+            name='Combinaciones de emojis y caritas',
+            title='Combinaciones de emojis para copiar y pegar: aesthetic y por color',
+            desc='Combinaciones de emojis aesthetic por color (rosa, negro, azul, rojo, café) para tu bio de Instagram o WhatsApp, y caritas con emojis que armas tú: elige carita, emoji y lugar, y toca para copiar. {n} listas, gratis y sin registro.',
+            app_desc='Creador gratuito de combinaciones de emojis y caritas. Elige una carita, un emoji y el lugar, y toca para copiar.',
             features=['20 caritas', '5 formas de colocar el emoji', 'Tonos de piel para las manos', '{n} listos para copiar', 'Sin registro'],
-            howto='Cómo hacer un kaomoji con emojis'))
+            howto='Cómo combinar una carita con un emoji'))
 
     th = dict(
-        h1='<span class="hl">อิโมจิน่ารักๆ</span> ผสม kaomoji ก็อปวางได้เลย',
+        h1='<span class="hl">อิโมจิน่ารักๆ</span> ผสม kaomoji <span class="ek-ex">ก็อปวางได้เลย</span>',
         lead='เลือกหน้า เลือกอิโมจิ แล้วแตะเพื่อก็อป ได้น้องแบบนี้ {ex}',
         copy='ก็อปเลย', rand='สุ่มให้หน่อย', aria_copy='ก็อปอันนี้', copied='ก็อปแล้ว', fail='ก็อปไม่สำเร็จ ลองแตะค้างเพื่อเลือกข้อความ',
         warn='อิโมจิตัวนี้ค่อนข้างใหม่ เครื่องของอีกฝ่ายต้องเป็น iOS {i} หรือ Android {a} ขึ้นไปถึงจะเห็น',
@@ -193,7 +194,7 @@ def build(k):
                 ('เท่ๆ', '🖤🎧🌙 🎱🖤🔗 📷🖤🚬'.replace('🚬', '🛹').split()),
                 ('คริสต์มาส', '🎄🧦🎁 ❄️🕯️🤍 ⛄🧣❤️'.split()),
             ]),
-            ('hand', 'มินิฮาร์ทกับทำมือน่ารักๆ', 'หน้าอยู่ข้างหน้า มือกับหัวใจอยู่ท้าย ใช้ตอบแชตหรือเมนต์ไอดอลได้หมด', [
+            ('hand', 'มินิฮาร์ทกับทำมือน่ารักๆ', 'หน้าอยู่ข้างหน้า มือกับหัวใจอยู่ท้าย ใช้ตอบแชตหรือคอมเมนต์ได้หมด', [
                 after('🫰', W), left('🫰', N), after('🫶', KYU), left('🫶', SHY), after('✌️', BUN, '💫'), left('✌️', N), after('👍', S), after('👏', HEHE, '✨'),
                 after('💪', GO, '✨'), left('🤞', N), after('👋', J, '🎶'), hug('🫸', DOZE)]),
             ('wai', 'ไหว้ ขอบคุณ ขอโทษ สวัสดี', 'แปะท้ายข้อความแล้วดูนุ่มขึ้นทันที', [
@@ -222,4 +223,60 @@ def build(k):
             features=['หน้า 20 แบบ', 'วางอิโมจิได้ 5 ตำแหน่ง', 'เปลี่ยนสีผิวของมือได้', 'แบบสำเร็จ {n} แบบ', 'ฟรี ไม่ต้องสมัคร'],
             howto='วิธีทำ kaomoji ผสมอิโมจิ'))
 
-    return dict(en=en, ja=ja, es=es, th=th)
+    id_ = dict(
+        h1='<span class="hl">Emot lucu</span> dan kombinasi emoji, tinggal salin',
+        lead='Pilih muka, tambah emoji, jadi deh yang gemes kayak {ex}. Ketuk buat salin.',
+        copy='Salin', rand='Acak dong', aria_copy='Salin emot ini', copied='Tersalin', fail='Gagal menyalin. Tekan lama untuk memilih teksnya',
+        warn='Emoji ini masih baru. HP temanmu harus Android {a} atau iOS {i} ke atas supaya kelihatan.',
+        face='Muka', pos='Posisi', emoji='Emoji', tone='Warna kulit', accent='Tambahan', none='Tanpa', tag='emoji baru', tabs_aria='Jenis emoji',
+        poses=['Kiri', 'Kanan', 'Dua sisi', 'Peluk', 'Akhir'],
+        groups=dict(hand='Tangan', heart='Hati', animal='Hewan', cafe='Ngopi', flower='Bunga', festive='Perayaan'),
+        lists=dict(cafe='☕ 🧋 🍵 🍜 🍞 🍰 🍪 🍦 🥥 🧶 🧵 🧣 📖', flower='🌷 🌸 🌼 🌻 🌺 🌹 💐 🍀 🍓 🍒 🎀 ✨ 🫧', festive='🌙 🕌 ⭐ 🕋 🐐 🎂 🎁 🎉 🎈 🎆 🎄 🧧'),
+        faces=['datar', 'senyum', 'malu-malu', 'bengong', 'senang', 'adem', 'cium', 'girang', 'terharu', 'kaget', 'speechless', 'ngambek',
+               'malu banget', 'senyum merona', 'ketawa', 'telinga kelinci', 'kucing', 'semangat', 'kalem', 'tidur'],
+        tones=['kuning', 'terang', 'agak terang', 'sedang', 'agak gelap', 'gelap'],
+        accents=['hati', 'kilau', 'bintang', 'awan pikiran', 'pita', 'musik', 'tanpa'],
+        intro='Lagi malas racik sendiri? Ada {n} yang tinggal ketuk. Yang bertanda “emoji baru” bisa jadi kotak kosong di HP lama.',
+        cats=[
+            ('wa', 'Emot lucu buat balas chat WA', 'Biar “oke” dan “makasih” nggak terasa jutek.', [
+                ('Makasih', [after('🙏', S, '✨'), left('🙏', SHY), after('🫶', KYU), right('💐', S)]),
+                ('Oke, siap, gas', [left('👍', N), after('👌', C, '✨'), after('👍', GO, '✨'), left('🫡', N)]),
+                ('Semangat', [after('💪', GO, '✨'), both('💪', X), after('🔥', GO, '✨'), left('🤞', N)]),
+                ('Maaf ya', [left('🙏', M), right('🥺', "'^'"), left('🥀', M), after('🙏', M, '💭')]),
+                ('Met tidur', [after('🌙', ZZZ, '💭'), hug('🧸', ZZZ), left('☁️', ZZZ), right('⭐', C)]),
+            ]),
+            ('trio', 'Kombinasi emoji aesthetic per warna', 'Tiga emoji senada sudah cukup buat bio IG atau caption.', [
+                ('Pink', '🎀🌷💗 🍓🧁🎀 🌸🐰💕 🩰🎀🦢'.split()),
+                ('Coklat', '🧸🤎🍪 ☕🤎🍞 🐻🌰🤎 🍂📖🤎'.split()),
+                ('Biru', '💙🌊🐋 🦋☁️💙 🫐🥛💙 🧊🐟💙'.split()),
+                ('Putih', '🤍🕊️☁️ 🐚🤍🧺 🦢🤍✨'.split()),
+                ('Pantai', '🏖️🥥🌊 🌴🌅🤙 🐚☀️🤍 🏝️🐠💙'.split()),
+                ('Keren', '🖤🎧🌙 🏍️🖤🔥 🎱🖤🔗 📷🖤🌃'.split()),
+            ]),
+            ('peluk', 'Emot peluk jauh', 'Buat yang lagi LDR, lagi sedih, atau cuma kangen.', [
+                hug('🫂', C), hug('🧸', DOZE), hug('🤍', C), hug('🐾', DOZE), hug('🫸', DOZE), hug('🫂', M), hug('❤️', C), push('🫸', DOZE), peek('🫷', DOZE),
+                right('💔', M), after('🌧️', M, '💭'), after('🫂', SOFT)]),
+            ('pacar', 'Emot love buat pacar', 'Ganti warna hatinya sesuai kesukaan dia.', [
+                left('❤️', J), left('🫰', N), left('🫶', SHY), after('🫰', W), both('💕', K), left('💌', SHY), right('🌹', SHY), left('💜', C), right('🤍', N),
+                after('💋', K), right('💐', J), right('❤️', BLUSH)]),
+            ('kucing', 'Emot kucing dan hewan gemes', 'Taruh cakar di dua sisi, jadinya kayak dipeluk kucing.', [
+                hug('🐾', DOZE), left('🐾', SHY), after('🐾', CAT, '🎀'), after('🐟', CAT, '💭'), left('🐈', N), left('🐈‍⬛', J), hug('🐱', C), both('🐾', X),
+                left('🐰', J), after('🥕', BUN, '✨'), left('🐥', S), left('🐼', N)]),
+            ('ngopi', 'Ngopi, jajan, dan merajut', 'Buat story santai di akhir pekan.', [
+                right('☕', N), left('☕', C), right('🧋', J), left('🍜', X), right('🍞', S), left('🥥', S), right('🍦', O), left('🧶', N), hug('🧶', DOZE),
+                left('🧣', C), left('📖', N), after('🎧', C, '🎶')]),
+            ('festive', 'Lebaran, ulang tahun, dan tahun baru', 'Tempel di akhir ucapan, langsung terasa lebih akrab.', [
+                ('Ramadan dan Lebaran', [left('🌙', S), after('🌙', SOFT, '✨'), right('🕌', C), left('🙏', S), after('🙏', C, '🌙'), left('🐐', J)]),
+                ('Ulang tahun', [left('🎂', X), right('🎁', SHY), both('🎉', X), left('🎈', J)]),
+                ('Tahun baru', [both('🎆', X), after('🎆', O, '✨'), left('🎇', S), after('🎉', X, '✨')]),
+            ]),
+        ],
+        meta=dict(
+            name='Emot Lucu & Kombinasi Emoji',
+            title='Emot Lucu & Kombinasi Emoji Aesthetic, Copy Paste ke WA & IG',
+            desc='Emot lucu buat WA dan kombinasi emoji aesthetic buat bio IG: pink, coklat, biru, pantai, sampai yang keren. Bisa racik sendiri dari 20 muka, atau ambil dari {n} yang siap copy paste. Gratis, tanpa daftar.',
+            app_desc='Alat online gratis: pilih muka, emoji, dan posisi, lalu ketuk untuk menyalin.',
+            features=['20 muka', '5 posisi emoji', 'Warna kulit untuk emoji tangan', '{n} emot siap salin', 'Gratis, tanpa daftar'],
+            howto='Cara bikin emot lucu dari muka dan emoji'))
+
+    return dict(en=en, ja=ja, es=es, th=th, id=id_)

@@ -4,7 +4,7 @@ var HY_TOOL_ROOT = '#ek-app';
 var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
 
 (function(){
-  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja', es:'es', th:'th' };
+  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja', es:'es', th:'th', id:'id' };
   var DEBUG = /[?\x26]hy_debug=1/.test(location.search);
   var sent = {}, startAt = 0;
   function lang(){ try { return LANG_MAP[HY_TOOL_LANG()] || 'zh-Hant'; } catch(e){ return 'zh-Hant'; } }
@@ -81,7 +81,7 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
   var root=document.getElementById('ek-app'); if(!root) return;
   var $=function(s){return root.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(root.querySelectorAll(s))};
   var out=$('#ek-out'), warn=$('#ek-warn'), toastEl=$('#ek-toast'), tid;
-  var NEW15=/[\u{1FAF7}\u{1FAF8}\u{1FA77}\u{1FA75}]/u, NEW14=/[\u{1FAF6}\u{1FAF0}\u{1FAF5}\u{1FAE7}\u{1FAB7}]/u;
+  var NEW15=/[\u{1FAF7}\u{1FAF8}\u{1FA77}\u{1FA75}]/u, NEW14=/[\u{1FAE1}\u{1FAF6}\u{1FAF0}\u{1FAF5}\u{1FAE7}\u{1FAB7}]/u;
   var st={f:"'-'",e:'🧶',hand:false,p:'left',t:$('.ek-mix').dataset.tone0,a:'💗'}, txt=$('.ek-mix').dataset;
 
   function tone(e){return st.hand&&st.t?e.replace(/\uFE0F/g,'')+st.t:e}
