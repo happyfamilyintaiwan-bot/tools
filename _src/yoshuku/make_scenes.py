@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""產生 9 個情境頁 /yoshuku-future-diary/<slug>/。改 scenes.zh.json 或 scene.js 後：
+"""產生情境頁 /yoshuku-future-diary/<slug>/。改 scenes.zh.json 或 scene.js 後：
    python3 _src/yoshuku/make_scenes.py && python3 build.py
    加 --assets 會用 Chrome 重做字帖 PDF 和分享預覽圖（改了範例句才需要）。"""
 import hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile
