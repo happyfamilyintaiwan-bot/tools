@@ -194,7 +194,7 @@ function drawWork(g, X, Y, size, work, pattern, colours, opt){
   var box = {hat:[19,68], scarf:[8,84], sweater:[15,82], vest:[12,82], socks:[12,90], mittens:[13,78], blanket:[10,90], bag:[42,91]}[work];
   sh.body.forEach(function(p){
     g.save(); g.clip(p);
-    if (pattern === "granny") granny(g, p, tone, n, tally, work, opt.big);
+    if (pattern === "granny") granny(g, p, tone, n, tally, work, opt.big, st*sr);
     else {
       g.fillStyle = tone[0][2]; g.fillRect(0,0,100,100);
       var seq = stripeSeq(n), rows = Math.ceil((box[1]-box[0])/sr);
@@ -259,7 +259,7 @@ function cables(g, tone, n, box, work, sr){
     }
   }
 }
-function granny(g, p, tone, n, tally, work, big){
+function granny(g, p, tone, n, tally, work, big, cell){
   var T = big ? 34 : ({blanket:20, bag:18, scarf:22, socks:15, mittens:16.6, hat:18}[work] || 22), x0 = {scarf:22, blanket:10, bag:14, mittens:12, socks:10.5}[work] || 50 - T*2.5, y0 = {blanket:10, bag:46, scarf:8, hat:66 - T*3}[work] || 12;
   g.fillStyle = tone[0][2]; g.fillRect(0,0,100,100);
   for (var ty = 0; y0 + ty*T < 100; ty++) for (var tx = 0; x0 + tx*T < 100; tx++) {
@@ -269,7 +269,7 @@ function granny(g, p, tone, n, tally, work, big){
       g.fillStyle = t[2]; g.fillRect(cx-half, cy-half, half*2, half*2);
       for (var s = 0; s < 4; s++) for (var m = 0; m < k; m++) {
         var a = -half + (m+0.5)*(2*half/k), b = half - u*0.5, px = [a, b, -a, -b][s], py = [-b, a, b, -a][s];
-        if (inside(p, cx+px, cy+py)) tally[i]++;
+        if (inside(p, cx+px, cy+py)) tally[i] += 2*u*u/cell; /* 換算成和羅紋、外框相同的面積單位 */
         for (var q = -1; q < 2; q++) {
           var cw = half*2/k*0.27, ox = s % 2 ? 0 : q*cw, oy = s % 2 ? q*cw : 0;
           g.fillStyle = q ? t[3] : t[0]; g.beginPath(); g.ellipse(cx+px+ox, cy+py+oy, s % 2 ? u*0.46 : cw*0.52, s % 2 ? cw*0.52 : u*0.46, 0, 0, 7); g.fill();
@@ -369,8 +369,10 @@ function layout_(nm){
   if (S.pattern === "cable") { body = z ? "整件和麻花都是" + N[0] : "body and cables are all " + N[0]; if (n > 2) body += z ? "，靠近上緣有" + N.slice(2).join(sep) + "的細橫條" : ", with thin stripes of " + N.slice(2).join(sep) + " near the top"; }
   if (S.pattern === "fairisle") {
     body = z ? "底色是" + N[0] + "，星形圖案是" + N[1] : N[0] + " background, stars in " + N[1];
-    if (n > 2) body += z ? "，鋸齒是" + N[2] : ", zigzags in " + N[2];
-    if (n > 3) body += z ? "，菱形圖案那一段的底色是" + N[3] : ", a " + N[3] + " band behind the diamonds";
+    if (n === 2) body = z ? "底色是" + N[0] + "，所有圖案都是" + N[1] : N[0] + " background, all motifs in " + N[1];
+    if (n === 3) body += z ? "，鋸齒和菱形是" + N[2] : ", zigzags and diamonds in " + N[2];
+    if (n > 3) body += z ? "，鋸齒是" + N[2] : ", zigzags in " + N[2];
+    if (n > 3) body += z ? "，菱形是" + N[1] + "並襯在" + N[3] + "的橫帶上" : ", diamonds in " + N[1] + " on a " + N[3] + " band";
     if (n > 4) body += z ? "，分隔細線是" + N[4] : ", thin dividing lines in " + N[4];
   }
   var ti = trimOf(S.pattern, n), pi = S.pattern === "fairisle" ? 1 : ti;
