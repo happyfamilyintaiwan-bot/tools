@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" class="hz">
+<head>
+<script data-cfasync="false" data-cmp-ab="2">(function(){var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrld.ltd/NTc5OTI2.js?t=579926";document.head.appendChild(s)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scripting Manifestation Examples: 80 to Copy or Trace | Yoshuku</title>
+<meta name="description" content="Read 80 scripting examples for work, money, love, confidence and more. Make one your own, trace it by hand on screen, or print a practice sheet. Free, no sign-up.">
+<link rel="canonical" href="{{URL}}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yoshuku: Future Diary | Celebrate the good day before it comes">
+<meta property="og:description" content="Write one small scene from the day it comes true, then trace it by hand. 80 examples, no sign-up.">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+US+Modern:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/tools/yoshuku.css?v={{VER}}">
+<!-- 廣告照 tools.md §4：只有一個，放在教學後、離寫字區遠。不放 Clarity：它會錄畫面，頁面上有讀者寫的私人內容。GA4 由 yoshuku.js 依統計開關載入 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+<script type="application/ld+json">{{LD}}</script>
+<meta name="spec-version" content="x">
+</head>
+<body>
+<div class="ys-wrap">
+<header class="k-head"></header><nav class="k-crumb"></nav>
+<main>
+<div class="hero"><div class="hero-in">
+  <div class="ttl"><h1>Yoshuku: Future Diary<small>Scripting examples, and a journal you can trace by hand</small></h1><p>Celebrate the good day before it comes.</p><a class="soon" href="#want">An app is in the works. Help us set the price</a></div>
+  <div class="book" id="book">
+    <div class="pg r"><p class="b-date" id="b-date"></p><p class="b-text" id="b-text"></p><span class="seal" aria-hidden="true">祝</span></div>
+    <div class="pg l"><p class="b-bless" id="b-bless"></p><p class="b-wish" id="b-wish"></p>{{KNOT}}</div>
+  </div>
+</div></div>
+<div class="app">
+    <div class="tabs" role="tablist" aria-label="What to write today">
+      <button type="button" role="tab" id="tab-future" aria-controls="p-future" aria-selected="true">Future</button>
+      <button type="button" role="tab" id="tab-thanks" aria-controls="p-thanks" aria-selected="false" tabindex="-1">Thanks</button>
+      <button type="button" role="tab" id="tab-pins" aria-controls="p-pins" aria-selected="false" tabindex="-1">Wishes</button>
+    </div>
+
+    <section class="panel" id="p-future" role="tabpanel" aria-labelledby="tab-future">
+      <h2>What are you celebrating early?</h2>
+      <p class="note">Write one small scene, as if it's happening now. Two or three sentences is plenty.</p>
+      <div class="two"><div>
+      <span class="lbl" id="l-scene">Topic</span>
+      <div class="chips" id="scenes" role="group" aria-labelledby="l-scene"></div>
+      <p class="ask" id="ask" aria-live="polite"></p>
+      <span class="lbl" id="l-date">When does it happen?</span>
+      <div class="chips" id="dates" role="group" aria-labelledby="l-date"></div>
+      <input type="date" id="d-pick" aria-label="Pick a date" hidden>
+      <span class="lbl" id="l-tone">How does it feel?</span>
+      <div class="chips" id="tones" role="group" aria-labelledby="l-tone"></div>
+      <span class="lbl">Tap an example to put it in your diary, then change the details</span>
+      <ul class="sug" id="sug"></ul>
+      <button type="button" class="txt" id="btn-more">Show me more examples</button>
+      <button type="button" class="txt" id="btn-head" hidden>Write about my top wish</button>
+      </div><div>
+      <div class="page">
+        <p class="when" id="when"></p>
+        <textarea id="entry" rows="5" maxlength="240" aria-label="My future diary" placeholder="It's a Tuesday morning, and..."></textarea>
+        <img id="mine" alt="Your traced handwriting" hidden>
+        <div class="row"><span id="saved"></span><span id="count">0 / 240</span></div>
+      </div>
+      <div class="acts">
+        <button type="button" class="b main" id="btn-trace">Trace it by hand</button>
+        <button type="button" class="b" id="btn-pdf">Practice sheet (PDF)</button>
+        <button type="button" class="b" id="btn-card">Make an image</button>
+      </div>
+      <span class="lbl" id="l-paper">Paper size for the sheet</span>
+      <div class="chips" id="paper" role="group" aria-labelledby="l-paper"></div>
+      <p class="note warn" id="missing" role="status"></p>
+      </div></div>
+      <details class="past"><summary>Past entries (<span id="past-n">0</span>)</summary><p class="note">You can leave these closed. Come back when something comes true and mark it.</p><ul id="past"></ul></details>
+    </section>
+
+    <section class="panel" id="p-thanks" role="tabpanel" aria-labelledby="tab-thanks" hidden>
+      <h2>Ten thank-yous before bed</h2>
+      <p class="note">Start small. It's fine if you don't fill all ten.</p>
+      <ol class="thx" id="thx"></ol>
+      <p class="note" id="thx-n" role="status"></p>
+      <div class="acts"><button type="button" class="b main" id="btn-thx">I'm done for today</button><button type="button" class="b" id="btn-thx-copy">Copy as text</button></div>
+    </section>
+
+    <section class="panel" id="p-pins" role="tabpanel" aria-labelledby="tab-pins" hidden>
+      <h2>Your wish list</h2>
+      <p class="note">Up to 10. Put the one that would make the others easier at the top. When a wish comes true, stamp it with 祝 (iwai, "celebrate").</p>
+      <ul class="w" id="wishes"></ul>
+      <div class="acts">
+        <button type="button" class="b" id="btn-add">Add a wish</button>
+        <button type="button" class="b" id="btn-pick">Help me pick the first one</button>
+        <button type="button" class="b main" id="btn-new" hidden>They all came true. Start a new list</button>
+        <button type="button" class="b" id="btn-pincard">Make an image of my list</button>
+      </div>
+      <details class="past" id="won" hidden><summary>Wishes that came true (<span id="won-n">0</span>)</summary><ul id="won-l"></ul></details>
+    </section>
+
+    <aside id="after" hidden aria-live="polite">
+      <h3 id="after-h">Done. It's saved on this device.</h3>
+      <div class="recs">
+        <a href="https://knittinghiyori.com/en/apps/sleep-rhythm/" data-cta="after_done" data-cta-type="article"><b>Sleep Rhythm</b><small>Finished your thank-yous? Lights out at the same time every night.</small></a>
+        <a href="/en/phone-wallpaper-maker/" data-cta="after_done" data-cta-type="tool"><b>Phone Wallpaper Maker</b><small>Put your line where you'll see it every day.</small></a>
+      </div>
+    </aside>
+</div>
+
+<section class="want" id="want">
+  <h2>Help us price the app</h2>
+  <div class="want-in">
+  <div>
+    <table class="cmp"><caption>The web version and the planned app</caption><thead><tr><td></td><th scope="col">Web</th><th scope="col">App (planned)</th></tr></thead><tbody><tr><th scope="row">Reminders</th><td>None</td><td>A morning nudge to write, and one before bed</td></tr><tr><th scope="row">Backup</th><td>You save a file</td><td>Automatic, and it moves to your new phone</td></tr><tr><th scope="row">Home screen</th><td>None</td><td>A widget with your wish and a short blessing</td></tr><tr><th scope="row">Practice sheets</th><td>One style, one page at a time</td><td>More handwriting styles and papers, or a whole booklet</td></tr><tr><th scope="row">Tracing</th><td>One page a day</td><td>No limit, and you can replay your handwriting</td></tr><tr><th scope="row">Looking back</th><td>A list of past entries</td><td>A reminder one year later, and your year as a PDF</td></tr><tr><th scope="row">Ads</th><td>Yes</td><td>None</td></tr><tr><th scope="row">Price</th><td>Free</td><td>Pay once. No subscription</td></tr></tbody></table>
+    <p class="note">This is the plan for now, and it may change before launch. The web version stays free.</p>
+  </div>
+  <div>
+    <div id="want-ask"><fieldset><legend>Pay once, no subscription. What feels fair?</legend>
+    <label class="radio"><input type="radio" name="price" value="usd_2999"><span>US$29.99</span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_3999"><span>US$39.99</span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_4999"><span>US$49.99</span></label>
+    <label class="radio"><input type="radio" name="price" value="other"><span>Something else</span></label>
+    </fieldset>
+    <div id="want-own" hidden><label class="lbl" for="want-n">Your price, in US dollars</label><div class="own"><span>US$</span><input type="text" inputmode="numeric" id="want-n" maxlength="4" autocomplete="off" placeholder="15"></div></div>
+    <div class="acts"><button type="button" class="b main" id="want-send" disabled>Send my price</button></div></div>
+    <div id="want-ok" hidden tabindex="-1"><h3>Thank you</h3><p>Want an email when the app is ready?</p><a class="b main lk" href="https://knittinghiyori.kit.com/7e0d778fa7" target="_blank" rel="noopener" data-cta="app_waitlist_tool" data-cta-type="newsletter">Email me when it's out</a></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="what">
+  <h2>What is yoshuku?</h2>
+  <div class="bd">
+  <p>Yoshuku (予祝, say "yoh-shoo-koo") is a Japanese word for celebrating something good before it happens. It comes from seasonal customs where farming villages celebrated the year's harvest in advance.</p>
+  <p>If you already do scripting or keep a manifestation journal, this will feel familiar. You pick a day in the future and write about it as if you're there. The yoshuku part is the mood: you're not asking for it, you're already saying congratulations.</p>
+  </div>
+</section>
+
+<section class="sec" id="examples">
+  <h2>80 scripting examples</h2>
+  <div class="bd">
+  <p>Eight topics, ten entries each. Every topic opens with a journal prompt. Answer it in your head first, then pick the entry that's closest. "Use this" puts it in the diary above, so you can swap in your own street, people and coffee order.</p>
+  <nav class="scenes-ix" aria-label="More examples by topic">{{SCENES}}</nav>
+  {{EXAMPLES}}
+  </div>
+</section>
+
+<section class="sec" id="templates">
+  <h2>Three ways to write it</h2>
+  <div class="bd">
+  <p>These get mixed up a lot. The difference is what you're writing about.</p>
+  <div class="tpl">
+    <div><h3>Scripting</h3><p class="f">It's ____. I'm ____, and ____. I feel ____.</p><p>A small scene from the day it happens. Put in one thing you can see, hear or smell.</p><p class="eg">It's Friday night. I'm on my own balcony, and the tomatoes are ripe. I feel at home.</p></div>
+    <div><h3>Affirmations</h3><p class="f">I am ____. I ____ every day.</p><p>One short sentence about who you are. Easy to repeat.</p><p class="eg">I keep the promises I make to myself.</p></div>
+    <div><h3>Gratitude journal</h3><p class="f">____. Thank you.</p><p>Something good that already happened today.</p><p class="eg">The bread was still warm. Thank you.</p></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="thanks-examples">
+  <h2>Gratitude journal examples</h2>
+  <div class="bd">
+  <p>Blank page? Borrow one of these 20. "Add" puts it on today's list.</p>
+  <div class="tex">{{THANKS}}</div>
+  </div>
+</section>
+
+<section class="sec" id="howto">
+  <h2>How to write one</h2>
+  <div class="bd">
+  <ol class="steps">
+    <li><strong>Pick a day.</strong> Today works. So does a year from now.</li>
+    <li><strong>Choose one small moment.</strong> Not "I'm successful." Try "I closed my laptop at five, and it's still light outside."</li>
+    <li><strong>Write it as if you're there.</strong> Present tense or past tense both work. End with how you feel.</li>
+    <li><strong>Trace it by hand.</strong> Use your finger or a stylus on screen, or print the sheet and use a pen you like.</li>
+  </ol>
+  <p>One entry a day is plenty, and you never have to catch up on days you missed. Writing it down doesn't make it happen by itself. It does help you see what you want clearly enough to pick one small thing to do today.</p>
+  </div>
+</section>
+
+<aside class="kh-ad-wrap" aria-label="Advertisement"><div class="kh-ad"><p class="kh-ad-l">Advertisement</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="3114811513" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></aside>
+
+<section class="sec faq" id="faq">
+  <h2>Questions</h2>
+  <div class="bd">
+  <details><summary>Does scripting actually work?</summary><p>There's no guarantee, and we won't tell you there is. Think of it as a way to get specific. Once you've written the scene, it's easier to see what you could do this week.</p></details>
+  <details><summary>Can I write about a specific person?</summary><p>It's your diary, so you can write anything. Our examples don't name or describe a particular person, because someone else's feelings aren't ours to script. Try writing how you want to feel in a relationship instead: calm, heard, like yourself.</p></details>
+  <details><summary>Should I use present tense or past tense?</summary><p>Either one. "I'm unlocking my new front door" and "I got the keys today" both put you in the moment. Pick the one that sounds like you.</p></details>
+  <details><summary>Where does my writing go?</summary><p>Nowhere. Your entries, thank-yous, wishes and handwriting stay in this browser on your device. There's no account. We only count how often features are used, never what you write.</p></details>
+  <details><summary>What if I get a new phone?</summary><p>Your entries won't move over on their own. Tap "Save a backup" at the bottom of this page, then open the file on your new phone with "Load a backup." Once a month is a good habit.</p></details>
+  <details><summary>Can I print the sheets for a class?</summary><p>Yes, for free, at home or in a classroom. Please leave the web address at the bottom. The handwriting style is Playwrite US Modern, an open-license font based on how handwriting is taught in American schools.</p></details>
+  <details><summary>Is this connected to the book Yoshuku?</summary><p>No. Yoshuku is an ordinary Japanese word, and there are books with it in the title. This free tool is made by Knitting Hiyori and isn't affiliated with any of them.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="data">
+  <h2>Backup and settings</h2>
+  <div class="bd">
+  <p>Everything you write lives only on this device. Save a backup before you switch phones or clear your browser.</p>
+  <div class="set">
+    <button type="button" class="b" id="btn-export">Save a backup</button>
+    <button type="button" class="b" id="btn-import">Load a backup</button>
+    <button type="button" class="b" id="btn-clear">Erase everything</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </div>
+  <label class="tog"><input type="checkbox" id="stats" checked><span>Share anonymous usage stats (never what you write)</span></label>
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <h2>Goes well with</h2>
+  <div class="bd">
+  <div class="recs three">
+    <a href="https://knittinghiyori.com/en/apps/sleep-rhythm/" data-cta="related" data-cta-type="article"><b>Sleep Rhythm</b><small>Write your thank-yous, then lights out on time.</small></a>
+    <a href="/en/phone-wallpaper-maker/" data-cta="related" data-cta-type="tool"><b>Phone Wallpaper Maker</b><small>Turn your line into a wallpaper.</small></a>
+    <a href="/en/color-palette-from-photo/" data-cta="related" data-cta-type="tool"><b>Color Palette from Photo</b><small>Find colors for your journal in a photo you love.</small></a>
+  </div>
+  </div>
+</section>
+</main>
+<footer class="k-foot">
+  <nav><a href="/en/" data-cta="footer_hub" data-cta-type="tool">All tools</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">Knitting Hiyori blog (in Chinese)</a></nav>
+  <p class="kh-legal">This site uses cookies for analytics (Google Analytics) and ads (Google AdSense), and some links are affiliate links. Fonts are served by Google Fonts. <a href="https://knittinghiyori.com/privacy-policy/">Privacy policy</a></p>
+</footer>
+</div>
+
+<div id="trace" role="dialog" aria-modal="true" aria-label="Trace by hand" hidden>
+  <div class="bar"><div><button type="button" class="b" id="t-close">Close</button></div><div><button type="button" id="t-small" hidden>-</button><button type="button" id="t-big" hidden>+</button></div></div>
+  <div id="t-area"><canvas id="t-guide"></canvas><canvas id="t-ink" aria-label="Trace over the grey letters"></canvas></div>
+  <div class="bar"><div><button type="button" class="b" id="t-undo">Undo</button><button type="button" class="b" id="t-clear">Start over</button></div>
+  <div><button type="button" class="b" id="t-prev">Back</button><button type="button" class="b" id="t-next">Next</button><button type="button" class="b main" id="t-done">Done</button></div></div>
+</div>
+
+<dialog id="dlg-pick" aria-labelledby="pick-h"><div class="sheet"><div class="hd"><h2 id="pick-h">Pick the first one</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <p><b>1. Which one would make the others easier?</b></p><div id="pick-l"></div>
+  <p style="margin-top:20px"><b>2. Could you start small tomorrow?</b></p>
+  <label class="radio"><input type="radio" name="small" value="yes"><span>Yes</span></label>
+  <label class="radio"><input type="radio" name="small" value="no"><span>It's a bit big. Let me shrink it</span></label>
+  <div id="pick-small" hidden><label class="lbl" for="pick-t">Make it small enough for tomorrow</label><input type="text" id="pick-t" maxlength="80" placeholder="Wake up 30 minutes earlier"></div>
+  <p style="margin-top:20px"><b>3. What's it mostly about?</b></p><div class="chips" id="pick-k" role="group"></div><p class="note" id="pick-tip"></p>
+  <div class="acts"><button type="button" class="b main" id="pick-ok" disabled>Put it at the top</button></div>
+</div></dialog>
+
+<dialog id="dlg-card" aria-labelledby="card-h"><div class="sheet"><div class="hd"><h2 id="card-h">Make an image</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <canvas id="card" width="1080" height="1350"></canvas>
+  <label class="tog" id="hand-row"><input type="checkbox" id="hand" checked><span>Use my handwriting</span></label>
+  <div class="acts"><button type="button" class="b main" id="card-share">Share</button><button type="button" class="b" id="card-save">Save image</button><button type="button" class="b" id="card-copy">Copy as text</button></div>
+</div></dialog>
+
+<dialog id="dlg-clear" aria-labelledby="clear-h"><div class="sheet"><h2 id="clear-h">Erase everything?</h2><p>This removes your entries, thank-yous, wishes and handwriting from this device. You can't undo it.</p><div class="acts"><button type="button" class="b" data-close>Cancel</button><button type="button" class="b main" id="clear-ok">Erase everything</button></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="ys-data" type="application/json">{{DATA}}</script>
+<script src="/assets/tools/yoshuku.en.js?v={{VER}}" defer></script>
+</body>
+</html>
