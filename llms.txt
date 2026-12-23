@@ -18,6 +18,7 @@
 - [停車計時卡](https://tools.knittinghiyori.com/parking-timer/)：算停車費、倒數限停時間，到期提醒可加進手機行事曆
 - [追星遠征規劃器](https://tools.knittinghiyori.com/concert-trip-planner/)：海外演唱會開賣換算台灣時間，排好搶票、訂房與預算
 - [背包重量計算機](https://tools.knittinghiyori.com/backpack-weight-calculator/)：朝聖之路、熊野古道背包要幾公斤？勾裝備算重量，比較寄行李費用
+- [台灣日出日落景點查詢](https://tools.knittinghiyori.com/taiwan-sunrise-sunset/)：阿里山、武嶺、淡水幾點日出日落？幾點要起床，附元旦第一道曙光
 
 ## 學習與語言
 - [日文學習資源＋30 天闖關](https://knittinghiyori.com/tools/japanese-quest/)：從看懂漫畫到開口說，每天打卡
