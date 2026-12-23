@@ -69,7 +69,7 @@ zh:function(){
     {n:"兩隻一起", f:e=>` (\\_/) (\\_/)\n( •×•)${e}(•×• )`}
   ];
   const EMOS=[
-    "♥️","🎁","💌","✨","🌙","⭐","🔥","☂️","🎀","🫧",
+    "♥️","🎁","🎄","💌","✨","🌙","⭐","🔥","☂️","🎀","🫧",
     "☕","🍵","🧋","🍷","🍺","🍶","🥂","🍾","🥤","🍹",
     "🍰","🎂","🍪","🍩","🍫","🍡","🍓","🍎","🍌","🥐",
     "🍞","🍟","🌭","🍜","🍙","📚","📖","📕","📗","📓",
@@ -319,6 +319,24 @@ zh:function(){
     bunGrid.appendChild(btn);
   });
   bunSec.appendChild(bunGrid);
+  /* 聖誕樹（2026-12-23）：行首先放一個 U+2800 再接全形空白，貼到 IG 才不會被吃掉，每行位移也一樣；12 月排在第一區後面，其他月份排在動物後面 */
+  const TREES=[
+    {n:"點點聖誕樹",t:"⠀⠀⠀⠀⠀⠀⣀⣠⣧⣀⡀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠠⠛⠙⠣⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⢀⣴⣷⣄⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⣠⣿⣏⣹⣿⣧⡀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠈⢉⣽⣿⣿⡿⢍⠉⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⣰⠛⣿⣿⣿⣷⣾⣷⡀⠀⠀⠀⠀\n⠀⠀⠠⠾⠿⣿⣿⣿⣧⣼⣿⡿⠿⠦⠀⠀⠀\n⠀⠀⠀⢀⣾⣿⠛⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀\n⠀⢀⡴⢿⣿⣿⣿⡿⢿⣿⣧⣼⣿⠷⣄⠀⠀\n⠠⠾⠷⠾⠿⠿⠿⣷⣾⡿⠿⠿⠿⠶⠿⠦⠀\n⠀⠀⠀⠀⠀⠀⠀⠿⠿⠇⠀⠀⠀⠀⠀⠀⠀"},
+    {n:"線條聖誕樹",t:"⠀⠀⠀⠀⠀⠀⣀⣠⣧⣀⡀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠠⠛⠙⠣⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⢀⠔⠑⢄⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⡠⠃⠰⠆⠀⠣⡀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠈⢉⠝⠀⠀⢘⣍⠉⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⡰⣥⠀⠀⠀⠈⠁⠱⡀⠀⠀⠀⠀\n⠀⠀⠠⠮⠤⡄⠀⠀⠘⠃⠀⡤⠬⠦⠀⠀⠀\n⠀⠀⠀⢀⠎⠀⣤⠀⠀⠀⠀⠈⢆⠀⠀⠀⠀\n⠀⢀⢔⡁⠀⠀⠀⢀⡀⠀⠘⠃⠀⣑⢄⠀⠀\n⠠⠮⠬⠥⠤⠤⠤⡌⠁⡤⠤⠤⠤⠭⠬⠦⠀\n⠀⠀⠀⠀⠀⠀⠀⠧⠤⠇⠀⠀⠀⠀⠀⠀⠀"},
+    {n:"下雪聖誕樹",t:"⠀⠀⠀⠀⠀⠀⣀⣠⣧⣀⡀⠀⠀⠀⣤⠀⠀\n⠀⠘⠃⠀⢀⠀⠠⠛⠙⠣⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⢀⣴⣷⣄⠀⠀⠁⠀⠀⠠⠀\n⠀⠀⠀⠐⠀⣠⣿⣏⣹⣿⣧⡀⠀⢠⡄⠀⠀\n⠀⠀⠀⠀⠈⢉⣽⣿⣿⡿⢍⠉⠀⠀⠀⠀⠀\n⢠⡄⠀⠀⣰⠛⣿⣿⣿⣷⣾⣷⡀⠀⠀⠀⠀\n⠀⠀⠠⠾⠿⣿⣿⣿⣧⣼⣿⡿⠿⠦⠀⠀⠁\n⡀⠀⠀⢀⣾⣿⠛⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀\n⠀⢀⡴⢿⣿⣿⣿⡿⢿⣿⣧⣼⣿⠷⣄⠀⠀\n⠠⠾⠷⠾⠿⠿⠿⣷⣾⡿⠿⠿⠿⠶⠿⠦⠀\n⠀⠀⠀⠀⠀⠀⠀⠿⠿⠇⠀⠀⠀⠀⠀⠀⠀"},
+    {n:"迷你點點樹",t:"⠀⠀⠀⠺⠂⠀⠀⠀\n⠀⠀⣠⡾⣦⡀⠀⠀\n⠀⣠⡾⣿⡿⣦⡀⠀\n⠈⠉⠉⣿⡏⠉⠉⠀"},
+    {n:"掛滿吊飾的樹",t:"⠀　　　☆\n⠀　　／＊＼\n⠀　／ｏ＊ｏ＼\n⠀／＊ｏ＊ｏ＊＼\n⠀　　　口"},
+    {n:"星星堆成的樹",t:"⠀　　　☆\n⠀　　　＊\n⠀　　＊＊＊\n⠀　＊＊＊＊＊\n⠀＊＊＊＊＊＊＊\n⠀　　　口"},
+    {n:"兔兔抱聖誕樹",t:" (\\_/)\n( •ᴗ•)\n/> 🎄<\\"},
+    {n:"兔兔在樹下",t:"⠀　　☆\n⠀　／＊＼\n⠀／ｏ＊ｏ＼\n⠀　　口　(\\_/)\n⠀　　　　( •ᴗ•)♡"}
+  ];
+  const treeSec=mk("sec-xmas","CHRISTMAS TREE","聖誕樹顏文字・聖誕符號","點點聖誕樹適合貼在限動照片上，吊飾樹和星星樹適合傳 LINE 或發 Threads。點一下直接複製。想讓兔兔、貓咪拿聖誕樹，在牠們「手上的東西」選 🎄 就可以。");
+  const treeGrid=document.createElement("div"); treeGrid.className="pose-grid"; treeSec.appendChild(treeGrid);
+  TREES.forEach(p=>{
+    const b=document.createElement("button"); b.className="pose"; b.title="點一下複製";
+    b.innerHTML=`<pre></pre><span class="nm"></span>`; b.querySelector("pre").textContent=p.t; b.querySelector("pre").style.fontFamily="var(--kao)"; b.querySelector(".nm").textContent=p.n;
+    b.onclick=()=>copy(p.t,p.n,"大型顏文字-聖誕樹"); treeGrid.appendChild(b);
+  });
   /* 貓咪拿東西（2026-11-18）：跟兔兔一樣先選手上的東西 */
   const CATS=[{n:"經典貓",f:e=>` /\\_/\\\n( o.o )\n > ${e} <`},{n:"窩成一團",f:e=>` ╱|、\n(˚ˎ 。7\n |、˜〵\n じしˍ,)ノ ${e}`},{n:"遞給你",f:e=>` ∧,,,∧\n(  • · •  )\n/    づ${e}`},{n:"抱抱",f:e=>` ∧＿∧\n(=･ω･=)\n(っ${e}c)`},{n:"害羞貓",f:e=>` /\\_/\\\n( ˶•ᴗ•˶)\n/> ${e} <\\`},{n:"想睡覺",f:e=>` /\\_/\\\n( -.- ) zZ\n > ${e} <`},{n:"兩隻一起",f:e=>` /\\_/\\   /\\_/\\\n( o.o )${e}( o.o )`}];
   let catEmo=0;
@@ -583,6 +601,7 @@ zh:function(){
     if(!GROUPS[a]) a="bunny";
     const seq=[a].concat(ORDER.filter(x=>x!==a)).flatMap(x=>GROUPS[x]).map(id=>document.getElementById(id)).filter(Boolean);
     for(let i=seq.length-1;i>=0;i--) body.prepend(seq[i]);
+    (new Date().getMonth()===11?seq[0]:seq[seq.length-1]).after(treeSec);
     pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===a));
     sortSecs(); buildNav();
     if(user){
