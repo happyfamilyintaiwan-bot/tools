@@ -6,6 +6,7 @@ _src/<工具>/ 需要的檔案：
   top.html    工具上半部（標題、說明、操作區），中文
               （有 top.zh.html／top.en.html／top.ja.html 就直接用各語言那一份，不經 i18n.json 翻譯；
                適合文字大多寫在 HTML 裡的工具，例：顏文字）
+              data-tx="屬性:鍵;屬性:鍵" 換任意屬性；__L__ 換成語言尾碼（中文空白、其他 -en／-ja／-ko）
   art.zh.html／art.en.html／art.ja.html   教學與 FAQ（各語言各一份；<!--AD--> 是廣告位置）
   install.html  收藏＆分享區（放在頁面最下面），中文
   tail.html   浮動按鈕、對話框等，中文
@@ -17,7 +18,7 @@ meta.json 可選欄位（沒寫就用旅費分帳的預設值）：
   "aff_var"        聯盟連結放進哪個 window 變數（預設 "<ROOT>_AFF"，例 TS_AFF、BS_AFF）
   "app_category"   JSON-LD applicationCategory（預設 "TravelApplication"）
   "i18n_fixes"     執行時才填、沒有 data-t 的字：{"選擇器": "i18n 鍵"}
-  "langs"          先做哪幾種語言（預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
+  "langs"          先做哪幾種語言（可加 "ko"，韓文只有個別工具頁、沒有總覽頁；預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
   "more_h"         相關工具區的標題（{"zh": "…"}，預設「旅行時也用得到」）
   "pwa"            true 時支援離線與加入主畫面：複製 manifest.webmanifest、sw.js 到 /<slug>/，
                    並在 <head> 放 head.html（放在 Drive 後面、其他外部程式前面）
@@ -39,7 +40,12 @@ SHELL = {
              blog_note='ブログ記事は繁体字中国語で書かれています。', blog_more='ブログの記事をもっと見る', hub_l='All tools', hub_t='無料ツール全{n}種類を見る', hub_s='割り勘・料金比較・QRコード・顔文字などを1ページに。',
              games_l='Games', games_t='ひと休み：ゲームで日本語をまなぶ', games_s='ひより花店：かな選び・花言葉・ローマ字タイピング。', go='開く →',
              keep_l='Save & share', updated='更新', ui_ok='日本語対応', ui_zh='中国語UI', ad='広告', crumb='パンくずリスト'),
+  'ko': dict(tools='도구', more_l='More tools', more_h='함께 쓰면 좋은 도구', blog_l='From the blog', blog_h='블로그 관련 글',
+             blog_note='블로그 글은 중국어(번체)로 쓰여 있습니다.', blog_more='블로그 글 더 보기', hub_l='All tools', hub_t='무료 도구 {n}개 모두 보기', hub_s='더치페이, 가격 비교, QR 코드, 카오모지까지 한곳에 (영어 페이지).',
+             games_l='Games', games_t='잠깐 쉬어가기: 게임으로 배우는 일본어', games_s='히요리 꽃집: 가나, 꽃말, 로마자 타이핑.', go='열기 →',
+             keep_l='Save & share', updated='업데이트', ui_ok='영어', ui_zh='중국어', ad='광고', crumb='Breadcrumb'),
 }
+LANG_NAME = {'zh': '中', 'en': 'EN', 'ja': '日', 'ko': '한'}
 
 
 def _frag(s):
@@ -63,6 +69,11 @@ def translate(fragment, lang, I18N, fixes=None):
     for el in soup.select('[data-ta]'):
         if el['data-ta'] in d:
             el['aria-label'] = d[el['data-ta']]
+    for el in soup.select('[data-tx]'):
+        for pair in el['data-tx'].split(';'):
+            attr, k = pair.split(':')
+            if k in d:
+                el[attr] = d[k]
     # 執行時才填入、沒有 data-t 的幾個預設字
     for sel, k in (fixes or {}).items():
         el = soup.select_one(sel)
@@ -105,7 +116,8 @@ def build_tool(B, tool):
     M = json.loads((src / 'meta.json').read_text(encoding='utf-8'))
     I18N = json.loads((src / 'i18n.json').read_text(encoding='utf-8'))
     slug = M['slug']
-    paths = {l: (B.LANGS[l]['path'] + slug + '/') for l in B.ORDER}
+    want = M.get('langs', B.ORDER)
+    paths = {l: (B.LANGS[l]['path'] + slug + '/') for l in B.LANGS if l in B.ORDER or l in want}
     asset_dir = B.ROOT / 'assets' / 'tools'
     asset_dir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src / 'style.css', asset_dir / f'{tool["src"]}.css')
@@ -115,7 +127,7 @@ def build_tool(B, tool):
     AFF_VAR = M.get('aff_var', ROOTID.upper() + '_AFF')
     FIX = M.get('i18n_fixes', {'#ts-dlg-t': 'dlgNew', '#ts-eall': 'selAll', '#ts-fab-l': 'fabNone'})
     n_tools = len(B.DATA)
-    order = [l for l in B.ORDER if l in M.get('langs', B.ORDER)]
+    order = [l for l in B.LANGS if l in want]
     # 離線工具會把檔案存在手機裡，版本號改用內容指紋，同一天改兩次也會更新
     ver = B.VER
     if M.get('pwa'):
@@ -136,6 +148,9 @@ def build_tool(B, tool):
         install = translate(parts['install'], lang, I18N, FIX)
         install = install.replace(quote(M['old_url'], safe=''), quote(canonical, safe=''))
         tail = translate(parts['tail'], lang, I18N, FIX)
+        suffix = '' if lang == 'zh' else '-' + lang
+        art, top, install, tail = (x.replace('__L__', suffix) for x in (art, top, install, tail))
+        hub = H.get('hub', H['path'])
 
         # 相關工具
         cards = ''
@@ -143,13 +158,15 @@ def build_tool(B, tool):
             r = by_id.get(rid)
             if not r:
                 continue
+            rl = lang
             tag = ''
             if lang != 'zh':
-                native = lang in r.get('ui', []) or lang in (r.get('alt') or {})
+                rl = lang if lang in B.ORDER or lang in (r.get('alt') or {}) else 'en'
+                native = rl in r.get('ui', []) or rl in (r.get('alt') or {})
                 tag = f'<em class="ok">{S["ui_ok"]}</em>' if native else f'<em>{S["ui_zh"]}</em>'
-            cards += (f'<a class="k-card" href="{B.E(B.url_for(r, lang))}" data-cta="related" data-cta-type="tool">'
+            cards += (f'<a class="k-card" href="{B.E(B.url_for(r, rl))}" data-cta="related" data-cta-type="tool">'
                       f'<svg viewBox="0 0 24 24" aria-hidden="true">{B.ICONS.get(rid, "")}</svg>'
-                      f'<span><b>{B.E(r[lang][0])}</b><small>{B.E(r[lang][1])}</small>{tag}</span></a>')
+                      f'<span><b>{B.E(r.get(lang, r["en"])[0])}</b><small>{B.E(r.get(lang, r["en"])[1])}</small>{tag}</span></a>')
         blog = ''.join(f'<li><a href="{B.E(b["url"])}" data-cta="blog_read" data-cta-type="article">{B.E(b[lang])}</a></li>' for b in M['blog'])
         blog += f'<li><a href="{B.BLOG}" data-cta="blog_home" data-cta-type="article">{S["blog_more"]}</a></li>'
         note = f'<p class="k-note">{S["blog_note"]}</p>' if S['blog_note'] else ''
@@ -158,7 +175,7 @@ def build_tool(B, tool):
 <section class="card"><p class="k-lbl">{S["more_l"]}</p><h2 class="k-h">{M.get("more_h", {}).get(lang, S["more_h"])}</h2><div class="k-cards">{cards}</div></section>
 <section class="card"><p class="k-lbl">{S["blog_l"]}</p><h2 class="k-h">{S["blog_h"]}</h2><ul class="k-blog">{blog}</ul>{note}</section>
 <div class="k-duo">
-<a class="k-big hub" href="{H["path"]}" data-cta="back_hub" data-cta-type="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><circle cx="17.25" cy="17.25" r="3.75"/></svg><span class="k-lbl">{S["hub_l"]}</span><b>{S["hub_t"].format(n=n_tools)}</b><small>{S["hub_s"]}</small><span class="go">{S["go"]}</span></a>
+<a class="k-big hub" href="{hub}" data-cta="back_hub" data-cta-type="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><circle cx="17.25" cy="17.25" r="3.75"/></svg><span class="k-lbl">{S["hub_l"]}</span><b>{S["hub_t"].format(n=n_tools)}</b><small>{S["hub_s"]}</small><span class="go">{S["go"]}</span></a>
 <a class="k-big games" href="{B.GAMES}" data-cta="games_hub" data-cta-type="game"><svg viewBox="0 0 48 48" aria-hidden="true">{B.FLOWER}</svg><span class="k-lbl">{S["games_l"]}</span><b>{S["games_t"]}</b><small>{S["games_s"]}</small><span class="go">{S["go"]}</span></a>
 </div>
 </div>'''
@@ -176,8 +193,8 @@ def build_tool(B, tool):
             {'@type': 'HowTo', 'name': L['howto'], 'totalTime': 'PT2M', 'step': steps},
             {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
             {'@type': 'BreadcrumbList', 'itemListElement': [
-                {'@type': 'ListItem', 'position': 1, 'name': S['tools'], 'item': B.SITE + H['path']},
-                {'@type': 'ListItem', 'position': 2, 'name': cat_name, 'item': B.SITE + H['path'] + '#index'},
+                {'@type': 'ListItem', 'position': 1, 'name': S['tools'], 'item': B.SITE + hub},
+                {'@type': 'ListItem', 'position': 2, 'name': cat_name, 'item': B.SITE + hub + '#index'},
                 {'@type': 'ListItem', 'position': 3, 'name': L['name'], 'item': canonical}]},
         ]}
         alts = langs = ''
@@ -185,10 +202,10 @@ def build_tool(B, tool):
             alts = ''.join(f'<link rel="alternate" hreflang="{B.LANGS[l]["hreflang"]}" href="{B.SITE}{paths[l]}">' for l in order)
             alts += f'<link rel="alternate" hreflang="x-default" href="{B.SITE}{paths["zh"]}">'
             langs = ''.join(
-                f'<a href="{paths[l]}" hreflang="{B.LANGS[l]["hreflang"]}" lang="{B.LANGS[l]["html_lang"]}"' + (' aria-current="page"' if l == lang else '') + f'>{n}</a>'
-                for l, n in zip(B.ORDER, H['lang_names']) if l in order)
+                f'<a href="{paths[l]}" hreflang="{B.LANGS[l]["hreflang"]}" lang="{B.LANGS[l]["html_lang"]}"' + (' aria-current="page"' if l == lang else '') + f'>{LANG_NAME[l]}</a>'
+                for l in order)
             langs = '<nav class="k-langs" aria-label="Language">' + langs + '</nav>'
-        head_extra = (src / 'head.html').read_text(encoding='utf-8').strip() + '\n' if M.get('pwa') else ''
+        head_extra = (src / 'head.html').read_text(encoding='utf-8').strip().replace('__PATH__', paths[lang]).replace('__SHORT__', L.get('short', L['name'])) + '\n' if M.get('pwa') else ''
         cfg = {'TS_PAGE_LANG': lang, 'TS_PATHS': paths, AFF_VAR: M.get('aff', {}), 'TS_BASE': M.get('base', {}).get(lang, 'TWD')}
         cfg_js = ''.join(f'window.{k}={json.dumps(v, ensure_ascii=False)};' for k, v in cfg.items())
         page = f'''<!doctype html>
@@ -238,7 +255,7 @@ def build_tool(B, tool):
 </div>
 </main>
 <footer class="k-foot"><div class="k-wrap">
-<nav><a href="{H["path"]}" data-cta="footer_hub" data-cta-type="tool">{S["hub_t"].format(n=n_tools)}</a><a href="{B.BLOG}" data-cta="footer_blog" data-cta-type="article">{H["back"]}</a><a href="{B.GAMES}" data-cta="footer_games" data-cta-type="game">{H["games"]}</a><a href="{B.PRIVACY}">{H["privacy"]}</a></nav>
+<nav><a href="{hub}" data-cta="footer_hub" data-cta-type="tool">{S["hub_t"].format(n=n_tools)}</a><a href="{B.BLOG}" data-cta="footer_blog" data-cta-type="article">{H["back"]}</a><a href="{B.GAMES}" data-cta="footer_games" data-cta-type="game">{H["games"]}</a><a href="{B.PRIVACY}">{H["privacy"]}</a></nav>
 <p class="kh-legal">{H["legal"]}<a href="{B.PRIVACY}">{H["privacy"]}</a></p>
 <p class="k-copy">© {B.YEAR} knittinghiyori · Zoe</p>
 </div><p class="k-word" aria-hidden="true">knitting<i>hiyori</i></p></footer>
@@ -252,7 +269,9 @@ def build_tool(B, tool):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(B.vignette(page), encoding='utf-8')
         if M.get('pwa'):
-            shutil.copyfile(src / 'manifest.webmanifest', out.parent / 'manifest.webmanifest')
+            mf = json.loads((src / 'manifest.webmanifest').read_text(encoding='utf-8').replace('__PATH__', paths[lang]))
+            mf.update(name=L.get('pwa_name', L['name']), short_name=L.get('short', L['name']), lang=H['html_lang'])
+            (out.parent / 'manifest.webmanifest').write_text(json.dumps(mf, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             sw = (src / 'sw.js').read_text(encoding='utf-8')
-            (out.parent / 'sw.js').write_text(sw.replace('__VER__', ver).replace('__PATH__', paths[lang]), encoding='utf-8')
+            (out.parent / 'sw.js').write_text(sw.replace('__VER__', ver).replace('__PATH__', paths[lang]).replace('__LANG__', lang), encoding='utf-8')
     return {'paths': {l: paths[l] for l in order}}

@@ -366,6 +366,8 @@ try{
       list.appendChild(li);
     });
     $("pal-count-n").textContent = palette.length;
+    /* 把佔比最大的 3 色帶到毛線配色產生器 */
+    if ($("pal-yarn")) $("pal-yarn").href = $("pal-yarn").getAttribute("href").split("#")[0] + (palette.length ? "#f=" + palette.slice().sort(function (x, y) { return (y.share || 0) - (x.share || 0); }).slice(0, 3).map(function (c) { return hex(c).slice(1).toLowerCase(); }).join("-") : "");
     $("pal-add").disabled = palette.length >= MAX;
     renderPins();
   }

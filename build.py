@@ -47,6 +47,10 @@ ICONS = {
 }
 ICONS.update({
   'pack_weight': '<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9.5 4.6V3.8A1.3 1.3 0 0 1 10.8 2.5h2.4a1.3 1.3 0 0 1 1.3 1.3v.8"/><path d="M9 14.5h6V21H9zM9.5 10h5"/>',
+  'pour_over': '<path d="M4 5h16M5.500 5l4.500 7h4l4.500-7"/><path d="M12 12v2.500"/><path d="M8 15h8l1.300 4.600a1.200 1.200 0 0 1-1.200 1.400H7.900a1.200 1.200 0 0 1-1.200-1.400z"/>',
+  'knit_chart': '<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/><path d="M9.2 9.2h5.600v5.600H9.2zM3.5 3.5h5.700v5.700H3.5zM14.8 14.8h5.700v5.700h-5.700z" fill="currentColor" fill-opacity=".35"/>',
+  'yarn_palette': '<circle cx="10.5" cy="11.5" r="7"/><path d="M4.6 8.2c4 .2 8.6 3.400 10.300 8.400M7.200 5.400c4 .6 8.400 3.800 9.900 8M3.700 13c2.700.2 5.200 2 6.300 5.300"/><path d="M12.500 18.200c2.500 2.300 4.500-1 8 1.300"/>',
+  'yoshuku': '<path d="M12 6.2C10 4.7 7 4.4 3.5 4.8v13.4c3.5-.4 6.5-.1 8.5 1.4 2-1.5 5-1.8 8.5-1.4V4.8C17 4.4 14 4.7 12 6.2z"/><path d="M12 6.2v13.4M17.3 8v5.5M15 8v3.5"/>',
   'concert_trip': '<path d="M3 7.5a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 7.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v12" stroke-dasharray="1.4 2.2"/><path d="M9 9.6l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L6.1 11.7l2-.3z"/>',
   'color_palette': '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.9 1.9-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.9 1.9-1.9h2.2a3.9 3.9 0 0 0 3.9-3.9C20.5 6.6 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.2" r="1.2"/><circle cx="10.4" cy="7.4" r="1.2"/><circle cx="15.2" cy="7.8" r="1.2"/>',
   'handwriting_compare': '<path d="M4.5 19.5l1-4.2L15.8 5a2.1 2.1 0 0 1 3 3L8.6 18.3z"/><path d="M14 6.8l3 3"/><path d="M13 19.5h6.5"/>',
@@ -161,6 +165,14 @@ LANGS = {
 }
 
 
+# 只給個別工具頁用的語言（總覽頁沒有這個語言，回總覽的連結改去英文版）
+LANGS['ko'] = dict(
+    path='/ko/', hub='/en/', html_lang='ko', hreflang='ko', ga_lang='ko', og_locale='ko_KR', cls='l-ko', desc='',
+    cats=dict(all='전체', travel='여행', learn='학습', life='취미·생활', social='텍스트·SNS', money='돈·투자', work='업무·마케팅'),
+    legal='이 사이트는 방문 분석(Google Analytics, Microsoft Clarity)과 광고(Google AdSense)를 위해 쿠키를 사용하며, 일부 링크는 제휴 링크입니다.',
+    back='블로그로 돌아가기', games='게임', privacy='개인정보 처리방침')
+
+
 for _L in LANGS.values():
     _L['desc'] = _L['desc'].format(n=len(DATA))
 
@@ -202,7 +214,7 @@ def feat(i, t, lang, L, k):
             f'<span class="fgo">{L["open"]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>')
 
 
-def head(L, title, desc, canonical, extra='', glyphs='', page_title='工具|工具總覽|免費線上小工具', og_img='', notfound=False):
+def head(L, title, desc, canonical, extra='', glyphs='', page_title='tools|工具|工具總覽|免費線上小工具', og_img='', notfound=False):
     lang = next(k for k, v in LANGS.items() if v is L)
     alts = ''.join(f'<link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE}{LANGS[l]["path"]}">' for l in ORDER)
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/">'
@@ -255,7 +267,8 @@ def head(L, title, desc, canonical, extra='', glyphs='', page_title='工具|工�
 # 品牌列：正式 logo＋「編織日和・小工具」，點了回 tools 首頁（data-cta=brand_hub）；400px 以下藏站名
 BRAND_SUB = {'zh': '・小工具', 'en': ' · Tools', 'ja': '・ツール'}
 BRAND = {l: '編織日和' + v for l, v in BRAND_SUB.items()}
-CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール'}
+BRAND_SUB['ko'] = ' · Tools'
+CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール', 'ko': '도구'}
 LOGO = '/icons/logo-knitting-120.webp'   # 正式 logo（與 games /icons/ 同一份）
 BRAND_STYLE = ('<style>.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}'
                '.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16120f;text-decoration:none;'
@@ -278,7 +291,7 @@ def og_tags(img_path, alt, lang='zh'):
     if not (ROOT / img_path.lstrip('/')).exists():
         return '<meta name="twitter:card" content="summary">'
     u = SITE + img_path
-    a = E(BRAND[lang] + '｜' + alt)
+    a = E('編織日和' + BRAND_SUB[lang] + '｜' + alt)
     return (f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n'
             f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{a}">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{u}">')
@@ -291,7 +304,7 @@ def tool_no(tool_id):
 
 def brand_link(lang):
     L = LANGS[lang]
-    return (f'<a class="kh-brand" href="{L["path"]}" data-cta="brand_hub" data-cta-type="tool" data-google-vignette="false">'
+    return (f'<a class="kh-brand" href="{L.get("hub", L["path"])}" data-cta="brand_hub" data-cta-type="tool" data-google-vignette="false">'
             f'<img src="{LOGO}" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub">{BRAND_SUB[lang]}</span></span></a>')
 
 
@@ -304,15 +317,15 @@ def tool_head(lang, tool_id, name, after_crumb=''):
             f'{BRAND_STYLE}<header class="k-head kh-brand-row">{brand_link(lang)}'
             f'<span class="k-label">No.{tool_no(tool_id):02d} · {cat}</span></header>\n'
             f'<div class="k-crumbrow" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px">'
-            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang == "en" else "パンくずリスト")}">'
-            f'<a href="{L["path"]}" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">{CRUMB_HOME[lang]}</a> / {cat} / {E(name)}</nav>'
+            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang in ("en", "ko") else "パンくずリスト")}">'
+            f'<a href="{L.get("hub", L["path"])}" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">{CRUMB_HOME[lang]}</a> / {cat} / {E(name)}</nav>'
             f'{after_crumb}</div>\n<!--k-head:end-->')
 
 
 def fix_serif_subset(page):
     """Noto Serif TC 只載 &text= 子集（tools.md §5）：把標題、頁首品牌用到的字補進子集，避免缺字換成別的字體"""
     from urllib.parse import unquote
-    m = re.search(r'(family=Noto\+Serif\+TC[^"]*?[?&;]text=)([^"&]*)', page)
+    m = re.search(r'(family=Noto\+Serif\+(?:TC|JP)[^"]*?[?&;]text=)([^"&]*)', page)
     if not m:
         return page
     have = unquote(m.group(2))
@@ -325,7 +338,7 @@ def fix_serif_subset(page):
     return page[:m.start(2)] + quote(have + ''.join(add), safe='') + page[m.end(2):]
 
 
-def stamp_icons_og(page, og_img, alt):
+def stamp_icons_og(page, og_img, alt, lang='zh'):
     """手寫頁：分頁圖示換成 tools 自己的 /icons/；分享預覽圖換成 og.py 產生的品牌版"""
     icon_pat = re.compile(r'<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>\n?')
     m = icon_pat.search(page)
@@ -337,32 +350,66 @@ def stamp_icons_og(page, og_img, alt):
     page = og_pat.sub('', page)
     m = re.search(r'<meta property="og:url"[^>]*>\n?', page)
     pos = m.end() if m else page.index('</head>')
-    return page[:pos] + og_tags(og_img, alt) + '\n' + page[pos:]
+    return page[:pos] + og_tags(og_img, alt, lang) + '\n' + page[pos:]
+
+
+def subpages(t, lang='zh'):
+    """工具底下的情境頁清單。tools.json 的 "subpages" 指到原始 JSON（路徑裡的 {lang} 換成語言，各語言可以有不同的頁），每筆要有 slug、h1、small"""
+    f = ROOT / t.get('subpages', '').replace('{lang}', lang)
+    return json.loads(f.read_text(encoding='utf-8')) if t.get('subpages') and f.exists() and ('{lang}' in t['subpages'] or lang == 'zh') else []
+
+
+def page_paths(t, slug=''):
+    """直接放進 repo 的工具頁（tools.json 有 "page"）各語言的路徑；有 "alt" 就是多語頁，英日放 /en/<slug>/、/ja/<slug>/。
+    給情境頁的 slug 時，只回有那一頁的語言"""
+    return {l: LANGS[l]['path'] + t['page'] + '/' + (slug + '/' if slug else '') for l in LANGS if (l == 'zh' or l in (t.get('alt') or {}))
+            and (not slug or any(s['slug'] == slug for s in subpages(t, l)))}
+
+
+def page_langs_nav(t, lang, slug=''):
+    """麵包屑右邊的語言切換（只有中文的工具不放）"""
+    paths = page_paths(t, slug)
+    if len(paths) < 2:
+        return ''
+    a = ''.join(f'<a href="{p}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html_lang"]}" data-google-vignette="false"' + (' aria-current="page"' if l == lang else '')
+                + f'>{dict(zh="中", en="EN", ja="日", ko="한")[l]}</a>' for l, p in paths.items())
+    return f'<nav class="k-langs" aria-label="Language">{a}</nav>'
 
 
 def stamp_page_heads():
-    """只有中文、直接放進 repo 的工具頁（tools.json 有 "page"）：把頁首換成共用版"""
+    """直接放進 repo 的工具頁（tools.json 有 "page"）：把頁首換成共用版"""
     pat = re.compile(r'(?:<!--k-head:start.*?<!--k-head:end-->|<header class="k-head">.*?</header>\s*<nav class="k-crumb"[^>]*>.*?</nav>)', re.S)
     for t in DATA:
         if not t.get('page'):
             continue
-        f = ROOT / t['page'] / 'index.html'
-        if not f.exists():
-            print('⚠ 找不到', f); continue
-        s = f.read_text(encoding='utf-8')
-        new, n = pat.subn(lambda m: tool_head('zh', t['id'], t['zh'][0]), s, count=1)
-        meta = f'<meta name="spec-version" content="{SPEC}">'
-        if 'name="spec-version"' in new:
+        for lang, path in page_paths(t).items():
+            f = ROOT / path.strip('/') / 'index.html'
+            if not f.exists():
+                print('⚠ 找不到', f); continue
+            s = f.read_text(encoding='utf-8')
+            new, n = pat.subn(lambda m: tool_head(lang, t['id'], t[lang][0], page_langs_nav(t, lang)), s, count=1)
+            meta = f'<meta name="spec-version" content="{SPEC}">'
+            if 'name="spec-version"' in new:
+                new = re.sub(r'<meta name="spec-version"[^>]*>', meta, new, count=1)
+            else:  # 放在 head 最後一個 script（JSON-LD）後面，符合 core §2 順序
+                h = new.index('</head>'); i = new.rfind('</script>', 0, h) + len('</script>')
+                new = new[:i] + '\n' + meta + new[i:]
+            new = fix_serif_subset(new)
+            new = stamp_icons_og(new, f'/{t["page"]}/og-2.png' if lang == 'zh' else f'/{t["page"]}/og-{lang}-2.png', t[lang][0], lang)
+            if n:
+                f.write_text(new, encoding='utf-8')
+            else:
+                print('⚠ 沒找到頁首可替換：', f)
+        for lang, sp in [(l, sp) for l in page_paths(t) for sp in subpages(t, l)]:  # 情境頁：麵包屑多一層，連回工具主頁
+            home = page_paths(t)[lang]
+            f = ROOT / home.strip('/') / sp['slug'] / 'index.html'
+            s = f.read_text(encoding='utf-8')
+            head = tool_head(lang, t['id'], sp['h1'], page_langs_nav(t, lang, sp['slug'])).replace(f' / {E(sp["h1"])}</nav>', f' / <a href="{home}" data-cta="back_tool" data-cta-type="tool" data-google-vignette="false">{E(t[lang][0])}</a> / {E(sp["h1"])}</nav>')
+            new, n = pat.subn(lambda m: head, s, count=1)
             new = re.sub(r'<meta name="spec-version"[^>]*>', meta, new, count=1)
-        else:  # 放在 head 最後一個 script（JSON-LD）後面，符合 core §2 順序
-            h = new.index('</head>'); i = new.rfind('</script>', 0, h) + len('</script>')
-            new = new[:i] + '\n' + meta + new[i:]
-        new = fix_serif_subset(new)
-        new = stamp_icons_og(new, f'/{t["page"]}/og-2.png', t['zh'][0])
-        if n:
+            new = stamp_icons_og(new, f'{home}{sp["slug"]}/og.png', sp['h1'], lang)
+            assert n and '/' + sp['slug'] + '/og.png' in new, f
             f.write_text(new, encoding='utf-8')
-        else:
-            print('⚠ 沒找到頁首可替換：', f)
 
 
 def header(lang):
@@ -616,7 +663,7 @@ def notfound():
               '})();</script>')
     arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
     glyphs = ''.join(NF[l]['h1'] + NF[l]['more'] for l in ('zh', 'ja'))
-    return vignette(f'''{head(L, T['title'], T['lead'], SITE + '/', '<meta name="robots" content="noindex, follow">', glyphs, '工具|404|找不到頁面', notfound=True)}
+    return vignette(f'''{head(L, T['title'], T['lead'], SITE + '/', '<meta name="robots" content="noindex, follow">', glyphs, 'tools|工具|404|找不到頁面', notfound=True)}
 <body>
 {header('zh')}
 <main class="nf"><div class="wrap">
@@ -657,16 +704,19 @@ def main():
     def url_group(paths, x_default):
         alts = ''
         if len(paths) > 1:
-            alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE}{paths[l]}"/>' for l in ORDER if l in paths)
+            alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE}{paths[l]}"/>' for l in LANGS if l in paths)
             alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{x_default}"/>'
-        return ''.join(f'<url><loc>{SITE}{paths[l]}</loc><lastmod>{today}</lastmod>{alts}</url>' for l in ORDER if l in paths)
+        return ''.join(f'<url><loc>{SITE}{paths[l]}</loc><lastmod>{today}</lastmod>{alts}</url>' for l in LANGS if l in paths)
     urls = url_group({l: LANGS[l]['path'] for l in ORDER}, '/')
     for g in groups:
         urls += url_group(g['paths'], g['paths']['zh'])
-    # 只有中文版、直接放進 repo 的工具頁（tools.json 有 "page"）
+    # 直接放進 repo 的工具頁（tools.json 有 "page"）
     for t in DATA:
         if t.get('page'):
-            urls += f'<url><loc>{SITE}/{t["page"]}/</loc><lastmod>{today}</lastmod></url>'
+            urls += url_group(page_paths(t), f'/{t["page"]}/')
+            for slug in dict.fromkeys(sp['slug'] for l in page_paths(t) for sp in subpages(t, l)):
+                g = page_paths(t, slug)
+                urls += url_group(g, g.get('zh') or next(iter(g.values())))
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '</urlset>\n', encoding='utf-8')

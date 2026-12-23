@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script data-cfasync="false" data-cmp-ab="2">(function(){var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrld.ltd/NTc5OTI2.js?t=579926";document.head.appendChild(s)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>未來日記範例 80 句｜線上寫、下載字帖｜預祝日和</title>
+<meta name="description" content="未來日記範例 80 句，分考試、工作、存錢、感情等 8 個情境，點一句就能線上寫成自己的日記。附顯化日記模板、感恩日記範例 20 句，可描寫，也能下載 A4 字帖。免註冊，內容只存在你的裝置。">
+<link rel="canonical" href="{{URL}}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="預祝日和｜先替未來的自己慶祝">
+<meta property="og:description" content="寫一句未來日記，收下一句祝福，再親手描寫一遍。80 句範例，免註冊。">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:locale" content="zh_TW">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/tools/yoshuku.css?v={{VER}}">
+<!-- 廣告照 tools.md §4：只有一個，放在教學後、離寫字區遠。不放 Clarity：它會錄畫面，頁面上有讀者寫的私人內容。GA4 由 yoshuku.js 依統計開關載入 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+<script type="application/ld+json">{{LD}}</script>
+<meta name="spec-version" content="x">
+</head>
+<body>
+<div class="ys-wrap">
+<header class="k-head"></header><nav class="k-crumb"></nav>
+<main>
+<div class="hero"><div class="hero-in">
+  <div class="ttl"><h1>預祝日和<small>未來日記範例與線上日記本</small></h1><p>先替未來的自己慶祝，再慢慢走過去。</p><a class="soon" href="#want">App 版準備中，來投定價</a></div>
+  <div class="book" id="book">
+    <div class="pg r"><p class="b-date" id="b-date"></p><p class="b-text" id="b-text"></p><span class="seal" aria-hidden="true">祝</span></div>
+    <div class="pg l"><p class="b-bless" id="b-bless"></p><p class="b-wish" id="b-wish"></p>{{KNOT}}</div>
+  </div>
+</div></div>
+<div class="app">
+    <div class="tabs" role="tablist" aria-label="今天要寫什麼">
+      <button type="button" role="tab" id="tab-future" aria-controls="p-future" aria-selected="true">寫未來</button>
+      <button type="button" role="tab" id="tab-thanks" aria-controls="p-thanks" aria-selected="false" tabindex="-1">寫感謝</button>
+      <button type="button" role="tab" id="tab-pins" aria-controls="p-pins" aria-selected="false" tabindex="-1">我的願望</button>
+    </div>
+
+    <section class="panel" id="p-future" role="tabpanel" aria-labelledby="tab-future">
+      <h2>今天想先慶祝什麼？</h2>
+      <p class="note">用已經發生的語氣，寫一句就好。</p>
+      <div class="two"><div>
+      <span class="lbl" id="l-scene">情境</span>
+      <div class="chips" id="scenes" role="group" aria-labelledby="l-scene"></div>
+      <span class="lbl" id="l-date">這是哪一天的日記</span>
+      <div class="chips" id="dates" role="group" aria-labelledby="l-date"></div>
+      <input type="date" id="d-pick" aria-label="選日期" hidden>
+      <span class="lbl" id="l-tone">語氣</span>
+      <div class="chips" id="tones" role="group" aria-labelledby="l-tone"></div>
+      <span class="lbl">點一句帶進日記，再改成自己的</span>
+      <ul class="sug" id="sug"></ul>
+      <button type="button" class="txt" id="btn-more">換三句</button>
+      <button type="button" class="txt" id="btn-head" hidden>寫我最先想實現的願望</button>
+      </div><div>
+      <div class="page">
+        <p class="when" id="when"></p>
+        <textarea id="entry" rows="3" maxlength="60" aria-label="我的未來日記" placeholder="今天……，我很開心。"></textarea>
+        <img id="mine" alt="我描寫的字" hidden>
+        <div class="row"><span id="saved"></span><span id="count">0 / 60</span></div>
+      </div>
+      <div class="acts">
+        <button type="button" class="b main" id="btn-trace">描寫一遍</button>
+        <button type="button" class="b" id="btn-pdf">下載 A4 字帖</button>
+        <button type="button" class="b" id="btn-card">做成分享圖</button>
+      </div>
+      <p class="note warn" id="missing" role="status"></p>
+      </div></div>
+      <details class="past"><summary>以前寫的（<span id="past-n">0</span>）</summary><p class="note">平常收起來就好，不用一直回頭檢查。實現了再來打勾。</p><ul id="past"></ul></details>
+    </section>
+
+    <section class="panel" id="p-thanks" role="tabpanel" aria-labelledby="tab-thanks" hidden>
+      <h2>今天要謝謝的 10 件事</h2>
+      <p class="note">睡前寫，小事也算。寫不滿 10 件也沒關係。</p>
+      <ol class="thx" id="thx"></ol>
+      <p class="note" id="thx-n" role="status"></p>
+      <div class="acts"><button type="button" class="b main" id="btn-thx">寫好了</button><button type="button" class="b" id="btn-thx-copy">複製文字</button></div>
+    </section>
+
+    <section class="panel" id="p-pins" role="tabpanel" aria-labelledby="tab-pins" hidden>
+      <h2>我的願望清單</h2>
+      <p class="note">最多寫 10 個。把「它實現了，其他也會變容易」的那一個放在最前面。實現了，就蓋一個「祝」字章。</p>
+      <ul class="w" id="wishes"></ul>
+      <div class="acts">
+        <button type="button" class="b" id="btn-add">加一個願望</button>
+        <button type="button" class="b" id="btn-pick">幫我選第一個</button>
+        <button type="button" class="b main" id="btn-new" hidden>都蓋滿了，換一張新的清單</button>
+        <button type="button" class="b" id="btn-pincard">把清單做成分享圖</button>
+      </div>
+      <details class="past" id="won" hidden><summary>實現過的願望（<span id="won-n">0</span>）</summary><ul id="won-l"></ul></details>
+    </section>
+
+    <aside id="after" hidden aria-live="polite">
+      <h3 id="after-h">寫好了，存在這台裝置了</h3>
+      <div class="recs">
+        <a href="https://knittinghiyori.com/apps/sleep-rhythm/" data-cta="after_done" data-cta-type="article"><b>固定作息燈塔</b><small>寫完感謝就準時睡，把作息慢慢固定下來。</small></a>
+        <a href="/little-glow-journal/" data-cta="after_done" data-cta-type="tool"><b>拾光日和</b><small>記下今天已經發生的好事。</small></a>
+        <a href="/phone-wallpaper-maker/" data-cta="after_done" data-cta-type="tool"><b>手機桌布產生器</b><small>把願望放在每天看得到的地方。</small></a>
+      </div>
+    </aside>
+</div>
+
+<section class="want" id="want">
+  <h2>之後會有 App 版，價格想請你一起決定</h2>
+  <div class="want-in">
+  <div>
+    <table class="cmp"><caption>網頁版和 App 版預計的差別</caption><thead><tr><td></td><th scope="col">網頁版</th><th scope="col">App 版（預計）</th></tr></thead><tbody><tr><th scope="row">提醒</th><td>沒有</td><td>早上寫未來、睡前寫感謝，各提醒一次</td></tr><tr><th scope="row">備份</th><td>自己下載備份檔</td><td>自動備份，換手機也還在</td></tr><tr><th scope="row">主畫面</th><td>沒有</td><td>小工具每天顯示願望和祝福</td></tr><tr><th scope="row">字帖</th><td>1 種字型，一次一張</td><td>多種字型和紙張，可以做成整本</td></tr><tr><th scope="row">描寫</th><td>一天一頁</td><td>不限頁數，可以重播筆跡</td></tr><tr><th scope="row">回顧</th><td>翻以前寫的</td><td>一年後的今天提醒你，整年匯出成 PDF</td></tr><tr><th scope="row">廣告</th><td>有</td><td>沒有</td></tr><tr><th scope="row">價格</th><td>免費</td><td>一次買斷，不用訂閱</td></tr></tbody></table>
+    <p class="note">這是目前的規劃，上架時可能會調整。網頁版會繼續免費。</p>
+  </div>
+  <div>
+    <div id="want-ask"><fieldset><legend>App 版一次買斷，你覺得多少錢合理？</legend>
+    <label class="radio"><input type="radio" name="price" value="usd_2999"><span>約 NT$990 <small>US$29.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_3999"><span>約 NT$1,290 <small>US$39.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_4999"><span>約 NT$1,690 <small>US$49.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="other"><span>其他，我自己填</span></label>
+    </fieldset>
+    <div id="want-own" hidden><label class="lbl" for="want-n">我覺得合理的價格（台幣）</label><div class="own"><span>NT$</span><input type="text" inputmode="numeric" id="want-n" maxlength="5" autocomplete="off" placeholder="例：390"></div></div>
+    <div class="acts"><button type="button" class="b main" id="want-send" disabled>送出我的價格</button></div></div>
+    <div id="want-ok" hidden tabindex="-1"><h3>收到了，謝謝你</h3><p>想在 App 上架時收到通知，可以留下 Email。</p><a class="b main lk" href="https://knittinghiyori.kit.com/9a62213d22" target="_blank" rel="noopener" data-cta="app_waitlist_tool" data-cta-type="newsletter">留下 Email</a></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="examples">
+  <h2>未來日記範例</h2>
+  <div class="bd">
+  <p>8 個情境，一共 80 句。每一句都是同一個公式：今天，加上發生的好事，加上心情。點「用這句」，就會寫進上面的日記。</p>
+  <p>想看更多，可以照主題找：</p>
+  <nav class="scenes-ix" aria-label="照主題看範例">{{SCENES}}</nav>
+  {{EXAMPLES}}
+  </div>
+</section>
+
+<section class="sec" id="templates">
+  <h2>三種日記模板</h2>
+  <div class="bd">
+  <p>未來日記、顯化日記和感恩日記很像，差別在寫的是哪一段時間。照著句型填空就能開始。</p>
+  <div class="tpl">
+    <div><h3>未來日記模板</h3><p class="f">今天＿＿＿＿，我很＿＿。</p><p>把還沒發生的好事，當成今天的日記來寫。</p><p class="eg">今天拿到新家的鑰匙，我很開心。</p></div>
+    <div><h3>顯化日記模板</h3><p class="f">我正在過＿＿＿＿的生活。</p><p>常見的寫法是用「現在」的語氣，寫想要的狀態，同一句可以連寫好幾天。</p><p class="eg">我正在過早睡早起、心很穩的生活。</p></div>
+    <div><h3>感恩日記模板</h3><p class="f">今天＿＿＿＿，謝謝！</p><p>睡前寫，寫今天已經有的事，小事也算。</p><p class="eg">今天出門的時候雨剛好停了，謝謝！</p></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="thanks-examples">
+  <h2>感恩日記範例</h2>
+  <div class="bd">
+  <p>不知道要謝什麼的時候，從這 20 句開始。點「放進去」，就會加到今天的感謝裡。</p>
+  <div class="tex">{{THANKS}}</div>
+  </div>
+</section>
+
+<section class="sec" id="howto">
+  <h2>四步寫好一句</h2>
+  <div class="bd">
+  <ol class="steps">
+    <li><strong>選一個日子。</strong>可以是今天，也可以是一年後的某一天。</li>
+    <li><strong>點一句範例。</strong>選最接近的情境，再把細節改成你自己的。</li>
+    <li><strong>檢查語氣。</strong>寫「今天拿到新家的鑰匙」，不寫「希望能搬家」。</li>
+    <li><strong>親手寫一遍。</strong>用手指或觸控筆描寫，或把字帖印出來抄。</li>
+  </ol>
+  <p>一天一句就夠，沒寫的日子不用補。沒有人能保證寫了就會實現，它的用處是把想要的生活說清楚，再去做今天做得到的那一小步。</p>
+  <p>想知道這個習慣的由來，可以讀<a href="https://knittinghiyori.com/3-minute-future-diary-prompts-guide/" data-cta="blog_read" data-cta-type="article">3 分鐘未來日記怎麼寫</a>。願望太多不知道從哪裡開始，可以讀<a href="https://knittinghiyori.com/firstgoal/" data-cta="blog_read" data-cta-type="article">第一個願望怎麼選</a>。方法整理自《3 分鐘未來日記》和《睡前 3 分鐘超感謝筆記》，範例句是我們自己寫的。</p>
+  </div>
+</section>
+
+<aside class="kh-ad-wrap" aria-label="廣告"><div class="kh-ad"><p class="kh-ad-l">廣告</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="3114811513" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></aside>
+
+<section class="sec faq" id="faq">
+  <h2>常見問題</h2>
+  <div class="bd">
+  <details><summary>我寫的內容會上傳嗎？</summary><p>不會。日記、感謝、願望和筆跡只存在這台裝置的瀏覽器裡，不需要帳號。我們只統計功能被用了幾次，不會收到你寫的字。</p></details>
+  <details><summary>換手機或清除瀏覽器資料，內容會不見嗎？</summary><p>會。請先按下面的「下載備份檔」，到新裝置再按「匯入備份檔」。建議每個月備份一次。</p></details>
+  <details><summary>可以直接抄範例句嗎？</summary><p>可以。先抄一句，再把時間、地點或人換成你自己的，讀起來會更像你的日記。</p></details>
+  <details><summary>顯化日記也可以寫在這裡嗎？</summary><p>可以。日記欄能自由打字，把「今天」改成「我正在」就是顯化日記常見的句型，一樣能描寫和下載字帖。</p></details>
+  <details><summary>描寫時可以用觸控筆嗎？</summary><p>可以，手指、Apple Pencil 和其他觸控筆都行。用 Apple Pencil 寫過之後，手掌碰到螢幕不會留下筆跡。</p></details>
+  <details><summary>字帖可以印給學生或朋友用嗎？</summary><p>可以，個人和課堂使用都免費，請保留頁尾的網址。字帖用的字型是開放授權的霞鶩文楷。</p></details>
+  <details><summary>這和動漫《未來日記》有關嗎？</summary><p>沒有。這裡的未來日記是一種寫作習慣：把想要的事，用已經發生的語氣寫成日記。</p></details>
+  </div>
+</section>
+
+<section class="sec" id="data">
+  <h2>備份與設定</h2>
+  <div class="bd">
+  <p>內容只在這台裝置，換手機前記得先備份。</p>
+  <div class="set">
+    <button type="button" class="b" id="btn-export">下載備份檔</button>
+    <button type="button" class="b" id="btn-import">匯入備份檔</button>
+    <button type="button" class="b" id="btn-clear">清除全部內容</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </div>
+  <label class="tog"><input type="checkbox" id="stats" checked><span>允許匿名使用統計（不含你寫的內容）</span></label>
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <h2>接著可以用</h2>
+  <div class="bd">
+  <div class="recs three">
+    <a href="https://knittinghiyori.com/apps/sleep-rhythm/" data-cta="related" data-cta-type="article"><b>固定作息燈塔</b><small>寫完感謝就準時睡。</small></a>
+    <a href="/little-glow-journal/" data-cta="related" data-cta-type="tool"><b>拾光日和</b><small>每天記下三件好事。</small></a>
+    <a href="/phone-wallpaper-maker/" data-cta="related" data-cta-type="tool"><b>手機桌布產生器</b><small>把願望做成桌布。</small></a>
+  </div>
+  </div>
+</section>
+</main>
+<footer class="k-foot">
+  <nav><a href="/" data-cta="footer_hub" data-cta-type="tool">工具總覽</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">編織日和部落格</a><a href="https://games.knittinghiyori.com/" data-cta="footer_games" data-cta-type="game">小遊戲</a></nav>
+  <p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense），部分連結為聯盟連結。字型由 Google Fonts 提供。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a></p>
+</footer>
+</div>
+
+<div id="trace" role="dialog" aria-modal="true" aria-label="描寫" hidden>
+  <div class="bar"><div><button type="button" class="b" id="t-close">關閉</button></div><div><button type="button" class="b" id="t-small" aria-label="字小一點">字－</button><button type="button" class="b" id="t-big" aria-label="字大一點">字＋</button></div></div>
+  <div id="t-area"><canvas id="t-guide"></canvas><canvas id="t-ink" aria-label="在灰色的字上描寫"></canvas></div>
+  <div class="bar"><div><button type="button" class="b" id="t-undo">復原</button><button type="button" class="b" id="t-clear">重寫</button></div>
+  <div><button type="button" class="b" id="t-prev">上一頁</button><button type="button" class="b" id="t-next">下一頁</button><button type="button" class="b main" id="t-done">寫好了</button></div></div>
+</div>
+
+<dialog id="dlg-pick" aria-labelledby="pick-h"><div class="sheet"><div class="hd"><h2 id="pick-h">先實現哪一個</h2><button type="button" class="x" data-close aria-label="關閉">×</button></div>
+  <p><b>1. 哪一個實現了，其他的會變容易？</b></p><div id="pick-l"></div>
+  <p style="margin-top:20px"><b>2. 明天就能開始一小步嗎？</b></p>
+  <label class="radio"><input type="radio" name="small" value="yes"><span>可以</span></label>
+  <label class="radio"><input type="radio" name="small" value="no"><span>有點大，我想改小一點</span></label>
+  <div id="pick-small" hidden><label class="lbl" for="pick-t">改成明天就做得到的大小</label><input type="text" id="pick-t" maxlength="30" placeholder="每天早起半小時"></div>
+  <p style="margin-top:20px"><b>3. 它跟什麼最有關係？</b></p><div class="chips" id="pick-k" role="group"></div><p class="note" id="pick-tip"></p>
+  <div class="acts"><button type="button" class="b main" id="pick-ok" disabled>把它放到最前面</button></div>
+</div></dialog>
+
+<dialog id="dlg-card" aria-labelledby="card-h"><div class="sheet"><div class="hd"><h2 id="card-h">分享圖</h2><button type="button" class="x" data-close aria-label="關閉">×</button></div>
+  <canvas id="card" width="1080" height="1350"></canvas>
+  <label class="tog" id="hand-row"><input type="checkbox" id="hand" checked><span>用我描寫的字</span></label>
+  <div class="acts"><button type="button" class="b main" id="card-share">分享</button><button type="button" class="b" id="card-save">存成圖片</button><button type="button" class="b" id="card-copy">複製文字</button></div>
+</div></dialog>
+
+<dialog id="dlg-clear" aria-labelledby="clear-h"><div class="sheet"><h2 id="clear-h">清除全部內容？</h2><p>日記、感謝、願望和筆跡都會刪掉，沒辦法復原。</p><div class="acts"><button type="button" class="b" data-close>先不要</button><button type="button" class="b main" id="clear-ok">全部清除</button></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="ys-data" type="application/json">{{DATA}}</script>
+<script src="/assets/tools/yoshuku.js?v={{VER}}" defer></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 用法（需要 Playwright＋Chromium）：python3 og.py   → 再跑 python3 build.py 把 og 標籤套上
 - 總覽頁：assets/og/hub-<語言>.png
 - 三語工具（tools.json 有 "src"）：assets/og/<tool_id>-<語言>.png
-- 只有中文的工具（tools.json 有 "page"）：<page>/og-2.png（保留原本 og.png 的設計，上方加品牌列）
+- 直接放頁面的工具（tools.json 有 "page"）：<page>/og-2.png（保留原本 og.png 的設計，上方加品牌列），英日版 og-<語言>-2.png
 換圖時改用新檔名（og-3.png…），FB／LINE 才會重抓（games.md §1 同一規則）。
 """
 import base64, html, json, os, pathlib
@@ -13,7 +13,7 @@ import build as B
 
 ROOT = B.ROOT
 LOGO = base64.b64encode((ROOT / 'icons' / 'logo-knitting-240.webp').read_bytes()).decode()
-GO = {'zh': '免費使用 →', 'en': 'Free to use →', 'ja': '無料で使う →'}
+GO = {'zh': '免費使用 →', 'en': 'Free to use →', 'ja': '無料で使う →', 'ko': '무료로 사용 →'}
 HUB = {
     'zh': ('免費線上小工具', '分帳、比價、QR Code、顏文字，一頁找齊'),
     'en': ('Free online tools', 'Split bills, compare prices, make QR codes — all in one place'),
@@ -46,7 +46,7 @@ h1{font:900 82px/1.15 "Noto Serif CJK TC","Noto Serif TC",serif;margin-top:18px;
 
 def bar(lang, url):
     return (f'<div class="bar"><div class="brand"><img src="data:image/webp;base64,{LOGO}">'
-            f'{html.escape(B.BRAND[lang])}</div><div class="url">{html.escape(url)}</div></div>')
+            f'{html.escape('編織日和' + B.BRAND_SUB[lang])}</div><div class="url">{html.escape(url)}</div></div>')
 
 
 def card(lang, title, sub, url, no=''):
@@ -76,6 +76,8 @@ def jobs():
                        card(lang, L['name'], t[lang][1], host + B.LANGS[lang]['path'] + M['slug'] + '/',
                             f'No.{B.tool_no(t["id"]):02d} · {cat}'))
         elif t.get('page'):
+            for lang in list(B.page_paths(t))[1:]:  # 英日：<page>/og-en.png → og-en-2.png
+                yield (ROOT / t['page'] / f'og-{lang}-2.png', lang, framed(lang, ROOT / t['page'] / f'og-{lang}.png', host + B.page_paths(t)[lang]))
             src = ROOT / t['page'] / 'og.png'
             url = f'{host}/{t["page"]}/'
             if src.exists():

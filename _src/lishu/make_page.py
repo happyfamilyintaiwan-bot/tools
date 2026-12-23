@@ -177,7 +177,7 @@ def page():
 <script>(function(c,l,a,r,i,t,y){{if(!/(^|\\.)knittinghiyori\\.com$/.test(location.hostname))return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zwkk7wkdvq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());
-gtag("set",{{content_group:"tool",tool_id:"lishu_worksheet",page_lang:"zh-Hant",page_title:"工具|隸書字帖產生器|漢碑臨摹字帖"}});
+gtag("set",{{content_group:"tool",tool_id:"lishu_worksheet",page_lang:"zh-Hant",page_title:"tools|工具|隸書字帖產生器|漢碑臨摹字帖"}});
 (function(){{var dbg=/[?]hy_debug=1/.test(location.search);if(dbg){{gtag("config","G-ZQZHTYTRMQ",{{debug_mode:true}})}}else{{gtag("config","G-ZQZHTYTRMQ")}}}})();</script>
 <script type="application/ld+json">{jsonld()}</script>
 </head>
