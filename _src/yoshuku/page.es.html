@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es" class="hz">
+<head>
+<script data-cfasync="false" data-cmp-ab="2">(function(){var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrld.ltd/NTc5OTI2.js?t=579926";document.head.appendChild(s)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diario de manifestación: 80 ejemplos y PDF para imprimir | Yoshuku</title>
+<meta name="description" content="80 ejemplos para tu diario de manifestación: amor propio, trabajo, dinero, estudios y más. Cámbialos, repásalos a mano o imprime la hoja en PDF. Gratis y sin registro.">
+<link rel="canonical" href="{{URL}}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yoshuku: Diario del Futuro | Celebra el buen día antes de que llegue">
+<meta property="og:description" content="Escribe una escena del día en que se cumple y repásala a mano. 80 ejemplos, sin registro.">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="/assets/tools/yoshuku.css?v={{VER}}">
+<!-- 廣告照 tools.md §4：只有一個，放在教學後、離寫字區遠。不放 Clarity：它會錄畫面，頁面上有讀者寫的私人內容。GA4 由 yoshuku.js 依統計開關載入 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+<script type="application/ld+json">{{LD}}</script>
+<meta name="spec-version" content="x">
+</head>
+<body>
+<div class="ys-wrap">
+<header class="k-head"></header><nav class="k-crumb"></nav>
+<main>
+<div class="hero"><div class="hero-in">
+  <div class="ttl"><h1>Yoshuku: Diario del Futuro<small>Ejemplos de diario de manifestación, para escribir a mano o imprimir</small></h1><p>Celebra el buen día antes de que llegue.</p><a class="soon" href="#want">Preparamos una app. Ayúdanos a elegir el precio</a></div>
+  <div class="book" id="book">
+    <div class="pg r"><p class="b-date" id="b-date"></p><p class="b-text" id="b-text"></p><span class="seal" aria-hidden="true">祝</span></div>
+    <div class="pg l"><p class="b-bless" id="b-bless"></p><p class="b-wish" id="b-wish"></p>{{KNOT}}</div>
+  </div>
+</div></div>
+<div class="app">
+    <div class="tabs" role="tablist" aria-label="Qué escribir hoy">
+      <button type="button" role="tab" id="tab-future" aria-controls="p-future" aria-selected="true">Futuro</button>
+      <button type="button" role="tab" id="tab-thanks" aria-controls="p-thanks" aria-selected="false" tabindex="-1">Gracias</button>
+      <button type="button" role="tab" id="tab-pins" aria-controls="p-pins" aria-selected="false" tabindex="-1">Deseos</button>
+    </div>
+
+    <section class="panel" id="p-future" role="tabpanel" aria-labelledby="tab-future">
+      <h2>¿Qué quieres celebrar por adelantado?</h2>
+      <p class="note">Escribe una escena pequeña, como si estuviera pasando ahora. Con dos o tres frases alcanza.</p>
+      <div class="two"><div>
+      <span class="lbl" id="l-scene">Tema</span>
+      <div class="chips" id="scenes" role="group" aria-labelledby="l-scene"></div>
+      <p class="ask" id="ask" aria-live="polite"></p>
+      <span class="lbl" id="l-date">¿Cuándo pasa?</span>
+      <div class="chips" id="dates" role="group" aria-labelledby="l-date"></div>
+      <input type="date" id="d-pick" aria-label="Elegir fecha" hidden>
+      <span class="lbl" id="l-tone">¿Cómo se siente?</span>
+      <div class="chips" id="tones" role="group" aria-labelledby="l-tone"></div>
+      <span class="lbl">Toca un ejemplo para llevarlo a tu diario y cambia los detalles</span>
+      <ul class="sug" id="sug"></ul>
+      <button type="button" class="txt" id="btn-more">Ver más ejemplos</button>
+      <button type="button" class="txt" id="btn-head" hidden>Escribir sobre mi primer deseo</button>
+      </div><div>
+      <div class="page">
+        <p class="when" id="when"></p>
+        <textarea id="entry" rows="5" maxlength="240" aria-label="Mi diario del futuro" placeholder="Es martes por la mañana y..."></textarea>
+        <img id="mine" alt="Tu letra, repasada a mano" hidden>
+        <div class="row"><span id="saved"></span><span id="count">0 / 240</span></div>
+      </div>
+      <div class="acts">
+        <button type="button" class="b main" id="btn-trace">Repasar a mano</button>
+        <button type="button" class="b" id="btn-pdf">Hoja para imprimir (PDF)</button>
+        <button type="button" class="b" id="btn-card">Crear una imagen</button>
+      </div>
+      <span class="lbl" id="l-paper">Tamaño del papel</span>
+      <div class="chips" id="paper" role="group" aria-labelledby="l-paper"></div>
+      <p class="note warn" id="missing" role="status"></p>
+      </div></div>
+      <details class="past"><summary>Páginas anteriores (<span id="past-n">0</span>)</summary><p class="note">Puedes dejarlas cerradas. Vuelve cuando algo se cumpla y márcalo.</p><ul id="past"></ul></details>
+    </section>
+
+    <section class="panel" id="p-thanks" role="tabpanel" aria-labelledby="tab-thanks" hidden>
+      <h2>Diez agradecimientos antes de dormir</h2>
+      <p class="note">Empieza por lo pequeño. No hace falta llenar las diez líneas.</p>
+      <ol class="thx" id="thx"></ol>
+      <p class="note" id="thx-n" role="status"></p>
+      <div class="acts"><button type="button" class="b main" id="btn-thx">Terminé por hoy</button><button type="button" class="b" id="btn-thx-copy">Copiar el texto</button></div>
+    </section>
+
+    <section class="panel" id="p-pins" role="tabpanel" aria-labelledby="tab-pins" hidden>
+      <h2>Tu lista de deseos</h2>
+      <p class="note">Hasta 10. Pon primero el que haría más fáciles los demás. Cuando uno se cumpla, ponle el sello 祝 (iwai, “celebrar”).</p>
+      <ul class="w" id="wishes"></ul>
+      <div class="acts">
+        <button type="button" class="b" id="btn-add">Añadir un deseo</button>
+        <button type="button" class="b" id="btn-pick">Ayúdame a elegir el primero</button>
+        <button type="button" class="b main" id="btn-new" hidden>Se cumplieron todos. Empezar otra lista</button>
+        <button type="button" class="b" id="btn-pincard">Crear una imagen de mi lista</button>
+      </div>
+      <details class="past" id="won" hidden><summary>Deseos cumplidos (<span id="won-n">0</span>)</summary><ul id="won-l"></ul></details>
+    </section>
+
+    <aside id="after" hidden aria-live="polite">
+      <h3 id="after-h">Listo. Se guardó en este dispositivo.</h3>
+      <div class="recs">
+        <a href="/es/yoshuku-future-diary/self-love-affirmations/" data-cta="after_done" data-cta-type="tool"><b>Afirmaciones de amor propio</b><small>Frases cortas para hablarte con más cariño.</small></a>
+        <a href="/es/yoshuku-future-diary/letter-to-future-self/" data-cta="after_done" data-cta-type="tool"><b>Carta a mi yo del futuro</b><small>Tres ejemplos y una plantilla para completar.</small></a>
+      </div>
+    </aside>
+</div>
+
+<section class="want" id="want">
+  <h2>Ayúdanos a poner precio a la app</h2>
+  <div class="want-in">
+  <div>
+    <table class="cmp"><caption>La versión web y la app que preparamos</caption><thead><tr><td></td><th scope="col">Web</th><th scope="col">App (en proyecto)</th></tr></thead><tbody><tr><th scope="row">Recordatorios</th><td>No</td><td>Uno por la mañana para escribir y otro antes de dormir</td></tr><tr><th scope="row">Copia de seguridad</th><td>Guardas un archivo</td><td>Automática, y pasa a tu teléfono nuevo</td></tr><tr><th scope="row">Pantalla de inicio</th><td>No</td><td>Un widget con tu deseo y una frase amable</td></tr><tr><th scope="row">Hojas para imprimir</th><td>Un estilo, una página cada vez</td><td>Más tipos de letra y papeles, o un cuaderno entero</td></tr><tr><th scope="row">Repasar a mano</th><td>Una página al día</td><td>Sin límite, y puedes ver cómo la escribiste</td></tr><tr><th scope="row">Volver a leer</th><td>Una lista de páginas</td><td>Un aviso al cabo de un año y tu año en PDF</td></tr><tr><th scope="row">Anuncios</th><td>Sí</td><td>No</td></tr><tr><th scope="row">Precio</th><td>Gratis</td><td>Un solo pago, sin suscripción</td></tr></tbody></table>
+    <p class="note">Este es el plan de hoy y puede cambiar antes del lanzamiento. La versión web seguirá siendo gratis.</p>
+  </div>
+  <div>
+    <div id="want-ask"><fieldset><legend>Un solo pago, sin suscripción. ¿Qué precio te parece justo?</legend>
+    <label class="radio"><input type="radio" name="price" value="usd_2999"><span>US$29.99</span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_3999"><span>US$39.99</span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_4999"><span>US$49.99</span></label>
+    <label class="radio"><input type="radio" name="price" value="other"><span>Otro precio</span></label>
+    </fieldset>
+    <div id="want-own" hidden><label class="lbl" for="want-n">Tu precio, en dólares estadounidenses</label><div class="own"><span>US$</span><input type="text" inputmode="numeric" id="want-n" maxlength="4" autocomplete="off" placeholder="15"></div></div>
+    <div class="acts"><button type="button" class="b main" id="want-send" disabled>Enviar mi precio</button></div></div>
+    <div id="want-ok" hidden tabindex="-1"><h3>Gracias</h3><p>¿Quieres que te avisemos por correo cuando la app esté lista?</p><a class="b main lk" href="https://knittinghiyori.kit.com/7e0d778fa7" target="_blank" rel="noopener" data-cta="app_waitlist_tool" data-cta-type="newsletter">Quiero recibir el aviso</a></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="what">
+  <h2>¿Qué es yoshuku?</h2>
+  <div class="bd">
+  <p>Yoshuku (予祝, se lee “ioshuku”) es una palabra japonesa que significa celebrar algo bueno antes de que pase. Viene de costumbres de temporada en las que los pueblos agrícolas celebraban por adelantado la cosecha del año.</p>
+  <p>Si ya haces <em>scripting</em> o llevas un diario de manifestación, te va a resultar familiar. Eliges un día del futuro y lo escribes como si estuvieras ahí. Lo propio del yoshuku es el ánimo: en vez de pedirlo, ya estás dando la enhorabuena.</p>
+  </div>
+</section>
+
+<section class="sec" id="examples">
+  <h2>80 ejemplos para tu diario de manifestación</h2>
+  <div class="bd">
+  <p>Ocho temas con diez ejemplos cada uno. Cada tema empieza con una pregunta. Contéstala primero en tu cabeza y elige el ejemplo que más se acerque. “Usar” lo lleva al diario de arriba, para que pongas tu calle, tu gente y tu café.</p>
+  <nav class="scenes-ix" aria-label="Más ejemplos por tema">{{SCENES}}</nav>
+  {{EXAMPLES}}
+  </div>
+</section>
+
+<section class="sec" id="templates">
+  <h2>Escena, afirmación, decreto o gratitud</h2>
+  <div class="bd">
+  <p>Se confunden a menudo. Cambia lo que cuentas en cada una.</p>
+  <div class="tpl">
+    <div><h3>Escena (scripting)</h3><p class="f">Es ____. Estoy en ____ y ____. Siento ____.</p><p>Un momento del día en que se cumple. Añade algo que puedas ver, oír u oler.</p><p class="eg">Es viernes por la noche. Estoy en mi balcón y huele a albahaca. Siento que esta es mi casa.</p></div>
+    <div><h3>Afirmación o decreto</h3><p class="f">Yo ____ cada día. / Decreto que ____.</p><p>Una sola frase sobre ti, en presente. “Decreto” se usa mucho en México; en España se dice más “afirmación”.</p><p class="eg">Cumplo las promesas que me hago.</p></div>
+    <div><h3>Gratitud</h3><p class="f">____. Gracias.</p><p>Algo bueno que ya pasó hoy.</p><p class="eg">El pan todavía estaba tibio. Gracias.</p></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="thanks-examples">
+  <h2>Diario de gratitud: 20 ejemplos</h2>
+  <div class="bd">
+  <p>¿No sabes qué poner? Toma prestado uno de estos. “Añadir” lo pone en la lista de hoy.</p>
+  <div class="tex">{{THANKS}}</div>
+  </div>
+</section>
+
+<section class="sec" id="howto">
+  <h2>Cómo escribir una página</h2>
+  <div class="bd">
+  <ol class="steps">
+    <li><strong>Elige un día.</strong> Puede ser hoy o dentro de un año.</li>
+    <li><strong>Quédate con un momento pequeño.</strong> En vez de “tengo éxito”, prueba con “terminé a las cinco y todavía hay luz en la calle”.</li>
+    <li><strong>Escríbelo como si estuvieras ahí.</strong> Vale el presente y vale el pasado. Termina con lo que sientes o con un gracias.</li>
+    <li><strong>Repásalo a mano.</strong> Con el dedo o un lápiz digital en la pantalla, o en papel con la hoja impresa.</li>
+  </ol>
+  <p>Con una página al día alcanza, y no tienes que recuperar los días que te saltes. Escribirlo no hace que pase solo. Sí te ayuda a ver con claridad lo que quieres y a elegir algo pequeño para hoy.</p>
+  </div>
+</section>
+
+<aside class="kh-ad-wrap" aria-label="Publicidad"><div class="kh-ad"><p class="kh-ad-l">Publicidad</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="3114811513" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></aside>
+
+<section class="sec faq" id="faq">
+  <h2>Preguntas frecuentes</h2>
+  <div class="bd">
+  <details><summary>¿El diario de manifestación funciona?</summary><p>No hay garantía, y no te vamos a decir que la haya. Tómalo como una forma de concretar. Cuando ya escribiste la escena, es más fácil ver qué puedes hacer esta semana.</p></details>
+  <details><summary>¿Puedo descargar el PDF gratis?</summary><p>Sí. Escribe tu página, elige carta o A4 y toca “Hoja para imprimir (PDF)”. La hoja trae tu frase en letra oscura, en letra clara para repasar y con líneas vacías. No pedimos registro ni correo.</p></details>
+  <details><summary>¿Se escribe en presente o en pasado?</summary><p>Como prefieras. “Estoy abriendo la puerta de mi casa” y “hoy recibí las llaves” te ponen en ese momento. Usa la que suene más a ti.</p></details>
+  <details><summary>¿Puedo escribir sobre una persona en concreto?</summary><p>Es tu diario y puedes escribir lo que quieras. Nuestros ejemplos no hablan de nadie en particular, porque los sentimientos de otra persona no los decidimos nosotros. Prueba a escribir cómo quieres sentirte tú en una relación: con calma, con confianza, con tu voz de siempre.</p></details>
+  <details><summary>¿Quién puede ver lo que escribo?</summary><p>Nadie más que tú. Tus páginas, agradecimientos, deseos y trazos se quedan en este navegador, en tu dispositivo. No hay cuentas. Solo contamos cuántas veces se usa cada función, nunca lo que escribes.</p></details>
+  <details><summary>¿Y si cambio de teléfono?</summary><p>Lo que escribiste no se pasa solo. Toca “Guardar una copia”, al final de esta página, y abre ese archivo en el teléfono nuevo con “Recuperar una copia”. Una vez al mes es buena costumbre.</p></details>
+  <details><summary>¿Puedo imprimir las hojas para una clase?</summary><p>Sí, gratis, en casa o en el aula. Deja, por favor, la dirección web que aparece abajo. La letra es Patrick Hand, clara y de licencia abierta.</p></details>
+  <details><summary>¿Tiene relación con el libro Yoshuku?</summary><p>No. Yoshuku es una palabra japonesa común y hay libros que la llevan en el título. Esta herramienta gratuita la hace Knitting Hiyori y no está vinculada a ninguno.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="data">
+  <h2>Copia de seguridad y ajustes</h2>
+  <div class="bd">
+  <p>Todo lo que escribes está solo en este dispositivo. Guarda una copia antes de cambiar de teléfono o de borrar los datos del navegador.</p>
+  <div class="set">
+    <button type="button" class="b" id="btn-export">Guardar una copia</button>
+    <button type="button" class="b" id="btn-import">Recuperar una copia</button>
+    <button type="button" class="b" id="btn-clear">Borrar todo</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </div>
+  <label class="tog"><input type="checkbox" id="stats" checked><span>Compartir estadísticas de uso anónimas (nunca lo que escribes)</span></label>
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <h2>Para seguir</h2>
+  <div class="bd">
+  <div class="recs three">
+    <a href="/es/yoshuku-future-diary/self-love-affirmations/" data-cta="related" data-cta-type="tool"><b>Afirmaciones de amor propio</b><small>Frases cortas para hablarte con más cariño.</small></a>
+    <a href="/es/yoshuku-future-diary/letter-to-future-self/" data-cta="related" data-cta-type="tool"><b>Carta a mi yo del futuro</b><small>Tres ejemplos y una plantilla para completar.</small></a>
+    <a href="/es/kaomoji-symbols/" data-cta="related" data-cta-type="tool"><b>Kaomoji para copiar y pegar</b><small>Caritas y símbolos para decorar tu diario.</small></a>
+  </div>
+  </div>
+</section>
+</main>
+<footer class="k-foot">
+  <nav><a href="/en/" data-cta="footer_hub" data-cta-type="tool">Más herramientas (en inglés)</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">Blog Knitting Hiyori (en chino)</a></nav>
+  <p class="kh-legal">Este sitio usa cookies para medir visitas (Google Analytics) y mostrar anuncios (Google AdSense), y algunos enlaces son de afiliados. Las fuentes las sirve Google Fonts. <a href="https://knittinghiyori.com/privacy-policy/">Política de privacidad (en chino)</a></p>
+</footer>
+</div>
+
+<div id="trace" role="dialog" aria-modal="true" aria-label="Repasar a mano" hidden>
+  <div class="bar"><div><button type="button" class="b" id="t-close">Cerrar</button></div><div><button type="button" id="t-small" hidden>-</button><button type="button" id="t-big" hidden>+</button></div></div>
+  <div id="t-area"><canvas id="t-guide"></canvas><canvas id="t-ink" aria-label="Repasa las letras grises"></canvas></div>
+  <div class="bar"><div><button type="button" class="b" id="t-undo">Deshacer</button><button type="button" class="b" id="t-clear">Empezar de nuevo</button></div>
+  <div><button type="button" class="b" id="t-prev">Atrás</button><button type="button" class="b" id="t-next">Siguiente</button><button type="button" class="b main" id="t-done">Listo</button></div></div>
+</div>
+
+<dialog id="dlg-pick" aria-labelledby="pick-h"><div class="sheet"><div class="hd"><h2 id="pick-h">Elige el primero</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+  <p><b>1. ¿Cuál haría más fáciles los demás?</b></p><div id="pick-l"></div>
+  <p style="margin-top:20px"><b>2. ¿Podrías empezar mañana con algo pequeño?</b></p>
+  <label class="radio"><input type="radio" name="small" value="yes"><span>Sí</span></label>
+  <label class="radio"><input type="radio" name="small" value="no"><span>Es un poco grande. Voy a reducirlo</span></label>
+  <div id="pick-small" hidden><label class="lbl" for="pick-t">Hazlo lo bastante pequeño para mañana</label><input type="text" id="pick-t" maxlength="80" placeholder="Levantarme 30 minutos antes"></div>
+  <p style="margin-top:20px"><b>3. ¿De qué trata sobre todo?</b></p><div class="chips" id="pick-k" role="group"></div><p class="note" id="pick-tip"></p>
+  <div class="acts"><button type="button" class="b main" id="pick-ok" disabled>Ponerlo primero</button></div>
+</div></dialog>
+
+<dialog id="dlg-card" aria-labelledby="card-h"><div class="sheet"><div class="hd"><h2 id="card-h">Crear una imagen</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+  <canvas id="card" width="1080" height="1350"></canvas>
+  <label class="tog" id="hand-row"><input type="checkbox" id="hand" checked><span>Usar mi letra</span></label>
+  <div class="acts"><button type="button" class="b main" id="card-share">Compartir</button><button type="button" class="b" id="card-save">Guardar imagen</button><button type="button" class="b" id="card-copy">Copiar el texto</button></div>
+</div></dialog>
+
+<dialog id="dlg-clear" aria-labelledby="clear-h"><div class="sheet"><h2 id="clear-h">¿Borrar todo?</h2><p>Se borrarán de este dispositivo tus páginas, agradecimientos, deseos y trazos. No se puede deshacer.</p><div class="acts"><button type="button" class="b" data-close>Cancelar</button><button type="button" class="b main" id="clear-ok">Borrar todo</button></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="ys-data" type="application/json">{{DATA}}</script>
+<script src="/assets/tools/yoshuku.es.js?v={{VER}}" defer></script>
+</body>
+</html>

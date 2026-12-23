@@ -32,7 +32,13 @@ T = {
                before='Instead of', after='Try', start='Open the diary and write', ad='Advertisement', faq='Questions', more='Read next', rel='Related examples', other='More topics: ',
                tail='<p class="al">For 80 more entries and a gratitude list, open <a href="/en/yoshuku-future-diary/" data-cta="back_tool" data-cta-type="tool">Yoshuku: Future Diary</a>. When you’re done writing, <a href="https://knittinghiyori.com/en/apps/sleep-rhythm/" data-cta="related" data-cta-type="article">Sleep Rhythm</a> can help you turn the lights off on time.</p>',
                foot='<nav><a href="/en/" data-cta="footer_hub" data-cta-type="tool">All tools</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">Knitting Hiyori blog (in Chinese)</a></nav>\n  <p class="kh-legal">This site uses cookies for analytics (Google Analytics) and ads (Google AdSense), and some links are affiliate links. Fonts are served by Google Fonts. <a href="https://knittinghiyori.com/privacy-policy/">Privacy policy</a></p>',
-               sheet=' practice sheet', date='Traced on ____ / ____ / ____'),
+               sheet=' practice sheet', date='Traced on ____ / ____ / ____', by='by', a4='Printing on A4? <a href="{}" download="{}" data-export="print">Get the A4 version</a>.'),
+    'es': dict(font='Patrick Hand', head='EB Garamond', gf='EB+Garamond:wght@500&family=Patrick+Hand', og='es_MX', use='Usar',
+               ex='Ejemplos', exp='“Usar” lleva la frase a tu diario, donde puedes cambiar los detalles, guardarla o repasarla a mano.', dl='Descargar la hoja en PDF (tamaño carta)', dlp='3 páginas con 6 de estas frases: una en letra oscura, otra en letra clara para repasar y líneas vacías para ti.', chars='{} palabras',
+               before='En vez de', after='Prueba con', start='Abrir el diario y escribir', ad='Publicidad', faq='Preguntas frecuentes', more='Sigue leyendo', rel='Ejemplos relacionados', other='Más temas: ',
+               tail='<p class="al">En <a href="/es/yoshuku-future-diary/" data-cta="back_tool" data-cta-type="tool">Yoshuku: Diario del Futuro</a> tienes 80 ejemplos más y una lista de gratitud para antes de dormir.</p>',
+               foot='<nav><a href="/en/" data-cta="footer_hub" data-cta-type="tool">Más herramientas (en inglés)</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">Blog Knitting Hiyori (en chino)</a></nav>\n  <p class="kh-legal">Este sitio usa cookies para medir visitas (Google Analytics) y mostrar anuncios (Google AdSense), y algunos enlaces son de afiliados. Las fuentes las sirve Google Fonts. <a href="https://knittinghiyori.com/privacy-policy/">Política de privacidad (en chino)</a></p>',
+               sheet=', hoja para imprimir', date='Fecha: ____ / ____ / ____', by='de', a4='¿Imprimes en A4? <a href="{}" download="{}" data-export="print">Descarga la versión A4</a>.'),
 }
 HZ = lambda s: bool(LG[s['lang']]['js_data'].get('line'))  # 橫書語言
 FONT = lambda t: f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={t["gf"]}&display=block">'
@@ -80,7 +86,7 @@ def page(s, ver):
     for n, e in enumerate(s.get('essays', []), 1):
         essays += sec(f'essay-{n}', e['h'], ''.join(f'<blockquote class="es">{E(x)}<small>{t["chars"].format(len(x.split()) if HZ(s) else len(x))}</small></blockquote>' for x in e['items']))
     body = (essays if HZ(s) else '') + sec('examples', s.get('groupsH') or t['ex'], f'<p>{t["exp"]}</p><div class="lin">{ex}</div>'
-               f'<a class="dl" href="sheet.pdf" download="yoshuku-{s["slug"]}.pdf" data-export="print"><b>{t["dl"]}</b><small>{t["dlp"]}</small></a>' + (f'<p>Printing on A4? <a href="sheet-a4.pdf" download="yoshuku-{s["slug"]}-a4.pdf" data-export="print">Get the A4 version</a>.</p>' if HZ(s) else ''))
+               f'<a class="dl" href="sheet.pdf" download="yoshuku-{s["slug"]}.pdf" data-export="print"><b>{t["dl"]}</b><small>{t["dlp"]}</small></a>' + ('<p>' + t['a4'].format('sheet-a4.pdf', f'yoshuku-{s["slug"]}-a4.pdf') + '</p>' if HZ(s) else ''))
     body += '' if HZ(s) else essays
     if s.get('phrases'):
         body += sec('phrases', s['phrasesH'], '<ul class="phr">' + ''.join(f'<li>{E(x)}</li>' for x in s['phrases']) + '</ul>')
@@ -203,7 +209,7 @@ def sheet_line(s, paper):
     X = lambda x: curly(E(x))
     ln = '<i>' + '<u></u>' * 14 + '</i>'  # 真的線條；用漸層畫，印成 PDF 會掉線
     block = lambda l: ''.join(f'<p class="{c}">{X(l)}{ln}</p>' for c in 'dp') + f'<p class="n" aria-hidden="true">{X(l)}{ln}</p>'
-    pages = ''.join(f'<section><header><b>{X(s["h1"])}</b><span>{t["date"]}</span></header>{block(a)}{block(b)}<p class="f">{ln}</p><footer>{G["name"]}, by Knitting Hiyori<br>tools.knittinghiyori.com/{at(s)}/{s["slug"]}</footer></section>' for a, b in zip(pick[::2], pick[1::2]))
+    pages = ''.join(f'<section><header><b>{X(s["h1"])}</b><span>{t["date"]}</span></header>{block(a)}{block(b)}<p class="f">{ln}</p><footer>{G["name"]}, {t["by"]} Knitting Hiyori<br>tools.knittinghiyori.com/{at(s)}/{s["slug"]}</footer></section>' for a, b in zip(pick[::2], pick[1::2]))
     w, h = ('8.5in', '11in') if paper == 'letter' else ('210mm', '297mm')
     return f'''<!doctype html><html lang="{G["html"]}"><meta charset="utf-8"><title>{X(s["h1"])}{t["sheet"]} | {G["name"]}</title>{FONT(t)}<style>@page{{size:{w} {h};margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:"{t["font"]}";color:#16120f}}
 section{{z-index:0;width:{w};height:calc({h} - .5mm);padding:14mm 18mm 0;position:relative;break-after:page;overflow:hidden;display:flex;flex-direction:column}}section:last-child{{break-after:auto}}header{{display:flex;justify-content:space-between;align-items:end;margin-bottom:5mm}}header b{{font:500 21pt/1.2 "{t["head"]}"}}header span{{font-size:12pt;color:#5a524e}}
@@ -297,6 +303,9 @@ if __name__ == '__main__':
     if not only or 'en' in only:
         todo.append(dict(lang='en', slug='', h1='Yoshuku: Future Diary', small='80 scripting examples, and a journal you can trace by hand', cover='#dfe8e5', edge='#b9c8c3',
                          bless='May good news already be on its way.', groups=[{'lines': ['I got the keys to my new place today. I walked through every room with the lights on.']}]))
+    if not only or 'es' in only:
+        todo.append(dict(lang='es', slug='', h1='Yoshuku: Diario del Futuro', small='80 ejemplos de diario de manifestación para escribir a mano', cover='#dfe8e5', edge='#b9c8c3',
+                         bless='Que la buena noticia ya venga en camino.', groups=[{'lines': ['Hoy recibí las llaves de mi casa. Abrí la ventana y entró el sol. Gracias.']}]))
     if '--assets' in sys.argv:
         with ThreadPoolExecutor(2) as p:
             list(p.map(assets, todo))

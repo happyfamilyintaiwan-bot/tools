@@ -242,8 +242,8 @@ function sheet(c){var W=1654,H=2339,v=el("canvas",{width:W,height:H}),x=v.getCon
   for(var r=0;r<rows;r++){var b=Math.floor(r/k),blank=b%2===1;for(var i=0;i<cols;i++){var q=(r%k)*cols+i;cellBox(x,X+i*s,Y+r*s,s,ch[q],blank?"":b===0?"#8d8480":"#d5cdc8")}}
   x.fillStyle="#6f6764";x.font="28px "+FONT;x.textAlign="center";x.fillText("Yoshuku: Future Diary, by Knitting Hiyori   "+SITE_,W/2,H-56);return v}
 
-var paper=ls("ys_paper")||(/^en$|-(US|CA|MX|CO|CL|PH)$/i.test(navigator.language||"")?"letter":"a4");
-if($("#paper"))setTimeout(function(){chips("#paper",[["letter","US Letter"],["a4","A4"]],paper,function(v){paper=v;ls("ys_paper",v)})});
+var paper=ls("ys_paper")||(/^en$|-(US|CA|MX|CO|CL|PH|VE|CR|GT|SV|HN|NI|PA|DO|PR|419)$/i.test(navigator.language||"")?"letter":"a4");
+if($("#paper"))setTimeout(function(){chips("#paper",[["letter",D.letter||"US Letter"],["a4","A4"]],paper,function(v){paper=v;ls("ys_paper",v)})});
 function sheetL(c){var L=paper==="letter",W=L?1700:1654,H=L?2200:2339,X=150,B=W-2*X,em=74,s=em*LH,Y=290,v=el("canvas",{width:W,height:H}),x=v.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);
   x.font=em+"px "+FONT;var a=wrap(x,c.t.trim(),B),k=a.length,rows=Math.floor((H-Y-120)/s);
   x.fillStyle=INK;x.textBaseline="alphabetic";x.textAlign="left";x.font="500 66px "+HEAD;x.fillText("My future diary",X,160);x.font="38px "+FONT;x.fillStyle="#5a524e";x.fillText(nice(c.f),X,232);seal(x,W-X-76,86,76);x.textAlign="right";x.fillStyle="#5a524e";x.font="38px "+FONT;x.fillText("Traced on  ____ / ____ / ____",W-X,232);
