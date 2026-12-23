@@ -112,6 +112,52 @@ function arrange(cols, pattern){
   return [m].concat(rest);
 }
 
+function photoColours(d){
+  var pts = [], i, k, cen = [], sz = [], near = function(a, b){ return Math.pow(a[0]-b[0],2) + Math.pow(a[1]-b[1],2)*3 + Math.pow(a[2]-b[2],2)*3; };
+  for (i = 0; i < d.length; i += 4) if (d[i+3] > 200) pts.push(lab(r2h([d[i],d[i+1],d[i+2]])));
+  if (!pts.length) return [];
+  /* 起點：每次挑離現有顏色最遠的點，小面積的鮮豔色才不會漏掉 */
+  cen.push(pts[pts.length >> 1]);
+  var far = pts.map(function(){ return 9; });
+  while (cen.length < 9) { var c = cen[cen.length-1], m = 0; pts.forEach(function(p, q){ far[q] = Math.min(far[q], near(p, c)); if (far[q] > far[m]) m = q; }); if (far[m] < 0.0004) break; cen.push(pts[m]); }
+  for (var t = 0; t < 10; t++) {
+    var sum = cen.map(function(){ return [0,0,0,0]; });
+    pts.forEach(function(p){ var b = 0, bd = 99; for (k = 0; k < cen.length; k++) { var v = near(p, cen[k]); if (v < bd) { bd = v; b = k; } } var s = sum[b]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++; });
+    cen = cen.map(function(o, q){ var s = sum[q]; return s[3] ? [s[0]/s[3], s[1]/s[3], s[2]/s[3]] : o; }); sz = sum.map(function(s){ return s[3]/pts.length; });
+  }
+  var out = [];
+  cen.map(function(o, q){ var C = Math.sqrt(o[1]*o[1] + o[2]*o[2]); return {h:fromLch(o[0], C, Math.atan2(o[2], o[1])*180/Math.PI), w:sz[q] < 0.004 ? 0 : Math.sqrt(sz[q])*(0.35 + Math.min(C, 0.16)*6)}; })
+    .sort(function(a, b){ return b.w - a.w; }).forEach(function(o){ if (o.w) { if (out.length < 6) { if (out.every(function(h){ return dist(h, o.h) > 0.07; })) out.push(o.h); } } });
+  return out;
+}
+/* 讀一張照片檔，回傳最多 6 個主色 */
+function readPhoto(f, ok, bad){
+  var u = URL.createObjectURL(f), im = new Image(), no = function(){ URL.revokeObjectURL(u); bad(); };
+  im.onerror = no;
+  im.onload = function(){
+    var cs = [];
+    try{
+      var k = 100/Math.max(im.naturalWidth, im.naturalHeight), c = document.createElement("canvas"), g = c.getContext("2d"); c.width = Math.max(1, Math.round(im.naturalWidth*k)); c.height = Math.max(1, Math.round(im.naturalHeight*k));
+      g.imageSmoothingEnabled = false; /* 不混色，交界處才不會抓出照片裡沒有的顏色 */
+      g.drawImage(im, 0, 0, c.width, c.height); cs = photoColours(g.getImageData(0, 0, c.width, c.height).data);
+    }catch(e){ cs = []; }
+    if (!cs.length) { no(); return; }
+    URL.revokeObjectURL(u); ok(cs);
+  };
+  im.src = u;
+}
+/* 從一組色系挑 n 色：第一個當主色，其餘每次挑和已選顏色差最多的 */
+function spread(fam, n){
+  var out = [fam[0]];
+  while (out.length < n) {
+    var best = "", bd = 0.06; fam.forEach(function(h){ var d = Math.min.apply(null, out.map(function(o){ return dist(o, h); })); if (d > bd) { bd = d; best = h; } });
+    if (!best) break; out.push(best);
+  }
+  return out;
+}
+/* 照片配色色票產生器帶來的色系：#f=，最多 8 色，依面積由大到小 */
+function famHash(){ var q = /^#f=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,7})$/i.exec(location.hash); return q ? q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }) : null; }
+
 /* ===== 作品形狀（100×100 座標） ===== */
 function P(d){ return new Path2D(d); }
 function moved(d, mtx){ var p = new Path2D(); p.addPath(new Path2D(d), new DOMMatrix(mtx)); return p; }
@@ -264,13 +310,20 @@ function granny(g, p, tone, n, tally, work, big, cell){
 }
 
 /* ===== 狀態 ===== */
-var S = {favs:["#8da9bd"], work:"hat", pattern:"fairisle", n:4, scheme:"contrast", seed:0, cols:[], edited:false, grey:false, scene:"flat", ratio:"4:5", lang:PL, ref:"preview", photo:[], share:[]};
+var S = {favs:["#8da9bd"], work:"hat", pattern:"fairisle", n:4, scheme:"contrast", seed:0, cols:[], edited:false, grey:false, scene:"flat", ratio:"4:5", lang:PL, ref:"preview", fam:[], share:[]};
 function patName(p){ return TX[PL].patterns[p][0]; }
 function workName(w){ return TX[PL].works[w].n; }
 /* 代號清單＋名稱 → chips 用的 [代號, 名稱] */
 function opts(ids, name){ return ids.map(function(i){ return [i, name(i)]; }); }
 function pick(o){ return Object.keys(o).map(function(k){ return [k, o[k]]; }); }
-function regen(){ S.cols = scheme(S.scheme, S.favs, S.n, S.seed, S.pattern); S.edited = false; }
+/* 有照片色系時，「對比點綴」多出來的顏色也從照片裡挑，不另外生成 */
+function mix(k){
+  var v = scheme(k, S.favs, S.n, S.seed, S.pattern); if (k !== "contrast" || !S.fam.length || !S.favs.every(function(h){ return S.fam.indexOf(h) >= 0; })) return v;
+  var more = spread(S.favs.concat(S.fam.filter(function(h){ return S.favs.indexOf(h) < 0; })), 8).filter(function(h){ return S.favs.indexOf(h) < 0; });
+  if (more.length) { var t = S.seed % more.length; more = more.slice(t).concat(more.slice(0, t)); }
+  return v.map(function(h){ return S.favs.indexOf(h) >= 0 || !more.length ? h : more.shift(); });
+}
+function regen(){ S.cols = mix(S.scheme); S.edited = false; }
 
 function chips(box, list, key, on){
   list.forEach(function(it){
@@ -333,9 +386,9 @@ function miniatures(){
     b.addEventListener("click", function(){ S.scheme = s; sendStart(); regen(); sendResult(); render(); picked("scheme", s); }); box.appendChild(b);
   });
   [].forEach.call(box.children, function(b, i){
-    var k = SCHEMES[i], key = [k, S.favs, S.n, S.seed, S.pattern, S.work, S.grey].join("|");
+    var k = SCHEMES[i], key = [k, S.favs, S.n, S.seed, S.pattern, S.work, S.grey, S.fam].join("|");
     if (b._k === key) return; b._k = key;
-    var g = b.firstChild.getContext("2d"); g.clearRect(0,0,200,200); drawWork(g, 6, 6, 188, S.work, S.pattern, scheme(k, S.favs, S.n, S.seed, S.pattern), {grey:S.grey});
+    var g = b.firstChild.getContext("2d"); g.clearRect(0,0,200,200); drawWork(g, 6, 6, 188, S.work, S.pattern, mix(k), {grey:S.grey});
   });
   press(box, S.edited ? "" : S.scheme);
 }
@@ -501,44 +554,24 @@ $("ref-dl").addEventListener("click", function(){
 });
 
 /* ===== 從照片抓色：只在瀏覽器裡算，不上傳 ===== */
-function photoColours(d){
-  var pts = [], i, k, cen = [], sz = [], near = function(a, b){ return Math.pow(a[0]-b[0],2) + Math.pow(a[1]-b[1],2)*3 + Math.pow(a[2]-b[2],2)*3; };
-  for (i = 0; i < d.length; i += 4) if (d[i+3] > 200) pts.push(lab(r2h([d[i],d[i+1],d[i+2]])));
-  if (!pts.length) return [];
-  /* 起點：每次挑離現有顏色最遠的點，小面積的鮮豔色才不會漏掉 */
-  cen.push(pts[pts.length >> 1]);
-  var far = pts.map(function(){ return 9; });
-  while (cen.length < 9) { var c = cen[cen.length-1], m = 0; pts.forEach(function(p, q){ far[q] = Math.min(far[q], near(p, c)); if (far[q] > far[m]) m = q; }); if (far[m] < 0.0004) break; cen.push(pts[m]); }
-  for (var t = 0; t < 10; t++) {
-    var sum = cen.map(function(){ return [0,0,0,0]; });
-    pts.forEach(function(p){ var b = 0, bd = 99; for (k = 0; k < cen.length; k++) { var v = near(p, cen[k]); if (v < bd) { bd = v; b = k; } } var s = sum[b]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++; });
-    cen = cen.map(function(o, q){ var s = sum[q]; return s[3] ? [s[0]/s[3], s[1]/s[3], s[2]/s[3]] : o; }); sz = sum.map(function(s){ return s[3]/pts.length; });
-  }
-  var out = [];
-  cen.map(function(o, q){ var C = Math.sqrt(o[1]*o[1] + o[2]*o[2]); return {h:fromLch(o[0], C, Math.atan2(o[2], o[1])*180/Math.PI), w:sz[q] < 0.004 ? 0 : Math.sqrt(sz[q])*(0.35 + Math.min(C, 0.16)*6)}; })
-    .sort(function(a, b){ return b.w - a.w; }).forEach(function(o){ if (o.w) { if (out.length < 6) { if (out.every(function(h){ return dist(h, o.h) > 0.07; })) out.push(o.h); } } });
-  return out;
+function famUi(cs){
+  S.fam = cs;
+  var box = $("photo-c"), nm = names(cs); box.textContent = "";
+  cs.forEach(function(h, i){ var b = mk("button", "ball"); b.type = "button"; b.style.setProperty("--c", h); b.setAttribute("data-h", h); b.setAttribute("aria-label", nm[i]); b.title = nm[i]; b.addEventListener("click", changed(function(){ toggleFav(h); picked("color", "photo"); })); box.appendChild(b); });
+  $("photo-r").hidden = false;
 }
 $("photo").addEventListener("change", function(){
   var f = $("photo").files[0]; if (!f) return;
   sendStart();
-  var u = URL.createObjectURL(f), im = new Image(), bad = function(){ URL.revokeObjectURL(u); toast(U.badPhoto); };
-  im.onerror = bad;
-  im.onload = function(){
-    try{
-      var k = 100/Math.max(im.naturalWidth, im.naturalHeight), c = mk("canvas"), g = c.getContext("2d"); c.width = Math.max(1, Math.round(im.naturalWidth*k)); c.height = Math.max(1, Math.round(im.naturalHeight*k));
-      g.imageSmoothingEnabled = false; /* 不混色，交界處才不會抓出照片裡沒有的顏色 */
-      g.drawImage(im, 0, 0, c.width, c.height);
-      var cs = photoColours(g.getImageData(0, 0, c.width, c.height).data); if (!cs.length) { bad(); return; }
-      URL.revokeObjectURL(u);
-      var box = $("photo-c"), nm = names(cs); box.textContent = "";
-      cs.forEach(function(h, i){ var b = mk("button", "ball"); b.type = "button"; b.style.setProperty("--c", h); b.setAttribute("data-h", h); b.setAttribute("aria-label", nm[i]); b.title = nm[i]; b.addEventListener("click", changed(function(){ toggleFav(h); picked("color", "photo"); })); box.appendChild(b); });
-      $("photo-r").hidden = false; S.favs = cs.slice(0,3); S.touched = true; regen(); sendResult(); render();
-      toast(f_(U.photoDone, cs.length)); track("yarn_photo", {item_count:cs.length});
-    }catch(e){ bad(); }
-  };
-  im.src = u; $("photo").value = "";
+  readPhoto(f, function(cs){
+    famUi(cs); S.favs = cs.slice(0,3); S.touched = true; regen(); sendResult(); render();
+    toast(f_(U.photoDone, cs.length)); track("yarn_photo", {item_count:cs.length});
+  }, function(){ toast(U.badPhoto); });
+  $("photo").value = "";
 });
+/* 去照片選色工具挑顏色：先記住作品、花樣、顏色數，回來接著用 */
+var BK = "hy_yarn_back";
+$("to-photo").addEventListener("click", function(){ try{ sessionStorage.setItem(BK, setCode()); }catch(e){} });
 
 /* ===== 收藏：存在這台裝置的瀏覽器 ===== */
 var KEY = "hy_yarn_saved", MAX = 12, saved = [];
@@ -592,9 +625,15 @@ try{
 
 /* 打開別人分享的配色：格式不對就忽略 */
 function openShared(){
-  /* 帶顏色過來：f＝照片配色色票產生器、k＝織圖換色編輯器 */
-  var q = /^#([fk])=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,2})$/i.exec(location.hash);
-  if (q) { S.favs = q[2].toLowerCase().split("-").map(function(x){ return "#" + x; }); S.touched = true; entry = q[1] === "k" ? "knit_chart" : "color_palette"; regen(); return true; }
+  /* 帶顏色過來：f＝照片配色色票產生器（整組色系）、k＝織圖換色編輯器 */
+  var fam = famHash(), back = null;
+  if (fam) {
+    try{ back = parseSet(sessionStorage.getItem(BK) || ""); }catch(e){}
+    if (back) { S.work = back.work; S.pattern = back.pattern; S.n = back.cols.length; }
+    famUi(fam); S.favs = spread(fam, 3); S.touched = true; entry = "color_palette"; regen(); return true;
+  }
+  var q = /^#k=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,2})$/i.exec(location.hash);
+  if (q) { S.favs = q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }); S.touched = true; entry = "knit_chart"; regen(); return true; }
   var o = parseSet(location.hash.slice(1)); if (!o) return false;
   useSet(o); entry = "shared";
   track("open_shared", {option:S.pattern, source:S.work, item_count:S.n}); return true;

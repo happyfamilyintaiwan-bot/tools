@@ -177,6 +177,12 @@ try{
   var active = -1;           /* 目前選中的圓點 */
   var history = [];
   var isDemo = true, dirty = false;
+  /* 從毛線配色、織圖換色過來選顏色：抓好後顯示「帶回去」 */
+  var goal = (/^#for=(yarn|chart)$/.exec(location.hash) || [])[1] || "";
+  if (goal) {
+    var bk = $("pal-back"); $("pal-for").hidden = false;
+    if (goal === "chart") { bk.setAttribute("href", $("pal-chart").getAttribute("href")); bk.setAttribute("data-option", "knit_chart"); bk.textContent = bk.getAttribute("data-chart"); }
+  }
   var fmt = "hex", ratio = "orig";
   var startSent = false, resultSent = false;
   var MAX = 30;
@@ -366,8 +372,10 @@ try{
       list.appendChild(li);
     });
     $("pal-count-n").textContent = palette.length;
-    /* 把佔比最大的 3 色帶到毛線配色產生器 */
-    if ($("pal-yarn")) $("pal-yarn").href = $("pal-yarn").getAttribute("href").split("#")[0] + (palette.length ? "#f=" + palette.slice().sort(function (x, y) { return (y.share || 0) - (x.share || 0); }).slice(0, 3).map(function (c) { return hex(c).slice(1).toLowerCase(); }).join("-") : "");
+    /* 編織用：把整組色系（面積由大到小，最多 8 色）帶到毛線配色、織圖換色 */
+    var fam = palette.slice().sort(function (x, y) { return (y.share || 0) - (x.share || 0); }).slice(0, 8).map(function (c) { return hex(c).slice(1).toLowerCase(); }).join("-");
+    ["pal-yarn", "pal-chart", "pal-back"].forEach(function (id) { var a = $(id); if (a) a.href = a.getAttribute("href").split("#")[0] + (fam ? "#f=" + fam : ""); });
+    if ($("pal-back")) $("pal-back").hidden = isDemo || !fam;
     $("pal-add").disabled = palette.length >= MAX;
     renderPins();
   }
@@ -483,7 +491,7 @@ try{
     img.onerror = function () { busy(false); toast(tr("decodeErr", "這張圖片讀不出來，換一張試試")); URL.revokeObjectURL(url); track("pal_error", { option: "decode" }); };
     img.src = url;
   }
-  function sendStart() { if (startSent) return; startSent = true; track("tool_start", { entry_point: "direct" }); }
+  function sendStart() { if (startSent) return; startSent = true; track("tool_start", { entry_point: goal === "chart" ? "knit_chart" : goal === "yarn" ? "yarn_palette" : "direct" }); }
 
   $("pal-file").addEventListener("change", function (e) { loadFile(e.target.files[0], "picker"); e.target.value = ""; });
   var drop = $("pal-drop");
