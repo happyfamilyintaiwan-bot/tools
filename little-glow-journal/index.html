@@ -604,7 +604,7 @@ function loadGA(){
   if (!/(^|\.)knittinghiyori\.com$/.test(location.hostname)) return; // 本機測試不送到正式資源
   window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
   gtag("js", new Date());
-  gtag("set", { content_group:"tool", tool_id:"shiguang_hiyori", page_lang:"zh-Hant", page_title:"工具|拾光日和|每天記三件好事" });
+  gtag("set", { content_group:"tool", tool_id:"shiguang_hiyori", page_lang:"zh-Hant", page_title:"tools|工具|拾光日和|每天記三件好事" });
   gtag("config", APP.ga);
   const el=document.createElement("script"); el.async=true; el.src="https://www.googletagmanager.com/gtag/js?id="+APP.ga; document.head.appendChild(el);
 }
