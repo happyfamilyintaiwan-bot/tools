@@ -206,3 +206,8 @@ body.has-bar .cp .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .cp .cmp thead th:first-child,.cp .cmp tbody th,.cp .cmp tfoot th{text-align:left;padding-left:8px}
 .cp .cmp td{white-space:normal;line-height:1.35}
 }
+.cp .pal-for{margin:12px 0 0;padding:14px;border:1.5px solid var(--red);border-radius:14px;background:var(--red-bg)}
+.cp .pal-for p{margin:0;font-weight:700}
+.cp .pal-for .btn{width:100%;margin-top:10px;white-space:normal;text-align:center;text-decoration:none!important}
+.cp .pal-for [hidden]{display:none}
+.cp #pal-yarn,.cp #pal-chart{text-decoration:none!important}
