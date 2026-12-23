@@ -26,6 +26,7 @@ js_json = lambda o: json.dumps(o, ensure_ascii=False).replace('&', '\\u0026')  #
 
 # 每個工具的線條圖示（24×24，stroke 繪製）
 ICONS = {
+  'emoji_kaomoji': '<circle cx="9.6" cy="13.4" r="6.6"/><path d="M7.4 12.6h.01M11.6 12.6h.01" stroke-width="2.4"/><path d="M8.2 15.6q1.3 1 2.6 0"/><path d="M18.4 9.6c-1.7-1.2-2.8-2.2-2.8-3.5a1.5 1.5 0 0 1 2.8-.8 1.5 1.5 0 0 1 2.8.8c0 1.3-1.1 2.3-2.8 3.5z"/>',
   'led_banner': '<rect x="2.6" y="6" width="18.8" height="12" rx="2.6"/><path d="M6.4 10h.01M9.2 10h.01M6.4 14h.01M9.2 14h.01M12 12h.01" stroke-width="2"/><path d="M14.6 9.4l3 2.6-3 2.6"/>',
   'lishu_worksheet': '<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 3.5v17M3.5 12h17" stroke-dasharray="1.4 2" stroke-width="1"/><path d="M6.6 9.2c1.6-.5 3.4-.6 5.4-.4M6.4 15.2c3-1.1 7-1.2 10.6.4l.9-1"/>',
   'kaomoji': '<path d="M9 9.6C7.6 6.4 7.7 2.6 9.1 2.6s2.4 3.6 2 6.7"/><path d="M15 9.6c1.4-3.2 1.3-7-.1-7s-2.4 3.6-2 6.7"/><ellipse cx="12" cy="15.2" rx="7.2" ry="6"/><path d="M9.3 14.4h.01M14.7 14.4h.01" stroke-width="2.6"/><path d="M10.8 17.3q1.2.9 2.4 0"/>',
@@ -179,6 +180,23 @@ LANGS['es'] = dict(
     legal='Este sitio usa cookies para estadísticas (Google Analytics, Microsoft Clarity) y anuncios (Google AdSense), y algunos enlaces son de afiliados. ',
     back='Volver al blog', games='Juegos', privacy='Privacidad')
 
+LANGS['th'] = dict(
+    path='/th/', hub='/en/', html_lang='th', hreflang='th', ga_lang='th', og_locale='th_TH', cls='l-th', desc='',
+    cats=dict(all='ทั้งหมด', travel='ท่องเที่ยว', learn='เรียนรู้', life='ไลฟ์สไตล์', social='ข้อความและโซเชียล', money='การเงิน', work='งาน'),
+    legal='เว็บไซต์นี้ใช้คุกกี้เพื่อดูสถิติ (Google Analytics, Microsoft Clarity) และแสดงโฆษณา (Google AdSense) บางลิงก์เป็นลิงก์แนะนำที่เราได้ค่าตอบแทน ',
+    back='กลับไปที่บล็อก', games='เกม', privacy='นโยบายความเป็นส่วนตัว')
+
+LANGS['id'] = dict(
+    path='/id/', hub='/en/', html_lang='id', hreflang='id', ga_lang='id', og_locale='id_ID', cls='l-id', desc='',
+    cats=dict(all='Semua', travel='Jalan-jalan', learn='Belajar', life='Gaya hidup', social='Teks & medsos', money='Keuangan', work='Kerja'),
+    legal='Situs ini memakai cookie untuk statistik (Google Analytics, Microsoft Clarity) dan iklan (Google AdSense). Sebagian tautan adalah tautan afiliasi. ',
+    back='Kembali ke blog', games='Game', privacy='Kebijakan privasi')
+
+
+def names(t, lang):
+    """工具在該語言的 [名稱, 說明]。印尼文代碼 id 和工具的 "id" 欄位撞名，tools.json 裡改用 id_ID。"""
+    return t.get('id_ID' if lang == 'id' else lang) or t['en']
+
 
 for _L in LANGS.values():
     _L['desc'] = _L['desc'].format(n=len(DATA))
@@ -275,8 +293,8 @@ def head(L, title, desc, canonical, extra='', glyphs='', page_title='tools|工�
 BRAND_SUB = {'zh': '・小工具', 'en': ' · Tools', 'ja': '・ツール'}
 BRAND = {l: '編織日和' + v for l, v in BRAND_SUB.items()}
 BRAND_SUB['ko'] = ' · Tools'
-BRAND_SUB['es'] = ' · Tools'
-CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール', 'ko': '도구', 'es': 'Herramientas'}
+BRAND_SUB['es'] = BRAND_SUB['th'] = BRAND_SUB['id'] = ' · Tools'
+CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール', 'ko': '도구', 'es': 'Herramientas', 'th': 'เครื่องมือ', 'id': 'Alat'}
 LOGO = '/icons/logo-knitting-120.webp'   # 正式 logo（與 games /icons/ 同一份）
 BRAND_STYLE = ('<style>.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}'
                '.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16120f;text-decoration:none;'
@@ -325,7 +343,7 @@ def tool_head(lang, tool_id, name, after_crumb=''):
             f'{BRAND_STYLE}<header class="k-head kh-brand-row">{brand_link(lang)}'
             f'<span class="k-label">No.{tool_no(tool_id):02d} · {cat}</span></header>\n'
             f'<div class="k-crumbrow" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px">'
-            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang in ("en", "ko", "es") else "パンくずリスト")}">'
+            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang != "ja" else "パンくずリスト")}">'
             f'<a href="{L.get("hub", L["path"])}" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">{CRUMB_HOME[lang]}</a> / {cat} / {E(name)}</nav>'
             f'{after_crumb}</div>\n<!--k-head:end-->')
 
@@ -380,7 +398,7 @@ def page_langs_nav(t, lang, slug=''):
     if len(paths) < 2:
         return ''
     a = ''.join(f'<a href="{p}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html_lang"]}" data-google-vignette="false"' + (' aria-current="page"' if l == lang else '')
-                + f'>{dict(zh="中", en="EN", ja="日", ko="한", es="ES")[l]}</a>' for l, p in paths.items())
+                + f'>{dict(zh="中", en="EN", ja="日", ko="한", es="ES", th="ไทย", id="ID")[l]}</a>' for l, p in paths.items())
     return f'<nav class="k-langs" aria-label="Language">{a}</nav>'
 
 
