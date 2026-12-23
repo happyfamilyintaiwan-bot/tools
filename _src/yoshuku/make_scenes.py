@@ -39,6 +39,7 @@ FONT = lambda t: f'<link rel="stylesheet" href="https://fonts.googleapis.com/css
 for _l, _L in ALL.items():
     for _s in _L:
         _s['lang'] = _l
+GA = {s['slug']: s['h1'] for s in ALL['zh']}  # GA page_title 各語言共用中文名稱（core §3-1 #10）
 at = lambda s: LG[s['lang']]['path']
 md = lambda d: f'{int(d[5:7])}月{int(d[8:10])}日'
 
@@ -142,7 +143,7 @@ def page(s, ver):
 <script type="application/ld+json">{dump(ld)}</script>
 <meta name="spec-version" content="x">
 </head>
-<body style="--cover:{s["cover"]};--edge:{s["edge"]}" data-lang="{G["js_data"]["lang"]}" data-title="工具|預祝日和|{E(s["h1"])}">
+<body style="--cover:{s["cover"]};--edge:{s["edge"]}" data-lang="{G["js_data"]["lang"]}" data-title="tools|工具|預祝日和|{E(GA.get(s["slug"]) or s["ga"])}">
 <div class="ys-wrap scene">
 <header class="k-head"></header><nav class="k-crumb"></nav>
 <main>

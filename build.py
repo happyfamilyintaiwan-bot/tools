@@ -46,6 +46,8 @@ ICONS = {
   'post_formatter': '<path d="M3.6 5.6h16.8M3.6 10h10.4M3.6 14.4h6.4"/><path d="M13.2 20.8l.8-3.2 5.4-5.4a1.6 1.6 0 0 1 2.3 2.3l-5.4 5.4z"/>',
 }
 ICONS.update({
+  'pour_over': '<path d="M4 5h16M5.500 5l4.500 7h4l4.500-7"/><path d="M12 12v2.500"/><path d="M8 15h8l1.300 4.600a1.200 1.200 0 0 1-1.200 1.400H7.900a1.200 1.200 0 0 1-1.200-1.400z"/>',
+  'knit_chart': '<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/><path d="M9.2 9.2h5.600v5.600H9.2zM3.5 3.5h5.700v5.700H3.5zM14.8 14.8h5.700v5.700h-5.700z" fill="currentColor" fill-opacity=".35"/>',
   'yarn_palette': '<circle cx="10.5" cy="11.5" r="7"/><path d="M4.6 8.2c4 .2 8.6 3.400 10.300 8.400M7.200 5.400c4 .6 8.400 3.800 9.900 8M3.700 13c2.700.2 5.200 2 6.300 5.300"/><path d="M12.500 18.200c2.500 2.300 4.500-1 8 1.300"/>',
   'yoshuku': '<path d="M12 6.2C10 4.7 7 4.4 3.5 4.8v13.4c3.5-.4 6.5-.1 8.5 1.4 2-1.5 5-1.8 8.5-1.4V4.8C17 4.4 14 4.7 12 6.2z"/><path d="M12 6.2v13.4M17.3 8v5.5M15 8v3.5"/>',
   'concert_trip': '<path d="M3 7.5a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 7.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v12" stroke-dasharray="1.4 2.2"/><path d="M9 9.6l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L6.1 11.7l2-.3z"/>',
@@ -211,7 +213,7 @@ def feat(i, t, lang, L, k):
             f'<span class="fgo">{L["open"]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>')
 
 
-def head(L, title, desc, canonical, extra='', glyphs='', page_title='工具|工具總覽|免費線上小工具', og_img='', notfound=False):
+def head(L, title, desc, canonical, extra='', glyphs='', page_title='tools|工具|工具總覽|免費線上小工具', og_img='', notfound=False):
     lang = next(k for k, v in LANGS.items() if v is L)
     alts = ''.join(f'<link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE}{LANGS[l]["path"]}">' for l in ORDER)
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/">'
@@ -660,7 +662,7 @@ def notfound():
               '})();</script>')
     arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
     glyphs = ''.join(NF[l]['h1'] + NF[l]['more'] for l in ('zh', 'ja'))
-    return vignette(f'''{head(L, T['title'], T['lead'], SITE + '/', '<meta name="robots" content="noindex, follow">', glyphs, '工具|404|找不到頁面', notfound=True)}
+    return vignette(f'''{head(L, T['title'], T['lead'], SITE + '/', '<meta name="robots" content="noindex, follow">', glyphs, 'tools|工具|404|找不到頁面', notfound=True)}
 <body>
 {header('zh')}
 <main class="nf"><div class="wrap">

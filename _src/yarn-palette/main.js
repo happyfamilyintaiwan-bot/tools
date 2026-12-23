@@ -17,6 +17,8 @@ function track(name, p){
 var startSent = false, resultSent = false, entry = "direct";
 function sendStart(){ if (startSent) return; startSent = true; track("tool_start", {entry_point: entry}); }
 function sendResult(){ if (resultSent) return; resultSent = true; track("tool_result", {option: S.pattern, source: S.work, item_count: S.n}); }
+/* 點了哪個選項：source＝哪一類、option＝選了什麼 */
+function picked(kind, v){ track("yarn_pick", {source:kind, option:String(v)}); }
 function $(id){ return document.getElementById(id); }
 function toast(t){
   var el = $("toast"); el.textContent = t; el.classList.add("on");
@@ -163,7 +165,7 @@ function stitch(g, x, y, w, h, col){
 function drawWork(g, X, Y, size, work, pattern, colours, opt){
   opt = opt || {};
   var cols = opt.grey ? colours.map(grey) : colours, n = cols.length, sh = shapeOf(work), tally = cols.map(function(){ return 0; });
-  var st = opt.big ? 3.6 : 2, sr = st*0.86;
+  var st = opt.st || (opt.big ? 3.6 : 2), sr = st*0.86;
   var tone = cols.map(function(h){ return [mix(h,"#ffffff",0.1), mix(h,"#000000",0.07), mix(h,"#000000", lab(h)[0] < 0.35 ? 0.4 : 0.24), h]; });
   g.save(); g.translate(X, Y); g.scale(size/100, size/100); g.lineCap = "round"; g.lineJoin = "round";
 
@@ -187,7 +189,7 @@ function drawWork(g, X, Y, size, work, pattern, colours, opt){
         if (pattern === "cable") row = cableRow(r, rows, n);
         if (row >= 0) { g.fillStyle = tone[row][2]; g.fillRect(0, y, 100, sr*1.4); }
         for (var c = 0; c*st < 100; c++) {
-          var x = c*st, i = row >= 0 ? row : fair(r, c, n);
+          var x = c*st, i = row >= 0 ? row : (opt.at ? opt.at(r, c) : fair(r, c, n));
           if (!inside(p, x+st/2, y+sr/2)) continue;
           if (row < 0) { g.fillStyle = tone[i][2]; g.fillRect(x, y, st+0.05, sr*1.3); }
           tally[i]++; stitch(g, x+st*0.03, y, st*0.94, sr, tone[i]);
@@ -273,7 +275,7 @@ function regen(){ S.cols = scheme(S.scheme, S.favs, S.n, S.seed, S.pattern); S.e
 function chips(box, list, key, on){
   list.forEach(function(it){
     var b = mk("button", "chip", it[1]); b.type = "button"; b.setAttribute("data-v", it[0]);
-    b.addEventListener("click", function(){ S[key] = it[0]; on(); }); box.appendChild(b);
+    b.addEventListener("click", function(){ S[key] = it[0]; on(); picked({n:"num", lang:"prompt_lang"}[key] || key, it[0]); }); box.appendChild(b);
   });
 }
 function press(box, v){ [].forEach.call(box.querySelectorAll("[data-v]"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === String(v) ? "true" : "false"); }); }
@@ -295,17 +297,18 @@ function render(){
     var li = mk("li"), lb = mk("label", "yarn"), inp = mk("input"); inp.type = "color"; inp.value = h; lb.style.setProperty("--c", h);
     inp.setAttribute("aria-label", f_(U.change, nm[i]));
     inp.addEventListener("input", function(){ lb.style.setProperty("--c", inp.value); });
-    inp.addEventListener("change", function(){ S.cols[i] = inp.value; S.edited = true; sendStart(); sendResult(); render(); });
+    inp.addEventListener("change", function(){ S.cols[i] = inp.value; S.edited = true; sendStart(); sendResult(); render(); picked("swatch", i + 1); });
     lb.appendChild(inp); li.appendChild(lb);
     var d = mk("div", "sw-t"); d.appendChild(mk("b", "", nm[i])); d.appendChild(mk("span", "hex", h.toUpperCase()));
     d.appendChild(mk("span", "", (i ? f_(U.acc, i) : U.main) + f_(U.pct, pct[i]) + grams(pct[i]))); li.appendChild(d);
-    if (i) { var up = mk("button", "up", "↑"); up.type = "button"; up.setAttribute("aria-label", f_(U.up, nm[i])); up.addEventListener("click", function(){ var t = S.cols[i-1]; S.cols[i-1] = S.cols[i]; S.cols[i] = t; S.edited = true; sendStart(); render(); }); li.appendChild(up); }
+    if (i) { var up = mk("button", "up", "↑"); up.type = "button"; up.setAttribute("aria-label", f_(U.up, nm[i])); up.addEventListener("click", function(){ var t = S.cols[i-1]; S.cols[i-1] = S.cols[i]; S.cols[i] = t; S.edited = true; sendStart(); render(); picked("reorder", i + 1); }); li.appendChild(up); }
     ul.appendChild(li);
   });
   check(nm); miniatures(); favUi();
   press($("works"), S.work); press($("patterns"), S.pattern); press($("nums"), S.n); press($("scenes"), S.scene); press($("ratios"), S.ratio); press($("langs"), S.lang); press($("refs"), S.ref); $("ref-row").hidden = S.ref !== "preview"; savedUi();
   $("grey").setAttribute("aria-pressed", S.grey ? "true" : "false");
   $("prompt").value = prompt_();
+  $("to-chart").href = $("to-chart").getAttribute("href").split("#")[0] + "#c=" + S.cols.slice(0,3).map(function(h){ return h.slice(1); }).join("-");
 }
 function percent(){
   var p = S.share.map(function(v){ return Math.max(1, Math.round(v*100)); }), s = p.reduce(function(a,b){ return a+b; }, 0), m = p.indexOf(Math.max.apply(null, p)); p[m] += 100-s; return p;
@@ -327,7 +330,7 @@ function miniatures(){
   var box = $("schemes");
   if (!box.children.length) SCHEMES.forEach(function(s){
     var b = mk("button", "sch"), c = mk("canvas"); b.type = "button"; b.setAttribute("data-v", s); c.width = c.height = 200; c.setAttribute("aria-hidden", "true"); b.appendChild(c); b.appendChild(mk("span", "", TX[PL].schemes[s]));
-    b.addEventListener("click", function(){ S.scheme = s; regen(); sendResult(); render(); }); box.appendChild(b);
+    b.addEventListener("click", function(){ S.scheme = s; sendStart(); regen(); sendResult(); render(); picked("scheme", s); }); box.appendChild(b);
   });
   [].forEach.call(box.children, function(b, i){
     var k = SCHEMES[i], key = [k, S.favs, S.n, S.seed, S.pattern, S.work, S.grey].join("|");
@@ -393,18 +396,19 @@ function toggleFav(h){
 }
 CHART.forEach(function(c){
   var b = mk("button", "ball"), t = TX[PL].colors[c[0]]; b.type = "button"; b.style.setProperty("--c", c[1]); b.setAttribute("data-h", c[1]); b.setAttribute("aria-label", t); b.title = t;
-  b.addEventListener("click", changed(function(){ toggleFav(c[1]); }));
+  b.addEventListener("click", changed(function(){ toggleFav(c[1]); picked("color", c[0]); }));
   $("chart").appendChild(b);
 });
 MOODS.forEach(function(m){
   var b = mk("button", "mood"); b.type = "button"; b.setAttribute("data-f", m[1].join());
   m[1].forEach(function(h){ var i = mk("i"); i.style.background = h; b.appendChild(i); }); b.appendChild(document.createTextNode(TX[PL].moods[m[0]]));
-  b.addEventListener("click", changed(function(){ S.favs = m[1].slice(); S.touched = true; regen(); })); $("moods").appendChild(b);
+  b.addEventListener("click", changed(function(){ S.favs = m[1].slice(); S.touched = true; regen(); picked("mood", m[0]); })); $("moods").appendChild(b);
 });
-$("own").addEventListener("change", changed(function(){ S.favs = [$("own").value].concat(S.touched ? S.favs : []).slice(0,3); S.touched = true; regen(); }));
+$("own").addEventListener("change", changed(function(){ S.favs = [$("own").value].concat(S.touched ? S.favs : []).slice(0,3); S.touched = true; regen(); picked("color", "own"); }));
 $("shuffle").addEventListener("click", changed(function(){ S.seed = (S.seed + 1) % 6; regen(); track("yarn_shuffle", {option: S.scheme}); }));
-$("grey").addEventListener("click", function(){ S.grey = !S.grey; render(); });
+$("grey").addEventListener("click", function(){ S.grey = !S.grey; render(); picked("grey", S.grey ? "on" : "off"); });
 $("total").addEventListener("input", function(){ render(); });
+$("total").addEventListener("change", function(){ picked("grams", $("total").value ? "set" : "clear"); });
 $("copy").addEventListener("click", function(){ sendStart(); copy($("prompt").value, function(){ toast(U.copied[S.ref]); track("export", {method:"copy_text", option:S.pattern, source:S.scene, result:"ref_" + S.ref}); }); });
 
 /* ===== 二選一：找出喜歡的顏色 ===== */
@@ -430,8 +434,8 @@ function quizShow(){
   });
 }
 function quizEnd(){ $("quiz").hidden = true; $("quiz-open").hidden = false; }
-$("quiz-open").addEventListener("click", function(){ sendStart(); Q = {i:0, a:[]}; $("quiz").hidden = false; $("quiz-open").hidden = true; quizShow(); });
-$("quiz-x").addEventListener("click", quizEnd);
+$("quiz-open").addEventListener("click", function(){ sendStart(); Q = {i:0, a:[]}; $("quiz").hidden = false; $("quiz-open").hidden = true; quizShow(); picked("quiz", "open"); });
+$("quiz-x").addEventListener("click", function(){ quizEnd(); picked("quiz", "exit_" + (Q.i + 1)); });
 [0,1].forEach(function(v){ $("q" + v).addEventListener("click", function(){
   Q.a.push(v); Q.i++;
   if (Q.i < 5) { quizShow(); return; }
@@ -528,7 +532,7 @@ $("photo").addEventListener("change", function(){
       var cs = photoColours(g.getImageData(0, 0, c.width, c.height).data); if (!cs.length) { bad(); return; }
       URL.revokeObjectURL(u);
       var box = $("photo-c"), nm = names(cs); box.textContent = "";
-      cs.forEach(function(h, i){ var b = mk("button", "ball"); b.type = "button"; b.style.setProperty("--c", h); b.setAttribute("data-h", h); b.setAttribute("aria-label", nm[i]); b.title = nm[i]; b.addEventListener("click", changed(function(){ toggleFav(h); })); box.appendChild(b); });
+      cs.forEach(function(h, i){ var b = mk("button", "ball"); b.type = "button"; b.style.setProperty("--c", h); b.setAttribute("data-h", h); b.setAttribute("aria-label", nm[i]); b.title = nm[i]; b.addEventListener("click", changed(function(){ toggleFav(h); picked("color", "photo"); })); box.appendChild(b); });
       $("photo-r").hidden = false; S.favs = cs.slice(0,3); S.touched = true; regen(); sendResult(); render();
       toast(f_(U.photoDone, cs.length)); track("yarn_photo", {item_count:cs.length});
     }catch(e){ bad(); }
@@ -588,9 +592,9 @@ try{
 
 /* 打開別人分享的配色：格式不對就忽略 */
 function openShared(){
-  /* 從「照片配色色票產生器」帶顏色過來 */
-  var q = /^#f=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,2})$/i.exec(location.hash);
-  if (q) { S.favs = q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }); S.touched = true; entry = "color_palette"; regen(); return true; }
+  /* 帶顏色過來：f＝照片配色色票產生器、k＝織圖換色編輯器 */
+  var q = /^#([fk])=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,2})$/i.exec(location.hash);
+  if (q) { S.favs = q[2].toLowerCase().split("-").map(function(x){ return "#" + x; }); S.touched = true; entry = q[1] === "k" ? "knit_chart" : "color_palette"; regen(); return true; }
   var o = parseSet(location.hash.slice(1)); if (!o) return false;
   useSet(o); entry = "shared";
   track("open_shared", {option:S.pattern, source:S.work, item_count:S.n}); return true;

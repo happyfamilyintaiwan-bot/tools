@@ -24,7 +24,7 @@ function loadGA(){
   if(!LIVE||!statsOn()||window.gtag)return;
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
   gtag("js",new Date());
-  var set={content_group:"tool",tool_id:"yoshuku",page_lang:D.lang,page_title:"工具|預祝日和|寫未來日記與描寫字帖"};if(DEBUG)set.debug_mode=true;
+  var set={content_group:"tool",tool_id:"yoshuku",page_lang:D.lang,page_title:"tools|工具|預祝日和|寫未來日記與描寫字帖"};if(DEBUG)set.debug_mode=true;
   gtag("set",set);gtag("config","G-ZQZHTYTRMQ");
   var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ";document.head.appendChild(s);
 }
