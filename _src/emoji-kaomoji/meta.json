@@ -1,0 +1,61 @@
+{
+ "tool_id": "emoji_kaomoji",
+ "slug": "emoji-kaomoji",
+ "langs": [
+  "zh"
+ ],
+ "cat": "social",
+ "root": "ek",
+ "aff_var": "EK_AFF",
+ "app_category": "UtilitiesApplication",
+ "page_title": "工具|emoji 顏文字組合|選臉配 emoji",
+ "old_url": "https://knittinghiyori.com/tools/emoji-kaomoji/",
+ "updated": "2026-12-23",
+ "more_h": {
+  "zh": "排版、裝飾也用得到"
+ },
+ "related": [
+  "kaomoji",
+  "ig_symbols",
+  "post_formatter",
+  "phone_wallpaper"
+ ],
+ "blog": [
+  {
+   "url": "https://knittinghiyori.com/line-hidden-features-tips/",
+   "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀",
+   "en": "5 hidden LINE features worth knowing",
+   "ja": "LINEの隠れた便利機能5選"
+  },
+  {
+   "url": "https://knittinghiyori.com/chatgpt-image-2-line-sticker-guide/",
+   "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架",
+   "en": "Making LINE stickers with ChatGPT, start to finish",
+   "ja": "ChatGPTでLINEスタンプを作って販売するまで"
+  },
+  {
+   "url": "https://knittinghiyori.com/how-to-make-stickers-die-cut-round-seal/",
+   "zh": "自己送印貼紙：刀模貼紙、圓形貼紙、封口貼怎麼選",
+   "en": "Printing your own stickers: die-cut, round or seal",
+   "ja": "オリジナルステッカーの作り方：型抜き・丸型・封かんシール"
+  }
+ ],
+ "aff": {},
+ "i18n_fixes": {},
+ "lang": {
+  "zh": {
+   "name": "emoji 顏文字組合產生器",
+   "title": "emoji 顏文字組合產生器｜愛心、手勢、貓咪、咖啡可愛表情一鍵複製",
+   "desc": "免費 emoji 顏文字組合產生器：12 張臉配 81 個 emoji，做出比愛心、比讚、抱貓掌、拿咖啡的可愛小人，還有 105 個現成組合，點一下就複製，LINE、IG、Threads、Dcard 都能貼。",
+   "app_desc": "免費線上 emoji 顏文字組合產生器：選臉、選 emoji、選位置與膚色，點一下就複製。",
+   "features": [
+    "12 張臉 × 81 個 emoji",
+    "四種放法：左、右、兩邊、抱住",
+    "手勢可換膚色",
+    "105 個現成組合",
+    "免註冊、點一下就複製"
+   ],
+   "howto": "如何做出 emoji 顏文字並複製"
+  }
+ }
+}

@@ -759,6 +759,53 @@
     "ja": "https://tools.knittinghiyori.com/ja/yarn-color-palette/"
    }
   },
-  {"id": "pour_over", "cats": ["life"], "url": "https://tools.knittinghiyori.com/pour-over-timer/", "ui": ["zh"], "page": "pour-over-timer", "new": true, "zh": ["手沖新手計時器", "V60、法式濾壓壺跟著步驟倒水，沖完告訴你下一杯怎麼調"], "en": ["Beginner Pour Over Timer", "Follow each pour for V60 or French press, then get one tip for the next cup"], "ja": ["はじめてのハンドドリップタイマー", "V60 とフレンチプレスを手順どおりに。次の一杯のコツもわかる"]}
-]
+  {
+   "id": "pour_over",
+   "cats": [
+    "life"
+   ],
+   "url": "https://tools.knittinghiyori.com/pour-over-timer/",
+   "ui": [
+    "zh"
+   ],
+   "page": "pour-over-timer",
+   "new": true,
+   "zh": [
+    "手沖新手計時器",
+    "V60、法式濾壓壺跟著步驟倒水，沖完告訴你下一杯怎麼調"
+   ],
+   "en": [
+    "Beginner Pour Over Timer",
+    "Follow each pour for V60 or French press, then get one tip for the next cup"
+   ],
+   "ja": [
+    "はじめてのハンドドリップタイマー",
+    "V60 とフレンチプレスを手順どおりに。次の一杯のコツもわかる"
+   ]
+  },
+  {
+   "id": "emoji_kaomoji",
+   "cats": [
+    "social"
+   ],
+   "url": "https://tools.knittinghiyori.com/emoji-kaomoji/",
+   "ui": [
+    "zh"
+   ],
+   "new": true,
+   "zh": [
+    "emoji 顏文字組合產生器",
+    "選臉配 emoji，做出比愛心、抱貓掌、拿咖啡的小人"
+   ],
+   "en": [
+    "Emoji Kaomoji Maker",
+    "Pick a face, add an emoji and tap to copy"
+   ],
+   "ja": [
+    "絵文字×顔文字メーカー",
+    "顔と絵文字を選んで、タップでコピー"
+   ],
+   "src": "emoji-kaomoji"
+  }
+ ]
 }
