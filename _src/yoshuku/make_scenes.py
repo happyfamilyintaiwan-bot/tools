@@ -94,7 +94,7 @@ def page(s, ver):
 <script type="application/ld+json">{dump(ld)}</script>
 <meta name="spec-version" content="x">
 </head>
-<body style="--cover:{s["cover"]};--edge:{s["edge"]}" data-title="工具|預祝日和|{E(s["h1"])}">
+<body style="--cover:{s["cover"]};--edge:{s["edge"]}" data-title="tools|工具|預祝日和|{E(s["h1"])}">
 <div class="ys-wrap scene">
 <header class="k-head"></header><nav class="k-crumb"></nav>
 <main>

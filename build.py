@@ -211,7 +211,7 @@ def feat(i, t, lang, L, k):
             f'<span class="fgo">{L["open"]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>')
 
 
-def head(L, title, desc, canonical, extra='', glyphs='', page_title='工具|工具總覽|免費線上小工具', og_img='', notfound=False):
+def head(L, title, desc, canonical, extra='', glyphs='', page_title='tools|工具|工具總覽|免費線上小工具', og_img='', notfound=False):
     lang = next(k for k, v in LANGS.items() if v is L)
     alts = ''.join(f'<link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE}{LANGS[l]["path"]}">' for l in ORDER)
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/">'
@@ -656,7 +656,7 @@ def notfound():
               '})();</script>')
     arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
     glyphs = ''.join(NF[l]['h1'] + NF[l]['more'] for l in ('zh', 'ja'))
-    return vignette(f'''{head(L, T['title'], T['lead'], SITE + '/', '<meta name="robots" content="noindex, follow">', glyphs, '工具|404|找不到頁面', notfound=True)}
+    return vignette(f'''{head(L, T['title'], T['lead'], SITE + '/', '<meta name="robots" content="noindex, follow">', glyphs, 'tools|工具|404|找不到頁面', notfound=True)}
 <body>
 {header('zh')}
 <main class="nf"><div class="wrap">
