@@ -350,19 +350,22 @@ def stamp_icons_og(page, og_img, alt, lang='zh'):
     return page[:pos] + og_tags(og_img, alt, lang) + '\n' + page[pos:]
 
 
-def subpages(t):
-    """工具底下的情境頁清單（tools.json 的 "subpages" 指到原始 JSON，每筆要有 slug、h1、small）"""
-    return json.loads((ROOT / t['subpages']).read_text(encoding='utf-8')) if t.get('subpages') else []
+def subpages(t, lang='zh'):
+    """工具底下的情境頁清單。tools.json 的 "subpages" 指到原始 JSON（路徑裡的 {lang} 換成語言，各語言可以有不同的頁），每筆要有 slug、h1、small"""
+    f = ROOT / t.get('subpages', '').replace('{lang}', lang)
+    return json.loads(f.read_text(encoding='utf-8')) if t.get('subpages') and f.exists() and ('{lang}' in t['subpages'] or lang == 'zh') else []
 
 
-def page_paths(t):
-    """直接放進 repo 的工具頁（tools.json 有 "page"）各語言的路徑；有 "alt" 就是多語頁，英日放 /en/<slug>/、/ja/<slug>/"""
-    return {l: LANGS[l]['path'] + t['page'] + '/' for l in LANGS if l == 'zh' or l in (t.get('alt') or {})}
+def page_paths(t, slug=''):
+    """直接放進 repo 的工具頁（tools.json 有 "page"）各語言的路徑；有 "alt" 就是多語頁，英日放 /en/<slug>/、/ja/<slug>/。
+    給情境頁的 slug 時，只回有那一頁的語言"""
+    return {l: LANGS[l]['path'] + t['page'] + '/' + (slug + '/' if slug else '') for l in LANGS if (l == 'zh' or l in (t.get('alt') or {}))
+            and (not slug or any(s['slug'] == slug for s in subpages(t, l)))}
 
 
-def page_langs_nav(t, lang):
+def page_langs_nav(t, lang, slug=''):
     """麵包屑右邊的語言切換（只有中文的工具不放）"""
-    paths = page_paths(t)
+    paths = page_paths(t, slug)
     if len(paths) < 2:
         return ''
     a = ''.join(f'<a href="{p}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html_lang"]}" data-google-vignette="false"' + (' aria-current="page"' if l == lang else '')
@@ -394,13 +397,14 @@ def stamp_page_heads():
                 f.write_text(new, encoding='utf-8')
             else:
                 print('⚠ 沒找到頁首可替換：', f)
-        for sp in subpages(t):  # 情境頁：麵包屑多一層，連回工具主頁
-            f = ROOT / t['page'] / sp['slug'] / 'index.html'
+        for lang, sp in [(l, sp) for l in page_paths(t) for sp in subpages(t, l)]:  # 情境頁：麵包屑多一層，連回工具主頁
+            home = page_paths(t)[lang]
+            f = ROOT / home.strip('/') / sp['slug'] / 'index.html'
             s = f.read_text(encoding='utf-8')
-            head = tool_head('zh', t['id'], sp['h1']).replace(f' / {E(sp["h1"])}</nav>', f' / <a href="/{t["page"]}/" data-cta="back_tool" data-cta-type="tool" data-google-vignette="false">{E(t["zh"][0])}</a> / {E(sp["h1"])}</nav>')
+            head = tool_head(lang, t['id'], sp['h1'], page_langs_nav(t, lang, sp['slug'])).replace(f' / {E(sp["h1"])}</nav>', f' / <a href="{home}" data-cta="back_tool" data-cta-type="tool" data-google-vignette="false">{E(t[lang][0])}</a> / {E(sp["h1"])}</nav>')
             new, n = pat.subn(lambda m: head, s, count=1)
             new = re.sub(r'<meta name="spec-version"[^>]*>', meta, new, count=1)
-            new = stamp_icons_og(new, f'/{t["page"]}/{sp["slug"]}/og.png', sp['h1'])
+            new = stamp_icons_og(new, f'{home}{sp["slug"]}/og.png', sp['h1'], lang)
             assert n and '/' + sp['slug'] + '/og.png' in new, f
             f.write_text(new, encoding='utf-8')
 
@@ -707,7 +711,9 @@ def main():
     for t in DATA:
         if t.get('page'):
             urls += url_group(page_paths(t), f'/{t["page"]}/')
-            urls += ''.join(f'<url><loc>{SITE}/{t["page"]}/{sp["slug"]}/</loc><lastmod>{today}</lastmod></url>' for sp in subpages(t))
+            for slug in dict.fromkeys(sp['slug'] for l in page_paths(t) for sp in subpages(t, l)):
+                g = page_paths(t, slug)
+                urls += url_group(g, g.get('zh') or next(iter(g.values())))
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '</urlset>\n', encoding='utf-8')

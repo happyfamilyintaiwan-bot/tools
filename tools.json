@@ -707,10 +707,14 @@
    ],
    "url": "https://tools.knittinghiyori.com/yoshuku-future-diary/",
    "ui": [
-    "zh"
+    "zh",
+    "ja"
    ],
+   "alt": {
+    "ja": "https://tools.knittinghiyori.com/ja/yoshuku-future-diary/"
+   },
    "page": "yoshuku-future-diary",
-   "subpages": "_src/yoshuku/scenes.zh.json",
+   "subpages": "_src/yoshuku/scenes.{lang}.json",
    "new": true,
    "zh": [
     "預祝日和",
@@ -722,7 +726,7 @@
    ],
    "ja": [
     "予祝日和",
-    "叶った未来を日記に書いて、なぞって、寝る前に感謝を10個書くツール"
+    "予祝ノートの例文80。自分の日記に直して、なぞって書ける。感謝日記つき"
    ]
   },
   {
