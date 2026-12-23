@@ -5,7 +5,7 @@
 import hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
-from make_page import ALL, KNOT, LG, SITE, SLUG, alternates, dump
+from make_page import curly, ALL, KNOT, LG, SITE, SLUG, alternates, dump
 
 SRC = pathlib.Path(__file__).parent
 ROOT = SRC.parent.parent
@@ -26,7 +26,15 @@ T = {
                tail='<p class="al">80の例文から選べる<a href="/ja/yoshuku-future-diary/" data-cta="back_tool" data-cta-type="tool">予祝日和</a>では、寝る前の感謝日記も書けます。書き終えたら<a href="https://knittinghiyori.com/ja/apps/sleep-rhythm/" data-cta="related" data-cta-type="article">リズム灯台</a>で、決めた時刻に消灯しましょう。</p>',
                foot='<nav><a href="/ja/" data-cta="footer_hub" data-cta-type="tool">ツール一覧</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">編織日和ブログ（中国語）</a></nav>\n  <p class="kh-legal">当サイトはアクセス解析（Google Analytics）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。書体はGoogle Fontsから読み込んでいます。<a href="https://knittinghiyori.com/privacy-policy/">プライバシーポリシー</a></p>',
                sheet='なぞり書きシート', date='なぞった日：'),
+    'en': dict(font='Patrick Hand', head='EB Garamond', gf='EB+Garamond:wght@500&family=Patrick+Hand', og='en_US', use='Use this',
+               ex='Examples', exp='“Use this” puts the line in your diary, where you can change the details, save it or trace it by hand.', dl='Download the practice sheet (US Letter)', dlp='A 3-page PDF with 6 of these lines: one dark, one light to trace, and blank lines for you.', chars='{} words',
+               moonh='New moon dates in 2027', moonp='There are {} new moons in 2027. Times are local, with daylight saving time already counted.',
+               before='Instead of', after='Try', start='Open the diary and write', ad='Advertisement', faq='Questions', more='Read next', rel='Related examples', other='More topics: ',
+               tail='<p class="al">For 80 more entries and a gratitude list, open <a href="/en/yoshuku-future-diary/" data-cta="back_tool" data-cta-type="tool">Yoshuku: Future Diary</a>. When you’re done writing, <a href="https://knittinghiyori.com/en/apps/sleep-rhythm/" data-cta="related" data-cta-type="article">Sleep Rhythm</a> can help you turn the lights off on time.</p>',
+               foot='<nav><a href="/en/" data-cta="footer_hub" data-cta-type="tool">All tools</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">Knitting Hiyori blog (in Chinese)</a></nav>\n  <p class="kh-legal">This site uses cookies for analytics (Google Analytics) and ads (Google AdSense), and some links are affiliate links. Fonts are served by Google Fonts. <a href="https://knittinghiyori.com/privacy-policy/">Privacy policy</a></p>',
+               sheet=' practice sheet', date='Traced on ____ / ____ / ____'),
 }
+HZ = lambda s: bool(LG[s['lang']]['js_data'].get('line'))  # 橫書語言
 FONT = lambda t: f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={t["gf"]}&display=block">'
 for _l, _L in ALL.items():
     for _s in _L:
@@ -62,15 +70,18 @@ def page(s, ver):
     BY = {x['slug']: x for x in SC}
     url = f'{SITE}{at(s)}/{s["slug"]}/'
     first = full(s, lines(s)[0])
-    size = ' s' if len(first) > 40 else ' m' if len(first) > 24 else ''
+    a, b = (150, 80) if HZ(s) else (40, 24)
+    size = ' s' if len(first) > a else ' m' if len(first) > b else ''
     ex = ''
     for g in s['groups']:
         ex += f'<h3>{E(g["h"])}</h3><ul>' + ''.join(
             f'<li><span>{E(full(s, l))}</span><a class="txt" href="{link(s, l)}" data-cta="scene_line" data-cta-type="tool">{t["use"]}</a></li>' for l in g['lines']) + '</ul>\n'
-    body = sec('examples', t['ex'], f'<p>{t["exp"]}</p><div class="lin">{ex}</div>'
-               f'<a class="dl" href="sheet.pdf" download="yoshuku-{s["slug"]}.pdf" data-export="print"><b>{t["dl"]}</b><small>{t["dlp"]}</small></a>')
+    essays = ''
     for n, e in enumerate(s.get('essays', []), 1):
-        body += sec(f'essay-{n}', e['h'], ''.join(f'<blockquote class="es">{E(x)}<small>{t["chars"].format(len(x))}</small></blockquote>' for x in e['items']))
+        essays += sec(f'essay-{n}', e['h'], ''.join(f'<blockquote class="es">{E(x)}<small>{t["chars"].format(len(x.split()) if HZ(s) else len(x))}</small></blockquote>' for x in e['items']))
+    body = (essays if HZ(s) else '') + sec('examples', s.get('groupsH') or t['ex'], f'<p>{t["exp"]}</p><div class="lin">{ex}</div>'
+               f'<a class="dl" href="sheet.pdf" download="yoshuku-{s["slug"]}.pdf" data-export="print"><b>{t["dl"]}</b><small>{t["dlp"]}</small></a>' + (f'<p>Printing on A4? <a href="sheet-a4.pdf" download="yoshuku-{s["slug"]}-a4.pdf" data-export="print">Get the A4 version</a>.</p>' if HZ(s) else ''))
+    body += '' if HZ(s) else essays
     if s.get('phrases'):
         body += sec('phrases', s['phrasesH'], '<ul class="phr">' + ''.join(f'<li>{E(x)}</li>' for x in s['phrases']) + '</ul>')
     for e in s.get('extras', []):
@@ -80,6 +91,13 @@ def page(s, ver):
         wd = lambda d: t['week'][datetime.date.fromisoformat(d[:10]).weekday()]
         rows = ''.join(f'<tr><th scope="row"><time datetime="{d}T{h}{t["tz"]}">{md(d)}（{wd(d)}）{h}</time><small>{z}</small></th><td>{md(a)} {a[11:]}<span>〜{md(b) + " " if a[:10] != b[:10] else ""}{b[11:]}</span></td></tr>' for d, h, z, a, b in s['moon'])
         body += sec('dates', t['moonh'], f'<p>{t["moonp"].format(len(s["moon"]))}</p><table class="chg moon void"><thead><tr><th scope="col">{t["moont"][0]}</th><th scope="col">{t["moont"][1]}</th></tr></thead><tbody>{rows}</tbody></table>')
+    elif s.get('moon') and s['lang'] == 'en':
+        import datetime
+        D = lambda d: datetime.date.fromisoformat(d[:10])
+        day = lambda d: f'{D(d):%a, %b} {D(d).day}'
+        clock = lambda h: f'{(int(h[:2]) + 11) % 12 + 1}:{h[3:]} {"PM" if int(h[:2]) > 11 else "AM"}'
+        rows = ''.join(f'<tr><th scope="row"><time datetime="{d}">{day(d)}</time><small>{z}</small></th><td>{clock(e)}</td><td>{clock(p)}</td><td>{day(u) + ", " if u[:10] != d else ""}<span>{clock(u[11:])}</span></td></tr>' for d, e, p, u, z in s['moon'])
+        body += sec('dates', t['moonh'], f'<p>{t["moonp"].format(len(s["moon"]))}</p><table class="chg moon tz"><thead><tr><th scope="col">US date</th><th scope="col">New York</th><th scope="col">Los Angeles</th><th scope="col">London</th></tr></thead><tbody>{rows}</tbody></table>')
     elif s.get('moon'):
         import datetime
         rows = ''.join(f'<tr><th scope="row"><time datetime="{d}T{h}+08:00">{int(d[5:7])} 月 {int(d[8:])} 日（{t["week"][datetime.date.fromisoformat(d).weekday()]}）</time></th><td>{h}</td></tr>' for d, h in s['moon'])
@@ -90,17 +108,17 @@ def page(s, ver):
     rel = ''.join(f'<a href="/{at(s)}/{r}/" data-cta="related" data-cta-type="tool">{E(BY[r]["h1"])}</a>' for r in s['rel'])
     allp = ''.join(f'<a href="/{at(s)}/{x["slug"]}/" data-cta="related" data-cta-type="tool">{E(x["nav"])}</a>' for x in SC if x is not s and x['slug'] not in s['rel'])
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Article', '@id': url + '#article', 'headline': s['h1'] + '：' + s['small'], 'description': s['desc'], 'url': url, 'mainEntityOfPage': url, 'inLanguage': G['html'],
+        {'@type': 'Article', '@id': url + '#article', 'headline': s['h1'] + (': ' if HZ(s) else '：') + s['small'], 'description': s['desc'], 'url': url, 'mainEntityOfPage': url, 'inLanguage': G['html'],
          'image': url + 'og.png', 'datePublished': '2026-12-23', 'dateModified': '2026-12-23',
-         'author': {'@type': 'Person', 'name': 'Zoe', 'url': 'https://knittinghiyori.com/about-us/'}, 'publisher': {'@type': 'Organization', 'name': '編織日和', 'url': 'https://knittinghiyori.com/'}},
-        {'@type': 'HowTo', 'name': s['howH'], 'step': [{'@type': 'HowToStep', 'position': n, 'name': a.rstrip('。？'), 'text': b} for n, (a, b) in enumerate(s['how'], 1)]},
+         'author': {'@type': 'Person', 'name': 'Zoe', 'url': 'https://knittinghiyori.com/about-us/'}, 'publisher': {'@type': 'Organization', 'name': 'Knitting Hiyori' if HZ(s) else '編織日和', 'url': 'https://knittinghiyori.com/'}},
+        {'@type': 'HowTo', 'name': s['howH'], 'step': [{'@type': 'HowToStep', 'position': n, 'name': a.rstrip('。？.'), 'text': b} for n, (a, b) in enumerate(s['how'], 1)]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in s['faq']]},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': G['hub'][0], 'item': SITE + G['hub'][1]},
             {'@type': 'ListItem', 'position': 2, 'name': G['name'], 'item': f'{SITE}{at(s)}/'},
             {'@type': 'ListItem', 'position': 3, 'name': s['h1'], 'item': url}]}]}
     out = f'''<!doctype html>
-<html lang="{G["html"]}">
+<html lang="{G["html"]}"{" class=" + chr(34) + "hz" + chr(34) if HZ(s) else ""}>
 <head>
 <script data-cfasync="false" data-cmp-ab="2">(function(){{var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrld.ltd/NTc5OTI2.js?t=579926";document.head.appendChild(s)}})();</script>
 <meta charset="utf-8">
@@ -111,7 +129,7 @@ def page(s, ver):
 {alternates(s["slug"])}
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
-<meta property="og:title" content="{E(s["h1"])}｜{G["name"]}">
+<meta property="og:title" content="{E(s["h1"])}{" | " if HZ(s) else "｜"}{G["name"]}">
 <meta property="og:description" content="{E(s["small"])}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{t["og"]}">
@@ -125,7 +143,7 @@ def page(s, ver):
 <script type="application/ld+json">{dump(ld)}</script>
 <meta name="spec-version" content="x">
 </head>
-<body style="--cover:{s["cover"]};--edge:{s["edge"]}" data-lang="{G["js_data"]["lang"]}" data-title="tools|工具|預祝日和|{E(GA.get(s["slug"], s["h1"]))}">
+<body style="--cover:{s["cover"]};--edge:{s["edge"]}" data-lang="{G["js_data"]["lang"]}" data-title="tools|工具|預祝日和|{E(GA.get(s["slug"]) or s["ga"])}">
 <div class="ys-wrap scene">
 <header class="k-head"></header><nav class="k-crumb"></nav>
 <main>
@@ -154,7 +172,8 @@ def page(s, ver):
 </body>
 </html>
 '''
-    return re.sub(r'<a (?![^>]*data-google-vignette)', '<a data-google-vignette="false" ', out)
+    out = re.sub(r'<a (?![^>]*data-google-vignette)', '<a data-google-vignette="false" ', out)
+    return curly(out) if HZ(s) else out
 
 
 # ── 字帖 PDF 與分享預覽圖：用 Chrome 印出來 ──
@@ -169,6 +188,38 @@ def keep_marks(ch, cols):
             o.insert(-1, '')
         o.append(c)
     return o
+
+
+def sheet_line(s, paper):
+    """橫線字帖：每句深字、淡字、空白。實線是基線，虛線是小寫字母的高度"""
+    t, G = T[s['lang']], LG[s['lang']]
+    pick = []
+    for k in range(4):
+        for g in s['groups']:
+            ok = [l for l in g['lines'] if len(full(s, l)) <= 80]
+            if k < len(ok) and len(pick) < 6:
+                pick.append(ok[k])
+    assert len(pick) == 6, s['slug']
+    X = lambda x: curly(E(x))
+    ln = '<i>' + '<u></u>' * 14 + '</i>'  # 真的線條；用漸層畫，印成 PDF 會掉線
+    block = lambda l: ''.join(f'<p class="{c}">{X(l)}{ln}</p>' for c in 'dp') + f'<p class="n" aria-hidden="true">{X(l)}{ln}</p>'
+    pages = ''.join(f'<section><header><b>{X(s["h1"])}</b><span>{t["date"]}</span></header>{block(a)}{block(b)}<p class="f">{ln}</p><footer>{G["name"]}, by Knitting Hiyori<br>tools.knittinghiyori.com/{at(s)}/{s["slug"]}</footer></section>' for a, b in zip(pick[::2], pick[1::2]))
+    w, h = ('8.5in', '11in') if paper == 'letter' else ('210mm', '297mm')
+    return f'''<!doctype html><html lang="{G["html"]}"><meta charset="utf-8"><title>{X(s["h1"])}{t["sheet"]} | {G["name"]}</title>{FONT(t)}<style>@page{{size:{w} {h};margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:"{t["font"]}";color:#16120f}}
+section{{z-index:0;width:{w};height:calc({h} - .5mm);padding:14mm 18mm 0;position:relative;break-after:page;overflow:hidden;display:flex;flex-direction:column}}section:last-child{{break-after:auto}}header{{display:flex;justify-content:space-between;align-items:end;margin-bottom:5mm}}header b{{font:500 21pt/1.2 "{t["head"]}"}}header span{{font-size:12pt;color:#5a524e}}
+section>p{{margin:0 0 3mm;font-variant-ligatures:none;font-size:29pt;line-height:15.5mm;position:relative}}i{{position:absolute;inset:0;overflow:hidden;z-index:-1}}u{{display:block;height:15.5mm;position:relative;text-decoration:none}}u::before,u::after{{content:"";position:absolute;left:0;right:0;top:6.4mm;border-top:.25mm solid #ddd6d1}}u::after{{top:11.5mm;border-top-color:#a89e98}}.d{{color:#4a4340}}.p{{color:#c4bab4}}.n{{color:transparent;margin-bottom:8mm!important}}.f{{flex:1;margin-bottom:20mm!important}}footer{{position:absolute;left:0;right:0;bottom:8mm;text-align:center;font-size:10pt;line-height:1.4;color:#6f6764}}</style>{pages}'''
+
+
+def og_line(s):
+    t, G = T[s['lang']], LG[s['lang']]
+    X = lambda x: curly(E(x))
+    logo = (ROOT / 'icons' / 'logo-knitting-240.webp').as_uri()
+    return f'''<!doctype html><html lang="{G["html"]}"><meta charset="utf-8">{FONT(t)}<style>*{{box-sizing:border-box}}body{{margin:0;width:1200px;height:630px;background:{s["cover"]};font-family:"{t["font"]}";color:#16120f;position:relative;overflow:hidden}}p{{margin:0}}
+.br{{position:absolute;left:64px;top:52px;display:flex;gap:16px;align-items:center;font:500 27px "{t["head"]}"}}.br img{{width:64px;height:64px;border-radius:10px}}.tx{{position:absolute;left:64px;top:140px;bottom:40px;width:500px;display:flex;flex-direction:column;justify-content:center;gap:18px;text-wrap:balance}}h1{{margin:0;font:500 66px/1.1 "{t["head"]}"}}.sm{{font-size:30px;line-height:1.35;color:#5a524e}}
+.bk{{position:absolute;right:56px;top:56px;width:540px;height:518px;background:#fff;border:1px solid {s["edge"]};box-shadow:8px 8px 0 -1px #fff,8px 8px 0 0 {s["edge"]};padding:34px 40px}}.t{{font-size:38px;line-height:1.5;background:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#e4deda calc(1.5em - 1px) 1.5em)}}
+.lo{{position:absolute;left:0;right:0;bottom:0;height:150px;border-top:1px solid #cfc6c1;padding:0 120px 0 150px;display:flex;align-items:center;font-size:25px;line-height:1.35;color:#5a524e}}.k{{position:absolute;left:32px;bottom:24px;width:96px}}
+.s{{position:absolute;right:36px;bottom:44px;width:58px;height:58px;display:grid;place-items:center;background:#c8341e;color:#fff;font:700 37px/1 "Hiragino Mincho ProN";border-radius:6px;transform:rotate(-4deg)}}</style>
+<div class="br"><img src="{logo}">Knitting Hiyori</div><div class="tx"><h1>{X(s["h1"])}</h1><p class="sm">{X(s["small"])}</p></div><div class="bk"><p class="t">{X(full(s, lines(s)[0]))}</p><p class="lo">{X(s["bless"])}</p>{KNOT.replace('class="knot"', 'class="k"')}<span class="s">祝</span></div>'''
 
 
 def sheet_html(s):
@@ -211,9 +262,10 @@ def og_html(s):
 def assets(s):
     out = ROOT / at(s) / s['slug']
     og = out / 'og.png' if s['slug'] else ROOT / SLUG / f'og-{s["lang"]}-2.png'
-    jobs = [('og', og_html(s), [f'--screenshot={og}', '--window-size=1200,630', '--hide-scrollbars'])]
+    jobs = [('og', (og_line if HZ(s) else og_html)(s), [f'--screenshot={og}', '--window-size=1200,630', '--hide-scrollbars'])]
     if s['slug']:
-        jobs.append(('sheet', sheet_html(s), [f'--print-to-pdf={out / "sheet.pdf"}', '--no-pdf-header-footer']))
+        for name, doc in ([('sheet', sheet_line(s, 'letter')), ('sheet-a4', sheet_line(s, 'a4'))] if HZ(s) else [('sheet', sheet_html(s))]):
+            jobs.append((name, doc, [f'--print-to-pdf={out / (name + ".pdf")}', '--no-pdf-header-footer']))
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
         for name, doc, args in jobs:
@@ -242,6 +294,9 @@ if __name__ == '__main__':
     if not only or 'ja' in only:  # 日文主頁的分享預覽圖（中文主頁的 og-2.png 由 og.py 做）
         todo.append(dict(lang='ja', slug='', h1='予祝日和', small='予祝ノートの例文80と、なぞって書ける日記', cover='#dfe8e5', edge='#b9c8c3',
                          bless='よい知らせが、もう近くまで来ていますように。', groups=[{'lines': ['新しい家の鍵を受け取りました。とてもうれしいです。']}]))
+    if not only or 'en' in only:
+        todo.append(dict(lang='en', slug='', h1='Yoshuku: Future Diary', small='80 scripting examples, and a journal you can trace by hand', cover='#dfe8e5', edge='#b9c8c3',
+                         bless='May good news already be on its way.', groups=[{'lines': ['I got the keys to my new place today. I walked through every room with the lights on.']}]))
     if '--assets' in sys.argv:
         with ThreadPoolExecutor(2) as p:
             list(p.map(assets, todo))
