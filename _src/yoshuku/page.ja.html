@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<script data-cfasync="false" data-cmp-ab="2">(function(){var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrld.ltd/NTc5OTI2.js?t=579926";document.head.appendChild(s)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>予祝ノートの書き方と例文80｜なぞり書きもできる｜予祝日和</title>
+<meta name="description" content="予祝ノートの例文を80文、受験・仕事・お金・恋愛・推し活など8テーマで紹介。選んだ一文を自分の日記に直して、画面でなぞったり、A4のなぞり書きシートを印刷したりできます。登録不要、無料。">
+<link rel="canonical" href="{{URL}}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="予祝日和｜未来のうれしい日を、先にお祝いする">
+<meta property="og:description" content="叶った日のことを一文だけ書いて、手でなぞる。予祝ノートの例文80、登録不要。">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/tools/yoshuku.css?v={{VER}}">
+<!-- 廣告照 tools.md §4：只有一個，放在教學後、離寫字區遠。不放 Clarity：它會錄畫面，頁面上有讀者寫的私人內容。GA4 由 yoshuku.js 依統計開關載入 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+<script type="application/ld+json">{{LD}}</script>
+<meta name="spec-version" content="x">
+</head>
+<body>
+<div class="ys-wrap">
+<header class="k-head"></header><nav class="k-crumb"></nav>
+<main>
+<div class="hero"><div class="hero-in">
+  <div class="ttl"><h1>予祝日和<small>予祝ノートの例文と、なぞって書ける日記</small></h1><p>未来のうれしい日を、先にお祝いする。</p><a class="soon" href="#want">アプリ版を準備中。価格のご意見を募集しています</a></div>
+  <div class="book" id="book">
+    <div class="pg r"><p class="b-date" id="b-date"></p><p class="b-text" id="b-text"></p><span class="seal" aria-hidden="true">祝</span></div>
+    <div class="pg l"><p class="b-bless" id="b-bless"></p><p class="b-wish" id="b-wish"></p>{{KNOT}}</div>
+  </div>
+</div></div>
+<div class="app">
+    <div class="tabs" role="tablist" aria-label="今日書くもの">
+      <button type="button" role="tab" id="tab-future" aria-controls="p-future" aria-selected="true">予祝</button>
+      <button type="button" role="tab" id="tab-thanks" aria-controls="p-thanks" aria-selected="false" tabindex="-1">感謝</button>
+      <button type="button" role="tab" id="tab-pins" aria-controls="p-pins" aria-selected="false" tabindex="-1">願いごと</button>
+    </div>
+
+    <section class="panel" id="p-future" role="tabpanel" aria-labelledby="tab-future">
+      <h2>何を先にお祝いしますか</h2>
+      <p class="note">もう叶ったつもりで、一文だけ書いてみてください。</p>
+      <div class="two"><div>
+      <span class="lbl" id="l-scene">テーマ</span>
+      <div class="chips" id="scenes" role="group" aria-labelledby="l-scene"></div>
+      <span class="lbl" id="l-date">いつの日記にしますか</span>
+      <div class="chips" id="dates" role="group" aria-labelledby="l-date"></div>
+      <input type="date" id="d-pick" aria-label="日付を選ぶ" hidden>
+      <span class="lbl" id="l-tone">気持ち</span>
+      <div class="chips" id="tones" role="group" aria-labelledby="l-tone"></div>
+      <span class="lbl">例文を押すと日記に入ります。自分の言葉に直してください</span>
+      <ul class="sug" id="sug"></ul>
+      <button type="button" class="txt" id="btn-more">別の例文を見る</button>
+      <button type="button" class="txt" id="btn-head" hidden>いちばんに叶えたいことを書く</button>
+      </div><div>
+      <div class="page">
+        <p class="when" id="when"></p>
+        <textarea id="entry" rows="3" maxlength="60" aria-label="わたしの予祝日記" placeholder="〇〇しました。うれしいです。"></textarea>
+        <img id="mine" alt="なぞって書いた文字" hidden>
+        <div class="row"><span id="saved"></span><span id="count">0 / 60</span></div>
+      </div>
+      <div class="acts">
+        <button type="button" class="b main" id="btn-trace">なぞって書く</button>
+        <button type="button" class="b" id="btn-pdf">なぞり書きシート（A4）</button>
+        <button type="button" class="b" id="btn-card">画像にする</button>
+      </div>
+      <p class="note warn" id="missing" role="status"></p>
+      </div></div>
+      <details class="past"><summary>これまでの日記（<span id="past-n">0</span>）</summary><p class="note">ふだんは閉じたままで大丈夫です。叶ったときに、しるしをつけに来てください。</p><ul id="past"></ul></details>
+    </section>
+
+    <section class="panel" id="p-thanks" role="tabpanel" aria-labelledby="tab-thanks" hidden>
+      <h2>今日の「ありがとう」を10個</h2>
+      <p class="note">寝る前に、小さなことから。10個書けない日があっても大丈夫です。</p>
+      <ol class="thx" id="thx"></ol>
+      <p class="note" id="thx-n" role="status"></p>
+      <div class="acts"><button type="button" class="b main" id="btn-thx">書けました</button><button type="button" class="b" id="btn-thx-copy">文字をコピー</button></div>
+    </section>
+
+    <section class="panel" id="p-pins" role="tabpanel" aria-labelledby="tab-pins" hidden>
+      <h2>願いごとリスト</h2>
+      <p class="note">10個まで書けます。「これが叶うと、ほかも叶いやすくなる」と思うものを、いちばん上に。叶ったら「祝」のはんこを押しましょう。</p>
+      <ul class="w" id="wishes"></ul>
+      <div class="acts">
+        <button type="button" class="b" id="btn-add">願いごとを足す</button>
+        <button type="button" class="b" id="btn-pick">最初のひとつを選ぶ</button>
+        <button type="button" class="b main" id="btn-new" hidden>ぜんぶ叶ったので、新しいリストにする</button>
+        <button type="button" class="b" id="btn-pincard">リストを画像にする</button>
+      </div>
+      <details class="past" id="won" hidden><summary>叶った願いごと（<span id="won-n">0</span>）</summary><ul id="won-l"></ul></details>
+    </section>
+
+    <aside id="after" hidden aria-live="polite">
+      <h3 id="after-h">書けました。この端末に保存しました</h3>
+      <div class="recs">
+        <a href="https://knittinghiyori.com/ja/apps/sleep-rhythm/" data-cta="after_done" data-cta-type="article"><b>リズム灯台</b><small>感謝を書いたら、同じ時刻に消灯。早寝早起きを続けるアプリです。</small></a>
+        <a href="/ja/phone-wallpaper-maker/" data-cta="after_done" data-cta-type="tool"><b>スマホ壁紙メーカー</b><small>書いた一文を、毎日目に入る場所に。</small></a>
+      </div>
+    </aside>
+</div>
+
+<section class="want" id="want">
+  <h2>アプリ版の価格を、一緒に決めてください</h2>
+  <div class="want-in">
+  <div>
+    <table class="cmp"><caption>Web版とアプリ版（予定）の違い</caption><thead><tr><td></td><th scope="col">Web版</th><th scope="col">アプリ版（予定）</th></tr></thead><tbody><tr><th scope="row">お知らせ</th><td>なし</td><td>朝の予祝と、寝る前の感謝の時間に通知</td></tr><tr><th scope="row">バックアップ</th><td>自分でファイルを保存</td><td>自動。機種変更しても残ります</td></tr><tr><th scope="row">ホーム画面</th><td>なし</td><td>願いごととお祝いの言葉をウィジェットに表示</td></tr><tr><th scope="row">なぞり書きシート</th><td>書体は1種類、1枚ずつ</td><td>書体と用紙を選べて、冊子にもできます</td></tr><tr><th scope="row">なぞり書き</th><td>1日1ページ</td><td>ページ数の制限なし。筆跡の再生も</td></tr><tr><th scope="row">ふり返り</th><td>過去の日記を見る</td><td>1年後の同じ日にお知らせ。1年分をPDFに</td></tr><tr><th scope="row">広告</th><td>あり</td><td>なし</td></tr><tr><th scope="row">価格</th><td>無料</td><td>買い切り。月額はありません</td></tr></tbody></table>
+    <p class="note">現時点の予定です。公開までに変わることがあります。Web版は、これからも無料で使えます。</p>
+  </div>
+  <div>
+    <div id="want-ask"><fieldset><legend>買い切りのアプリとして、いくらなら納得できますか</legend>
+    <label class="radio"><input type="radio" name="price" value="usd_2999"><span>約4,500円 <small>US$29.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_3999"><span>約6,000円 <small>US$39.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="usd_4999"><span>約7,500円 <small>US$49.99</small></span></label>
+    <label class="radio"><input type="radio" name="price" value="other"><span>その他（自分で入力する）</span></label>
+    </fieldset>
+    <div id="want-own" hidden><label class="lbl" for="want-n">納得できる価格（円）</label><div class="own"><input type="text" inputmode="numeric" id="want-n" maxlength="6" autocomplete="off" placeholder="例：1500"><span>円</span></div></div>
+    <div class="acts"><button type="button" class="b main" id="want-send" disabled>この価格で送る</button></div></div>
+    <div id="want-ok" hidden tabindex="-1"><h3>ありがとうございます</h3><p>アプリの公開をメールで知りたい方は、こちらからご登録ください。</p><a class="b main lk" href="https://knittinghiyori.kit.com/86a568569e" target="_blank" rel="noopener" data-cta="app_waitlist_tool" data-cta-type="newsletter">メールで知らせを受け取る</a></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="what">
+  <h2>予祝とは</h2>
+  <div class="bd">
+  <p>予祝（よしゅく）は、まだ来ていない良いことを、先にお祝いすることです。もともとは小正月などに、その年の豊作を前もって祝う行事を指す言葉でした。</p>
+  <p>予祝ノートは、それを日記にしたものです。未来の日付を書き、叶った日の出来事を「〜しました」と書いて、そのときの気持ちを添えます。</p>
+  </div>
+</section>
+
+<section class="sec" id="examples">
+  <h2>予祝ノートの例文</h2>
+  <div class="bd">
+  <p>8つのテーマに10文ずつ、ぜんぶで80文あります。「使う」を押すと、上の日記に入ります。名前や場所を、自分のことに置きかえてみてください。</p>
+  <p>くわしい書き方は、テーマ別のページにまとめました。</p>
+  <nav class="scenes-ix" aria-label="テーマ別の例文">{{SCENES}}</nav>
+  {{EXAMPLES}}
+  </div>
+</section>
+
+<section class="sec" id="templates">
+  <h2>書き方の型</h2>
+  <div class="bd">
+  <p>似ているノートが3つあります。違うのは、いつのことを書くかです。</p>
+  <div class="tpl">
+    <div><h3>予祝ノート</h3><p class="f">＿月＿日。＿＿＿しました。＿＿です。</p><p>未来の日付で、叶った日のことを書きます。</p><p class="eg">3月10日。合格しました。声が出るほど、うれしいです。</p></div>
+    <div><h3>アファメーション</h3><p class="f">わたしは、＿＿＿しています。</p><p>なりたい自分を、今のこととして短く言い切ります。</p><p class="eg">わたしは、毎朝気持ちよく起きています。</p></div>
+    <div><h3>感謝日記</h3><p class="f">＿＿＿。ありがとう。</p><p>今日あった良いことを、寝る前に書きます。</p><p class="eg">出かけるときに雨がやんだ。ありがとう。</p></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="thanks-examples">
+  <h2>感謝日記の例文</h2>
+  <div class="bd">
+  <p>何を書けばいいか迷ったら、この20個から選んでみてください。「入れる」を押すと、今日の感謝に入ります。</p>
+  <div class="tex">{{THANKS}}</div>
+  </div>
+</section>
+
+<section class="sec" id="howto">
+  <h2>書き方の手順</h2>
+  <div class="bd">
+  <ol class="steps">
+    <li><strong>日付を決める。</strong>今日でも、1年後でもかまいません。</li>
+    <li><strong>例文をひとつ選ぶ。</strong>近いテーマの例文を選び、場所や人を自分のことに直します。</li>
+    <li><strong>「〜しました」と書く。</strong>「合格したい」ではなく「合格しました」。最後に気持ちをひと言添えます。</li>
+    <li><strong>手でなぞる。</strong>指やペンで画面をなぞるか、シートを印刷して書きます。</li>
+  </ol>
+  <p>一日一文で十分です。書かなかった日を埋める必要はありません。書けば必ず叶うというものではありませんが、どんな毎日にしたいかがはっきりして、今日の小さな一歩を決めやすくなります。</p>
+  </div>
+</section>
+
+<aside class="kh-ad-wrap" aria-label="広告"><div class="kh-ad"><p class="kh-ad-l">広告</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="3114811513" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></aside>
+
+<section class="sec faq" id="faq">
+  <h2>よくある質問</h2>
+  <div class="bd">
+  <details><summary>予祝は怪しいものですか？</summary><p>もとは豊作を願う年中行事を指す言葉です。このページでは、目標を具体的に書くための日記として紹介しています。効果を保証するものではなく、お金を払う必要もありません。</p></details>
+  <details><summary>書いた内容は、どこかに送られますか？</summary><p>送られません。日記、感謝、願いごと、筆跡は、お使いの端末のブラウザにだけ保存されます。会員登録もありません。機能が使われた回数だけを、匿名で集計しています。</p></details>
+  <details><summary>機種変更をすると消えますか？</summary><p>消えます。ページ下の「バックアップを保存」でファイルを残し、新しい端末で「バックアップを読み込む」を押してください。月に一度の保存をおすすめします。</p></details>
+  <details><summary>例文をそのまま書いてもいいですか？</summary><p>はい。まず一文を写して、次に時間、場所、人を自分のことに直すと、自分の日記らしくなります。</p></details>
+  <details><summary>過去形と現在形、どちらで書きますか？</summary><p>予祝ノートは「〜しました」と、叶ったあとの形で書くのが一般的です。気持ちは「うれしいです」のように、今の形でかまいません。</p></details>
+  <details><summary>Apple Pencilでなぞれますか？</summary><p>はい。指でも、ほかのタッチペンでも書けます。Apple Pencilで書いたあとは、手のひらが画面に触れても線になりません。</p></details>
+  <details><summary>シートを印刷して配ってもいいですか？</summary><p>個人でも教室でも、無料でお使いいただけます。下のURLは残してください。書体は、オープンライセンスの「Klee One」です。</p></details>
+  </div>
+</section>
+
+<section class="sec" id="data">
+  <h2>保存と設定</h2>
+  <div class="bd">
+  <p>内容はこの端末にだけあります。機種変更の前に、バックアップを残してください。</p>
+  <div class="set">
+    <button type="button" class="b" id="btn-export">バックアップを保存</button>
+    <button type="button" class="b" id="btn-import">バックアップを読み込む</button>
+    <button type="button" class="b" id="btn-clear">すべて消す</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </div>
+  <label class="tog"><input type="checkbox" id="stats" checked><span>匿名の利用統計に協力する（書いた内容は含みません）</span></label>
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <h2>あわせて使う</h2>
+  <div class="bd">
+  <div class="recs three">
+    <a href="https://knittinghiyori.com/ja/apps/sleep-rhythm/" data-cta="related" data-cta-type="article"><b>リズム灯台</b><small>感謝を書いたら、決めた時刻に消灯。</small></a>
+    <a href="/ja/phone-wallpaper-maker/" data-cta="related" data-cta-type="tool"><b>スマホ壁紙メーカー</b><small>書いた一文を壁紙に。</small></a>
+    <a href="/ja/color-palette-from-photo/" data-cta="related" data-cta-type="tool"><b>写真からカラーパレット作成</b><small>手帳に使う色を、好きな写真から。</small></a>
+  </div>
+  </div>
+</section>
+</main>
+<footer class="k-foot">
+  <nav><a href="/ja/" data-cta="footer_hub" data-cta-type="tool">ツール一覧</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">編織日和ブログ（中国語）</a></nav>
+  <p class="kh-legal">当サイトはアクセス解析（Google Analytics）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。書体はGoogle Fontsから読み込んでいます。<a href="https://knittinghiyori.com/privacy-policy/">プライバシーポリシー</a></p>
+</footer>
+</div>
+
+<div id="trace" role="dialog" aria-modal="true" aria-label="なぞり書き" hidden>
+  <div class="bar"><div><button type="button" class="b" id="t-close">閉じる</button></div><div><button type="button" class="b" id="t-small" aria-label="文字を小さく">字－</button><button type="button" class="b" id="t-big" aria-label="文字を大きく">字＋</button></div></div>
+  <div id="t-area"><canvas id="t-guide"></canvas><canvas id="t-ink" aria-label="灰色の文字をなぞる"></canvas></div>
+  <div class="bar"><div><button type="button" class="b" id="t-undo">戻す</button><button type="button" class="b" id="t-clear">書き直す</button></div>
+  <div><button type="button" class="b" id="t-prev">前へ</button><button type="button" class="b" id="t-next">次へ</button><button type="button" class="b main" id="t-done">書けました</button></div></div>
+</div>
+
+<dialog id="dlg-pick" aria-labelledby="pick-h"><div class="sheet"><div class="hd"><h2 id="pick-h">最初のひとつを選ぶ</h2><button type="button" class="x" data-close aria-label="閉じる">×</button></div>
+  <p><b>1. 叶うと、ほかも叶いやすくなるのはどれですか</b></p><div id="pick-l"></div>
+  <p style="margin-top:20px"><b>2. 明日、小さく始められますか</b></p>
+  <label class="radio"><input type="radio" name="small" value="yes"><span>はい</span></label>
+  <label class="radio"><input type="radio" name="small" value="no"><span>少し大きいので、小さくしたい</span></label>
+  <div id="pick-small" hidden><label class="lbl" for="pick-t">明日できる大きさに書き直す</label><input type="text" id="pick-t" maxlength="30" placeholder="毎朝30分早く起きる"></div>
+  <p style="margin-top:20px"><b>3. いちばん関係があるのは</b></p><div class="chips" id="pick-k" role="group"></div><p class="note" id="pick-tip"></p>
+  <div class="acts"><button type="button" class="b main" id="pick-ok" disabled>いちばん上に置く</button></div>
+</div></dialog>
+
+<dialog id="dlg-card" aria-labelledby="card-h"><div class="sheet"><div class="hd"><h2 id="card-h">画像にする</h2><button type="button" class="x" data-close aria-label="閉じる">×</button></div>
+  <canvas id="card" width="1080" height="1350"></canvas>
+  <label class="tog" id="hand-row"><input type="checkbox" id="hand" checked><span>なぞった文字を使う</span></label>
+  <div class="acts"><button type="button" class="b main" id="card-share">シェア</button><button type="button" class="b" id="card-save">画像を保存</button><button type="button" class="b" id="card-copy">文字をコピー</button></div>
+</div></dialog>
+
+<dialog id="dlg-clear" aria-labelledby="clear-h"><div class="sheet"><h2 id="clear-h">すべて消しますか</h2><p>日記、感謝、願いごと、筆跡がすべて消えます。元には戻せません。</p><div class="acts"><button type="button" class="b" data-close>やめる</button><button type="button" class="b main" id="clear-ok">すべて消す</button></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="ys-data" type="application/json">{{DATA}}</script>
+<script src="/assets/tools/yoshuku.ja.js?v={{VER}}" defer></script>
+</body>
+</html>
