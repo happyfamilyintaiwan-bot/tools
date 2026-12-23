@@ -335,7 +335,7 @@ def fix_serif_subset(page):
     return page[:m.start(2)] + quote(have + ''.join(add), safe='') + page[m.end(2):]
 
 
-def stamp_icons_og(page, og_img, alt):
+def stamp_icons_og(page, og_img, alt, lang='zh'):
     """手寫頁：分頁圖示換成 tools 自己的 /icons/；分享預覽圖換成 og.py 產生的品牌版"""
     icon_pat = re.compile(r'<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>\n?')
     m = icon_pat.search(page)
@@ -347,7 +347,23 @@ def stamp_icons_og(page, og_img, alt):
     page = og_pat.sub('', page)
     m = re.search(r'<meta property="og:url"[^>]*>\n?', page)
     pos = m.end() if m else page.index('</head>')
-    return page[:pos] + og_tags(og_img, alt) + '\n' + page[pos:]
+    return page[:pos] + og_tags(og_img, alt, lang) + '\n' + page[pos:]
+
+
+def page_langs(t):
+    """直接放進 repo 的工具頁有哪些語言：中文是 "page"／"subpages"，其他語言寫在 "pages"：{"ja": {"page", "subpages"}}"""
+    return {'zh': {'page': t['page'], 'subpages': t.get('subpages')}, **t.get('pages', {})}
+
+
+def lang_nav(t, lang, slug=''):
+    """語言切換：這個主題有兩種以上語言才顯示"""
+    have = [l for l, p in page_langs(t).items() if not slug or any(s['slug'] == slug for s in subpages(p))]
+    if len(have) < 2:
+        return ''
+    name = {'zh': '中文', 'en': 'English', 'ja': '日本語', 'es': 'Español'}
+    return '<nav class="k-langs" aria-label="Language">' + ''.join(
+        f'<a href="/{page_langs(t)[l]["page"]}/{slug + "/" if slug else ""}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html_lang"]}" data-google-vignette="false"'
+        + (' aria-current="page"' if l == lang else '') + f'>{name[l]}</a>' for l in have) + '</nav>'
 
 
 def subpages(t):
@@ -358,14 +374,12 @@ def subpages(t):
 def stamp_page_heads():
     """只有中文、直接放進 repo 的工具頁（tools.json 有 "page"）：把頁首換成共用版"""
     pat = re.compile(r'(?:<!--k-head:start.*?<!--k-head:end-->|<header class="k-head">.*?</header>\s*<nav class="k-crumb"[^>]*>.*?</nav>)', re.S)
-    for t in DATA:
-        if not t.get('page'):
-            continue
-        f = ROOT / t['page'] / 'index.html'
+    for t, lang, P in [(t, l, p) for t in DATA if t.get('page') for l, p in page_langs(t).items()]:
+        f = ROOT / P['page'] / 'index.html'
         if not f.exists():
             print('⚠ 找不到', f); continue
         s = f.read_text(encoding='utf-8')
-        new, n = pat.subn(lambda m: tool_head('zh', t['id'], t['zh'][0]), s, count=1)
+        new, n = pat.subn(lambda m: tool_head(lang, t['id'], t[lang][0], lang_nav(t, lang)), s, count=1)
         meta = f'<meta name="spec-version" content="{SPEC}">'
         if 'name="spec-version"' in new:
             new = re.sub(r'<meta name="spec-version"[^>]*>', meta, new, count=1)
@@ -373,18 +387,18 @@ def stamp_page_heads():
             h = new.index('</head>'); i = new.rfind('</script>', 0, h) + len('</script>')
             new = new[:i] + '\n' + meta + new[i:]
         new = fix_serif_subset(new)
-        new = stamp_icons_og(new, f'/{t["page"]}/og-2.png', t['zh'][0])
+        new = stamp_icons_og(new, f'/{P["page"]}/og-2.png', t[lang][0], lang)
         if n:
             f.write_text(new, encoding='utf-8')
         else:
             print('⚠ 沒找到頁首可替換：', f)
-        for sp in subpages(t):  # 情境頁：麵包屑多一層，連回工具主頁
-            f = ROOT / t['page'] / sp['slug'] / 'index.html'
+        for sp in subpages(P):  # 情境頁：麵包屑多一層，連回工具主頁
+            f = ROOT / P['page'] / sp['slug'] / 'index.html'
             s = f.read_text(encoding='utf-8')
-            head = tool_head('zh', t['id'], sp['h1']).replace(f' / {E(sp["h1"])}</nav>', f' / <a href="/{t["page"]}/" data-cta="back_tool" data-cta-type="tool" data-google-vignette="false">{E(t["zh"][0])}</a> / {E(sp["h1"])}</nav>')
+            head = tool_head(lang, t['id'], sp['h1'], lang_nav(t, lang, sp['slug'])).replace(f' / {E(sp["h1"])}</nav>', f' / <a href="/{P["page"]}/" data-cta="back_tool" data-cta-type="tool" data-google-vignette="false">{E(t[lang][0])}</a> / {E(sp["h1"])}</nav>')
             new, n = pat.subn(lambda m: head, s, count=1)
             new = re.sub(r'<meta name="spec-version"[^>]*>', meta, new, count=1)
-            new = stamp_icons_og(new, f'/{t["page"]}/{sp["slug"]}/og.png', sp['h1'])
+            new = stamp_icons_og(new, f'/{P["page"]}/{sp["slug"]}/og.png', sp['h1'], lang)
             assert n and '/' + sp['slug'] + '/og.png' in new, f
             f.write_text(new, encoding='utf-8')
 
@@ -690,8 +704,11 @@ def main():
     # 只有中文版、直接放進 repo 的工具頁（tools.json 有 "page"）
     for t in DATA:
         if t.get('page'):
-            urls += f'<url><loc>{SITE}/{t["page"]}/</loc><lastmod>{today}</lastmod></url>'
-            urls += ''.join(f'<url><loc>{SITE}/{t["page"]}/{sp["slug"]}/</loc><lastmod>{today}</lastmod></url>' for sp in subpages(t))
+            PL = page_langs(t)
+            urls += url_group({l: f'/{p["page"]}/' for l, p in PL.items()}, f'/{t["page"]}/')
+            for slug in dict.fromkeys(sp['slug'] for p in PL.values() for sp in subpages(p)):
+                g = {l: f'/{p["page"]}/{slug}/' for l, p in PL.items() if any(sp['slug'] == slug for sp in subpages(p))}
+                urls += url_group(g, g.get('zh') or next(iter(g.values())))
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '</urlset>\n', encoding='utf-8')
