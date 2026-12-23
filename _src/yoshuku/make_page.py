@@ -19,7 +19,7 @@ LG = {
     # 橫書語言：js_data 的 line=True 會改用橫線、一行一行描寫；自填價格用 usd_own_，才不會和 usd_2999（＝29.99）混在一起
     'en': dict(path='en/' + SLUG, name='Yoshuku: Future Diary', html='en', hub=('Tools', 'en/'), js='yoshuku.en.js', sep='. ', stop='.', thx='{}. Thank you.', use='Use this', put='Add', how='How to write a scripting journal entry', cur='USD',
                desc='80 scripting manifestation examples you can edit, trace by hand on screen, or print as a handwriting practice sheet. Your writing stays on your device.',
-               js_data=dict(lang='en', line=True, max=240, wmax=80, tmax=80, dayEnd='', cur='usd_own_', font='Playwrite US Modern', fallback='"Segoe Print","Bradley Hand"')),
+               js_data=dict(lang='en', line=True, max=240, wmax=80, tmax=80, dayEnd='', cur='usd_own_', font='Patrick Hand', head='EB Garamond', fallback='"Segoe Print","Bradley Hand"')),
 }
 def load(f):
     s = (SRC / f).read_text(encoding='utf-8')

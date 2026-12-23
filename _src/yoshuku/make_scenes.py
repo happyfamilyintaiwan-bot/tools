@@ -26,7 +26,7 @@ T = {
                tail='<p class="al">80の例文から選べる<a href="/ja/yoshuku-future-diary/" data-cta="back_tool" data-cta-type="tool">予祝日和</a>では、寝る前の感謝日記も書けます。書き終えたら<a href="https://knittinghiyori.com/ja/apps/sleep-rhythm/" data-cta="related" data-cta-type="article">リズム灯台</a>で、決めた時刻に消灯しましょう。</p>',
                foot='<nav><a href="/ja/" data-cta="footer_hub" data-cta-type="tool">ツール一覧</a><a href="https://knittinghiyori.com/" data-cta="footer_blog" data-cta-type="article">編織日和ブログ（中国語）</a></nav>\n  <p class="kh-legal">当サイトはアクセス解析（Google Analytics）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。書体はGoogle Fontsから読み込んでいます。<a href="https://knittinghiyori.com/privacy-policy/">プライバシーポリシー</a></p>',
                sheet='なぞり書きシート', date='なぞった日：'),
-    'en': dict(font='Playwrite US Modern', gf='Playwrite+US+Modern:wght@400', og='en_US', use='Use this',
+    'en': dict(font='Patrick Hand', head='EB Garamond', gf='EB+Garamond:wght@500&family=Patrick+Hand', og='en_US', use='Use this',
                ex='Examples', exp='“Use this” puts the line in your diary, where you can change the details, save it or trace it by hand.', dl='Download the practice sheet (US Letter)', dlp='A 3-page PDF with 6 of these lines: one dark, one light to trace, and blank lines for you.', chars='{} words',
                moonh='New moon dates in 2027', moonp='There are {} new moons in 2027. Times are local, with daylight saving time already counted.',
                before='Instead of', after='Try', start='Open the diary and write', ad='Advertisement', faq='Questions', more='Read next', rel='Related examples', other='More topics: ',
@@ -200,12 +200,13 @@ def sheet_line(s, paper):
                 pick.append(ok[k])
     assert len(pick) == 6, s['slug']
     X = lambda x: curly(E(x))
-    block = lambda l: ''.join(f'<p class="{c}">{X(l)}</p>' for c in 'dp') + f'<p class="n" aria-hidden="true">{X(l)}</p>'
-    pages = ''.join(f'<section><header><b>{X(s["h1"])}</b><span>{t["date"]}</span></header>{block(a)}{block(b)}<p class="f"></p><footer>{G["name"]}, by Knitting Hiyori<br>tools.knittinghiyori.com/{at(s)}/{s["slug"]}</footer></section>' for a, b in zip(pick[::2], pick[1::2]))
+    ln = '<i>' + '<u></u>' * 14 + '</i>'  # 真的線條；用漸層畫，印成 PDF 會掉線
+    block = lambda l: ''.join(f'<p class="{c}">{X(l)}{ln}</p>' for c in 'dp') + f'<p class="n" aria-hidden="true">{X(l)}{ln}</p>'
+    pages = ''.join(f'<section><header><b>{X(s["h1"])}</b><span>{t["date"]}</span></header>{block(a)}{block(b)}<p class="f">{ln}</p><footer>{G["name"]}, by Knitting Hiyori<br>tools.knittinghiyori.com/{at(s)}/{s["slug"]}</footer></section>' for a, b in zip(pick[::2], pick[1::2]))
     w, h = ('8.5in', '11in') if paper == 'letter' else ('210mm', '297mm')
     return f'''<!doctype html><html lang="{G["html"]}"><meta charset="utf-8"><title>{X(s["h1"])}{t["sheet"]} | {G["name"]}</title>{FONT(t)}<style>@page{{size:{w} {h};margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:"{t["font"]}";color:#16120f}}
-section{{width:{w};height:calc({h} - .5mm);padding:14mm 18mm 0;position:relative;break-after:page;overflow:hidden;display:flex;flex-direction:column}}section:last-child{{break-after:auto}}header{{display:flex;justify-content:space-between;align-items:end;margin-bottom:5mm}}header b{{font-size:15pt;font-weight:400}}header span{{font-size:9pt;color:#5a524e}}
-section>p{{margin:0 0 3mm;font-size:21pt;line-height:15.5mm;background:repeating-linear-gradient(transparent 0 7.3mm,#ddd6d1 7.3mm 7.6mm,transparent 7.6mm 11.2mm,#a89e98 11.2mm 11.5mm,transparent 11.5mm 15.5mm)}}.d{{color:#4a4340}}.p{{color:#c4bab4}}.n{{color:transparent;margin-bottom:8mm!important}}.f{{flex:1;margin-bottom:20mm!important}}footer{{position:absolute;left:0;right:0;bottom:8mm;text-align:center;font-size:7.5pt;line-height:1.8;color:#6f6764}}</style>{pages}'''
+section{{z-index:0;width:{w};height:calc({h} - .5mm);padding:14mm 18mm 0;position:relative;break-after:page;overflow:hidden;display:flex;flex-direction:column}}section:last-child{{break-after:auto}}header{{display:flex;justify-content:space-between;align-items:end;margin-bottom:5mm}}header b{{font:500 21pt/1.2 "{t["head"]}"}}header span{{font-size:12pt;color:#5a524e}}
+section>p{{margin:0 0 3mm;font-variant-ligatures:none;font-size:29pt;line-height:15.5mm;position:relative}}i{{position:absolute;inset:0;overflow:hidden;z-index:-1}}u{{display:block;height:15.5mm;position:relative;text-decoration:none}}u::before,u::after{{content:"";position:absolute;left:0;right:0;top:6.4mm;border-top:.25mm solid #ddd6d1}}u::after{{top:11.5mm;border-top-color:#a89e98}}.d{{color:#4a4340}}.p{{color:#c4bab4}}.n{{color:transparent;margin-bottom:8mm!important}}.f{{flex:1;margin-bottom:20mm!important}}footer{{position:absolute;left:0;right:0;bottom:8mm;text-align:center;font-size:10pt;line-height:1.4;color:#6f6764}}</style>{pages}'''
 
 
 def og_line(s):
@@ -213,9 +214,9 @@ def og_line(s):
     X = lambda x: curly(E(x))
     logo = (ROOT / 'icons' / 'logo-knitting-240.webp').as_uri()
     return f'''<!doctype html><html lang="{G["html"]}"><meta charset="utf-8">{FONT(t)}<style>*{{box-sizing:border-box}}body{{margin:0;width:1200px;height:630px;background:{s["cover"]};font-family:"{t["font"]}";color:#16120f;position:relative;overflow:hidden}}p{{margin:0}}
-.br{{position:absolute;left:64px;top:52px;display:flex;gap:16px;align-items:center;font-size:20px}}.br img{{width:64px;height:64px;border-radius:10px}}.tx{{position:absolute;left:64px;top:140px;bottom:40px;width:500px;display:flex;flex-direction:column;justify-content:center;gap:18px;text-wrap:balance}}h1{{margin:0;font-size:46px;font-weight:400;line-height:1.55}}.sm{{font-size:22px;line-height:1.8;color:#5a524e}}
-.bk{{position:absolute;right:56px;top:56px;width:540px;height:518px;background:#fff;border:1px solid {s["edge"]};box-shadow:8px 8px 0 -1px #fff,8px 8px 0 0 {s["edge"]};padding:34px 40px}}.t{{font-size:27px;line-height:2.1;background:repeating-linear-gradient(transparent 0 calc(2.1em - 1px),#e4deda calc(2.1em - 1px) 2.1em)}}
-.lo{{position:absolute;left:0;right:0;bottom:0;height:150px;border-top:1px solid #cfc6c1;padding:0 120px 0 150px;display:flex;align-items:center;font-size:17px;line-height:1.9;color:#5a524e}}.k{{position:absolute;left:32px;bottom:24px;width:96px}}
+.br{{position:absolute;left:64px;top:52px;display:flex;gap:16px;align-items:center;font:500 27px "{t["head"]}"}}.br img{{width:64px;height:64px;border-radius:10px}}.tx{{position:absolute;left:64px;top:140px;bottom:40px;width:500px;display:flex;flex-direction:column;justify-content:center;gap:18px;text-wrap:balance}}h1{{margin:0;font:500 66px/1.1 "{t["head"]}"}}.sm{{font-size:30px;line-height:1.35;color:#5a524e}}
+.bk{{position:absolute;right:56px;top:56px;width:540px;height:518px;background:#fff;border:1px solid {s["edge"]};box-shadow:8px 8px 0 -1px #fff,8px 8px 0 0 {s["edge"]};padding:34px 40px}}.t{{font-size:38px;line-height:1.5;background:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#e4deda calc(1.5em - 1px) 1.5em)}}
+.lo{{position:absolute;left:0;right:0;bottom:0;height:150px;border-top:1px solid #cfc6c1;padding:0 120px 0 150px;display:flex;align-items:center;font-size:25px;line-height:1.35;color:#5a524e}}.k{{position:absolute;left:32px;bottom:24px;width:96px}}
 .s{{position:absolute;right:36px;bottom:44px;width:58px;height:58px;display:grid;place-items:center;background:#c8341e;color:#fff;font:700 37px/1 "Hiragino Mincho ProN";border-radius:6px;transform:rotate(-4deg)}}</style>
 <div class="br"><img src="{logo}">Knitting Hiyori</div><div class="tx"><h1>{X(s["h1"])}</h1><p class="sm">{X(s["small"])}</p></div><div class="bk"><p class="t">{X(full(s, lines(s)[0]))}</p><p class="lo">{X(s["bless"])}</p>{KNOT.replace('class="knot"', 'class="k"')}<span class="s">祝</span></div>'''
 
