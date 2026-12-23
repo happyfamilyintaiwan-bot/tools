@@ -5,7 +5,7 @@
 用法（需要 Playwright＋Chromium）：python3 og.py   → 再跑 python3 build.py 把 og 標籤套上
 - 總覽頁：assets/og/hub-<語言>.png
 - 三語工具（tools.json 有 "src"）：assets/og/<tool_id>-<語言>.png
-- 只有中文的工具（tools.json 有 "page"）：<page>/og-2.png（保留原本 og.png 的設計，上方加品牌列）
+- 直接放頁面的工具（tools.json 有 "page"）：<page>/og-2.png（保留原本 og.png 的設計，上方加品牌列），英日版 og-<語言>-2.png
 換圖時改用新檔名（og-3.png…），FB／LINE 才會重抓（games.md §1 同一規則）。
 """
 import base64, html, json, os, pathlib
@@ -76,6 +76,8 @@ def jobs():
                        card(lang, L['name'], t[lang][1], host + B.LANGS[lang]['path'] + M['slug'] + '/',
                             f'No.{B.tool_no(t["id"]):02d} · {cat}'))
         elif t.get('page'):
+            for lang in list(B.page_paths(t))[1:]:  # 英日：<page>/og-en.png → og-en-2.png
+                yield (ROOT / t['page'] / f'og-{lang}-2.png', lang, framed(lang, ROOT / t['page'] / f'og-{lang}.png', host + B.page_paths(t)[lang]))
             src = ROOT / t['page'] / 'og.png'
             url = f'{host}/{t["page"]}/'
             if src.exists():

@@ -322,7 +322,7 @@ def tool_head(lang, tool_id, name, after_crumb=''):
 def fix_serif_subset(page):
     """Noto Serif TC 只載 &text= 子集（tools.md §5）：把標題、頁首品牌用到的字補進子集，避免缺字換成別的字體"""
     from urllib.parse import unquote
-    m = re.search(r'(family=Noto\+Serif\+TC[^"]*?[?&;]text=)([^"&]*)', page)
+    m = re.search(r'(family=Noto\+Serif\+(?:TC|JP)[^"]*?[?&;]text=)([^"&]*)', page)
     if not m:
         return page
     have = unquote(m.group(2))
@@ -335,7 +335,7 @@ def fix_serif_subset(page):
     return page[:m.start(2)] + quote(have + ''.join(add), safe='') + page[m.end(2):]
 
 
-def stamp_icons_og(page, og_img, alt):
+def stamp_icons_og(page, og_img, alt, lang='zh'):
     """手寫頁：分頁圖示換成 tools 自己的 /icons/；分享預覽圖換成 og.py 產生的品牌版"""
     icon_pat = re.compile(r'<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>\n?')
     m = icon_pat.search(page)
@@ -347,7 +347,7 @@ def stamp_icons_og(page, og_img, alt):
     page = og_pat.sub('', page)
     m = re.search(r'<meta property="og:url"[^>]*>\n?', page)
     pos = m.end() if m else page.index('</head>')
-    return page[:pos] + og_tags(og_img, alt) + '\n' + page[pos:]
+    return page[:pos] + og_tags(og_img, alt, lang) + '\n' + page[pos:]
 
 
 def subpages(t):
@@ -355,29 +355,45 @@ def subpages(t):
     return json.loads((ROOT / t['subpages']).read_text(encoding='utf-8')) if t.get('subpages') else []
 
 
+def page_paths(t):
+    """直接放進 repo 的工具頁（tools.json 有 "page"）各語言的路徑；有 "alt" 就是多語頁，英日放 /en/<slug>/、/ja/<slug>/"""
+    return {l: LANGS[l]['path'] + t['page'] + '/' for l in LANGS if l == 'zh' or l in (t.get('alt') or {})}
+
+
+def page_langs_nav(t, lang):
+    """麵包屑右邊的語言切換（只有中文的工具不放）"""
+    paths = page_paths(t)
+    if len(paths) < 2:
+        return ''
+    a = ''.join(f'<a href="{p}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html_lang"]}" data-google-vignette="false"' + (' aria-current="page"' if l == lang else '')
+                + f'>{dict(zh="中", en="EN", ja="日", ko="한")[l]}</a>' for l, p in paths.items())
+    return f'<nav class="k-langs" aria-label="Language">{a}</nav>'
+
+
 def stamp_page_heads():
-    """只有中文、直接放進 repo 的工具頁（tools.json 有 "page"）：把頁首換成共用版"""
+    """直接放進 repo 的工具頁（tools.json 有 "page"）：把頁首換成共用版"""
     pat = re.compile(r'(?:<!--k-head:start.*?<!--k-head:end-->|<header class="k-head">.*?</header>\s*<nav class="k-crumb"[^>]*>.*?</nav>)', re.S)
     for t in DATA:
         if not t.get('page'):
             continue
-        f = ROOT / t['page'] / 'index.html'
-        if not f.exists():
-            print('⚠ 找不到', f); continue
-        s = f.read_text(encoding='utf-8')
-        new, n = pat.subn(lambda m: tool_head('zh', t['id'], t['zh'][0]), s, count=1)
-        meta = f'<meta name="spec-version" content="{SPEC}">'
-        if 'name="spec-version"' in new:
-            new = re.sub(r'<meta name="spec-version"[^>]*>', meta, new, count=1)
-        else:  # 放在 head 最後一個 script（JSON-LD）後面，符合 core §2 順序
-            h = new.index('</head>'); i = new.rfind('</script>', 0, h) + len('</script>')
-            new = new[:i] + '\n' + meta + new[i:]
-        new = fix_serif_subset(new)
-        new = stamp_icons_og(new, f'/{t["page"]}/og-2.png', t['zh'][0])
-        if n:
-            f.write_text(new, encoding='utf-8')
-        else:
-            print('⚠ 沒找到頁首可替換：', f)
+        for lang, path in page_paths(t).items():
+            f = ROOT / path.strip('/') / 'index.html'
+            if not f.exists():
+                print('⚠ 找不到', f); continue
+            s = f.read_text(encoding='utf-8')
+            new, n = pat.subn(lambda m: tool_head(lang, t['id'], t[lang][0], page_langs_nav(t, lang)), s, count=1)
+            meta = f'<meta name="spec-version" content="{SPEC}">'
+            if 'name="spec-version"' in new:
+                new = re.sub(r'<meta name="spec-version"[^>]*>', meta, new, count=1)
+            else:  # 放在 head 最後一個 script（JSON-LD）後面，符合 core §2 順序
+                h = new.index('</head>'); i = new.rfind('</script>', 0, h) + len('</script>')
+                new = new[:i] + '\n' + meta + new[i:]
+            new = fix_serif_subset(new)
+            new = stamp_icons_og(new, f'/{t["page"]}/og-2.png' if lang == 'zh' else f'/{t["page"]}/og-{lang}-2.png', t[lang][0], lang)
+            if n:
+                f.write_text(new, encoding='utf-8')
+            else:
+                print('⚠ 沒找到頁首可替換：', f)
         for sp in subpages(t):  # 情境頁：麵包屑多一層，連回工具主頁
             f = ROOT / t['page'] / sp['slug'] / 'index.html'
             s = f.read_text(encoding='utf-8')
@@ -687,10 +703,10 @@ def main():
     urls = url_group({l: LANGS[l]['path'] for l in ORDER}, '/')
     for g in groups:
         urls += url_group(g['paths'], g['paths']['zh'])
-    # 只有中文版、直接放進 repo 的工具頁（tools.json 有 "page"）
+    # 直接放進 repo 的工具頁（tools.json 有 "page"）
     for t in DATA:
         if t.get('page'):
-            urls += f'<url><loc>{SITE}/{t["page"]}/</loc><lastmod>{today}</lastmod></url>'
+            urls += url_group(page_paths(t), f'/{t["page"]}/')
             urls += ''.join(f'<url><loc>{SITE}/{t["page"]}/{sp["slug"]}/</loc><lastmod>{today}</lastmod></url>' for sp in subpages(t))
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
