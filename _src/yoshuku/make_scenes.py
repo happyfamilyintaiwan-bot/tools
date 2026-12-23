@@ -209,7 +209,8 @@ def og_html(s):
 
 def assets(s):
     out = ROOT / at(s) / s['slug']
-    jobs = [('og', og_html(s), [f'--screenshot={out / s.get("og", "og.png")}', '--window-size=1200,630', '--hide-scrollbars'])]
+    og = out / 'og.png' if s['slug'] else ROOT / SLUG / f'og-{s["lang"]}-2.png'
+    jobs = [('og', og_html(s), [f'--screenshot={og}', '--window-size=1200,630', '--hide-scrollbars'])]
     if s['slug']:
         jobs.append(('sheet', sheet_html(s), [f'--print-to-pdf={out / "sheet.pdf"}', '--no-pdf-header-footer']))
     with tempfile.TemporaryDirectory() as d:
@@ -238,7 +239,7 @@ if __name__ == '__main__':
             if not only or lang in only or s['slug'] in only:
                 todo.append(s)
     if not only or 'ja' in only:  # 日文主頁的分享預覽圖（中文主頁的 og-2.png 由 og.py 做）
-        todo.append(dict(lang='ja', slug='', og='og-2.png', h1='予祝日和', small='予祝ノートの例文80と、なぞって書ける日記', cover='#dfe8e5', edge='#b9c8c3',
+        todo.append(dict(lang='ja', slug='', h1='予祝日和', small='予祝ノートの例文80と、なぞって書ける日記', cover='#dfe8e5', edge='#b9c8c3',
                          bless='よい知らせが、もう近くまで来ていますように。', groups=[{'lines': ['新しい家の鍵を受け取りました。とてもうれしいです。']}]))
     if '--assets' in sys.argv:
         with ThreadPoolExecutor(2) as p:

@@ -714,13 +714,7 @@
     "ja": "https://tools.knittinghiyori.com/ja/yoshuku-future-diary/"
    },
    "page": "yoshuku-future-diary",
-   "subpages": "_src/yoshuku/scenes.zh.json",
-   "pages": {
-    "ja": {
-     "page": "ja/yoshuku-future-diary",
-     "subpages": "_src/yoshuku/scenes.ja.json"
-    }
-   },
+   "subpages": "_src/yoshuku/scenes.{lang}.json",
    "new": true,
    "zh": [
     "預祝日和",
@@ -742,7 +736,9 @@
    ],
    "url": "https://tools.knittinghiyori.com/yarn-color-palette/",
    "ui": [
-    "zh"
+    "zh",
+    "en",
+    "ja"
    ],
    "page": "yarn-color-palette",
    "new": true,
@@ -756,8 +752,12 @@
    ],
    "ja": [
     "毛糸の配色シミュレーター",
-    "色・作品・編み図を選んで配色を確認、AI画像用プロンプトもコピーできる"
-   ]
+    "色・作品・模様を選んで編む前に配色を確認、AI 画像用プロンプトもコピーできる"
+   ],
+   "alt": {
+    "en": "https://tools.knittinghiyori.com/en/yarn-color-palette/",
+    "ja": "https://tools.knittinghiyori.com/ja/yarn-color-palette/"
+   }
   }
  ]
 }
