@@ -32,6 +32,7 @@
 - [拾光日和](https://tools.knittinghiyori.com/little-glow-journal/)：每天記下三件好事，收進拾光罐，搖一搖回味；內容只存在你的裝置
 - [預祝日和](https://tools.knittinghiyori.com/yoshuku-future-diary/)：未來日記範例 80 句，線上寫、描寫、下載字帖，附感恩日記範例
 - [毛線配色產生器](https://tools.knittinghiyori.com/yarn-color-palette/)：選顏色、作品和織圖，開織前先看配色，還能複製 AI 圖片指令（en: https://tools.knittinghiyori.com/en/yarn-color-palette/、ja: https://tools.knittinghiyori.com/ja/yarn-color-palette/）
+- [手沖新手計時器](https://tools.knittinghiyori.com/pour-over-timer/)：V60、法式濾壓壺跟著步驟倒水，沖完告訴你下一杯怎麼調
 
 ## 文字與社群排版
 - [大型顏文字產生器](https://tools.knittinghiyori.com/kaomoji-symbols/)：兔兔顏文字、表情組合器、特殊符號，一鍵複製（en: https://tools.knittinghiyori.com/en/kaomoji-symbols/、ja: https://tools.knittinghiyori.com/ja/kaomoji-symbols/）
