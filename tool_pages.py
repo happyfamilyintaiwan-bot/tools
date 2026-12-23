@@ -18,7 +18,7 @@ meta.json 可選欄位（沒寫就用旅費分帳的預設值）：
   "aff_var"        聯盟連結放進哪個 window 變數（預設 "<ROOT>_AFF"，例 TS_AFF、BS_AFF）
   "app_category"   JSON-LD applicationCategory（預設 "TravelApplication"）
   "i18n_fixes"     執行時才填、沒有 data-t 的字：{"選擇器": "i18n 鍵"}
-  "langs"          先做哪幾種語言（可加 "ko"，韓文只有個別工具頁、沒有總覽頁；預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
+  "langs"          先做哪幾種語言（可加 "ko"、"es"，這兩種只有個別工具頁、沒有總覽頁；預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
   "more_h"         相關工具區的標題（{"zh": "…"}，預設「旅行時也用得到」）
   "pwa"            true 時支援離線與加入主畫面：複製 manifest.webmanifest、sw.js 到 /<slug>/，
                    並在 <head> 放 head.html（放在 Drive 後面、其他外部程式前面）
@@ -44,8 +44,12 @@ SHELL = {
              blog_note='블로그 글은 중국어(번체)로 쓰여 있습니다.', blog_more='블로그 글 더 보기', hub_l='All tools', hub_t='무료 도구 {n}개 모두 보기', hub_s='더치페이, 가격 비교, QR 코드, 카오모지까지 한곳에 (영어 페이지).',
              games_l='Games', games_t='잠깐 쉬어가기: 게임으로 배우는 일본어', games_s='히요리 꽃집: 가나, 꽃말, 로마자 타이핑.', go='열기 →',
              keep_l='Save & share', updated='업데이트', ui_ok='영어', ui_zh='중국어', ad='광고', crumb='Breadcrumb'),
+  'es': dict(tools='Herramientas', more_l='More tools', more_h='Otras herramientas útiles', blog_l='From the blog', blog_h='Artículos del blog',
+             blog_note='Los artículos del blog están en chino tradicional.', blog_more='Ver más artículos del blog', hub_l='All tools', hub_t='Ver las {n} herramientas gratis', hub_s='Dividir gastos, comparar precios, códigos QR y más (en inglés).',
+             games_l='Games', games_t='Un descanso: aprende japonés jugando', games_s='La florería de Hiyori: kana, nombres de flores y romaji.', go='Abrir →',
+             keep_l='Guardar y compartir', updated='Actualizado', ui_ok='En inglés', ui_zh='En chino', ad='Publicidad', crumb='Breadcrumb'),
 }
-LANG_NAME = {'zh': '中', 'en': 'EN', 'ja': '日', 'ko': '한'}
+LANG_NAME = {'zh': '中', 'en': 'EN', 'ja': '日', 'ko': '한', 'es': 'ES'}
 
 
 def _frag(s):

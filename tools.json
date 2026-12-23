@@ -359,11 +359,11 @@
    "ja": [
     "顔文字ジェネレーター",
     "うさぎ顔文字・顔パーツの組み合わせ・特殊記号をワンタップでコピー"
-   ],
+   ], "es": ["Kaomoji para copiar y pegar", "Conejitos, caritas, letras bonitas y símbolos. Toca y copia"],
    "src": "kaomoji",
    "alt": {
     "en": "https://tools.knittinghiyori.com/en/kaomoji-symbols/",
-    "ja": "https://tools.knittinghiyori.com/ja/kaomoji-symbols/"
+    "ja": "https://tools.knittinghiyori.com/ja/kaomoji-symbols/", "es": "https://tools.knittinghiyori.com/es/kaomoji-symbols/"
    }
   },
   {

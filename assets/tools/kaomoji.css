@@ -313,3 +313,7 @@ color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;max-width:1
 
 /* 對話框鯨魚：格子裡畫出對話框，看得出鯨魚身體 */
 .km .pose pre.wh{background:#DCE5EE;border-radius:16px 16px 16px 4px;padding:6px 10px 4px}
+
+/* 西班牙文選單較長：讓欄位可以縮小，手機才不會被撐寬（2026-12-23） */
+.km .gen-grid>div{min-width:0}
+.km .meter-head select{min-width:0;flex:0 1 auto}

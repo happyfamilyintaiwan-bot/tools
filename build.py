@@ -172,6 +172,12 @@ LANGS['ko'] = dict(
     legal='이 사이트는 방문 분석(Google Analytics, Microsoft Clarity)과 광고(Google AdSense)를 위해 쿠키를 사용하며, 일부 링크는 제휴 링크입니다.',
     back='블로그로 돌아가기', games='게임', privacy='개인정보 처리방침')
 
+LANGS['es'] = dict(
+    path='/es/', hub='/en/', html_lang='es', hreflang='es', ga_lang='es', og_locale='es_MX', cls='l-es', desc='',
+    cats=dict(all='Todo', travel='Viajes', learn='Aprender', life='Vida diaria', social='Texto y redes', money='Dinero', work='Trabajo'),
+    legal='Este sitio usa cookies para estadísticas (Google Analytics, Microsoft Clarity) y anuncios (Google AdSense), y algunos enlaces son de afiliados. ',
+    back='Volver al blog', games='Juegos', privacy='Privacidad')
+
 
 for _L in LANGS.values():
     _L['desc'] = _L['desc'].format(n=len(DATA))
@@ -268,7 +274,8 @@ def head(L, title, desc, canonical, extra='', glyphs='', page_title='tools|工�
 BRAND_SUB = {'zh': '・小工具', 'en': ' · Tools', 'ja': '・ツール'}
 BRAND = {l: '編織日和' + v for l, v in BRAND_SUB.items()}
 BRAND_SUB['ko'] = ' · Tools'
-CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール', 'ko': '도구'}
+BRAND_SUB['es'] = ' · Tools'
+CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール', 'ko': '도구', 'es': 'Herramientas'}
 LOGO = '/icons/logo-knitting-120.webp'   # 正式 logo（與 games /icons/ 同一份）
 BRAND_STYLE = ('<style>.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}'
                '.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16120f;text-decoration:none;'
@@ -317,7 +324,7 @@ def tool_head(lang, tool_id, name, after_crumb=''):
             f'{BRAND_STYLE}<header class="k-head kh-brand-row">{brand_link(lang)}'
             f'<span class="k-label">No.{tool_no(tool_id):02d} · {cat}</span></header>\n'
             f'<div class="k-crumbrow" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px">'
-            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang in ("en", "ko") else "パンくずリスト")}">'
+            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang in ("en", "ko", "es") else "パンくずリスト")}">'
             f'<a href="{L.get("hub", L["path"])}" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">{CRUMB_HOME[lang]}</a> / {cat} / {E(name)}</nav>'
             f'{after_crumb}</div>\n<!--k-head:end-->')
 
@@ -372,7 +379,7 @@ def page_langs_nav(t, lang, slug=''):
     if len(paths) < 2:
         return ''
     a = ''.join(f'<a href="{p}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html_lang"]}" data-google-vignette="false"' + (' aria-current="page"' if l == lang else '')
-                + f'>{dict(zh="中", en="EN", ja="日", ko="한")[l]}</a>' for l, p in paths.items())
+                + f'>{dict(zh="中", en="EN", ja="日", ko="한", es="ES")[l]}</a>' for l, p in paths.items())
     return f'<nav class="k-langs" aria-label="Language">{a}</nav>'
 
 
