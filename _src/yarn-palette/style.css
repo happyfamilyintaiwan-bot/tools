@@ -87,3 +87,4 @@ button:focus-visible,.yarn:focus-within,textarea:focus-visible,input:focus-visib
  .float{display:none}
 }
 @media (max-width:899px){.toast{bottom:140px;width:max-content;max-width:calc(100% - 40px)}.view{margin-bottom:28px}.tool{display:flex;flex-direction:column}.view{order:-1}}
+.own-chart{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:700}

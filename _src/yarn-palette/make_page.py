@@ -36,13 +36,12 @@ def js(o):
     return t
 
 
-def make(lang):
-    X, H, S = T[lang], B.LANGS[lang], T[lang]['s']
+
+def shell(lang, X, slug, tid, ga_title, tool, script, extra=''):
+    """整頁外框：head、JSON-LD、教學、FAQ、相關工具、頁尾。knit-chart 也用這一份。"""
+    H, SLUG, TID = B.LANGS[lang], slug, tid
     path = H['path'] + SLUG + '/'
     url, hub, NAME = B.SITE + path, H['path'], X['name']
-    # 只帶需要的文字：畫面語言一份，prompt 可選的語言各一份（不含 ui）
-    tx = {l: {k: v for k, v in T[l]['js'].items() if l == lang or k != 'ui'} for l in X['prompts']}
-    yp = {'url': url, 'short': url.replace('https://', '').rstrip('/'), 'logo': '/icons/logo-knitting-240.webp', 'name': NAME, 'prompts': X['prompts']}
     alts = ''.join(f'<link rel="alternate" hreflang="{B.LANGS[l]["hreflang"]}" href="{B.SITE}{B.LANGS[l]["path"]}{SLUG}/">\n' for l in T) + f'<link rel="alternate" hreflang="x-default" href="{B.SITE}/{SLUG}/">\n'
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebApplication', 'name': NAME, 'url': url, 'applicationCategory': 'DesignApplication', 'operatingSystem': 'Any', 'inLanguage': H['html_lang'], 'description': X['app'],
@@ -88,12 +87,12 @@ def make(lang):
 {serif}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={B.GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());
-gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"{H["ga_lang"]}",page_title:"tools|工具|毛線配色產生器|作品配色預覽與AI圖片指令"}});
+gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"{H["ga_lang"]}",page_title:"{ga_title}"}});
 (function(){{var dbg=/[?]hy_debug=1/.test(location.search);if(dbg){{gtag("config","{B.GA_ID}",{{debug_mode:true}})}}else{{gtag("config","{B.GA_ID}")}}}})();</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
 <meta name="spec-version" content="{B.SPEC}">
 <style>
-{css.replace("@media (prefers-reduced-motion", FONT[lang][1] + "@media (prefers-reduced-motion", 1)}</style>
+{css.replace("@media (prefers-reduced-motion", extra + FONT[lang][1] + "@media (prefers-reduced-motion", 1)}</style>
 </head>
 <body>
 
@@ -107,76 +106,7 @@ gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"{H["ga_lang"]}",pag
     <p class="lede">{X["lede"]}</p>
   </div>
 
-  <div class="tool" id="tool">
-    <div class="ctrl" id="ctrl">
-      <section>
-        <h2 class="step-h"><span class="no">01</span>{S["h01"]}</h2>
-        <button type="button" class="btn" id="quiz-open">{S["quiz"]}</button>
-        <div class="quiz" id="quiz" hidden>
-          <div class="quiz-h"><span class="mono" id="q-n"></span><button type="button" class="btn sm" id="quiz-x">{S["quiz_x"]}</button></div>
-          <b id="q-t" aria-live="polite"></b>
-          <div class="quiz-p"><button type="button" id="q0"><canvas width="320" height="240"></canvas></button><button type="button" id="q1"><canvas width="320" height="240"></canvas></button></div>
-        </div>
-        <p class="sub">{S["mood_p"]}</p>
-        <div class="chips" id="moods" role="group" aria-label="{S["mood_l"]}"></div>
-        <p class="sub" style="margin-top:18px">{S["chart_p"]}</p>
-        <div class="chart" id="chart" role="group" aria-label="{S["chart_l"]}"></div>
-        <p id="favs" aria-live="polite"></p>
-        <label class="own"><input type="color" id="own" value="#8da9bd">{S["own"]}</label>
-        <label class="btn photo">{S["photo"]}<input type="file" id="photo" accept="image/*"></label>
-        <div id="photo-r" hidden><p class="sub">{S["photo_p"]}</p><div class="pcs" id="photo-c" role="group" aria-label="{S["photo_l"]}"></div></div>
-        <p class="sub fine">{S["photo_n"]}</p>
-      </section>
-      <section>
-        <h2 class="step-h"><span class="no">02</span>{S["h02"]}</h2>
-        <div class="chips" id="works" role="group" aria-label="{S["works_l"]}"></div>
-      </section>
-      <section>
-        <h2 class="step-h"><span class="no">03</span>{S["h03"]}</h2>
-        <div class="chips" id="patterns" role="group" aria-label="{S["pat_l"]}"></div>
-        <p class="sub" style="margin-top:18px">{S["num_p"]}</p>
-        <div class="chips" id="nums" role="group" aria-label="{S["num_l"]}"></div>
-      </section>
-    </div>
-
-    <div class="view">
-      <div class="stagebox"><canvas id="stage" width="920" height="920" role="img" aria-label="{S["stage"]}"></canvas></div>
-      <div class="stagebar"><span id="cap"></span><button type="button" class="btn sm" id="grey" aria-pressed="false">{S["grey"]}</button></div>
-      <p class="note" id="check" role="status"></p>
-      <div class="schemes" id="schemes" role="group" aria-label="{S["dir_l"]}"></div>
-      <button type="button" class="btn" id="shuffle" style="width:100%">{S["shuffle"]}</button>
-      <ul class="sw" id="sw"></ul>
-      <label class="total">{S["total_a"]}<input type="number" id="total" min="1" max="9999" inputmode="numeric" placeholder="200">{S["total_b"]}</label>
-      <button type="button" class="btn" id="save" aria-pressed="false">{S["save"]}</button>
-      <div class="actions"><button type="button" class="btn" id="dl">{S["dl"]}</button><button type="button" class="btn" id="sh">{S["sh"]}</button></div>
-    </div>
-
-    <div class="saved" id="saved" hidden>
-      <h2 class="step-h">{S["saved_h"]}</h2>
-      <p class="sub">{S["saved_p"]}</p>
-      <ul id="saved-l"></ul>
-    </div>
-
-    <div class="pr">
-      <h2 class="step-h"><span class="no">04</span>{S["h04"]}</h2>
-      <div class="prg">
-        <div>
-          <div class="row"><p class="lb sub">{S["scene"]}</p><div class="chips" id="scenes" role="group" aria-label="{S["scene"]}"></div></div>
-          <div class="row"><p class="lb sub">{S["ratio"]}</p><div class="chips" id="ratios" role="group" aria-label="{S["ratio"]}"></div></div>
-          <div class="row"{"" if len(X["prompts"]) > 1 else " hidden"}><p class="lb sub">{S["plang"]}</p><div class="chips" id="langs" role="group" aria-label="{S["plang"]}"></div></div>
-          <div class="row"><p class="lb sub">{S["ref"]}</p><div class="chips" id="refs" role="group" aria-label="{S["ref"]}"></div></div>
-          <div class="ref-row" id="ref-row"><p class="sub">{S["ref_p"]}</p><button type="button" class="btn" id="ref-dl">{S["ref_dl"]}</button></div>
-        </div>
-        <div>
-          <textarea id="prompt" readonly aria-label="{S["prompt"]}"></textarea>
-          <button type="button" class="btn primary" id="copy">{S["copy"]}</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <button type="button" class="float" id="float-b" aria-label="{S["float"]}" hidden><canvas id="float" width="220" height="220"></canvas></button>
-
-  <section class="sec" id="how">
+{tool}  <section class="sec" id="how">
     <div class="sec-h"><h2>{X["how_h"]}</h2></div>
     <ol class="steps">
 {how}    </ol>
@@ -236,9 +166,7 @@ gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"{H["ga_lang"]}",pag
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-var PL = {js(lang)}, YP = {js(yp)},
-TX = {js(tx)};
-{(HERE / 'main.js').read_text(encoding='utf-8')}</script>
+{script}</script>
 </body>
 </html>
 '''
@@ -248,5 +176,87 @@ TX = {js(tx)};
     print('made', out.relative_to(ROOT))
 
 
-for l in T:
-    make(l)
+def make(lang):
+    X, S = T[lang], T[lang]['s']
+    url = B.SITE + B.LANGS[lang]['path'] + SLUG + '/'
+    # 只帶需要的文字：畫面語言一份，prompt 可選的語言各一份（不含 ui）
+    tx = {l: {k: v for k, v in T[l]['js'].items() if l == lang or k != 'ui'} for l in X['prompts']}
+    yp = {'url': url, 'short': url.replace('https://', '').rstrip('/'), 'logo': '/icons/logo-knitting-240.webp', 'name': X['name'], 'prompts': X['prompts']}
+    tool = f'''  <div class="tool" id="tool">
+    <div class="ctrl" id="ctrl">
+      <section>
+        <h2 class="step-h"><span class="no">01</span>{S["h01"]}</h2>
+        <button type="button" class="btn" id="quiz-open">{S["quiz"]}</button>
+        <div class="quiz" id="quiz" hidden>
+          <div class="quiz-h"><span class="mono" id="q-n"></span><button type="button" class="btn sm" id="quiz-x">{S["quiz_x"]}</button></div>
+          <b id="q-t" aria-live="polite"></b>
+          <div class="quiz-p"><button type="button" id="q0"><canvas width="320" height="240"></canvas></button><button type="button" id="q1"><canvas width="320" height="240"></canvas></button></div>
+        </div>
+        <p class="sub">{S["mood_p"]}</p>
+        <div class="chips" id="moods" role="group" aria-label="{S["mood_l"]}"></div>
+        <p class="sub" style="margin-top:18px">{S["chart_p"]}</p>
+        <div class="chart" id="chart" role="group" aria-label="{S["chart_l"]}"></div>
+        <p id="favs" aria-live="polite"></p>
+        <label class="own"><input type="color" id="own" value="#8da9bd">{S["own"]}</label>
+        <label class="btn photo">{S["photo"]}<input type="file" id="photo" accept="image/*"></label>
+        <div id="photo-r" hidden><p class="sub">{S["photo_p"]}</p><div class="pcs" id="photo-c" role="group" aria-label="{S["photo_l"]}"></div></div>
+        <p class="sub fine">{S["photo_n"]}</p>
+      </section>
+      <section>
+        <h2 class="step-h"><span class="no">02</span>{S["h02"]}</h2>
+        <div class="chips" id="works" role="group" aria-label="{S["works_l"]}"></div>
+      </section>
+      <section>
+        <h2 class="step-h"><span class="no">03</span>{S["h03"]}</h2>
+        <div class="chips" id="patterns" role="group" aria-label="{S["pat_l"]}"></div>
+        <p style="margin:6px 0 0"><a class="own-chart" id="to-chart" href="{B.LANGS[lang]['path']}knitting-chart-maker/" data-cta="related" data-cta-type="tool" data-option="knit_chart" {V}>{S["to_chart"]}</a></p>
+        <p class="sub" style="margin-top:18px">{S["num_p"]}</p>
+        <div class="chips" id="nums" role="group" aria-label="{S["num_l"]}"></div>
+      </section>
+    </div>
+
+    <div class="view">
+      <div class="stagebox"><canvas id="stage" width="920" height="920" role="img" aria-label="{S["stage"]}"></canvas></div>
+      <div class="stagebar"><span id="cap"></span><button type="button" class="btn sm" id="grey" aria-pressed="false">{S["grey"]}</button></div>
+      <p class="note" id="check" role="status"></p>
+      <div class="schemes" id="schemes" role="group" aria-label="{S["dir_l"]}"></div>
+      <button type="button" class="btn" id="shuffle" style="width:100%">{S["shuffle"]}</button>
+      <ul class="sw" id="sw"></ul>
+      <label class="total">{S["total_a"]}<input type="number" id="total" min="1" max="9999" inputmode="numeric" placeholder="200">{S["total_b"]}</label>
+      <button type="button" class="btn" id="save" aria-pressed="false">{S["save"]}</button>
+      <div class="actions"><button type="button" class="btn" id="dl">{S["dl"]}</button><button type="button" class="btn" id="sh">{S["sh"]}</button></div>
+    </div>
+
+    <div class="saved" id="saved" hidden>
+      <h2 class="step-h">{S["saved_h"]}</h2>
+      <p class="sub">{S["saved_p"]}</p>
+      <ul id="saved-l"></ul>
+    </div>
+
+    <div class="pr">
+      <h2 class="step-h"><span class="no">04</span>{S["h04"]}</h2>
+      <div class="prg">
+        <div>
+          <div class="row"><p class="lb sub">{S["scene"]}</p><div class="chips" id="scenes" role="group" aria-label="{S["scene"]}"></div></div>
+          <div class="row"><p class="lb sub">{S["ratio"]}</p><div class="chips" id="ratios" role="group" aria-label="{S["ratio"]}"></div></div>
+          <div class="row"{"" if len(X["prompts"]) > 1 else " hidden"}><p class="lb sub">{S["plang"]}</p><div class="chips" id="langs" role="group" aria-label="{S["plang"]}"></div></div>
+          <div class="row"><p class="lb sub">{S["ref"]}</p><div class="chips" id="refs" role="group" aria-label="{S["ref"]}"></div></div>
+          <div class="ref-row" id="ref-row"><p class="sub">{S["ref_p"]}</p><button type="button" class="btn" id="ref-dl">{S["ref_dl"]}</button></div>
+        </div>
+        <div>
+          <textarea id="prompt" readonly aria-label="{S["prompt"]}"></textarea>
+          <button type="button" class="btn primary" id="copy">{S["copy"]}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="float" id="float-b" aria-label="{S["float"]}" hidden><canvas id="float" width="220" height="220"></canvas></button>
+
+'''
+    script = f'var PL = {js(lang)}, YP = {js(yp)},\nTX = {js(tx)};\n' + (HERE / 'main.js').read_text(encoding='utf-8')
+    shell(lang, X, SLUG, TID, 'tools|工具|毛線配色產生器|作品配色預覽與AI圖片指令', tool, script)
+
+
+if __name__ == '__main__':
+    for l in T:
+        make(l)

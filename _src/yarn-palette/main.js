@@ -308,6 +308,7 @@ function render(){
   press($("works"), S.work); press($("patterns"), S.pattern); press($("nums"), S.n); press($("scenes"), S.scene); press($("ratios"), S.ratio); press($("langs"), S.lang); press($("refs"), S.ref); $("ref-row").hidden = S.ref !== "preview"; savedUi();
   $("grey").setAttribute("aria-pressed", S.grey ? "true" : "false");
   $("prompt").value = prompt_();
+  $("to-chart").href = $("to-chart").getAttribute("href").split("#")[0] + "#c=" + S.cols.slice(0,3).map(function(h){ return h.slice(1); }).join("-");
 }
 function percent(){
   var p = S.share.map(function(v){ return Math.max(1, Math.round(v*100)); }), s = p.reduce(function(a,b){ return a+b; }, 0), m = p.indexOf(Math.max.apply(null, p)); p[m] += 100-s; return p;
@@ -591,9 +592,9 @@ try{
 
 /* 打開別人分享的配色：格式不對就忽略 */
 function openShared(){
-  /* 從「照片配色色票產生器」帶顏色過來 */
-  var q = /^#f=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,2})$/i.exec(location.hash);
-  if (q) { S.favs = q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }); S.touched = true; entry = "color_palette"; regen(); return true; }
+  /* 帶顏色過來：f＝照片配色色票產生器、k＝織圖換色編輯器 */
+  var q = /^#([fk])=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,2})$/i.exec(location.hash);
+  if (q) { S.favs = q[2].toLowerCase().split("-").map(function(x){ return "#" + x; }); S.touched = true; entry = q[1] === "k" ? "knit_chart" : "color_palette"; regen(); return true; }
   var o = parseSet(location.hash.slice(1)); if (!o) return false;
   useSet(o); entry = "shared";
   track("open_shared", {option:S.pattern, source:S.work, item_count:S.n}); return true;

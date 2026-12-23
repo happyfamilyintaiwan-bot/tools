@@ -1,4 +1,4 @@
-/* 織圖辨識核心（原型）：黑白符號或彩色方格都可以。只在瀏覽器裡算，不上傳。
+/* 織圖辨識核心：黑白符號或彩色方格都可以。只在瀏覽器裡算，不上傳。
    流程：找外框四角 → 拉正 → 找針數與排數 → 每格取樣 → 相同的符號歸成一組。
    本檔不出現「和號」字元（core §3-1）。 */
 var Chart = (function(){
@@ -77,11 +77,11 @@ var Chart = (function(){
     return {W:W, H:H, rgb:rgb, g:g};
   }
   /* 每一直行（或橫列）像不像格線：和兩側有差異的比例 */
-  function profile(F, vert){
+  function profile(F, vert, p0, p1){
     var N = vert ? F.W : F.H, M = vert ? F.H : F.W, pad = Math.round(M*PAD/(1+2*PAD)), out = new Float32Array(N), D = Math.max(2, Math.round(N/500)), cnt = 0;
     for (var a = D; a < N-D; a++) {
       var hit = 0; cnt = 0;
-      for (var b = pad; b < M-pad; b += 2) {
+      for (var b = Math.round(pad + (M-2*pad)*(p0 || 0)); b < pad + (M-2*pad)*(p1 || 1); b += 2) {
         var i = vert ? b*F.W+a : a*F.W+b, st = vert ? D : D*F.W, v = F.g[i], l = F.g[i-st], r = F.g[i+st]; cnt++;
         if (Math.min(l,r) - v > 9) hit += 1; else if (Math.abs(l-r) > 45) hit += 0.8;
       }
@@ -91,7 +91,13 @@ var Chart = (function(){
   }
   /* 試每個可能的格數，允許外框有一點誤差 */
   function count(F, vert){
-    var pr = profile(F, vert), N = pr.length, unit = N/(1+2*PAD), lo = N*PAD/(1+2*PAD), res = [], p2 = new Float32Array(N), i;
+    var best = count1(F, vert); if (best.s > 0.6) if (best.n > 11) return best;
+    /* 書頁彎曲時整張的線會糊掉，改看其中一段 */
+    [[0,0.2],[0.2,0.4],[0.4,0.6],[0.6,0.8],[0.8,1]].forEach(function(p){ var q = count1(F, vert, p[0], p[1]); if (q.s > best.s + 0.12) best = q; else if (best.n < 12) if (q.n > best.n*2) if (q.s > 0.5) best = q; });
+    return best;
+  }
+  function count1(F, vert, p0, p1){
+    var pr = profile(F, vert, p0, p1), N = pr.length, unit = N/(1+2*PAD), lo = N*PAD/(1+2*PAD), res = [], p2 = new Float32Array(N), i;
     for (i = 1; i < N-1; i++) p2[i] = Math.max(pr[i-1], pr[i], pr[i+1]);
     /* 粗線不能蓋過細線：強度設上限 */
     var srt = Array.prototype.slice.call(p2).sort(function(a, b){ return b-a; }), cap = Math.max(0.15, srt[Math.floor(N*0.03)]*0.6);
@@ -135,15 +141,43 @@ var Chart = (function(){
       return (q[b*K+a]*(1-u) + q[b*K+a+1]*u)*(1-v) + (q[(b+1)*K+a]*(1-u) + q[(b+1)*K+a+1]*u)*v;
     };
   }
-  var Z = 12, ZZ = Z*Z;
-  function cells(F, gx, gy){
+  /* 書頁彎曲校正：每一小區各自對齊格線，回傳每格的位移 */
+  function warp(F, gx, gy){
+    var D = Math.max(2, Math.round(Math.max(F.W,F.H)/500)), tx = Math.max(1, Math.round(gx.n/5)), ty = Math.max(1, Math.round(gy.n/5)), W = F.W, H = F.H;
+    var one = function(vert, u0, u1, G, v0, v1, start){ /* u：跨線方向的格號範圍；v：沿線方向的像素範圍 */
+      var L = G.d*0.35, st = Math.max(0.5, G.d/24), best = -9, out = start, sp = vert ? D : D*W;
+      for (var o = start-L; o <= start+L; o += st) {
+        var sc = 0, n = 0;
+        for (var i = u0; i <= u1; i++) { var p = Math.round(G.a + i*G.d + o); if (p < D) continue; if (p >= (vert ? W : H)-D) continue;
+          for (var q = Math.max(0, Math.round(v0)); q < Math.min(vert ? H : W, v1); q += 2) { var k = vert ? q*W+p : p*W+q, v = F.g[k], l = F.g[k-sp], e = F.g[k+sp]; n++; if (Math.min(l,e)-v > 7) sc += 1; else if (Math.abs(l-e) > 45) sc += 0.6; } }
+        sc = sc/Math.max(1,n) - 0.05*Math.abs(o-start)/G.d; if (sc > best) { best = sc; out = o; }
+      }
+      return out;
+    };
+    var X = [], Y = [], a, b, mx = Math.floor(tx/2), my = Math.floor(ty/2);
+    var run = function(vert, A, ta, tb, G, Q){ /* 從中間往外，一區接一區跟著彎 */
+      var idx = []; for (b = 0; b < ty; b++) for (a = 0; a < tx; a++) idx.push([a,b]);
+      idx.sort(function(p, q){ return Math.abs(p[0]-mx)+Math.abs(p[1]-my)-Math.abs(q[0]-mx)-Math.abs(q[1]-my); });
+      idx.forEach(function(t){
+        var near = [], s0 = 0; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ var na = t[0]+d[0], nb = t[1]+d[1]; if (na < 0) return; if (nb < 0) return; if (na >= tx) return; var v = A[nb*tx+na]; if (v !== undefined) near.push(v); });
+        if (near.length) s0 = near.reduce(function(x, y){ return x+y; }, 0)/near.length;
+        var i = vert ? t[0] : t[1], j = vert ? t[1] : t[0], c0 = Math.floor(i*G.n/ta), c1 = Math.floor((i+1)*G.n/ta), r0 = Q.a + j*Q.n/tb*Q.d, r1 = Q.a + (j+1)*Q.n/tb*Q.d;
+        A[t[1]*tx+t[0]] = one(vert, c0, c1, G, r0, r1, s0);
+      });
+    };
+    run(true, X, tx, ty, gx, gy); run(false, Y, ty, tx, gy, gx);
+    var get = function(A, c, r){ var u = Math.max(0, Math.min(tx-1, (c+0.5)/gx.n*tx-0.5)), v = Math.max(0, Math.min(ty-1, (r+0.5)/gy.n*ty-0.5)), a = Math.min(tx-1, Math.floor(u)), b = Math.min(ty-1, Math.floor(v)), a1 = Math.min(tx-1,a+1), b1 = Math.min(ty-1,b+1); u -= a; v -= b; return (A[b*tx+a]*(1-u) + A[b*tx+a1]*u)*(1-v) + (A[b1*tx+a]*(1-u) + A[b1*tx+a1]*u)*v; };
+    return function(c, r){ return [get(X, c, r), get(Y, c, r)]; };
+  }
+  var Z = 16, ZZ = Z*Z;
+  function cells(F, gx, gy, off){
     var bg = paper(F), out = [], ink = [], r, c;
     for (r = 0; r < gy.n; r++) for (c = 0; c < gx.n; c++) {
-      var f = new Float32Array(ZZ), col = [0,0,0], x0 = gx.a + c*gx.d, y0 = gy.a + r*gy.d, m = 0, w = bg(x0+gx.d/2, y0+gy.d/2);
+      var f = new Float32Array(ZZ), col = [0,0,0], sh = off(c, r), x0 = gx.a + c*gx.d + sh[0], y0 = gy.a + r*gy.d + sh[1], m = 0, w = bg(x0+gx.d/2, y0+gy.d/2);
       for (var j = 0; j < Z; j++) for (var i = 0; i < Z; i++) {
         /* 每一小格取平均，雜訊才不會影響 */
         var xa = x0 + gx.d*(0.14 + 0.72*i/Z), xb = x0 + gx.d*(0.14 + 0.72*(i+1)/Z), ya = y0 + gy.d*(0.14 + 0.72*j/Z), yb = y0 + gy.d*(0.14 + 0.72*(j+1)/Z), s = 0, k = 0;
-        for (var y = Math.round(ya); y < Math.max(Math.round(ya)+1, yb); y++) for (var x = Math.round(xa); x < Math.max(Math.round(xa)+1, xb); x++) { var p = Math.max(0,Math.min(F.H-1,y))*F.W + Math.max(0,Math.min(F.W-1,x)); s += F.g[p]; k++; if (j > 2) if (j < 9) if (i > 2) if (i < 9) { col[0] += F.rgb[p*3]; col[1] += F.rgb[p*3+1]; col[2] += F.rgb[p*3+2]; m++; } }
+        for (var y = Math.round(ya); y < Math.max(Math.round(ya)+1, yb); y++) for (var x = Math.round(xa); x < Math.max(Math.round(xa)+1, xb); x++) { var p = Math.max(0,Math.min(F.H-1,y))*F.W + Math.max(0,Math.min(F.W-1,x)); s += F.g[p]; k++; if (j > 3) if (j < 12) if (i > 3) if (i < 12) { col[0] += F.rgb[p*3]; col[1] += F.rgb[p*3+1]; col[2] += F.rgb[p*3+2]; m++; } }
         f[j*Z+i] = Math.max(0, 1 - s/k/w);
       }
       var o = {f:f, rgb:col.map(function(v){ return Math.min(255, v/m/w*250); })}; out.push(o); ink.push(Math.max.apply(null, f));
@@ -164,13 +198,14 @@ var Chart = (function(){
   function diff(a, b){
     var dc = Math.sqrt(Math.pow(a.ch[0]-b.ch[0],2) + Math.pow(a.ch[1]-b.ch[1],2) + Math.pow(a.ch[2]-b.ch[2],2))/0.09, dm = Math.abs(a.m-b.m)/0.13, lo = Math.max(dc, dm);
     if (lo > 2.5) return lo;
+    /* 比線條形狀：差異除以線條本身的份量，細線符號才分得開 */
     var best = 9;
-    for (var sy = -1; sy < 2; sy++) for (var sx = -1; sx < 2; sx++) {
-      var s = 0, n = 0;
-      for (var j = Math.max(0,sy); j < Math.min(Z,Z+sy); j++) for (var i = Math.max(0,sx); i < Math.min(Z,Z+sx); i++) { var t = a.f[j*Z+i] - b.f[(j-sy)*Z+i-sx]; s += t*t; n++; }
-      best = Math.min(best, Math.sqrt(s/n));
+    for (var sy = -2; sy < 3; sy++) for (var sx = -2; sx < 3; sx++) {
+      var s = 0, n = 0, e = 0;
+      for (var j = Math.max(0,sy); j < Math.min(Z,Z+sy); j++) for (var i = Math.max(0,sx); i < Math.min(Z,Z+sx); i++) { var p = a.f[j*Z+i], q = b.f[(j-sy)*Z+i-sx]; s += (p-q)*(p-q); e += p*p + q*q; n++; }
+      best = Math.min(best, Math.sqrt(s/n/(e/n/2 + 0.02)));
     }
-    return Math.max(lo, best/0.2);
+    return Math.max(lo, best/0.38);
   }
   function mean(list){
     var o = {f:new Float32Array(ZZ), ch:[0,0,0], rgb:[0,0,0], m:0, n:list.length};
@@ -192,8 +227,10 @@ var Chart = (function(){
     cen.sort(function(a, b){ return a.m-b.m; }); /* 淺到深：空白在最前面 */
     var sure = []; lab = cs.map(function(c, k){ var q = near(c); sure[k] = q[1] < 1.15 ? q[1] < q[2]*0.75 : false; return q[0]; });
     cen.forEach(function(o, i){ o.n = lab.filter(function(v){ return v === i; }).length; });
+    /* 每組挑一格最像平均的，介面用它從原圖裁小圖 */
+    cen.forEach(function(o, i){ var d = 99; o.pick = 0; lab.forEach(function(v, k){ if (v !== i) return; var q = diff(cs[k], o); if (q < d) { d = q; o.pick = k; } }); });
     return {groups:cen, map:lab, sure:sure};
   }
-  function read(F, gx, gy){ var r = group(cells(F, gx, gy)); r.w = gx.n; r.h = gy.n; return r; }
+  function read(F, gx, gy){ var off = warp(F, gx, gy), r = group(cells(F, gx, gy, off)); r.off = off; r.w = gx.n; r.h = gy.n; return r; }
   return {corners:corners, flat:flat, count:count, fit:fit, read:read, homo:homo, PAD:PAD, Z:Z};
 })();
