@@ -724,6 +724,30 @@
     "予祝日和",
     "叶った未来を日記に書いて、なぞって、寝る前に感謝を10個書くツール"
    ]
+  },
+  {
+   "id": "yarn_palette",
+   "cats": [
+    "life"
+   ],
+   "url": "https://tools.knittinghiyori.com/yarn-color-palette/",
+   "ui": [
+    "zh"
+   ],
+   "page": "yarn-color-palette",
+   "new": true,
+   "zh": [
+    "毛線配色產生器",
+    "選顏色、作品和織圖，開織前先看配色，還能複製 AI 圖片指令"
+   ],
+   "en": [
+    "Yarn Color Palette Generator",
+    "Preview yarn colors on hats, sweaters and blankets, then copy a prompt for AI images"
+   ],
+   "ja": [
+    "毛糸の配色シミュレーター",
+    "色・作品・編み図を選んで配色を確認、AI画像用プロンプトもコピーできる"
+   ]
   }
  ]
 }
