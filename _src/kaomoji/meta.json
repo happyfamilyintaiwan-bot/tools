@@ -19,19 +19,22 @@
    "url": "https://knittinghiyori.com/line-hidden-features-tips/",
    "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀",
    "en": "5 hidden LINE features worth knowing",
-   "ja": "LINEの隠れた便利機能5選"
+   "ja": "LINEの隠れた便利機能5選",
+   "es": "5 funciones ocultas de LINE que conviene conocer"
   },
   {
    "url": "https://knittinghiyori.com/chatgpt-image-2-line-sticker-guide/",
    "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架",
    "en": "Making LINE stickers with ChatGPT, start to finish",
-   "ja": "ChatGPTでLINEスタンプを作って販売するまで"
+   "ja": "ChatGPTでLINEスタンプを作って販売するまで",
+   "es": "Cómo hacer stickers de LINE con ChatGPT"
   },
   {
    "url": "https://knittinghiyori.com/how-to-make-stickers-die-cut-round-seal/",
    "zh": "自己送印貼紙：刀模貼紙、圓形貼紙、封口貼怎麼選",
    "en": "Printing your own stickers: die-cut, round or seal",
-   "ja": "オリジナルステッカーの作り方：型抜き・丸型・封かんシール"
+   "ja": "オリジナルステッカーの作り方：型抜き・丸型・封かんシール",
+   "es": "Cómo imprimir tus propios stickers: troquelados, redondos o de sello"
   }
  ],
  "aff": {},
@@ -87,6 +90,32 @@
     "登録不要・タップでコピー"
    ],
    "howto": "顔文字ジェネレーターで顔文字をコピーする方法"
+  },
+  "es": {
+   "name": "Kaomoji para copiar y pegar",
+   "title": "Kaomoji para copiar y pegar: conejitos, letras bonitas y símbolos (gratis)",
+   "desc": "Kaomoji para copiar y pegar gratis: conejitos y gatitos con corazones, caritas japonesas, letras bonitas para Instagram, separadores, estrellas y lazos. Toca uno y pégalo en Instagram, WhatsApp, TikTok o Discord.",
+   "app_desc": "Generador de kaomoji gratis en línea: conejitos y gatitos de texto, 1152 caritas para combinar, letras bonitas, separadores, símbolos y espacio invisible. Toca para copiar.",
+   "features": [
+    "Conejitos de texto (18 poses × 50 objetos)",
+    "1152 kaomoji para combinar",
+    "Letras bonitas para Instagram",
+    "Estrellas, lazos y gatos con puntos",
+    "Separadores y decoraciones para historias",
+    "Símbolos y números en círculo",
+    "Espacio invisible para saltos de línea",
+    "Sin registro, toca para copiar"
+   ],
+   "howto": "Cómo copiar y pegar kaomoji"
   }
+ },
+ "langs": [
+  "zh",
+  "en",
+  "ja",
+  "es"
+ ],
+ "more_h": {
+  "es": "Más herramientas para tus redes"
  }
 }

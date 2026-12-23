@@ -10,5 +10,9 @@
  "ja": {
   "fbT": "ほしい顔文字や機能があれば、メールで教えてください：",
   "toast": "コピーしました"
+ },
+ "es": {
+  "fbT": "¿Quieres más kaomoji o funciones? Escríbeme: ",
+  "toast": "Copiado"
  }
 }
