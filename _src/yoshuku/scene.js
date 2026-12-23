@@ -7,7 +7,7 @@ window.__ysEvents=[];
 function track(n,p){window.__ysEvents.push([n,p]);if(DEBUG)console.log("[hy-tool]",n,p);if(window.gtag)gtag("event",n,p)}
 if(LIVE&&on){
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());
-  var set={content_group:"tool",tool_id:"yoshuku",page_lang:"zh-Hant",page_title:document.body.dataset.title};if(DEBUG)set.debug_mode=true;
+  var set={content_group:"tool",tool_id:"yoshuku",page_lang:document.body.dataset.lang||"zh-Hant",page_title:document.body.dataset.title};if(DEBUG)set.debug_mode=true;
   gtag("set",set);gtag("config","G-ZQZHTYTRMQ");
   var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ";document.head.appendChild(s);
 }
