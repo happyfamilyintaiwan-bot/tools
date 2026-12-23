@@ -713,7 +713,8 @@
    ],
    "alt": {
     "en": "https://tools.knittinghiyori.com/en/yoshuku-future-diary/",
-    "ja": "https://tools.knittinghiyori.com/ja/yoshuku-future-diary/"
+    "ja": "https://tools.knittinghiyori.com/ja/yoshuku-future-diary/",
+    "es": "https://tools.knittinghiyori.com/es/yoshuku-future-diary/"
    },
    "page": "yoshuku-future-diary",
    "subpages": "_src/yoshuku/scenes.{lang}.json",
@@ -729,6 +730,10 @@
    "ja": [
     "予祝日和",
     "予祝ノートの例文80。自分の日記に直して、なぞって書ける。感謝日記つき"
+   ],
+   "es": [
+    "Yoshuku: Diario del Futuro",
+    "80 ejemplos de diario de manifestación para escribir a mano o imprimir"
    ]
   },
   {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""產生工具主頁：中文 /yoshuku-future-diary/、日文 /ja/yoshuku-future-diary/。
+"""產生工具主頁：中文在 /yoshuku-future-diary/，日、英、西文在 /ja/、/en/、/es/ 底下。
 各語言的內容分開寫（page.<語言>.html、examples.<語言>.json、scenes.<語言>.json），不互相翻譯。
 main.js 只有一份；js.ja.json 是介面字串對照表，漏一句就會停下來報錯。改完跑：
    python3 _src/yoshuku/make_scenes.py && python3 build.py"""
@@ -20,7 +20,11 @@ LG = {
     'en': dict(path='en/' + SLUG, name='Yoshuku: Future Diary', html='en', hub=('Tools', 'en/'), js='yoshuku.en.js', sep='. ', stop='.', thx='{}. Thank you.', use='Use this', put='Add', how='How to write a scripting journal entry', cur='USD',
                desc='80 scripting manifestation examples you can edit, trace by hand on screen, or print as a handwriting practice sheet. Your writing stays on your device.',
                js_data=dict(lang='en', line=True, max=240, wmax=80, tmax=80, dayEnd='', cur='usd_own_', font='Patrick Hand', head='EB Garamond', fallback='"Segoe Print","Bradley Hand"')),
+    'es': dict(path='es/' + SLUG, name='Yoshuku: Diario del Futuro', html='es', hub=('Herramientas', 'en/'), js='yoshuku.es.js', sep='. ', stop='.', thx='{}. Gracias.', use='Usar', put='Añadir', how='Cómo escribir una página del diario de manifestación', cur='USD',
+               desc='80 ejemplos de diario de manifestación para cambiar, repasar a mano en la pantalla o imprimir en PDF, y 20 ejemplos de gratitud. Lo que escribes se queda en tu dispositivo.',
+               js_data=dict(lang='es', line=True, max=240, wmax=80, tmax=80, dayEnd='', cur='usd_own_', font='Patrick Hand', head='EB Garamond', letter='Carta', fallback='"Segoe Print","Bradley Hand"')),
 }
+
 def load(f):
     s = (SRC / f).read_text(encoding='utf-8')
     return json.loads(re.sub(r"(?<=[A-Za-z])'(?=[a-z])", '’', s) if '.en.' in f else s)  # 英文撇號一律用彎的

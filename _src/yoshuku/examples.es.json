@@ -50,7 +50,7 @@
    ["Hoy se conocieron nuestras familias. Hubo postre y una sobremesa larguísima","playful",3],
    ["Fui al cine a solas y me encantó la película","plain",1],
    ["Pusimos fecha. Está marcada en el calendario de la cocina","playful",2],
-   ["Cuando estamos juntos puedo hablar con mi voz de siempre","thanks",1]],
+   ["A su lado puedo hablar con mi voz de siempre","thanks",1]],
    "bless":["Que te quieran como de verdad necesitas.","Que te trates con el mismo cariño que das."]},
   {"id":"health","name":"Bienestar","h":"Ejemplos de bienestar y hábitos","ask":"Te despiertas con energía. ¿Qué es lo primero que notas?","lines":[
    ["Me desperté antes que la alarma, con ganas de levantarme","playful",0],
