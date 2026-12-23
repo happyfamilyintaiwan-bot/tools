@@ -62,8 +62,10 @@ function art(p, pouring){
   $("steam").toggleAttribute("hidden", p < 1);
   $("lvl").style.transform = "translateY(" + (108 - 82 * Math.max(0, p - 0.05) / 0.95).toFixed(1) + "px)";
   var fill = Math.min(1, p / 0.1), press = Math.max(0, (p - 0.9) / 0.1);
-  $("fplvl").style.transform = "translateY(" + (170 - 150 * fill).toFixed(1) + "px)";
-  $("plunger").style.transform = "translateY(" + (p < 0.1 ? -14 : 150 * press).toFixed(1) + "px)";
+  $("fplvl").style.transform = "translateY(" + (170 - 140 * fill).toFixed(1) + "px)";
+  all(".plunge").forEach(function(e){ e.style.transform = "translateY(" + (128 * press).toFixed(1) + "px)"; });
+  $("grounds").style.opacity = p < 0.1 ? 0 : 1;
+  $("press").style.opacity = $("stage").dataset.phase === "brew" ? (p < 0.1 ? 0 : 1) : 1; /* 倒水時蓋子還沒蓋上 */
 }
 function total(){ return rec().steps.reduce(function(a, s){ return a + s.sec; }, 0); }
 function draw(){
