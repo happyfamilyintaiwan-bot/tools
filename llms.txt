@@ -30,7 +30,7 @@
 - [照片配色色票產生器](https://tools.knittinghiyori.com/color-palette-from-photo/)：上傳照片抓出主色 HEX 色碼，可匯出 Procreate 色票（en: https://tools.knittinghiyori.com/en/color-palette-from-photo/、ja: https://tools.knittinghiyori.com/ja/color-palette-from-photo/）
 - [手機跑馬燈](https://tools.knittinghiyori.com/led-banner/)：演唱會應援燈牌、接機牌，附韓日文應援句，全螢幕無廣告（en: https://tools.knittinghiyori.com/en/led-banner/、ja: https://tools.knittinghiyori.com/ja/led-banner/、ko: https://tools.knittinghiyori.com/ko/led-banner/）
 - [拾光日和](https://tools.knittinghiyori.com/little-glow-journal/)：每天記下三件好事，收進拾光罐，搖一搖回味；內容只存在你的裝置
-- [預祝日和](https://tools.knittinghiyori.com/yoshuku-future-diary/)：未來日記範例 80 句，線上寫、描寫、下載字帖，附感恩日記範例（ja: https://tools.knittinghiyori.com/ja/yoshuku-future-diary/）
+- [預祝日和](https://tools.knittinghiyori.com/yoshuku-future-diary/)：未來日記範例 80 句，線上寫、描寫、下載字帖，附感恩日記範例（en: https://tools.knittinghiyori.com/en/yoshuku-future-diary/、ja: https://tools.knittinghiyori.com/ja/yoshuku-future-diary/）
 - [毛線配色產生器](https://tools.knittinghiyori.com/yarn-color-palette/)：選顏色、作品和織圖，開織前先看配色，還能複製 AI 圖片指令（en: https://tools.knittinghiyori.com/en/yarn-color-palette/、ja: https://tools.knittinghiyori.com/ja/yarn-color-palette/）
 - [手沖新手計時器](https://tools.knittinghiyori.com/pour-over-timer/)：V60、法式濾壓壺跟著步驟倒水，沖完告訴你下一杯怎麼調
 - [織圖換色編輯器](https://tools.knittinghiyori.com/knitting-chart-maker/)：黑白織圖拍下來，換成自己的毛線顏色，直接套到毛帽、毛衣上看（en: https://tools.knittinghiyori.com/en/knitting-chart-maker/、ja: https://tools.knittinghiyori.com/ja/knitting-chart-maker/）

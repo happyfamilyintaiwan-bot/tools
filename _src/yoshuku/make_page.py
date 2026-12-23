@@ -12,12 +12,20 @@ SITE = 'https://tools.knittinghiyori.com/'
 LG = {
     'zh': dict(path=SLUG, name='預祝日和', html='zh-Hant-TW', hub=('小工具', ''), js='yoshuku.js', sep='，', thx='{}，謝謝！', use='用這句', put='放進去', how='線上寫未來日記的步驟', cur='TWD',
                desc='未來日記範例 80 句，線上寫成自己的日記，描寫或下載字帖，附顯化日記模板與感恩日記範例。內容只存在你的裝置。',
-               js_data=dict(lang='zh-Hant', dayEnd='', cur='twd_', font='LXGW WenKai TC', fallback='"Kaiti TC","BiauKai"')),
+               js_data=dict(lang='zh-Hant', max=60, wmax=30, tmax=40, dayEnd='', cur='twd_', font='LXGW WenKai TC', fallback='"Kaiti TC","BiauKai"')),
     'ja': dict(path='ja/' + SLUG, name='予祝日和', html='ja', hub=('ツール', 'ja/'), js='yoshuku.ja.js', sep='。', thx='{}。ありがとう', use='使う', put='入れる', how='予祝ノートの書き方', cur='JPY',
                desc='予祝ノートの例文80文を自分の日記に直して、画面でなぞったり、A4のなぞり書きシートを印刷したりできます。内容は端末にだけ保存されます。',
-               js_data=dict(lang='ja', dayEnd='）', cur='jpy_', font='Klee One', fallback='"Hiragino Mincho ProN","Yu Mincho"')),
+               js_data=dict(lang='ja', max=60, wmax=30, tmax=40, dayEnd='）', cur='jpy_', font='Klee One', fallback='"Hiragino Mincho ProN","Yu Mincho"')),
+    # 橫書語言：js_data 的 line=True 會改用橫線、一行一行描寫；自填價格用 usd_own_，才不會和 usd_2999（＝29.99）混在一起
+    'en': dict(path='en/' + SLUG, name='Yoshuku: Future Diary', html='en', hub=('Tools', 'en/'), js='yoshuku.en.js', sep='. ', stop='.', thx='{}. Thank you.', use='Use this', put='Add', how='How to write a scripting journal entry', cur='USD',
+               desc='80 scripting manifestation examples you can edit, trace by hand on screen, or print as a handwriting practice sheet. Your writing stays on your device.',
+               js_data=dict(lang='en', line=True, max=240, wmax=80, tmax=80, dayEnd='', cur='usd_own_', font='Patrick Hand', head='EB Garamond', fallback='"Segoe Print","Bradley Hand"')),
 }
-load = lambda f: json.loads((SRC / f).read_text(encoding='utf-8'))
+def load(f):
+    s = (SRC / f).read_text(encoding='utf-8')
+    return json.loads(re.sub(r"(?<=[A-Za-z])'(?=[a-z])", '’', s) if '.en.' in f else s)  # 英文撇號一律用彎的
+
+
 ALL = {k: load(f'scenes.{k}.json') for k in LG}
 CJK = re.compile('[\u3000-\u9fff\uff00-\uffef]')
 
@@ -29,6 +37,11 @@ def alternates(slug=''):
         return ''
     u = lambda k: f'{SITE}{LG[k]["path"]}/{slug + "/" if slug else ""}'
     return ''.join(f'<link rel="alternate" hreflang="{"zh-Hant" if k == "zh" else k}" href="{u(k)}">\n' for k in have) + f'<link rel="alternate" hreflang="x-default" href="{u("zh")}">'
+
+
+def curly(s):
+    """英文的直撇號換成彎撇號（it's → it’s）；只動字母中間的"""
+    return re.sub(r"(?<=[A-Za-z])'(?=[a-z])", '’', s)
 
 
 def main_js(lang):
@@ -87,12 +100,12 @@ def make(lang):
     url = SITE + G['path'] + '/'
     data = load(f'examples.{lang}.json')
     page = (SRC / f'page.{lang}.html').read_text(encoding='utf-8')
-    sentence = lambda l: f"{l[0]}{G['sep']}{data['tones'][l[1]]['ends'][l[2]]}。"
+    sentence = lambda l: f"{l[0]}{G['sep']}{data['tones'][l[1]]['ends'][l[2]]}{G.get('stop', '。')}"
     th = ''.join(f'<div><h3>{html.escape(n)}</h3><ul>' + ''.join(f'<li><span>{G["thx"].format(t)}</span><button type="button" class="txt" data-thx="{t}">{G["put"]}</button></li>' for t in L) + '</ul></div>' for n, L in data['thanks'])
     ex = ''
     for i, s in enumerate(data['scenes']):
         lis = ''.join(f'<li>{html.escape(sentence(l))} <button type="button" class="txt" data-use="{s["id"]}:{n}">{G["use"]}</button></li>' for n, l in enumerate(s['lines']))
-        ex += f'<details class="scn" id="ex-{s["id"]}"{" open" if i == 0 else ""}><summary>{s["h"]}</summary><p class="bl">{s["bless"][0]}{s["bless"][1]}</p><ol>{lis}</ol></details>\n'
+        ex += f'<details class="scn" id="ex-{s["id"]}"{" open" if i == 0 else ""}><summary>{s["h"]}</summary><p class="bl">{s.get("ask") or s["bless"][0] + s["bless"][1]}</p><ol>{lis}</ol></details>\n'
     sx = ''.join(f'<a href="/{G["path"]}/{s["slug"]}/" data-cta="related" data-cta-type="tool">{s["h1"]}</a>' for s in ALL[lang])
     faq = re.search(r'<section class="sec faq".*?</section>', page, re.S).group(0)
     qa = [(text(q), text(a)) for q, a in re.findall(r'<summary>(.*?)</summary><p>(.*?)</p>', faq, re.S)]
@@ -104,18 +117,22 @@ def make(lang):
          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': G['cur']}, 'isAccessibleForFree': True,
          'author': {'@type': 'Person', 'name': 'Zoe', 'url': 'https://knittinghiyori.com/'}},
         {'@type': 'HowTo', 'name': G['how'], 'totalTime': 'PT3M',
-         'step': [{'@type': 'HowToStep', 'position': n, 'name': text(a).rstrip('。'), 'text': text(b)} for n, (a, b) in enumerate(steps, 1)]},
+         'step': [{'@type': 'HowToStep', 'position': n, 'name': text(a).rstrip('。.'), 'text': text(b)} for n, (a, b) in enumerate(steps, 1)]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': G['hub'][0], 'item': SITE + G['hub'][1]},
             {'@type': 'ListItem', 'position': 2, 'name': G['name'], 'item': url}]}]}
     js = main_js(lang)
+    if lang == 'en':
+        js = curly(js)
     (assets / G['js']).write_text(js, encoding='utf-8')
     ver = hashlib.sha1((SRC / 'style.css').read_bytes() + js.encode()).hexdigest()[:10]
     for k, v in {'URL': url, 'VER': ver, 'EXAMPLES': ex, 'SCENES': sx, 'KNOT': KNOT, 'THANKS': th, 'LD': dump(ld),
                  'DATA': dump({'url': url, **G['js_data'], 'tones': data['tones'], 'scenes': data['scenes'], 'bless': data['bless'], 'knot': K})}.items():
         page = page.replace('{{' + k + '}}', v)
     assert '{{' not in page
+    if lang == 'en':
+        page = curly(page)
     page = page.replace(f'<link rel="canonical" href="{url}">', f'<link rel="canonical" href="{url}">\n{alternates()}')
     page = re.sub(r'<a (?![^>]*data-google-vignette)', '<a data-google-vignette="false" ', page)
     out = ROOT / G['path']

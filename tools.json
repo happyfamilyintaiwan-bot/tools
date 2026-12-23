@@ -708,9 +708,11 @@
    "url": "https://tools.knittinghiyori.com/yoshuku-future-diary/",
    "ui": [
     "zh",
+    "en",
     "ja"
    ],
    "alt": {
+    "en": "https://tools.knittinghiyori.com/en/yoshuku-future-diary/",
     "ja": "https://tools.knittinghiyori.com/ja/yoshuku-future-diary/"
    },
    "page": "yoshuku-future-diary",
@@ -722,7 +724,7 @@
    ],
    "en": [
     "Yoshuku: Future Diary",
-    "Write tomorrow as if it already happened, trace it by hand and note ten thanks before bed"
+    "80 scripting examples to edit, trace by hand or print, plus a gratitude list"
    ],
    "ja": [
     "予祝日和",
