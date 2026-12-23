@@ -1,5 +1,6 @@
 {
  "tool_id": "bill_split",
+ "no_clarity": true,
  "slug": "bill-split-calculator",
  "cat": "travel",
  "root": "bs",

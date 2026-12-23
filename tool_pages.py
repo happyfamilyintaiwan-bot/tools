@@ -52,6 +52,9 @@ SHELL = {
 LANG_NAME = {'zh': '中', 'en': 'EN', 'ja': '日', 'ko': '한', 'es': 'ES'}
 
 
+CLARITY = r'''<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)knittinghiyori\.com$/.test(location.hostname))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zwkk7wkdvq");</script>'''
+
+
 def _frag(s):
     return BeautifulSoup(s, 'html.parser')
 
@@ -212,6 +215,8 @@ def build_tool(B, tool):
         head_extra = (src / 'head.html').read_text(encoding='utf-8').strip().replace('__PATH__', paths[lang]).replace('__SHORT__', L.get('short', L['name'])) + '\n' if M.get('pwa') else ''
         cfg = {'TS_PAGE_LANG': lang, 'TS_PATHS': paths, AFF_VAR: M.get('aff', {}), 'TS_BASE': M.get('base', {}).get(lang, 'TWD')}
         cfg_js = ''.join(f'window.{k}={json.dumps(v, ensure_ascii=False)};' for k, v in cfg.items())
+        # 會顯示朋友名字、金額這類私人內容的工具，在 meta.json 設 "no_clarity": true，頁面就不載入 Clarity（它會錄畫面）
+        clarity = '' if M.get('no_clarity') else CLARITY + '\n'
         page = f'''<!doctype html>
 <html lang="{H["html_lang"]}">
 <head>
@@ -239,8 +244,7 @@ def build_tool(B, tool):
 <link rel="stylesheet" href="/assets/tools/{tool["src"]}.css?v={ver}">
 <link rel="stylesheet" href="/assets/site.css?v={ver}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
-<script>(function(c,l,a,r,i,t,y){{if(!/(^|\\.)knittinghiyori\\.com$/.test(location.hostname))return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zwkk7wkdvq");</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id={B.GA_ID}"></script>
+{clarity}<script async src="https://www.googletagmanager.com/gtag/js?id={B.GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("set",{{content_group:"tool",tool_id:"{M["tool_id"]}",page_lang:"{H["ga_lang"]}",page_title:"{M["page_title"]}"}});gtag("config","{B.GA_ID}");</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <meta name="spec-version" content="{B.SPEC}">
