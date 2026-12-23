@@ -186,6 +186,11 @@ def make(lang):
     <div class="ctrl" id="ctrl">
       <section>
         <h2 class="step-h"><span class="no">01</span>{S["h01"]}</h2>
+        <div class="from-photo"><b>{S["fp_h"]}</b><p class="sub">{S["fp_p"]}</p>
+          <label class="btn primary photo">{S["photo"]}<input type="file" id="photo" accept="image/*"></label>
+          <div id="photo-r" hidden><p class="sub">{S["photo_p"]}</p><div class="pcs" id="photo-c" role="group" aria-label="{S["photo_l"]}"></div></div>
+          <a class="own-chart" id="to-photo" href="{B.LANGS[lang]['path']}color-palette-from-photo/#for=yarn" data-cta="color_photo" data-cta-type="tool" data-option="color_palette" {V}>{S["fp_a"]}</a>
+          <p class="sub fine">{S["photo_n"]}</p></div>
         <button type="button" class="btn" id="quiz-open">{S["quiz"]}</button>
         <div class="quiz" id="quiz" hidden>
           <div class="quiz-h"><span class="mono" id="q-n"></span><button type="button" class="btn sm" id="quiz-x">{S["quiz_x"]}</button></div>
@@ -198,9 +203,6 @@ def make(lang):
         <div class="chart" id="chart" role="group" aria-label="{S["chart_l"]}"></div>
         <p id="favs" aria-live="polite"></p>
         <label class="own"><input type="color" id="own" value="#8da9bd">{S["own"]}</label>
-        <label class="btn photo">{S["photo"]}<input type="file" id="photo" accept="image/*"></label>
-        <div id="photo-r" hidden><p class="sub">{S["photo_p"]}</p><div class="pcs" id="photo-c" role="group" aria-label="{S["photo_l"]}"></div></div>
-        <p class="sub fine">{S["photo_n"]}</p>
       </section>
       <section>
         <h2 class="step-h"><span class="no">02</span>{S["h02"]}</h2>

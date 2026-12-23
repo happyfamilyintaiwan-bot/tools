@@ -46,6 +46,8 @@ ICONS = {
   'post_formatter': '<path d="M3.6 5.6h16.8M3.6 10h10.4M3.6 14.4h6.4"/><path d="M13.2 20.8l.8-3.2 5.4-5.4a1.6 1.6 0 0 1 2.3 2.3l-5.4 5.4z"/>',
 }
 ICONS.update({
+  'sun_spots': '<path d="M2.500 19h19M5 15.500h14"/><path d="M7.500 15.500a4.500 4.500 0 0 1 9 0"/><path d="M12 4v3.500M4.600 8.100l2.100 2.100M19.400 8.100l-2.100 2.100"/>',
+  'pack_weight': '<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9.5 4.6V3.8A1.3 1.3 0 0 1 10.8 2.5h2.4a1.3 1.3 0 0 1 1.3 1.3v.8"/><path d="M9 14.5h6V21H9zM9.5 10h5"/>',
   'pour_over': '<path d="M4 5h16M5.500 5l4.500 7h4l4.500-7"/><path d="M12 12v2.500"/><path d="M8 15h8l1.300 4.600a1.200 1.200 0 0 1-1.200 1.400H7.900a1.200 1.200 0 0 1-1.200-1.400z"/>',
   'knit_chart': '<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/><path d="M9.2 9.2h5.600v5.600H9.2zM3.5 3.5h5.700v5.700H3.5zM14.8 14.8h5.700v5.700h-5.700z" fill="currentColor" fill-opacity=".35"/>',
   'yarn_palette': '<circle cx="10.5" cy="11.5" r="7"/><path d="M4.6 8.2c4 .2 8.6 3.400 10.300 8.400M7.200 5.400c4 .6 8.400 3.800 9.900 8M3.700 13c2.700.2 5.200 2 6.300 5.300"/><path d="M12.500 18.200c2.500 2.300 4.500-1 8 1.300"/>',
@@ -171,6 +173,12 @@ LANGS['ko'] = dict(
     legal='이 사이트는 방문 분석(Google Analytics, Microsoft Clarity)과 광고(Google AdSense)를 위해 쿠키를 사용하며, 일부 링크는 제휴 링크입니다.',
     back='블로그로 돌아가기', games='게임', privacy='개인정보 처리방침')
 
+LANGS['es'] = dict(
+    path='/es/', hub='/en/', html_lang='es', hreflang='es', ga_lang='es', og_locale='es_MX', cls='l-es', desc='',
+    cats=dict(all='Todo', travel='Viajes', learn='Aprender', life='Vida diaria', social='Texto y redes', money='Dinero', work='Trabajo'),
+    legal='Este sitio usa cookies para estadísticas (Google Analytics, Microsoft Clarity) y anuncios (Google AdSense), y algunos enlaces son de afiliados. ',
+    back='Volver al blog', games='Juegos', privacy='Privacidad')
+
 
 for _L in LANGS.values():
     _L['desc'] = _L['desc'].format(n=len(DATA))
@@ -267,7 +275,8 @@ def head(L, title, desc, canonical, extra='', glyphs='', page_title='tools|工�
 BRAND_SUB = {'zh': '・小工具', 'en': ' · Tools', 'ja': '・ツール'}
 BRAND = {l: '編織日和' + v for l, v in BRAND_SUB.items()}
 BRAND_SUB['ko'] = ' · Tools'
-CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール', 'ko': '도구'}
+BRAND_SUB['es'] = ' · Tools'
+CRUMB_HOME = {'zh': '小工具', 'en': 'Tools', 'ja': 'ツール', 'ko': '도구', 'es': 'Herramientas'}
 LOGO = '/icons/logo-knitting-120.webp'   # 正式 logo（與 games /icons/ 同一份）
 BRAND_STYLE = ('<style>.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}'
                '.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16120f;text-decoration:none;'
@@ -316,7 +325,7 @@ def tool_head(lang, tool_id, name, after_crumb=''):
             f'{BRAND_STYLE}<header class="k-head kh-brand-row">{brand_link(lang)}'
             f'<span class="k-label">No.{tool_no(tool_id):02d} · {cat}</span></header>\n'
             f'<div class="k-crumbrow" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px">'
-            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang in ("en", "ko") else "パンくずリスト")}">'
+            f'<nav class="k-crumb" aria-label="{"麵包屑" if lang == "zh" else ("Breadcrumb" if lang in ("en", "ko", "es") else "パンくずリスト")}">'
             f'<a href="{L.get("hub", L["path"])}" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">{CRUMB_HOME[lang]}</a> / {cat} / {E(name)}</nav>'
             f'{after_crumb}</div>\n<!--k-head:end-->')
 
@@ -371,7 +380,7 @@ def page_langs_nav(t, lang, slug=''):
     if len(paths) < 2:
         return ''
     a = ''.join(f'<a href="{p}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html_lang"]}" data-google-vignette="false"' + (' aria-current="page"' if l == lang else '')
-                + f'>{dict(zh="中", en="EN", ja="日", ko="한")[l]}</a>' for l, p in paths.items())
+                + f'>{dict(zh="中", en="EN", ja="日", ko="한", es="ES")[l]}</a>' for l, p in paths.items())
     return f'<nav class="k-langs" aria-label="Language">{a}</nav>'
 
 

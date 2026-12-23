@@ -1,5 +1,6 @@
 {
  "tool_id": "travel_split",
+ "no_clarity": true,
  "slug": "travel-split-calculator",
  "cat": "travel",
  "page_title": "tools|工具|旅費分帳計算機|出國多幣別分帳",

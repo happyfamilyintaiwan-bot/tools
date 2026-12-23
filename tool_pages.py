@@ -18,7 +18,7 @@ meta.json 可選欄位（沒寫就用旅費分帳的預設值）：
   "aff_var"        聯盟連結放進哪個 window 變數（預設 "<ROOT>_AFF"，例 TS_AFF、BS_AFF）
   "app_category"   JSON-LD applicationCategory（預設 "TravelApplication"）
   "i18n_fixes"     執行時才填、沒有 data-t 的字：{"選擇器": "i18n 鍵"}
-  "langs"          先做哪幾種語言（可加 "ko"，韓文只有個別工具頁、沒有總覽頁；預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
+  "langs"          先做哪幾種語言（可加 "ko"、"es"，這兩種只有個別工具頁、沒有總覽頁；預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
   "more_h"         相關工具區的標題（{"zh": "…"}，預設「旅行時也用得到」）
   "pwa"            true 時支援離線與加入主畫面：複製 manifest.webmanifest、sw.js 到 /<slug>/，
                    並在 <head> 放 head.html（放在 Drive 後面、其他外部程式前面）
@@ -44,8 +44,15 @@ SHELL = {
              blog_note='블로그 글은 중국어(번체)로 쓰여 있습니다.', blog_more='블로그 글 더 보기', hub_l='All tools', hub_t='무료 도구 {n}개 모두 보기', hub_s='더치페이, 가격 비교, QR 코드, 카오모지까지 한곳에 (영어 페이지).',
              games_l='Games', games_t='잠깐 쉬어가기: 게임으로 배우는 일본어', games_s='히요리 꽃집: 가나, 꽃말, 로마자 타이핑.', go='열기 →',
              keep_l='Save & share', updated='업데이트', ui_ok='영어', ui_zh='중국어', ad='광고', crumb='Breadcrumb'),
+  'es': dict(tools='Herramientas', more_l='More tools', more_h='Otras herramientas útiles', blog_l='From the blog', blog_h='Artículos del blog',
+             blog_note='Los artículos del blog están en chino tradicional.', blog_more='Ver más artículos del blog', hub_l='All tools', hub_t='Ver las {n} herramientas gratis', hub_s='Dividir gastos, comparar precios, códigos QR y más (en inglés).',
+             games_l='Games', games_t='Un descanso: aprende japonés jugando', games_s='La florería de Hiyori: kana, nombres de flores y romaji.', go='Abrir →',
+             keep_l='Guardar y compartir', updated='Actualizado', ui_ok='En inglés', ui_zh='En chino', ad='Publicidad', crumb='Breadcrumb'),
 }
-LANG_NAME = {'zh': '中', 'en': 'EN', 'ja': '日', 'ko': '한'}
+LANG_NAME = {'zh': '中', 'en': 'EN', 'ja': '日', 'ko': '한', 'es': 'ES'}
+
+
+CLARITY = r'''<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)knittinghiyori\.com$/.test(location.hostname))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zwkk7wkdvq");</script>'''
 
 
 def _frag(s):
@@ -208,6 +215,8 @@ def build_tool(B, tool):
         head_extra = (src / 'head.html').read_text(encoding='utf-8').strip().replace('__PATH__', paths[lang]).replace('__SHORT__', L.get('short', L['name'])) + '\n' if M.get('pwa') else ''
         cfg = {'TS_PAGE_LANG': lang, 'TS_PATHS': paths, AFF_VAR: M.get('aff', {}), 'TS_BASE': M.get('base', {}).get(lang, 'TWD')}
         cfg_js = ''.join(f'window.{k}={json.dumps(v, ensure_ascii=False)};' for k, v in cfg.items())
+        # 會顯示朋友名字、金額這類私人內容的工具，在 meta.json 設 "no_clarity": true，頁面就不載入 Clarity（它會錄畫面）
+        clarity = '' if M.get('no_clarity') else CLARITY + '\n'
         page = f'''<!doctype html>
 <html lang="{H["html_lang"]}">
 <head>
@@ -235,8 +244,7 @@ def build_tool(B, tool):
 <link rel="stylesheet" href="/assets/tools/{tool["src"]}.css?v={ver}">
 <link rel="stylesheet" href="/assets/site.css?v={ver}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
-<script>(function(c,l,a,r,i,t,y){{if(!/(^|\\.)knittinghiyori\\.com$/.test(location.hostname))return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zwkk7wkdvq");</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id={B.GA_ID}"></script>
+{clarity}<script async src="https://www.googletagmanager.com/gtag/js?id={B.GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("set",{{content_group:"tool",tool_id:"{M["tool_id"]}",page_lang:"{H["ga_lang"]}",page_title:"{M["page_title"]}"}});gtag("config","{B.GA_ID}");</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <meta name="spec-version" content="{B.SPEC}">
