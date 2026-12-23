@@ -359,11 +359,11 @@
    "ja": [
     "顔文字ジェネレーター",
     "うさぎ顔文字・顔パーツの組み合わせ・特殊記号をワンタップでコピー"
-   ],
+   ], "es": ["Kaomoji para copiar y pegar", "Conejitos, caritas, letras bonitas y símbolos. Toca y copia"],
    "src": "kaomoji",
    "alt": {
     "en": "https://tools.knittinghiyori.com/en/kaomoji-symbols/",
-    "ja": "https://tools.knittinghiyori.com/ja/kaomoji-symbols/"
+    "ja": "https://tools.knittinghiyori.com/ja/kaomoji-symbols/", "es": "https://tools.knittinghiyori.com/es/kaomoji-symbols/"
    }
   },
   {
@@ -762,6 +762,8 @@
    }
   },
   {"id": "pour_over", "cats": ["life"], "url": "https://tools.knittinghiyori.com/pour-over-timer/", "ui": ["zh"], "page": "pour-over-timer", "new": true, "zh": ["手沖新手計時器", "V60、法式濾壓壺跟著步驟倒水，沖完告訴你下一杯怎麼調"], "en": ["Beginner Pour Over Timer", "Follow each pour for V60 or French press, then get one tip for the next cup"], "ja": ["はじめてのハンドドリップタイマー", "V60 とフレンチプレスを手順どおりに。次の一杯のコツもわかる"]},
-  {"id": "knit_chart", "cats": ["life"], "url": "https://tools.knittinghiyori.com/knitting-chart-maker/", "ui": ["zh", "en", "ja"], "page": "knitting-chart-maker", "new": true, "zh": ["織圖換色編輯器", "黑白織圖拍下來，換成自己的毛線顏色，直接套到毛帽、毛衣上看"], "en": ["Knitting Chart Maker", "Recolor any colorwork chart from a photo and see it on a sweater or hat"], "ja": ["編み込み図案メーカー", "白黒の編み図を好きな毛糸の色に変えて、ニット帽やセーターで確認できる"], "alt": {"en": "https://tools.knittinghiyori.com/en/knitting-chart-maker/", "ja": "https://tools.knittinghiyori.com/ja/knitting-chart-maker/"}}
+  {"id": "knit_chart", "cats": ["life"], "url": "https://tools.knittinghiyori.com/knitting-chart-maker/", "ui": ["zh", "en", "ja"], "page": "knitting-chart-maker", "new": true, "zh": ["織圖換色編輯器", "黑白織圖拍下來，換成自己的毛線顏色，直接套到毛帽、毛衣上看"], "en": ["Knitting Chart Maker", "Recolor any colorwork chart from a photo and see it on a sweater or hat"], "ja": ["編み込み図案メーカー", "白黒の編み図を好きな毛糸の色に変えて、ニット帽やセーターで確認できる"], "alt": {"en": "https://tools.knittinghiyori.com/en/knitting-chart-maker/", "ja": "https://tools.knittinghiyori.com/ja/knitting-chart-maker/"}},
+  {"id": "pack_weight", "cats": ["travel"], "url": "https://tools.knittinghiyori.com/backpack-weight-calculator/", "ui": ["zh"], "page": "backpack-weight-calculator", "new": true, "zh": ["背包重量計算機", "朝聖之路、熊野古道背包要幾公斤？勾裝備算重量，比較寄行李費用"], "en": ["Backpack Weight Calculator", "Check your pack against body weight for the Camino and other long walks"], "ja": ["バックパック重量計算", "巡礼路や熊野古道の荷物が体重の何％か計算、減らし方も提案"]},
+  {"id": "sun_spots", "cats": ["travel"], "url": "https://tools.knittinghiyori.com/taiwan-sunrise-sunset/", "ui": ["zh"], "page": "taiwan-sunrise-sunset", "new": true, "zh": ["台灣日出日落景點查詢", "阿里山、武嶺、淡水幾點日出日落？幾點要起床，附元旦第一道曙光"], "en": ["Taiwan Sunrise & Sunset Spots", "Sunrise and sunset times for 11 spots in Taiwan, plus when to wake up"], "ja": ["台湾 日の出・日の入りスポット", "阿里山や淡水など11か所の時刻と、起きる時間がわかる"]}
 ]
 }
