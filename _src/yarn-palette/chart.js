@@ -192,6 +192,8 @@ var Chart = (function(){
     cen.sort(function(a, b){ return a.m-b.m; }); /* 淺到深：空白在最前面 */
     var sure = []; lab = cs.map(function(c, k){ var q = near(c); sure[k] = q[1] < 1.15 ? q[1] < q[2]*0.75 : false; return q[0]; });
     cen.forEach(function(o, i){ o.n = lab.filter(function(v){ return v === i; }).length; });
+    /* 每組挑一格最像平均的，介面用它從原圖裁小圖 */
+    cen.forEach(function(o, i){ var d = 99; o.pick = 0; lab.forEach(function(v, k){ if (v !== i) return; var q = diff(cs[k], o); if (q < d) { d = q; o.pick = k; } }); });
     return {groups:cen, map:lab, sure:sure};
   }
   function read(F, gx, gy){ var r = group(cells(F, gx, gy)); r.w = gx.n; r.h = gy.n; return r; }

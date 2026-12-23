@@ -6,7 +6,7 @@ function load(src, done){
   im.onload = function(){
     var k = Math.min(1, 1600/Math.max(im.naturalWidth, im.naturalHeight)), c = mk("canvas"), g = c.getContext("2d");
     c.width = Math.round(im.naturalWidth*k); c.height = Math.round(im.naturalHeight*k); g.fillStyle = "#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im, 0, 0, c.width, c.height);
-    T.img = c; T.w = c.width; T.h = c.height; T.data = g.getImageData(0,0,c.width,c.height);
+    T.im = im; T.img = c; T.w = c.width; T.h = c.height; T.data = g.getImageData(0,0,c.width,c.height);
     var q = Chart.corners(T.data); T.pts = q.pts; $("fr-n").textContent = q.ok ? "已自動框出織圖。藍點如果沒對準四個角，直接拖過去。" : "這張抓不到外框，請把四個藍點拖到織圖的四個角。";
     show("s1", true); show("s2", true); show("s3", true); auto(); if (done) done();
   };
@@ -53,12 +53,20 @@ function analyse(fresh){
   draw1(); groups(); paint();
 }
 function mixCols(){ T.cols = scheme(T.scheme, [T.fav], T.n, T.seed, "fairisle"); }
+/* 從原圖（沒縮小過的）裁出一格，順便拉正 */
+function thumb(c, k){
+  var f = Chart.homo(T.pts), z = 168, m = -0.05, col = k % T.gx.n, row = Math.floor(k/T.gx.n), g = c.getContext("2d"), K = T.im.naturalWidth/T.w;
+  var at_ = function(a, b){ var u = (T.gx.a + (col+a)*T.gx.d)/T.F.W*(1+2*Chart.PAD) - Chart.PAD, v = (T.gy.a + (row+b)*T.gy.d)/T.F.H*(1+2*Chart.PAD) - Chart.PAD, p = f(u, v); return [p[0]*K, p[1]*K]; };
+  var p = at_(-m,-m), q = at_(1+m,-m), r = at_(-m,1+m), a = (q[0]-p[0])/z, b = (q[1]-p[1])/z, e = (r[0]-p[0])/z, h = (r[1]-p[1])/z, D = a*h - b*e;
+  c.width = c.height = z; g.imageSmoothingQuality = "high"; g.fillStyle = "#fff"; g.fillRect(0,0,z,z);
+  /* 原圖座標 → 小圖座標（反矩陣） */
+  g.setTransform(h/D, -b/D, -e/D, a/D, (e*p[1]-h*p[0])/D, (b*p[0]-a*p[1])/D); g.drawImage(T.im, 0, 0);
+}
 function groups(){
   var ul = $("gr"), G = T.R.groups; ul.textContent = "";
   $("gr-n").textContent = "找到 " + G.length + " 種格子。" + (T.isCol ? "這張是彩色織圖，先沿用原圖的顏色。" : "每種符號要用哪個顏色，由你決定。") + (G.length > 8 ? "種類太多，通常是外框或針數、排數沒對準，請先回上一步調整。" : "");
   G.forEach(function(o, i){
-    var li = mk("li"), c = mk("canvas"), g = c.getContext("2d"), Z = Chart.Z, d; c.width = c.height = Z; d = g.createImageData(Z, Z);
-    o.f.forEach(function(v, k){ var w = T.isCol ? o.rgb : [255*(1-v),255*(1-v),255*(1-v)]; d.data[k*4] = w[0]; d.data[k*4+1] = w[1]; d.data[k*4+2] = w[2]; d.data[k*4+3] = 255; }); g.putImageData(d, 0, 0);
+    var li = mk("li"), c = mk("canvas"); thumb(c, o.pick);
     li.appendChild(c); li.appendChild(mk("span", "gn", o.n + " 格")); var box = mk("div", "gc"); box.setAttribute("role", "group"); box.setAttribute("aria-label", "第 " + (i+1) + " 種符號的顏色");
     T.cols.forEach(function(h, k){ var b = mk("button", "dotc"); b.type = "button"; b.style.setProperty("--c", h); b.setAttribute("aria-label", k ? "配色 " + k : "底色"); b.setAttribute("aria-pressed", T.use[i] === k ? "true" : "false"); b.addEventListener("click", function(){ T.use[i] = k; groups(); paint(); }); box.appendChild(b); });
     li.appendChild(box); ul.appendChild(li);
