@@ -171,6 +171,7 @@ function fair(r, c, n){
 function stripeSeq(n){ var s = []; for (var i = 1; i < n; i++) { for (var k = 0; k < 5; k++) s.push(0); for (var q = 0; q < (i === 1 ? 4 : 2); q++) s.push(i); } return s; }
 function trimOf(p, n){ return p === "fairisle" ? 0 : (p === "gradient" ? n-1 : (p === "block" ? 0 : 1)); }
 
+var BOX = {hat:[19,68], scarf:[8,84], sweater:[15,82], vest:[12,82], socks:[12,90], mittens:[13,78], blanket:[10,90], bag:[42,91]};
 function stitch(g, x, y, w, h, col){
   g.fillStyle = col[0];
   g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x+w*0.06, y+h*0.7, x+w*0.3, y+h*0.95, x+w*0.5, y+h*1.3); g.bezierCurveTo(x+w*0.5, y+h*0.75, x+w*0.32, y+h*0.12, x, y); g.fill();
@@ -191,7 +192,7 @@ function drawWork(g, X, Y, size, work, pattern, colours, opt){
   if (sh.fringe) sh.fringe.forEach(function(f){ for (var x = f[0]+1; x < f[1]; x += 2) { g.strokeStyle = tone[trim][Math.round(x) % 4 ? 3 : 2]; g.lineWidth = 1.1; g.beginPath(); g.moveTo(x, f[2]-1); g.quadraticCurveTo(x + Math.sin(x*3), f[2]+5, x + Math.sin(x*7)*0.9, f[2]+9); g.stroke(); } });
 
   /* 主體範圍：拼接、漸層依作品高度分段 */
-  var box = {hat:[19,68], scarf:[8,84], sweater:[15,82], vest:[12,82], socks:[12,90], mittens:[13,78], blanket:[10,90], bag:[42,91]}[work];
+  var box = BOX[work];
   sh.body.forEach(function(p){
     g.save(); g.clip(p);
     if (pattern === "granny") granny(g, p, tone, n, tally, work, opt.big, st*sr);
@@ -281,7 +282,7 @@ function granny(g, p, tone, n, tally, work, big, cell){
 }
 
 /* ===== 狀態 ===== */
-var S = {favs:["#8da9bd"], work:"hat", pattern:"fairisle", n:4, scheme:"contrast", seed:0, cols:[], edited:false, grey:false, scene:"flat", ratio:"4:5", lang:"zh", ref:false, share:[]};
+var S = {favs:["#8da9bd"], work:"hat", pattern:"fairisle", n:4, scheme:"contrast", seed:0, cols:[], edited:false, grey:false, scene:"flat", ratio:"4:5", lang:"zh", ref:"preview", photo:[], share:[]};
 function find(list, id){ return list.filter(function(x){ return x[0] === id; })[0]; }
 function regen(){ S.cols = scheme(S.scheme, S.favs, S.n, S.seed, S.pattern); S.edited = false; }
 
@@ -318,7 +319,7 @@ function render(){
     ul.appendChild(li);
   });
   check(nm); miniatures(); favUi();
-  press($("works"), S.work); press($("patterns"), S.pattern); press($("nums"), S.n); press($("scenes"), S.scene); press($("ratios"), S.ratio); press($("langs"), S.lang);
+  press($("works"), S.work); press($("patterns"), S.pattern); press($("nums"), S.n); press($("scenes"), S.scene); press($("ratios"), S.ratio); press($("langs"), S.lang); press($("refs"), S.ref); $("ref-row").hidden = S.ref !== "preview"; savedUi();
   $("grey").setAttribute("aria-pressed", S.grey ? "true" : "false");
   $("prompt").value = prompt_();
 }
@@ -352,7 +353,7 @@ function miniatures(){
   press(box, S.edited ? "" : S.scheme);
 }
 function favUi(){
-  [].forEach.call($("chart").children, function(b){ b.setAttribute("aria-pressed", S.favs.indexOf(b.getAttribute("data-h")) >= 0 ? "true" : "false"); });
+  [].forEach.call(document.querySelectorAll("#chart .ball, #photo-c .ball"), function(b){ b.setAttribute("aria-pressed", S.favs.indexOf(b.getAttribute("data-h")) >= 0 ? "true" : "false"); });
   $("favs").textContent = "目前選的：" + names(S.favs).map(function(x){ return x[0]; }).join("、") + "（最多 3 個，第一個當主色）";
   [].forEach.call($("moods").children, function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-f") === S.favs.join() ? "true" : "false"); });
 }
@@ -364,7 +365,10 @@ function layout_(nm){
   var z = S.lang === "zh", k = z ? 0 : 1, n = S.n, N = nm.map(function(x){ return x[k]; }), t = TRIMS[S.work][k], sep = z ? "、" : ", ", rest = N.slice(1).join(sep), body, pom = "";
   if (S.pattern === "block") body = z ? "由上到下的色塊依序是" + N.join(sep) + "，" + N[0] + "的色塊最大" : "colour blocks from top to bottom are " + N.join(sep) + ", with " + N[0] + " as the largest block";
   if (S.pattern === "gradient") body = z ? "由上到下依序漸變：" + N.join("→") : "fade from top to bottom: " + N.join(" to ");
-  if (S.pattern === "stripe") body = z ? "底色是" + N[0] + "，橫條紋用" + rest : N[0] + " background with stripes in " + rest;
+  if (S.pattern === "stripe") {
+    body = z ? "底色是" + N[0] + "，橫條紋是" + N[1] : N[0] + " background with stripes in " + N[1];
+    if (n > 2) body = z ? "底色是" + N[0] + "，橫條紋由上到下依" + rest + "的順序重複，" + N[1] + "的條紋最寬，每條之間都隔著" + N[0] : N[0] + " background, stripes repeating from top to bottom in the order " + rest + ", the " + N[1] + " stripe is the widest, with " + N[0] + " between every stripe";
+  }
   if (S.pattern === "granny") body = z ? "每一格的外圈和接縫是" + N[0] + "，內圈用" + rest : "every square has a " + N[0] + " outer round and joins, with inner rounds in " + rest;
   if (S.pattern === "cable") { body = z ? "整件和麻花都是" + N[0] : "body and cables are all " + N[0]; if (n > 2) body += z ? "，靠近上緣有" + N.slice(2).join(sep) + "的細橫條" : ", with thin stripes of " + N.slice(2).join(sep) + " near the top"; }
   if (S.pattern === "fairisle") {
@@ -375,15 +379,28 @@ function layout_(nm){
     if (n > 3) body += z ? "，菱形是" + N[1] + "並襯在" + N[3] + "的橫帶上" : ", diamonds in " + N[1] + " on a " + N[3] + " band";
     if (n > 4) body += z ? "，分隔細線是" + N[4] : ", thin dividing lines in " + N[4];
   }
+  if (S.pattern === "fairisle") body += bands(z);
+  if (S.ref === "own") body = z ? "底色是" + N[0] + "，花樣用" + rest : N[0] + " background, motifs in " + rest;
   var ti = trimOf(S.pattern, n), pi = S.pattern === "fairisle" ? 1 : ti;
   if (S.work === "hat") pom = z ? "，毛球是" + N[pi] : "; pom-pom in " + N[pi];
   return (z ? "顏色位置：" : "Colour placement: ") + body + (z ? "；" + t + "是" + N[ti] : "; " + t + " in " + N[ti]) + pom;
 }
+/* 提花由上到下的順序：照預覽實際畫到的排數列出 */
+function bands(z){
+  var rows = Math.ceil((BOX[S.work][1]-BOX[S.work][0])/(2*0.86)), all = [[2,"大星形","large stars"],[16,"細橫線","a thin line"],[18,"鋸齒","zigzags"],[22,"菱形","diamonds"],[30,"小點","small dots"]];
+  var on = all.filter(function(b){ return b[0] + 3 < rows; }).map(function(b){ return b[z ? 1 : 2]; }), again = rows > FAIR_LEN + 3;
+  return z ? "。花樣由上到下依序是" + on.join("、") + "，各一排" + (again ? "，再從大星形重複" : "") : ". Motif bands from top to bottom, one row each: " + on.join(", ") + (again ? ", then repeat from the large stars" : "");
+}
+function refLine(z){
+  if (S.ref === "preview") return z ? "參考：附圖是這件作品的配色示意圖。花樣的順序、大小、位置和顏色都照附圖，再畫成真實的毛線作品\n" : "Reference: the attached image is a colour mock-up of this item. Follow its motif order, scale, placement and colours exactly, and render it as a real yarn piece\n";
+  if (S.ref === "own") return z ? "參考：請依照我附上的織圖或照片排列花樣，只套用下面的顏色\n" : "Reference: follow the stitch pattern in the chart or photo I attached, and apply only the colours below\n";
+  return "";
+}
 function prompt_(){
   var w = find(WORKS,S.work), p = find(PATTERNS,S.pattern), nm = names(S.cols), pct = percent(), worn = S.scene === "worn", cro = S.pattern === "granny";
   var list = S.cols.map(function(h, i){ return S.lang === "zh" ? (i ? "配色 " + i : "主色") + "：" + nm[i][0] + "（" + h.toUpperCase() + "），約 " + pct[i] + "%" : (i ? "Accent " + i : "Main colour") + ": " + nm[i][1] + " (" + h.toUpperCase() + "), about " + pct[i] + "%"; });
-  if (S.lang === "zh") return "請生成一張寫實的產品攝影照片。\n\n作品：手工" + (cro ? "鉤織" : "編織") + "的" + w[1] + (S.work === "hat" ? "，帽口反摺，頂端有毛球" : "") + "\n織圖：" + p[3] + "\n" + (S.ref ? "參考：請依照我附上的織圖或照片排列花樣，只套用下面的顏色\n" : "") + "\n顏色（只使用這些毛線顏色）：\n" + list.join("\n") + "\n" + layout_(nm) + "\n\n材質：柔軟的羊毛線，" + (cro ? "看得到清楚的鉤針針目" : "看得到清楚的棒針針目") + "和細微毛絨感\n場景：" + (worn ? w[3] + "，柔和自然光" : SCENES[S.scene][0]) + "\n畫面比例：" + S.ratio + "\n不要出現文字、商標、浮水印，也不要加入清單以外的毛線顏色。";
-  return "Create a photorealistic product photo.\n\nItem: a hand-" + (cro ? "crocheted " : "knitted ") + w[2] + "\nPattern: " + p[2] + "\n" + (S.ref ? "Reference: follow the stitch pattern in the chart or photo I attached, and apply only the colours below\n" : "") + "\nYarn colours (use only these):\n" + list.join("\n") + "\n" + layout_(nm) + "\n\nMaterial: soft wool yarn, clearly visible " + (cro ? "crochet" : "knit") + " stitches, slight fuzzy halo\nScene: " + (worn ? w[4] + ", soft natural light" : SCENES[S.scene][1]) + "\nAspect ratio: " + S.ratio + "\nNo text, no logo, no watermark, no yarn colours outside the list.";
+  if (S.lang === "zh") return "請生成一張寫實的產品攝影照片。\n\n作品：手工" + (cro ? "鉤織" : "編織") + "的" + w[1] + (S.work === "hat" ? "，帽口反摺，頂端有毛球" : "") + "\n織圖：" + (S.ref === "own" ? "照附上的織圖或照片" : p[3]) + "\n" + refLine(true) + "\n顏色（只使用這些毛線顏色）：\n" + list.join("\n") + "\n" + layout_(nm) + "\n\n材質：柔軟的羊毛線，" + (cro ? "看得到清楚的鉤針針目" : "看得到清楚的棒針針目") + "和細微毛絨感\n場景：" + (worn ? w[3] + "，柔和自然光" : SCENES[S.scene][0]) + "\n畫面比例：" + S.ratio + "\n不要出現文字、商標、浮水印，也不要加入清單以外的毛線顏色，或上面沒提到的花樣。";
+  return "Create a photorealistic product photo.\n\nItem: a hand-" + (cro ? "crocheted " : "knitted ") + w[2] + "\nPattern: " + (S.ref === "own" ? "as shown in the attached chart or photo" : p[2]) + "\n" + refLine(false) + "\nYarn colours (use only these):\n" + list.join("\n") + "\n" + layout_(nm) + "\n\nMaterial: soft wool yarn, clearly visible " + (cro ? "crochet" : "knit") + " stitches, slight fuzzy halo\nScene: " + (worn ? w[4] + ", soft natural light" : SCENES[S.scene][1]) + "\nAspect ratio: " + S.ratio + "\nNo text, no logo, no watermark, no yarn colours outside the list, no extra motifs.";
 }
 function copy(text, ok){
   var fb = function(){ var t = mk("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); var y = false; try{ y = document.execCommand("copy"); }catch(e){} t.remove(); if (y) ok(); else toast("複製失敗，請長按文字複製"); };
@@ -397,15 +414,17 @@ chips($("patterns"), PATTERNS, "pattern", changed(keepOrRegen));
 chips($("nums"), [[2,"2 色"],[3,"3 色"],[4,"4 色"],[5,"5 色"]], "n", changed(regen));
 chips($("scenes"), [["flat","平放俯拍"],["worn","穿戴使用"],["yarn","和毛線球合照"]], "scene", function(){ render(); });
 chips($("ratios"), [["4:5","直式 4:5"],["1:1","方形 1:1"],["16:9","橫式 16:9"]], "ratio", function(){ render(); });
+chips($("refs"), [["preview","附上預覽圖（建議）"],["own","附上自己的織圖或照片"],["none","只用文字"]], "ref", function(){ render(); });
 chips($("langs"), [["zh","中文"],["en","English"]], "lang", function(){ render(); });
+function toggleFav(h){
+  var i = S.favs.indexOf(h);
+  if (i >= 0) { if (S.favs.length > 1) S.favs.splice(i, 1); else toast("至少留一個顏色"); }
+  else { if (!S.touched) S.favs = []; if (S.favs.length === 3) S.favs.pop(); S.favs.push(h); }
+  S.touched = true; regen();
+}
 CHART.forEach(function(c){
   var b = mk("button", "ball"); b.type = "button"; b.style.setProperty("--c", c[3]); b.setAttribute("data-h", c[3]); b.setAttribute("aria-label", c[1]); b.title = c[1];
-  b.addEventListener("click", changed(function(){
-    var i = S.favs.indexOf(c[3]);
-    if (i >= 0) { if (S.favs.length > 1) S.favs.splice(i, 1); else toast("至少留一個顏色"); }
-    else { if (!S.touched) S.favs = []; if (S.favs.length === 3) S.favs.pop(); S.favs.push(c[3]); }
-    S.touched = true; regen();
-  }));
+  b.addEventListener("click", changed(function(){ toggleFav(c[3]); }));
   $("chart").appendChild(b);
 });
 MOODS.forEach(function(m){
@@ -417,8 +436,7 @@ $("own").addEventListener("change", changed(function(){ S.favs = [$("own").value
 $("shuffle").addEventListener("click", changed(function(){ S.seed = (S.seed + 1) % 6; regen(); track("yarn_shuffle", {option: S.scheme}); }));
 $("grey").addEventListener("click", function(){ S.grey = !S.grey; render(); });
 $("total").addEventListener("input", function(){ render(); });
-$("ref").addEventListener("change", function(){ S.ref = $("ref").checked; render(); });
-$("copy").addEventListener("click", function(){ sendStart(); copy($("prompt").value, function(){ toast("已複製，貼到 AI 圖片工具就能用"); track("export", {method:"copy_text", option:S.pattern, source:S.scene}); }); });
+$("copy").addEventListener("click", function(){ sendStart(); copy($("prompt").value, function(){ toast(S.ref === "preview" ? "已複製，記得把預覽圖一起附給 AI" : (S.ref === "own" ? "已複製，記得附上你的織圖或照片" : "已複製，貼到 AI 圖片工具就能用")); track("export", {method:"copy_text", option:S.pattern, source:S.scene, result:"ref_" + S.ref}); }); });
 
 /* ===== 二選一：找出喜歡的顏色 ===== */
 var Q = {i:0, a:[]};
@@ -477,11 +495,11 @@ $("dl").addEventListener("click", function(){
   sendStart();
   try{ card().toBlob(function(b){
     if (!b) { toast("產生圖片失敗，請再試一次"); return; }
-    var a = mk("a"); a.href = URL.createObjectURL(b); a.download = "knittinghiyori-yarn-" + S.work + "-" + S.pattern + ".jpg"; a.setAttribute("data-google-vignette","false"); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    saveBlob(b, "knittinghiyori-yarn-" + S.work + "-" + S.pattern + ".jpg");
     track("export", {method:"image", option:S.pattern, source:S.work}); toast("已下載配色卡");
   }, "image/jpeg", 0.92); }catch(e){ toast("產生圖片失敗，請再試一次"); }
 });
-function link(){ return YP.url + "#w=" + S.work + "/p=" + S.pattern + "/c=" + S.cols.map(function(h){ return h.slice(1); }).join("-"); }
+function link(){ return YP.url + "#" + setCode(); }
 function shareIt(url, type, text){
   if (navigator.share) navigator.share({title:"毛線配色產生器", text:text, url:url}).then(function(){ track("share", {method:"native", content_type:type}); }).catch(function(e){ if (e.name === "AbortError") track("share_cancel", {method:"native", content_type:type}); });
   else copy(url, function(){ toast("已複製連結"); track("share", {method:"copy_link", content_type:type}); });
@@ -490,6 +508,105 @@ $("sh").addEventListener("click", function(){ sendStart(); shareIt(link(), "resu
 $("s-native").addEventListener("click", function(){ shareIt(YP.url, "tool", "開織之前先看配色，還能拿到 AI 圖片指令"); });
 $("s-line").addEventListener("click", function(){ track("share", {method:"line", content_type:"tool"}); window.open("https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(YP.url), "_blank", "noopener"); });
 $("s-copy").addEventListener("click", function(){ copy(YP.url, function(){ toast("已複製連結"); track("share", {method:"copy_link", content_type:"tool"}); }); });
+
+/* 給 AI 的預覽圖：不放文字和 logo，比例跟著選項 */
+function saveBlob(b, name){ var a = mk("a"); a.href = URL.createObjectURL(b); a.download = name; a.setAttribute("data-google-vignette","false"); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); }
+function refImage(){
+  var d = {"4:5":[1080,1350], "1:1":[1080,1080], "16:9":[1600,900]}[S.ratio], cv = mk("canvas"), g = cv.getContext("2d"), z = Math.min(d[0], d[1])*0.92;
+  cv.width = d[0]; cv.height = d[1]; g.fillStyle = "#f7f4f2"; g.fillRect(0,0,d[0],d[1]); drawWork(g, (d[0]-z)/2, (d[1]-z)/2, z, S.work, S.pattern, S.cols, {}); return cv;
+}
+$("ref-dl").addEventListener("click", function(){
+  sendStart(); toast("預覽圖準備中…");
+  var name = "yarn-preview-" + S.work + "-" + S.pattern + ".png", info = {method:"image", option:S.pattern, source:S.work, result:"ref"};
+  try{ refImage().toBlob(function(b){
+    if (!b) { toast("產生圖片失敗，請再試一次"); return; }
+    var down = function(){ saveBlob(b, name); track("export", info); toast("已下載預覽圖"); }, f = null;
+    /* 手機用系統分享選單，才能存進相簿或直接傳給 AI App */
+    try{ if (matchMedia("(pointer:coarse)").matches) { f = new File([b], name, {type:"image/png"}); if (!navigator.canShare) f = null; else if (!navigator.canShare({files:[f]})) f = null; } }catch(e){ f = null; }
+    if (!f) { down(); return; }
+    navigator.share({files:[f]}).then(function(){ track("export", info); }).catch(function(e){ if (e.name !== "AbortError") down(); });
+  }, "image/png"); }catch(e){ toast("產生圖片失敗，請再試一次"); }
+});
+
+/* ===== 從照片抓色：只在瀏覽器裡算，不上傳 ===== */
+function photoColours(d){
+  var pts = [], i, k, cen = [], sz = [], near = function(a, b){ return Math.pow(a[0]-b[0],2) + Math.pow(a[1]-b[1],2)*3 + Math.pow(a[2]-b[2],2)*3; };
+  for (i = 0; i < d.length; i += 4) if (d[i+3] > 200) pts.push(lab(r2h([d[i],d[i+1],d[i+2]])));
+  if (!pts.length) return [];
+  /* 起點：每次挑離現有顏色最遠的點，小面積的鮮豔色才不會漏掉 */
+  cen.push(pts[pts.length >> 1]);
+  var far = pts.map(function(){ return 9; });
+  while (cen.length < 9) { var c = cen[cen.length-1], m = 0; pts.forEach(function(p, q){ far[q] = Math.min(far[q], near(p, c)); if (far[q] > far[m]) m = q; }); if (far[m] < 0.0004) break; cen.push(pts[m]); }
+  for (var t = 0; t < 10; t++) {
+    var sum = cen.map(function(){ return [0,0,0,0]; });
+    pts.forEach(function(p){ var b = 0, bd = 99; for (k = 0; k < cen.length; k++) { var v = near(p, cen[k]); if (v < bd) { bd = v; b = k; } } var s = sum[b]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++; });
+    cen = cen.map(function(o, q){ var s = sum[q]; return s[3] ? [s[0]/s[3], s[1]/s[3], s[2]/s[3]] : o; }); sz = sum.map(function(s){ return s[3]/pts.length; });
+  }
+  var out = [];
+  cen.map(function(o, q){ var C = Math.sqrt(o[1]*o[1] + o[2]*o[2]); return {h:fromLch(o[0], C, Math.atan2(o[2], o[1])*180/Math.PI), w:sz[q] < 0.004 ? 0 : Math.sqrt(sz[q])*(0.35 + Math.min(C, 0.16)*6)}; })
+    .sort(function(a, b){ return b.w - a.w; }).forEach(function(o){ if (o.w) { if (out.length < 6) { if (out.every(function(h){ return dist(h, o.h) > 0.07; })) out.push(o.h); } } });
+  return out;
+}
+$("photo").addEventListener("change", function(){
+  var f = $("photo").files[0]; if (!f) return;
+  sendStart();
+  var u = URL.createObjectURL(f), im = new Image(), bad = function(){ URL.revokeObjectURL(u); toast("這張圖片讀不出來，換一張試試"); };
+  im.onerror = bad;
+  im.onload = function(){
+    try{
+      var k = 100/Math.max(im.naturalWidth, im.naturalHeight), c = mk("canvas"), g = c.getContext("2d"); c.width = Math.max(1, Math.round(im.naturalWidth*k)); c.height = Math.max(1, Math.round(im.naturalHeight*k));
+      g.imageSmoothingEnabled = false; /* 不混色，交界處才不會抓出照片裡沒有的顏色 */
+      g.drawImage(im, 0, 0, c.width, c.height);
+      var cs = photoColours(g.getImageData(0, 0, c.width, c.height).data); if (!cs.length) { bad(); return; }
+      URL.revokeObjectURL(u);
+      var box = $("photo-c"), nm = names(cs); box.textContent = "";
+      cs.forEach(function(h, i){ var b = mk("button", "ball"); b.type = "button"; b.style.setProperty("--c", h); b.setAttribute("data-h", h); b.setAttribute("aria-label", nm[i][0]); b.title = nm[i][0]; b.addEventListener("click", changed(function(){ toggleFav(h); })); box.appendChild(b); });
+      $("photo-r").hidden = false; S.favs = cs.slice(0,3); S.touched = true; regen(); sendResult(); render();
+      toast("抓到 " + cs.length + " 個顏色，已經配好了"); track("yarn_photo", {item_count:cs.length});
+    }catch(e){ bad(); }
+  };
+  im.src = u; $("photo").value = "";
+});
+
+/* ===== 收藏：存在這台裝置的瀏覽器 ===== */
+var KEY = "hy_yarn_saved", MAX = 12, saved = [];
+/* 只收格式正確的資料 */
+function parseSet(t){
+  var m = /^w=([a-z]+)[/]p=([a-z]+)[/]c=([0-9a-f]{6}(?:-[0-9a-f]{6}){1,4})$/i.exec(t);
+  if (!m) return null; if (!find(WORKS,m[1])) return null; if (!find(PATTERNS,m[2])) return null;
+  return {work:m[1], pattern:m[2], cols:m[3].toLowerCase().split("-").map(function(x){ return "#" + x; })};
+}
+function setCode(){ return "w=" + S.work + "/p=" + S.pattern + "/c=" + S.cols.map(function(h){ return h.slice(1); }).join("-"); }
+function useSet(o){ S.work = o.work; S.pattern = o.pattern; S.cols = o.cols.slice(); S.n = S.cols.length; S.favs = [S.cols[0]]; S.touched = true; S.edited = true; }
+function loadSaved(){ try{ var a = JSON.parse(localStorage.getItem(KEY) || "[]"); saved = Array.isArray(a) ? a.filter(function(t){ return typeof t === "string" ? parseSet(t) : false; }).slice(0, MAX) : []; }catch(e){ saved = []; } }
+function store(){ try{ localStorage.setItem(KEY, JSON.stringify(saved)); return true; }catch(e){ return false; } }
+function savedUi(){
+  var box = $("saved-l"), key = saved.join("|") + S.grey, now = setCode();
+  $("saved").hidden = !saved.length; $("save").setAttribute("aria-pressed", saved.indexOf(now) >= 0 ? "true" : "false"); $("save").textContent = saved.indexOf(now) >= 0 ? "已收藏" : "收藏這組配色";
+  if (box._k !== key) {
+    box._k = key; box.textContent = "";
+    saved.forEach(function(t){
+      var o = parseSet(t), li = mk("li"), b = mk("button", "sv"), c = mk("canvas"), x = mk("button", "sv-x", "刪除"), nm = find(PATTERNS,o.pattern)[1] + "・" + find(WORKS,o.work)[1];
+      b.type = x.type = "button"; c.width = c.height = 360; c.setAttribute("aria-hidden", "true"); b.setAttribute("data-t", t);
+      drawWork(c.getContext("2d"), 10, 10, 340, o.work, o.pattern, o.cols, {grey:S.grey});
+      var bar = mk("span", "sv-c"); o.cols.forEach(function(h){ var i = mk("i"); i.style.background = S.grey ? grey(h) : h; bar.appendChild(i); });
+      b.appendChild(c); b.appendChild(bar); b.appendChild(mk("span", "", nm)); b.setAttribute("aria-label", "套用" + nm + "：" + names(o.cols).map(function(q){ return q[0]; }).join("、"));
+      b.addEventListener("click", function(){ sendStart(); useSet(o); render(); $("stage").scrollIntoView({block:"center", behavior:calm()}); track("yarn_save", {method:"open", option:o.pattern, source:o.work}); });
+      x.setAttribute("aria-label", "刪除" + nm); x.addEventListener("click", function(){ saved = saved.filter(function(q){ return q !== t; }); store(); savedUi(); toast("已刪除"); ($("saved-l").querySelector(".sv") || $("save")).focus({preventScroll:true}); track("yarn_save", {method:"remove", option:o.pattern, source:o.work}); });
+      li.appendChild(b); li.appendChild(x); box.appendChild(li);
+    });
+  }
+  [].forEach.call(box.querySelectorAll(".sv"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-t") === now ? "true" : "false"); });
+}
+$("save").addEventListener("click", function(){
+  sendStart(); var t = setCode();
+  if (saved.indexOf(t) >= 0) { toast("這組已經在收藏裡了"); return; }
+  if (saved.length >= MAX) { toast("最多收藏 " + MAX + " 組，先刪掉幾組"); return; }
+  saved.unshift(t);
+  if (!store()) { saved.shift(); toast("瀏覽器不允許儲存，可以改用「分享這組配色」"); return; }
+  savedUi(); toast("已收藏，換個顏色再收藏一組來比較"); track("yarn_save", {method:"add", option:S.pattern, source:S.work, item_count:saved.length});
+});
+function calm(){ return matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"; }
 
 /* CTA、FAQ */
 try{
@@ -503,11 +620,14 @@ try{
 
 /* 打開別人分享的配色：格式不對就忽略 */
 function openShared(){
-  var m = /^#w=([a-z]+)[/]p=([a-z]+)[/]c=([0-9a-f]{6}(?:-[0-9a-f]{6}){1,4})$/i.exec(location.hash);
-  if (!m) return false; if (!find(WORKS,m[1])) return false; if (!find(PATTERNS,m[2])) return false;
-  S.work = m[1]; S.pattern = m[2]; S.cols = m[3].toLowerCase().split("-").map(function(x){ return "#" + x; }); S.n = S.cols.length; S.favs = [S.cols[0]]; S.touched = true; S.edited = true; entry = "shared";
+  /* 從「照片配色色票產生器」帶顏色過來 */
+  var q = /^#f=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,2})$/i.exec(location.hash);
+  if (q) { S.favs = q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }); S.touched = true; entry = "color_palette"; regen(); return true; }
+  var o = parseSet(location.hash.slice(1)); if (!o) return false;
+  useSet(o); entry = "shared";
   track("open_shared", {option:S.pattern, source:S.work, item_count:S.n}); return true;
 }
+loadSaved();
 if (!openShared()) regen();
 render();
 window.addEventListener("hashchange", function(){ if (openShared()) render(); });
@@ -518,5 +638,5 @@ try{
   var upd = function(){ fl.hidden = seen ? true : !inTool; };
   new IntersectionObserver(function(e){ seen = e[e.length-1].isIntersecting; upd(); }, {threshold:0.25}).observe($("stage"));
   new IntersectionObserver(function(e){ inTool = e[e.length-1].isIntersecting; upd(); }).observe($("ctrl"));
-  fl.addEventListener("click", function(){ $("stage").scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); });
+  fl.addEventListener("click", function(){ $("stage").scrollIntoView({block:"center", behavior:calm()}); });
 }catch(e){}
