@@ -169,7 +169,7 @@ function fair(r, c, n){
   return 0;
 }
 function stripeSeq(n){ var s = []; for (var i = 1; i < n; i++) { for (var k = 0; k < 5; k++) s.push(0); for (var q = 0; q < (i === 1 ? 4 : 2); q++) s.push(i); } return s; }
-function trimOf(p, n){ return p === "fairisle" ? 0 : (p === "gradient" ? n-1 : (p === "block" ? n-1 : 1)); }
+function trimOf(p, n){ return p === "fairisle" ? 0 : (p === "gradient" ? n-1 : (p === "block" ? 0 : 1)); }
 
 function stitch(g, x, y, w, h, col){
   g.fillStyle = col[0];
@@ -194,7 +194,7 @@ function drawWork(g, X, Y, size, work, pattern, colours, opt){
   var box = {hat:[19,68], scarf:[8,84], sweater:[15,82], vest:[12,82], socks:[12,90], mittens:[13,78], blanket:[10,90], bag:[42,91]}[work];
   sh.body.forEach(function(p){
     g.save(); g.clip(p);
-    if (pattern === "granny") granny(g, p, tone, n, tally, work, opt.big);
+    if (pattern === "granny") granny(g, p, tone, n, tally, work, opt.big, st*sr);
     else {
       g.fillStyle = tone[0][2]; g.fillRect(0,0,100,100);
       var seq = stripeSeq(n), rows = Math.ceil((box[1]-box[0])/sr);
@@ -202,7 +202,7 @@ function drawWork(g, X, Y, size, work, pattern, colours, opt){
         var y = box[0] + r*sr - sr*0.5, row = -1, t = r/rows*n, k = Math.min(n-1, Math.floor(t));
         if (pattern === "stripe") row = seq[(r+2) % seq.length];
         if (pattern === "gradient") { row = k; if (k < n-1) { var f = t-k; if (f > 0.45) { if (r % 3 === 0) row = k+1; } if (f > 0.72) { if (r % 3 === 1) row = k+1; } } }
-        if (pattern === "block") { var fr = r/rows; row = fr < 0.46 ? 0 : Math.min(n-1, 1 + Math.floor((fr-0.46)/0.54*(n-1))); }
+        if (pattern === "block") { var fr = r/rows; row = fr < 0.55 ? 0 : Math.min(n-1, 1 + Math.floor((fr-0.55)/0.45*(n-1))); }
         if (pattern === "cable") row = cableRow(r, rows, n);
         if (row >= 0) { g.fillStyle = tone[row][2]; g.fillRect(0, y, 100, sr*1.4); }
         for (var c = 0; c*st < 100; c++) {
@@ -259,7 +259,7 @@ function cables(g, tone, n, box, work, sr){
     }
   }
 }
-function granny(g, p, tone, n, tally, work, big){
+function granny(g, p, tone, n, tally, work, big, cell){
   var T = big ? 34 : ({blanket:20, bag:18, scarf:22, socks:15, mittens:16.6, hat:18}[work] || 22), x0 = {scarf:22, blanket:10, bag:14, mittens:12, socks:10.5}[work] || 50 - T*2.5, y0 = {blanket:10, bag:46, scarf:8, hat:66 - T*3}[work] || 12;
   g.fillStyle = tone[0][2]; g.fillRect(0,0,100,100);
   for (var ty = 0; y0 + ty*T < 100; ty++) for (var tx = 0; x0 + tx*T < 100; tx++) {
@@ -269,7 +269,7 @@ function granny(g, p, tone, n, tally, work, big){
       g.fillStyle = t[2]; g.fillRect(cx-half, cy-half, half*2, half*2);
       for (var s = 0; s < 4; s++) for (var m = 0; m < k; m++) {
         var a = -half + (m+0.5)*(2*half/k), b = half - u*0.5, px = [a, b, -a, -b][s], py = [-b, a, b, -a][s];
-        if (inside(p, cx+px, cy+py)) tally[i]++;
+        if (inside(p, cx+px, cy+py)) tally[i] += 2*u*u/cell; /* 換算成和羅紋、外框相同的面積單位 */
         for (var q = -1; q < 2; q++) {
           var cw = half*2/k*0.27, ox = s % 2 ? 0 : q*cw, oy = s % 2 ? q*cw : 0;
           g.fillStyle = q ? t[3] : t[0]; g.beginPath(); g.ellipse(cx+px+ox, cy+py+oy, s % 2 ? u*0.46 : cw*0.52, s % 2 ? cw*0.52 : u*0.46, 0, 0, 7); g.fill();
@@ -358,11 +358,32 @@ function favUi(){
 }
 
 /* ===== prompt ===== */
+/* 收邊部位的說法；顏色位置要和 drawWork 的預覽一致，AI 才不會自己亂放 */
+var TRIMS = {hat:["帽口反摺邊","folded brim"], scarf:["兩端流蘇","fringe"], sweater:["領口、袖口和下襬","neckline, cuffs and hem"], vest:["領口、袖襱和下襬","neckline, armholes and hem"], socks:["襪口","sock cuffs"], mittens:["手腕羅紋","wrist cuffs"], blanket:["外框","outer border"], bag:["提把和袋口","handles and top edge"]};
+function layout_(nm){
+  var z = S.lang === "zh", k = z ? 0 : 1, n = S.n, N = nm.map(function(x){ return x[k]; }), t = TRIMS[S.work][k], sep = z ? "、" : ", ", rest = N.slice(1).join(sep), body, pom = "";
+  if (S.pattern === "block") body = z ? "由上到下的色塊依序是" + N.join(sep) + "，" + N[0] + "的色塊最大" : "colour blocks from top to bottom are " + N.join(sep) + ", with " + N[0] + " as the largest block";
+  if (S.pattern === "gradient") body = z ? "由上到下依序漸變：" + N.join("→") : "fade from top to bottom: " + N.join(" to ");
+  if (S.pattern === "stripe") body = z ? "底色是" + N[0] + "，橫條紋用" + rest : N[0] + " background with stripes in " + rest;
+  if (S.pattern === "granny") body = z ? "每一格的外圈和接縫是" + N[0] + "，內圈用" + rest : "every square has a " + N[0] + " outer round and joins, with inner rounds in " + rest;
+  if (S.pattern === "cable") { body = z ? "整件和麻花都是" + N[0] : "body and cables are all " + N[0]; if (n > 2) body += z ? "，靠近上緣有" + N.slice(2).join(sep) + "的細橫條" : ", with thin stripes of " + N.slice(2).join(sep) + " near the top"; }
+  if (S.pattern === "fairisle") {
+    body = z ? "底色是" + N[0] + "，星形圖案是" + N[1] : N[0] + " background, stars in " + N[1];
+    if (n === 2) body = z ? "底色是" + N[0] + "，所有圖案都是" + N[1] : N[0] + " background, all motifs in " + N[1];
+    if (n === 3) body += z ? "，鋸齒和菱形是" + N[2] : ", zigzags and diamonds in " + N[2];
+    if (n > 3) body += z ? "，鋸齒是" + N[2] : ", zigzags in " + N[2];
+    if (n > 3) body += z ? "，菱形是" + N[1] + "並襯在" + N[3] + "的橫帶上" : ", diamonds in " + N[1] + " on a " + N[3] + " band";
+    if (n > 4) body += z ? "，分隔細線是" + N[4] : ", thin dividing lines in " + N[4];
+  }
+  var ti = trimOf(S.pattern, n), pi = S.pattern === "fairisle" ? 1 : ti;
+  if (S.work === "hat") pom = z ? "，毛球是" + N[pi] : "; pom-pom in " + N[pi];
+  return (z ? "顏色位置：" : "Colour placement: ") + body + (z ? "；" + t + "是" + N[ti] : "; " + t + " in " + N[ti]) + pom;
+}
 function prompt_(){
   var w = find(WORKS,S.work), p = find(PATTERNS,S.pattern), nm = names(S.cols), pct = percent(), worn = S.scene === "worn", cro = S.pattern === "granny";
   var list = S.cols.map(function(h, i){ return S.lang === "zh" ? (i ? "配色 " + i : "主色") + "：" + nm[i][0] + "（" + h.toUpperCase() + "），約 " + pct[i] + "%" : (i ? "Accent " + i : "Main colour") + ": " + nm[i][1] + " (" + h.toUpperCase() + "), about " + pct[i] + "%"; });
-  if (S.lang === "zh") return "請生成一張寫實的產品攝影照片。\n\n作品：手工" + (cro ? "鉤織" : "編織") + "的" + w[1] + (S.work === "hat" ? "，帽口反摺，頂端有毛球" : "") + "\n織圖：" + p[3] + "\n" + (S.ref ? "參考：請依照我附上的織圖或照片排列花樣，只套用下面的顏色\n" : "") + "\n顏色（只使用這些毛線顏色）：\n" + list.join("\n") + "\n\n材質：柔軟的羊毛線，" + (cro ? "看得到清楚的鉤針針目" : "看得到清楚的棒針針目") + "和細微毛絨感\n場景：" + (worn ? w[3] + "，柔和自然光" : SCENES[S.scene][0]) + "\n畫面比例：" + S.ratio + "\n不要出現文字、商標、浮水印，也不要加入清單以外的毛線顏色。";
-  return "Create a photorealistic product photo.\n\nItem: a hand-" + (cro ? "crocheted " : "knitted ") + w[2] + "\nPattern: " + p[2] + "\n" + (S.ref ? "Reference: follow the stitch pattern in the chart or photo I attached, and apply only the colours below\n" : "") + "\nYarn colours (use only these):\n" + list.join("\n") + "\n\nMaterial: soft wool yarn, clearly visible " + (cro ? "crochet" : "knit") + " stitches, slight fuzzy halo\nScene: " + (worn ? w[4] + ", soft natural light" : SCENES[S.scene][1]) + "\nAspect ratio: " + S.ratio + "\nNo text, no logo, no watermark, no yarn colours outside the list.";
+  if (S.lang === "zh") return "請生成一張寫實的產品攝影照片。\n\n作品：手工" + (cro ? "鉤織" : "編織") + "的" + w[1] + (S.work === "hat" ? "，帽口反摺，頂端有毛球" : "") + "\n織圖：" + p[3] + "\n" + (S.ref ? "參考：請依照我附上的織圖或照片排列花樣，只套用下面的顏色\n" : "") + "\n顏色（只使用這些毛線顏色）：\n" + list.join("\n") + "\n" + layout_(nm) + "\n\n材質：柔軟的羊毛線，" + (cro ? "看得到清楚的鉤針針目" : "看得到清楚的棒針針目") + "和細微毛絨感\n場景：" + (worn ? w[3] + "，柔和自然光" : SCENES[S.scene][0]) + "\n畫面比例：" + S.ratio + "\n不要出現文字、商標、浮水印，也不要加入清單以外的毛線顏色。";
+  return "Create a photorealistic product photo.\n\nItem: a hand-" + (cro ? "crocheted " : "knitted ") + w[2] + "\nPattern: " + p[2] + "\n" + (S.ref ? "Reference: follow the stitch pattern in the chart or photo I attached, and apply only the colours below\n" : "") + "\nYarn colours (use only these):\n" + list.join("\n") + "\n" + layout_(nm) + "\n\nMaterial: soft wool yarn, clearly visible " + (cro ? "crochet" : "knit") + " stitches, slight fuzzy halo\nScene: " + (worn ? w[4] + ", soft natural light" : SCENES[S.scene][1]) + "\nAspect ratio: " + S.ratio + "\nNo text, no logo, no watermark, no yarn colours outside the list.";
 }
 function copy(text, ok){
   var fb = function(){ var t = mk("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); var y = false; try{ y = document.execCommand("copy"); }catch(e){} t.remove(); if (y) ok(); else toast("複製失敗，請長按文字複製"); };
