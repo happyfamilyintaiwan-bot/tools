@@ -14,18 +14,20 @@ TITLE = '毛線配色產生器｜毛帽、圍巾、毛衣開織前先看配色�
 DESC = '選喜歡的顏色、作品和織圖，馬上看到條紋、漸層、費爾島提花、祖母方格、麻花織起來的樣子。附色碼、用線比例、明暗檢查，還有可以貼進 AI 生成圖片的 prompt。免費、免註冊。'
 APP = '依喜歡的顏色、作品與織圖產生毛線配色，即時預覽織片，並輸出 AI 圖片生成指令。'
 HOW = [
- ('選喜歡的顏色', '從毛線色卡挑 1 到 3 個顏色，或選一種氣氛。沒有想法就玩 5 題二選一，工具會幫你找出偏好的顏色。'),
+ ('選喜歡的顏色', '從毛線色卡挑 1 到 3 個顏色、選一種氣氛，或放一張照片抓出顏色。沒有想法就玩 5 題二選一，工具會幫你找出偏好的顏色。'),
  ('選作品和織圖', '作品有毛帽、圍巾、毛衣、背心、襪子、手套、毯子和提袋。織圖有條紋、漸層、費爾島提花、祖母方格、麻花和素色拼接。'),
- ('比較四種配色，再微調', '四種配色方向會同時織給你看。點色票可以換成手邊毛線的顏色，按 ↑ 可以調整順序，再用黑白檢查看明暗差夠不夠。'),
- ('複製 prompt，貼到 AI 圖片工具', '選場景和畫面比例，複製指令，貼進 ChatGPT、Gemini 這類能生成圖片的 AI，看看成品照可能的樣子。'),
+ ('比較四種配色，再微調', '四種配色方向會同時織給你看。點色票可以換成手邊毛線的顏色，按 ↑ 可以調整順序，再用黑白檢查看明暗差夠不夠。拿不定主意時，先收藏幾組並排比較。'),
+ ('把預覽圖和 prompt 交給 AI', '選場景和畫面比例，存下預覽圖、複製指令，一起貼進 ChatGPT、Gemini 這類能生成圖片的 AI，看看成品照可能的樣子。'),
 ]
 FAQ = [
- ('ai', '產生的 prompt 可以貼到哪裡？', '任何可以用文字生成圖片的 AI 工具都能用，例如 ChatGPT 或 Gemini。指令有中文和英文兩種，如果中文的結果不理想，可以換英文版再試一次。'),
- ('chart', '我有自己的織圖，也能模擬嗎？', '可以。在 prompt 區勾選「我會附上自己的織圖或照片」，複製指令後，把織圖和指令一起貼給 AI。網頁上的預覽只支援六種內建花樣，不會讀取你的織圖。'),
+ ('ai', '產生的 prompt 可以貼到哪裡？', '能生成圖片的 AI 工具都可以試，例如 ChatGPT 或 Gemini。把預覽圖一起附上，AI 比較容易照著花樣的順序和顏色位置畫；工具不能附圖時，就選「只用文字」。指令有中文和英文兩種，如果中文的結果不理想，可以換英文版再試一次。'),
+ ('chart', '我有自己的織圖，也能模擬嗎？', '可以。在 prompt 區選「附上自己的織圖或照片」，複製指令後，把織圖和指令一起貼給 AI。網頁上的預覽只支援六種內建花樣，不會讀取你的織圖。'),
  ('exact', 'AI 圖片會和織出來的成品一樣嗎？', '不會完全一樣。AI 圖片適合看整體感覺和配色，針目、花樣數量和尺寸常常不準，不能當織圖用。實際編織請以織圖和試織的小樣為準。'),
  ('grey', '為什麼配色要看黑白？', '兩個顏色就算色相不同，明暗太接近時，花樣也會糊在一起。轉成黑白後還分得出來，提花和條紋才會清楚。費爾島提花特別需要做這個檢查。'),
  ('count', '新手適合用幾個顏色？', '可以從 2 到 3 色開始。主色佔最多，配色負責花樣，第三色少量點綴就好。顏色越多，換線和藏線頭也越多。'),
  ('gram', '每個顏色要買多少毛線？', '工具會用預覽圖估算每個顏色的面積比例，填入織圖寫的總用線量，就會換算成大約的克數。這是粗估，提花背面的渡線也會用掉毛線，請多準備一些。'),
+ ('photo', '放進來的照片會上傳嗎？', '不會。照片只在你的瀏覽器裡分析，不會傳到伺服器。想微調抓色的位置，或要更多顏色的色碼，可以用照片配色色票產生器。'),
+ ('save', '收藏的配色存在哪裡？', '存在這台裝置的瀏覽器，最多 12 組。換裝置、清除瀏覽資料，或很久沒有打開，收藏都可能消失。想長期保留，請下載配色卡或複製分享連結。'),
  ('screen', '螢幕上的顏色和毛線會一樣嗎？', '會有落差。螢幕亮度、毛線材質和染缸批次都會影響顏色。色碼適合用來縮小範圍，買線前建議看實品，同一件作品盡量買同一個缸號。'),
 ]
 TABLE = [
@@ -122,6 +124,9 @@ gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"zh-Hant",page_title
         <div class="chart" id="chart" role="group" aria-label="毛線色卡"></div>
         <p id="favs" aria-live="polite"></p>
         <label class="own"><input type="color" id="own" value="#8da9bd">自己調一個顏色</label>
+        <label class="btn photo">從照片抓顏色<input type="file" id="photo" accept="image/*"></label>
+        <div id="photo-r" hidden><p class="sub">照片裡的顏色，點選來替換</p><div class="pcs" id="photo-c" role="group" aria-label="照片裡的顏色"></div></div>
+        <p class="sub fine">照片只在你的瀏覽器裡分析，不會上傳。</p>
       </section>
       <section>
         <h2 class="step-h"><span class="no">02</span>要做什麼？</h2>
@@ -143,7 +148,14 @@ gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"zh-Hant",page_title
       <button type="button" class="btn" id="shuffle" style="width:100%">換一批配色</button>
       <ul class="sw" id="sw"></ul>
       <label class="total">織圖總用線量<input type="number" id="total" min="1" max="9999" inputmode="numeric" placeholder="200">克，換算各色用量</label>
+      <button type="button" class="btn" id="save" aria-pressed="false">收藏這組配色</button>
       <div class="actions"><button type="button" class="btn" id="dl">下載配色卡</button><button type="button" class="btn" id="sh">分享這組配色</button></div>
+    </div>
+
+    <div class="saved" id="saved" hidden>
+      <h2 class="step-h">收藏的配色，並排比較</h2>
+      <p class="sub">點一組就能套用。收藏存在這台裝置的瀏覽器，清除瀏覽資料後會消失。</p>
+      <ul id="saved-l"></ul>
     </div>
 
     <div class="pr">
@@ -153,7 +165,8 @@ gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"zh-Hant",page_title
           <div class="row"><p class="lb sub">場景</p><div class="chips" id="scenes" role="group" aria-label="場景"></div></div>
           <div class="row"><p class="lb sub">畫面比例</p><div class="chips" id="ratios" role="group" aria-label="畫面比例"></div></div>
           <div class="row"><p class="lb sub">指令語言</p><div class="chips" id="langs" role="group" aria-label="指令語言"></div></div>
-          <label class="check"><input type="checkbox" id="ref"><span>我會附上自己的織圖或照片</span></label>
+          <div class="row"><p class="lb sub">給 AI 的參考圖</p><div class="chips" id="refs" role="group" aria-label="給 AI 的參考圖"></div></div>
+          <div class="ref-row" id="ref-row"><p class="sub">先存預覽圖，再複製 prompt，兩個一起貼給 AI。</p><button type="button" class="btn" id="ref-dl">存預覽圖</button></div>
         </div>
         <div>
           <textarea id="prompt" readonly aria-label="AI 圖片 prompt"></textarea>

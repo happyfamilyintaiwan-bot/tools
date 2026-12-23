@@ -18,6 +18,23 @@ button:focus-visible,.yarn:focus-within,textarea:focus-visible,input:focus-visib
 .own{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;cursor:pointer}
 .own input{width:52px;height:44px;padding:2px;border:1px solid var(--line2);border-radius:10px;background:var(--paper)}
 #favs{font-size:14px;color:var(--ink2);margin:4px 0 6px}
+.photo{position:relative;overflow:hidden;width:100%;margin:10px 0;cursor:pointer}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.photo:focus-within{outline:2px solid var(--red);outline-offset:2px}
+.pcs{display:flex;flex-wrap:wrap;gap:12px;padding:4px 4px 12px}
+.fine{font-size:13px;margin:0}
+#save{width:100%;margin-top:14px}
+#save[aria-pressed=true]{border-color:var(--red);background:var(--red-bg)}
+.saved{margin-top:28px;border-top:1.5px solid var(--ink);padding-top:20px;grid-column:1/-1}
+.saved ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.sv{font:inherit;font-size:14px;display:block;width:100%;padding:6px 6px 10px;border:1px solid var(--line2);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer}
+.sv:hover{border-color:var(--ink)}
+.sv[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.sv canvas{display:block;width:100%;height:auto}
+.sv-c{display:flex;height:16px;border-radius:6px;overflow:hidden;margin:4px 0 8px;border:1px solid rgba(0,0,0,.15)}
+.sv-c i{flex:1}
+.sv-x{font:inherit;font-size:13px;min-height:44px;width:100%;border:0;background:none;color:var(--ink2);text-decoration:underline;cursor:pointer}
+[hidden]{display:none !important}
 #quiz-open{width:100%;margin-bottom:14px}
 .quiz{border:1px solid var(--red);border-radius:16px;padding:14px;margin-bottom:14px}
 .quiz-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -51,8 +68,7 @@ button:focus-visible,.yarn:focus-within,textarea:focus-visible,input:focus-visib
 .pr .row{margin-bottom:12px}
 .pr .lb{margin-bottom:6px}
 #prompt{width:100%;min-height:330px;font:inherit;font-size:16px;line-height:1.65;padding:14px;border:1px solid var(--line2);border-radius:14px;background:var(--block);color:var(--ink);resize:vertical}
-.check{align-items:center;margin-bottom:12px;padding-top:0}
-.check input{margin:0}
+.ref-row .btn{width:100%;margin-bottom:12px}
 #copy{width:100%;margin-top:10px}
 .float{position:fixed;right:14px;bottom:14px;width:112px;height:112px;padding:0;border:2px solid #fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(22,18,15,.28);z-index:10;cursor:pointer;background:var(--block)}
 .float canvas{display:block;width:100%;height:100%}
