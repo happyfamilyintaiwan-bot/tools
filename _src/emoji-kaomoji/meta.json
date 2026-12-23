@@ -56,6 +56,62 @@
     "免註冊、點一下就複製"
    ],
    "howto": "如何做出 emoji 顏文字並複製"
+  },
+  "en": {
+   "name": "Kaomoji with Emoji Maker",
+   "title": "Kaomoji with Emoji Maker: Cute Emoji Combos to Copy & Paste",
+   "desc": "Make kaomoji with emoji: 20 faces, over 80 emoji, five positions, then tap to copy. Plus 103 ready-made picks, from hug and cat kaomoji to cute emoji combos for your Instagram bio. Free, no sign-up.",
+   "app_desc": "Free online maker for kaomoji with emoji. Pick a face, an emoji and a position, then tap to copy. Includes ready-made emoji combos.",
+   "features": [
+    "20 faces",
+    "Five positions: left, right, both, hug, after",
+    "Skin tones for hand emoji",
+    "103 ready-made picks",
+    "No sign-up, tap to copy"
+   ],
+   "howto": "How to make a kaomoji with emoji"
+  },
+  "ja": {
+   "name": "絵文字つき顔文字メーカー",
+   "title": "絵文字つき顔文字メーカー｜かわいい組み合わせをタップでコピペ",
+   "desc": "顔と絵文字を選んで、かわいい顔文字を作れる無料メーカー。いいね、ホビ垢・量産型、ねこ、うさぎの顔文字から、おしゃれな絵文字の組み合わせ3つセットまで、コピペできる 96 個もそろっています。登録不要。",
+   "app_desc": "顔・絵文字・位置を選んで、絵文字つきの顔文字を作れる無料オンラインツール。タップでコピーできます。",
+   "features": [
+    "顔 20種類",
+    "位置は5通り（左・右・両側・ぎゅっ・後ろ）",
+    "手の絵文字は肌の色を変更可",
+    "そのまま使える 96 個",
+    "登録不要・タップでコピー"
+   ],
+   "howto": "絵文字つき顔文字の作り方"
+  },
+  "es": {
+   "name": "Kaomojis con emojis",
+   "title": "Kaomojis con emojis para copiar y pegar: cute, de amor, tristes",
+   "desc": "Crea kaomojis con emojis gratis: elige carita, emoji y lugar, y toca para copiar. También hay 101 listos para pegar: kaomojis cute, de amor y tristes, gatitos y combinaciones de emojis por color para Instagram.",
+   "app_desc": "Creador gratuito de kaomojis con emojis. Elige una carita, un emoji y el lugar, y toca para copiar.",
+   "features": [
+    "20 caritas",
+    "5 formas de colocar el emoji",
+    "Tonos de piel para las manos",
+    "101 listos para copiar",
+    "Sin registro"
+   ],
+   "howto": "Cómo hacer un kaomoji con emojis"
+  },
+  "th": {
+   "name": "อิโมจิน่ารักๆ ผสม kaomoji",
+   "title": "อิโมจิน่ารักๆ ผสม kaomoji ก็อปวางลงไอจี แคปชั่น ไบโอ",
+   "desc": "อิโมจิน่ารักๆ ก็อปวางได้เลย 97 แบบ ทั้งอิโมจิแคปชั่นไอจีแยกตามธีม ทะเล คาเฟ่ ดอกไม้ มินิฮาร์ท แมว หัวใจ หรือเลือกหน้ากับอิโมจิมาผสมเป็น kaomoji ของตัวเอง ฟรี ไม่ต้องสมัคร",
+   "app_desc": "เครื่องมือออนไลน์ฟรี เลือกหน้า เลือกอิโมจิ เลือกตำแหน่ง แล้วแตะเพื่อก็อป",
+   "features": [
+    "หน้า 20 แบบ",
+    "วางอิโมจิได้ 5 ตำแหน่ง",
+    "เปลี่ยนสีผิวของมือได้",
+    "แบบสำเร็จ 97 แบบ",
+    "ฟรี ไม่ต้องสมัคร"
+   ],
+   "howto": "วิธีทำ kaomoji ผสมอิโมจิ"
   }
  }
 }

@@ -4,7 +4,7 @@ var HY_TOOL_ROOT = '#ek-app';
 var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
 
 (function(){
-  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja' };
+  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja', es:'es', th:'th' };
   var DEBUG = /[?\x26]hy_debug=1/.test(location.search);
   var sent = {}, startAt = 0;
   function lang(){ try { return LANG_MAP[HY_TOOL_LANG()] || 'zh-Hant'; } catch(e){ return 'zh-Hant'; } }
@@ -81,8 +81,8 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
   var root=document.getElementById('ek-app'); if(!root) return;
   var $=function(s){return root.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(root.querySelectorAll(s))};
   var out=$('#ek-out'), warn=$('#ek-warn'), toastEl=$('#ek-toast'), tid;
-  var NEW15=/[\u{1FAF7}\u{1FAF8}\u{1FA77}\u{1FA75}]/u, NEW14=/[\u{1FAF6}\u{1FAF0}\u{1FAF5}\u{1FAE7}]/u;
-  var st={f:"'-'",e:'🧶',hand:false,p:'left',t:'\u{1F3FB}',a:'💗'};
+  var NEW15=/[\u{1FAF7}\u{1FAF8}\u{1FA77}\u{1FA75}]/u, NEW14=/[\u{1FAF6}\u{1FAF0}\u{1FAF5}\u{1FAE7}\u{1FAB7}]/u;
+  var st={f:"'-'",e:'🧶',hand:false,p:'left',t:$('.ek-mix').dataset.tone0,a:'💗'}, txt=$('.ek-mix').dataset;
 
   function tone(e){return st.hand&&st.t?e.replace(/\uFE0F/g,'')+st.t:e}
   function compose(){
@@ -104,9 +104,9 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
     press('[data-tone]',function(b){return b.dataset.tone===st.t});
     press('[data-a]',function(b){return b.dataset.a===st.a});
     $('#ek-tone').hidden=!st.hand; $('#ek-acc').hidden=st.p!=='after';
-    var v=NEW15.test(out.textContent)?'16.4':NEW14.test(out.textContent)?'15.4':'';
+    var v=NEW15.test(out.textContent)?['16.4','14']:NEW14.test(out.textContent)?['15.4','13']:null;
     warn.hidden=!v;
-    warn.textContent=v?'這個 emoji 比較新，對方的 iPhone 要 iOS '+v+' 以上才看得到。':'';
+    warn.textContent=v?txt.warn.replace('{i}',v[0]).replace('{a}',v[1]):'';
   }
   function tab(g){
     $$('[data-g]').forEach(function(b){var on=b.dataset.g===g;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('#ek-p-'+b.dataset.g).hidden=!on});
@@ -114,14 +114,14 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
   function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tid);tid=setTimeout(function(){toastEl.classList.remove('on')},1600)}
   function copy(t,section){
     function ok(){
-      toast('已複製　'+t);
+      toast(txt.copied+'　'+t);
       hyTool.event('copy_symbol',{symbol_item:t,symbol_section:'EMO-'+section});
       hyTool.result({option:section});
     }
     function fb(){
       var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';
       document.body.appendChild(a);a.select();var y=false;try{y=document.execCommand('copy')}catch(e){}
-      a.remove(); y?ok():toast('複製失敗，請長按選取');
+      a.remove(); y?ok():toast(txt.fail);
     }
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,fb); else fb();
   }

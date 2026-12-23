@@ -34,7 +34,7 @@
   .ek-mix{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   .ek-stage{margin:0;padding:40px 24px;display:flex;flex-direction:column;justify-content:center}
   .ek-ctl{padding:4px 0 10px 32px}
-  .ek-row{display:grid;grid-template-columns:56px minmax(0,1fr)}
+  .ek-row{display:grid;grid-template-columns:76px minmax(0,1fr)}
   .ek-l{margin:12px 0 0}
   .ek-faces{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
@@ -45,7 +45,11 @@
 .ek-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 12px}
 .ek-list button{position:relative;min-height:54px;border:0;border-bottom:1px dotted #d9c6b4;border-radius:0;background:none;padding:0 4px;font-family:var(--kao);font-size:20px;white-space:pre}
 .ek-list button.on{background:var(--sel)}
-.ek-list .nw::after,.ek-em .nw::after{content:"";position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--tea)}
+.ek-list [data-v]{padding-top:14px}
+.ek-list [data-v]::after{content:attr(data-v);position:absolute;top:3px;left:0;right:0;font:400 11px/1.4 var(--sans);color:var(--muted);text-align:center}
+.ek-sub{margin:16px 0 2px;font-size:14px;font-weight:700;color:var(--tea-d)}
+.ek-ex{white-space:nowrap}
+.ek:lang(th) *{letter-spacing:0}
 .ek>.art{margin-top:30px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
 .ek .card h3,.ek .card h2.t{margin:0 0 10px;font-size:1.15em}
 .ek>.art ol{padding-left:1.3em;margin:0}
