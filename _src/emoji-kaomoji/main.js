@@ -1,3 +1,81 @@
+/* ===== GA4 統一追蹤（與其他工具共用同一段） ===== */
+var HY_TOOL_ID = 'emoji_kaomoji';
+var HY_TOOL_ROOT = '#ek-app';
+var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
+
+(function(){
+  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja' };
+  var DEBUG = /[?\x26]hy_debug=1/.test(location.search);
+  var sent = {}, startAt = 0;
+  function lang(){ try { return LANG_MAP[HY_TOOL_LANG()] || 'zh-Hant'; } catch(e){ return 'zh-Hant'; } }
+  function send(name, params){
+    try {
+      var p = {}, k, v;
+      params = params || {};
+      for (k in params) {
+        v = params[k];
+        if (v === undefined || v === null || v === '') continue;
+        if (typeof v === 'boolean') v = v ? 'yes' : 'no';
+        if (typeof v === 'string') v = v.slice(0, 100);
+        p[k] = v;
+      }
+      p.tool_id = HY_TOOL_ID;
+      p.page_lang = lang();
+      p.content_group = 'tool';
+      if (DEBUG) { p.debug_mode = true; if (window.console) console.log('[hy-tool]', name, p); }
+      if (typeof window.gtag === 'function') { window.gtag('event', name, p); return; }
+      window.dataLayer = window.dataLayer || [];
+      (function(){ window.dataLayer.push(arguments); })('event', name, p);
+    } catch(e) {}
+  }
+  var api = window.hyTool = {
+    event: send,
+    once: function(name, params){ if (sent[name]) return; sent[name] = 1; send(name, params); },
+    start: function(entry){
+      if (sent.tool_start) return;
+      startAt = Date.now();
+      api.once('tool_start', { entry_point: entry || 'direct' });
+    },
+    result: function(params){
+      if (!sent.tool_start || sent.tool_result) return;
+      params = params || {};
+      params.duration_sec = Math.round((Date.now() - startAt) / 1000);
+      api.once('tool_result', params);
+    },
+    share: function(method, type, extra){
+      var p = {}, k; extra = extra || {};
+      for (k in extra) p[k] = extra[k];
+      p.method = method; p.content_type = type;
+      send('share', p);
+    },
+    ctaExtra: null
+  };
+  function inRoot(t){ if (!t || !t.closest) return null; return t.closest(HY_TOOL_ROOT); }
+  function autoStart(e){
+    if (sent.tool_start) return;
+    var t = e.target;
+    if (!inRoot(t)) return;
+    if (t.closest('[data-cta]')) return;
+    api.start('direct');
+  }
+  document.addEventListener('click', autoStart, true);
+  document.addEventListener('input', autoStart, true);
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('[data-cta]');
+    if (!a) return;
+    var p = {}, ex = {}, k;
+    try { if (typeof api.ctaExtra === 'function') ex = api.ctaExtra(a) || {}; } catch(err) {}
+    for (k in ex) p[k] = ex[k];
+    p.cta_id = a.getAttribute('data-cta');
+    p.cta_type = a.getAttribute('data-cta-type') || 'other';
+    p.link_url = a.href || '';
+    send('cta_click', p);
+  }, true);
+})();
+/* ===== /GA4 統一追蹤 ===== */
+
 /* emoji 顏文字組合。臉、emoji、圖鑑都在 HTML（make_top.py 產生），這裡只負責組合與複製。 */
 (function(){
   var root=document.getElementById('ek-app'); if(!root) return;
@@ -37,7 +115,8 @@
   function copy(t,section){
     function ok(){
       toast('已複製　'+t);
-      try{if(window.gtag) gtag('event','copy_symbol',{symbol_item:t,symbol_section:'EMO-'+section})}catch(e){}
+      hyTool.event('copy_symbol',{symbol_item:t,symbol_section:'EMO-'+section});
+      hyTool.result({option:section});
     }
     function fb(){
       var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';
@@ -52,7 +131,7 @@
   root.addEventListener('click',function(ev){
     var b=ev.target.closest('button'); if(!b) return;
     var d=b.dataset;
-    if(b.id==='ek-out'||b.id==='ek-copy') return copy(compose(),'組合器');
+    if(b.id==='ek-out'||b.id==='ek-copy') return copy(compose(),'mixer');
     if(b.id==='ek-rand'){
       var before=compose();
       do{st.f=pick($$('[data-f]')).dataset.f;st.p=pick($$('[data-p]')).dataset.p;b=pick($$('[data-e]'));setEmoji(b)}while(compose()===before);
@@ -71,5 +150,6 @@
     var t=$$('[data-g]'), n=t[(t.indexOf(document.activeElement)+k+t.length)%t.length];
     tab(n.dataset.g); n.focus(); ev.preventDefault();
   });
+  $$('details').forEach(function(d,i){d.addEventListener('toggle',function(){if(d.open) hyTool.event('faq_open',{option:'q'+(i+1)})})});
   tab('cafe'); draw();
 })();
