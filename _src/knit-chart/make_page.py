@@ -86,7 +86,7 @@ def make(lang):
       <button type="button" class="btn" id="shuffle" style="width:100%;margin-top:10px">{S["shuffle"]}</button>
       <div class="actions"><button type="button" class="btn primary" id="img">{S["save"]}</button><button type="button" class="btn" id="dlc">{S["dlc"]}</button></div>
       <p style="margin:12px 0 0"><a class="kc-link" id="to-pal" href="{p}yarn-color-palette/" data-cta="related" data-cta-type="tool" data-option="yarn_palette" {V}>{S["pal"]}</a></p>
-    </div>
+{M.shop(lang)}    </div>
 
     <div class="pr">
       <h2 class="step-h"><span class="no">04</span>{S["h4"]}</h2>
@@ -99,7 +99,7 @@ def make(lang):
 
 '''
     yp = {'url': url, 'short': url.replace('https://', '').rstrip('/'), 'name': X['name']}
-    script = f'var PL = {M.js(lang)}, YP = {M.js(yp)},\nTX = {M.js(tx)};\n' + draw + read(HERE / 'chart.js') + read(HERE / 'main.js')
+    script = f'var PL = {M.js(lang)}, YP = {M.js(yp)},\nTX = {M.js(tx)};\n' + M.shop_js(lang) + draw + read(HERE / 'chart.js') + read(HERE / 'main.js')
     M.shell(lang, X, SLUG, TID, 'tools|工具|織圖換色編輯器|黑白織圖變彩色並套到作品上', tool, script, read(HERE / 'style.css'))
 
 

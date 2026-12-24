@@ -208,6 +208,7 @@ function draw3(){
   $("dlc").hidden = T.lock; /* 從照片讀的織圖不提供整張下載：著作權是設計師的 */
   $("to-pal").href = $("to-pal").getAttribute("href").split("#")[0] + "#k=" + T.cols.slice(0,3).map(function(h){ return h.slice(1); }).join("-");
   cv.setAttribute("aria-label", TX[PL].works[T.work].n + (PL === "en" ? ": " : "：") + nm.join(U.sep));
+  shopUi(T.work, false);
   press($("works"), T.work); press($("schemes"), T.byFam ? "" : T.scheme); famPress(); press($("size"), T.st); $("grey").setAttribute("aria-pressed", T.grey ? "true" : "false");
   $("prompt").value = U.prompt.join("\n").replace("{0}", TX[PL].works[T.work].p).replace("{1}", T.cols.map(function(h, i){ return T.share[i] ? f_(U.pline, cname(i), nm[i], h.toUpperCase(), Math.max(1, pct[i])) : ""; }).filter(Boolean).join("\n"));
 }

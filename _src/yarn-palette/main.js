@@ -158,6 +158,14 @@ function spread(fam, n){
 /* 照片配色色票產生器帶來的色系：#f=，最多 8 色，依面積由大到小 */
 function famHash(){ var q = /^#f=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,7})$/i.exec(location.hash); return q ? q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }) : null; }
 
+/* 材料連結（只有中文頁有）：線跟著作品換，工具跟著花樣換；內容在 make_page.py 的 SHOP */
+function shopUi(work, hook){
+  if (!$("shop")) return;
+  [["shop-yarn", work === "blanket" || work === "bag" ? "milkcotton" : "wool"], ["shop-tool", hook ? "hook" : "needle"]].forEach(function(q){
+    var a = $(q[0]), d = SHOP[q[1]]; a.href = d[0]; a.textContent = d[1]; a.setAttribute("data-option", q[1]); a.nextSibling.textContent = d[2];
+  });
+}
+
 /* ===== 作品形狀（100×100 座標） ===== */
 function P(d){ return new Path2D(d); }
 function moved(d, mtx){ var p = new Path2D(); p.addPath(new Path2D(d), new DOMMatrix(mtx)); return p; }
@@ -361,6 +369,7 @@ function render(){
   press($("works"), S.work); press($("patterns"), S.pattern); press($("nums"), S.n); press($("scenes"), S.scene); press($("ratios"), S.ratio); press($("langs"), S.lang); press($("refs"), S.ref); $("ref-row").hidden = S.ref !== "preview"; savedUi();
   $("grey").setAttribute("aria-pressed", S.grey ? "true" : "false");
   $("prompt").value = prompt_();
+  shopUi(S.work, S.pattern === "granny");
   $("to-chart").href = $("to-chart").getAttribute("href").split("#")[0] + "#c=" + S.cols.slice(0,3).map(function(h){ return h.slice(1); }).join("-");
 }
 function percent(){

@@ -253,6 +253,12 @@ button:focus-visible,.yarn:focus-within,textarea:focus-visible,input:focus-visib
 .from-photo .fine{margin:4px 0 0}
 .from-photo .sub{color:#4a423e}
 .from-photo .pcs{padding-bottom:4px}
+.shop{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.shop b{font-size:15px}
+.shop ul{list-style:none;margin:4px 0 0;padding:0}
+.shop li{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:14px;color:var(--ink2)}
+.shop a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-size:16px;font-weight:700}
+.shop .fine{margin:6px 0 0}
 :root{--serif-zh:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}h1{word-break:keep-all;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
@@ -591,6 +597,14 @@ function spread(fam, n){
 /* 照片配色色票產生器帶來的色系：#f=，最多 8 色，依面積由大到小 */
 function famHash(){ var q = /^#f=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,7})$/i.exec(location.hash); return q ? q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }) : null; }
 
+/* 材料連結（只有中文頁有）：線跟著作品換，工具跟著花樣換；內容在 make_page.py 的 SHOP */
+function shopUi(work, hook){
+  if (!$("shop")) return;
+  [["shop-yarn", work === "blanket" || work === "bag" ? "milkcotton" : "wool"], ["shop-tool", hook ? "hook" : "needle"]].forEach(function(q){
+    var a = $(q[0]), d = SHOP[q[1]]; a.href = d[0]; a.textContent = d[1]; a.setAttribute("data-option", q[1]); a.nextSibling.textContent = d[2];
+  });
+}
+
 /* ===== 作品形狀（100×100 座標） ===== */
 function P(d){ return new Path2D(d); }
 function moved(d, mtx){ var p = new Path2D(); p.addPath(new Path2D(d), new DOMMatrix(mtx)); return p; }
@@ -794,6 +808,7 @@ function render(){
   press($("works"), S.work); press($("patterns"), S.pattern); press($("nums"), S.n); press($("scenes"), S.scene); press($("ratios"), S.ratio); press($("langs"), S.lang); press($("refs"), S.ref); $("ref-row").hidden = S.ref !== "preview"; savedUi();
   $("grey").setAttribute("aria-pressed", S.grey ? "true" : "false");
   $("prompt").value = prompt_();
+  shopUi(S.work, S.pattern === "granny");
   $("to-chart").href = $("to-chart").getAttribute("href").split("#")[0] + "#c=" + S.cols.slice(0,3).map(function(h){ return h.slice(1); }).join("-");
 }
 function percent(){

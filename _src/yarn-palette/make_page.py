@@ -176,6 +176,27 @@ gtag("set",{{content_group:"tool",tool_id:"{TID}",page_lang:"{H["ga_lang"]}",pag
     print('made', out.relative_to(ROOT))
 
 
+# ▼ 蝦皮聯盟連結：只改這裡。只放中文頁，每頁最多同時顯示 2 個（一種線＋一種工具）
+SHOP = {
+    'milkcotton': ['https://s.shopee.tw/3LTQcKUorA', '五股牛奶棉', '做毯子、提袋常用的線'],
+    'wool': ['https://s.shopee.tw/1BOw2Poifn', '羊毛線', '適合提花，背面的渡線比較不會滑'],
+    'hook': ['https://s.shopee.tw/5LEV0CsrVK', '鉤針組', '鉤祖母方格會用到'],
+    'needle': ['https://s.shopee.tw/9pguMaPguY', '輪針組', '圈織、片織都能用'],
+}
+
+
+def shop(lang):
+    if lang != 'zh':
+        return ''
+    a = lambda i, k: (f'<li><a id="{i}" href="{SHOP[k][0]}" target="_blank" rel="sponsored nofollow noopener" data-cta="material_card" data-cta-type="shopee" data-option="{k}" {V}>{SHOP[k][1]}</a><span>{SHOP[k][2]}</span></li>')
+    return (f'      <div class="shop" id="shop"><b>配好色了，材料可以這樣找</b><ul>{a("shop-yarn", "wool")}{a("shop-tool", "needle")}</ul>'
+            '<p class="sub fine">以上為蝦皮聯盟連結：透過連結購買，我會收到小額回饋，不會影響你的價格。介紹內容和賣家沒有合作或審稿關係。— Zoe</p></div>\n')
+
+
+def shop_js(lang):
+    return f'var SHOP = {js(SHOP)};\n' if lang == 'zh' else ''
+
+
 def make(lang):
     X, S = T[lang], T[lang]['s']
     url = B.SITE + B.LANGS[lang]['path'] + SLUG + '/'
@@ -227,7 +248,7 @@ def make(lang):
       <label class="total">{S["total_a"]}<input type="number" id="total" min="1" max="9999" inputmode="numeric" placeholder="200">{S["total_b"]}</label>
       <button type="button" class="btn" id="save" aria-pressed="false">{S["save"]}</button>
       <div class="actions"><button type="button" class="btn" id="dl">{S["dl"]}</button><button type="button" class="btn" id="sh">{S["sh"]}</button></div>
-    </div>
+{shop(lang)}    </div>
 
     <div class="saved" id="saved" hidden>
       <h2 class="step-h">{S["saved_h"]}</h2>
@@ -255,7 +276,7 @@ def make(lang):
   <button type="button" class="float" id="float-b" aria-label="{S["float"]}" hidden><canvas id="float" width="220" height="220"></canvas></button>
 
 '''
-    script = f'var PL = {js(lang)}, YP = {js(yp)},\nTX = {js(tx)};\n' + (HERE / 'main.js').read_text(encoding='utf-8')
+    script = f'var PL = {js(lang)}, YP = {js(yp)},\nTX = {js(tx)};\n' + shop_js(lang) + (HERE / 'main.js').read_text(encoding='utf-8')
     shell(lang, X, SLUG, TID, 'tools|工具|毛線配色產生器|作品配色預覽與AI圖片指令', tool, script)
 
 
