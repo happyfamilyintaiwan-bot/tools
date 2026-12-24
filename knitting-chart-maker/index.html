@@ -253,6 +253,12 @@ button:focus-visible,.yarn:focus-within,textarea:focus-visible,input:focus-visib
 .from-photo .fine{margin:4px 0 0}
 .from-photo .sub{color:#4a423e}
 .from-photo .pcs{padding-bottom:4px}
+.shop{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.shop b{font-size:15px}
+.shop ul{list-style:none;margin:4px 0 0;padding:0}
+.shop li{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:14px;color:var(--ink2)}
+.shop a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-size:16px;font-weight:700}
+.shop .fine{margin:6px 0 0}
 /* 織圖換色編輯器專屬（其餘共用 yarn-palette/style.css） */
 .kc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .kc-row>b{min-width:5em;font-size:14px}
@@ -350,6 +356,7 @@ button:focus-visible,.yarn:focus-within,textarea:focus-visible,input:focus-visib
       <button type="button" class="btn" id="shuffle" style="width:100%;margin-top:10px">換一組顏色</button>
       <div class="actions"><button type="button" class="btn primary" id="img">存預覽圖</button><button type="button" class="btn" id="dlc">下載織圖</button></div>
       <p style="margin:12px 0 0"><a class="kc-link" id="to-pal" href="/yarn-color-palette/" data-cta="related" data-cta-type="tool" data-option="yarn_palette" data-google-vignette="false">用這組顏色看其他花樣 →</a></p>
+      <div class="shop" id="shop"><b>配好色了，材料可以這樣找</b><ul><li><a id="shop-yarn" href="https://s.shopee.tw/1BOw2Poifn" target="_blank" rel="sponsored nofollow noopener" data-cta="material_card" data-cta-type="shopee" data-option="wool" data-google-vignette="false">羊毛線</a><span>適合提花，背面的渡線比較不會滑</span></li><li><a id="shop-tool" href="https://s.shopee.tw/9pguMaPguY" target="_blank" rel="sponsored nofollow noopener" data-cta="material_card" data-cta-type="shopee" data-option="needle" data-google-vignette="false">輪針組</a><span>圈織、片織都能用</span></li></ul><p class="sub fine">以上為蝦皮聯盟連結：透過連結購買，我會收到小額回饋，不會影響你的價格。介紹內容和賣家沒有合作或審稿關係。— Zoe</p></div>
     </div>
 
     <div class="pr">
@@ -454,6 +461,7 @@ button:focus-visible,.yarn:focus-within,textarea:focus-visible,input:focus-visib
 <script>
 var PL = "zh", YP = {"url":"https://tools.knittinghiyori.com/knitting-chart-maker/","short":"tools.knittinghiyori.com/knitting-chart-maker","name":"織圖換色編輯器"},
 TX = {"zh":{"colors":{"cream":"奶油白","oat":"燕麥","sand":"淺沙","camel":"駝色","cocoa":"可可","coffee":"深咖啡","white":"雪白","pearl":"珍珠灰","ash":"煙灰","slate":"石板灰","charcoal":"炭灰","black":"墨黑","blush":"淺粉","rose":"乾燥玫瑰","coral":"珊瑚","red":"聖誕紅","wine":"酒紅","berry":"莓果","butter":"奶油黃","mustard":"芥末黃","orange":"南瓜橘","rust":"鐵鏽橘","apricot":"杏桃","olive":"橄欖","mint":"薄荷","sage":"鼠尾草綠","moss":"苔綠","forest":"森林綠","teal":"湖水綠","ice":"冰藍","fog":"霧藍","denim":"丹寧藍","navy":"海軍藍","lilac":"丁香紫","lavender":"薰衣草","plum":"梅子紫","night":"夜藍","sky":"天空藍","aqua":"淺湖藍","blue":"寶石藍","lime":"嫩草綠","jade":"翡翠綠","pink":"亮粉","mocha":"摩卡"},"schemes":{"contrast":"對比點綴","tonal":"同色深淺","analog":"鄰近和諧","earth":"大地百搭"},"lighter":"偏淺的{0}","deeper":"偏深的{0}","works":{"hat":{"n":"毛帽","p":"毛帽，帽口反摺，頂端有毛球"},"scarf":{"n":"圍巾","p":"圍巾"},"sweater":{"n":"毛衣","p":"毛衣"},"vest":{"n":"背心","p":"背心"},"socks":{"n":"襪子","p":"襪子"},"mittens":{"n":"手套","p":"手套"},"blanket":{"n":"毯子","p":"毯子"},"bag":{"n":"提袋","p":"提袋"}},"ui":{"photoDone":"抓到 {0} 個顏色，已經換到織圖上","tpl":[["band","費爾島橫帶"],["star","星星"],["heart","愛心"],["hound","千鳥格"],["tree","聖誕樹"]],"sep":"、","main":"底色","acc":"配色 {0}","corner":["左上","右上","右下","左下"],"cornerL":"{0}角，可用方向鍵移動","busy":"正在讀織圖…","found":"已自動框出織圖。藍點沒對準四個角時，直接拖過去。","lost":"這張抓不到外框，請把四個藍點拖到織圖的四個角。","groups":"找到 {0} 種格子。","gCol":"這張是彩色織圖，先沿用原圖的顏色。","gBw":"空白多半是底色，其他符號由你決定。","gMany":"種類太多，通常是外框或格數沒對準，請先回上一步調整。","cells":"{0} 格","symL":"第 {0} 種符號","where":"看第 {0} 種符號在哪裡","use":"改用{0}","pen":"用{0}畫","reread":"已重新讀圖，剛才手動改的格子清除了","size":"{0} 針 × {1} 排","unsure":"紅框的 {0} 格不太確定，請對照原圖。","tips":{"see":"選「畫筆」就能改格子。","pen":"按住拖曳可以連續畫。","fill":"點一下，把相連的同色格子一次換掉。"},"tools":[["see","看"],["pen","畫筆"],["fill","填滿"]],"max":"最多 5 種顏色","sizes":[["2.8","大"],["2","中"],["1.4","小"]],"part":"織圖比作品高，這裡只看得到最下面 {0} 排。把花樣改小可以看到更多。","change":"更換{0}","pct":"約 {0}%","rowOk":"每排最多 {0} 色，渡線最長 {1} 針。","rowLong":"每排最多 {0} 色，渡線最長 {1} 針（由下往上第 {2} 排）。超過 5 到 7 針時，建議在背面把渡線勾住。","rowMany":"有些排用到 {0} 色，一次要帶 {0} 條線，新手可以減到每排 2 色。","rowNone":"目前只有一個顏色，選畫筆加上花樣吧。","close":"{0}和{1}明暗太接近，花樣會糊在一起。","saved":"預覽圖已下載","savedC":"織圖已下載","wait":"預覽圖準備中…","imgFail":"產生圖片失敗，請再試一次","bad":"這張圖片打不開，請換 JPG 或 PNG","copied":"已複製，記得和預覽圖一起貼","copyFail":"複製失敗，請長按文字複製","link":"已複製連結","prompt":["請把附圖的編織作品畫成真實照片。","","作品：手工編織的{0}，棒針平針提花","花樣：形狀、大小、位置和順序都照附圖，不要自己加新的花樣","顏色（只使用這些毛線顏色）：","{1}","","材質：柔軟的羊毛線，看得到清楚的針目","場景：平放俯拍，淺色亞麻布背景，柔和的窗邊自然光","不要出現文字、商標、浮水印。"],"pline":"{0}：{1}（{2}），約 {3}%"}}};
+var SHOP = {"milkcotton":["https://s.shopee.tw/3LTQcKUorA","五股牛奶棉","做毯子、提袋常用的線"],"wool":["https://s.shopee.tw/1BOw2Poifn","羊毛線","適合提花，背面的渡線比較不會滑"],"hook":["https://s.shopee.tw/5LEV0CsrVK","鉤針組","鉤祖母方格會用到"],"needle":["https://s.shopee.tw/9pguMaPguY","輪針組","圈織、片織都能用"]};
 
 /* 名稱都在 TX，這裡只放代號 */
 var CHART = [
@@ -585,6 +593,14 @@ function spread(fam, n){
 }
 /* 照片配色色票產生器帶來的色系：#f=，最多 8 色，依面積由大到小 */
 function famHash(){ var q = /^#f=([0-9a-f]{6}(?:-[0-9a-f]{6}){0,7})$/i.exec(location.hash); return q ? q[1].toLowerCase().split("-").map(function(x){ return "#" + x; }) : null; }
+
+/* 材料連結（只有中文頁有）：線跟著作品換，工具跟著花樣換；內容在 make_page.py 的 SHOP */
+function shopUi(work, hook){
+  if (!$("shop")) return;
+  [["shop-yarn", work === "blanket" || work === "bag" ? "milkcotton" : "wool"], ["shop-tool", hook ? "hook" : "needle"]].forEach(function(q){
+    var a = $(q[0]), d = SHOP[q[1]]; a.href = d[0]; a.textContent = d[1]; a.setAttribute("data-option", q[1]); a.nextSibling.textContent = d[2];
+  });
+}
 
 /* ===== 作品形狀（100×100 座標） ===== */
 function P(d){ return new Path2D(d); }
@@ -1183,6 +1199,7 @@ function draw3(){
   $("dlc").hidden = T.lock; /* 從照片讀的織圖不提供整張下載：著作權是設計師的 */
   $("to-pal").href = $("to-pal").getAttribute("href").split("#")[0] + "#k=" + T.cols.slice(0,3).map(function(h){ return h.slice(1); }).join("-");
   cv.setAttribute("aria-label", TX[PL].works[T.work].n + (PL === "en" ? ": " : "：") + nm.join(U.sep));
+  shopUi(T.work, false);
   press($("works"), T.work); press($("schemes"), T.byFam ? "" : T.scheme); famPress(); press($("size"), T.st); $("grey").setAttribute("aria-pressed", T.grey ? "true" : "false");
   $("prompt").value = U.prompt.join("\n").replace("{0}", TX[PL].works[T.work].p).replace("{1}", T.cols.map(function(h, i){ return T.share[i] ? f_(U.pline, cname(i), nm[i], h.toUpperCase(), Math.max(1, pct[i])) : ""; }).filter(Boolean).join("\n"));
 }
