@@ -15,8 +15,8 @@
 /* 工具 */
 .fs-tool{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .fs-left{display:contents}
-.fs-pre{position:sticky;top:0;z-index:20;margin:0 -20px;padding:8px 20px;background:rgba(255,255,255,.96);text-align:center}
-.fs-pre canvas{display:block;margin:0 auto;max-width:100%;max-height:34vh;border-radius:6px;background:repeating-conic-gradient(#f1eee9 0 25%,#fbfaf8 0 50%) 0 0/16px 16px}
+.fs-pre{position:sticky;top:0;z-index:20;margin:0 -20px;padding:8px 20px;background:#fff;box-shadow:0 6px 10px -8px rgba(0,0,0,.18);text-align:center}
+.fs-pre canvas{display:block;margin:0 auto;max-width:100%;max-height:24vh;border-radius:6px;background:repeating-conic-gradient(#f1eee9 0 25%,#fbfaf8 0 50%) 0 0/16px 16px}
 .fs-size{font-size:.78em;color:var(--ink2);margin:6px 0 0!important}
 @media (min-width:900px){
  .fs-tool{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
