@@ -2,7 +2,7 @@
 .mk{--rice:#faf5ea;--acc:#4a3f73;--sel:#ebe6f5;--hair:#e4dccb;--kao:"PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif}
 .mk .lead{color:var(--sub);margin:0 0 16px;max-width:660px}
 .mk button{font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.mk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
 .mk-list button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:76px;border:1px solid var(--hair);border-radius:6px;background:#fff;padding:10px 6px}
 .mk-g{font-family:var(--kao);font-size:19px;line-height:1.35;white-space:pre;text-align:left;max-width:100%}
 .mk-list small{font-size:12px;color:var(--sub)}
