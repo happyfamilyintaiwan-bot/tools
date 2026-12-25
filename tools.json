@@ -794,6 +794,7 @@
     "韓国語の応援フレーズでうちわ・スローガンを作ってA4で印刷（中国語UI）"
    ],
    "src": "korean-fan-sign"
-  }
+  },
+  {"id": "twelve_stars", "cats": ["life"], "url": "https://tools.knittinghiyori.com/12-week-goal-planner/", "ui": ["zh"], "new": true, "zh": ["星點日和", "12 週目標計畫表：每週打勾計分，第 13 週揭曉你的星座"], "en": ["Twelve Stars", "12-week goal planner with a weekly scorecard and a hidden constellation (Chinese UI)"], "ja": ["星点日和", "12週間の目標計画表。毎週チェックで採点、13週目に星座が現れる（中国語UI）"], "src": "twelve-stars"}
 ]
 }
