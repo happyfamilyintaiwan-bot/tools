@@ -95,7 +95,14 @@ var HY_TOOL_LANG = function(){ return LANG; };
     a4p: { w: 194, h: 281, name: 'A4 直式', page: 'portrait', tiles: [[0, 0, 194, 281]] },
     a4l: { w: 281, h: 194, name: 'A4 橫式', page: 'landscape', tiles: [[0, 0, 281, 194]] }
   };
-  var FONTS = { 'Black Han Sans': '400', Jua: '400', 'Do Hyeon': '400', Gaegu: '700' };
+  /* 韓文字體沒有假名，所以每款配一個風格相近的日文字體：韓文字用 k、其他字（假名、漢字）用 j。
+     兩種字畫出來的實際字高會量過再對齊，看起來一樣大（都是 OFL 開源授權） */
+  var FONTS = {
+    'Black Han Sans': { kw: '400', j: 'Dela Gothic One', jw: '400' },
+    Jua: { kw: '400', j: 'M PLUS Rounded 1c', jw: '800' },
+    'Do Hyeon': { kw: '400', j: 'M PLUS 1p', jw: '800' },
+    Gaegu: { kw: '700', j: 'Klee One', jw: '600' }
+  };
   var FALL = ',"Hiragino Sans","Noto Sans JP","Apple SD Gothic Neo","Noto Sans KR","PingFang TC","Noto Sans TC",sans-serif';
   var S = { text: '', tpl: '', id: '', who: '', voc: true, lang: 'ko', lay: 'uchiwa', font: 'Black Han Sans', bg: '#1d1d1f', fg: '#ff5fa2', ol: '#ffffff', edited: false };
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) for (var k in S) if (k in sv) S[k] = sv[k]; } catch (e) {}
@@ -106,7 +113,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
 
   /* 字型：Google Fonts 會依字切片，只下載用到的韓文字 */
   var fl = D.createElement('link'); fl.rel = 'stylesheet';
-  fl.href = 'https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&display=swap';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Dela+Gothic+One&family=Klee+One:wght@600&family=M+PLUS+1p:wght@800&family=M+PLUS+Rounded+1c:wght@800&display=swap';
   D.head.appendChild(fl);
 
   /* ---------- 韓文叫名字：字尾有收音加 아，沒有收音加 야（同手機跑馬燈） ---------- */
@@ -123,7 +130,28 @@ var HY_TOOL_LANG = function(){ return LANG; };
   }
 
   /* ---------- 畫牌子 ---------- */
-  function font(px) { return FONTS[S.font] + ' ' + px + 'px "' + S.font + '"' + FALL; }
+  function fk(px) { var F = FONTS[S.font]; return F.kw + ' ' + px + 'px "' + S.font + '"' + FALL; }
+  function fj(px) { var F = FONTS[S.font]; return F.jw + ' ' + px + 'px "' + F.j + '"' + FALL; }
+  function font(px) { return fk(px); }
+  /* 一行拆成「韓文」和「其他」兩種字段；空白、數字、符號跟著前一段（行首跟著後一段） */
+  var HAN = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/, JA = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f]/;
+  function runs(s) {
+    var kind = [], i, out = [], def = S.lang === 'ja' ? 'j' : 'k';
+    for (i = 0; i < s.length; i++) kind.push(HAN.test(s[i]) ? 'k' : JA.test(s[i]) ? 'j' : '');
+    for (i = 1; i < s.length; i++) if (!kind[i]) kind[i] = kind[i - 1];
+    for (i = s.length - 2; i >= 0; i--) if (!kind[i]) kind[i] = kind[i + 1];
+    for (i = 0; i < s.length; i++) {
+      var k = kind[i] || def;
+      if (out.length && out[out.length - 1].k === k) out[out.length - 1].s += s[i]; else out.push({ k: k, s: s[i] });
+    }
+    return out;
+  }
+  /* 量兩種字體的實際字高（韓文用「가」、日文用「あ」），日文字縮放到跟韓文一樣高 */
+  function metrics(g) {
+    function ink(f, ch) { g.font = f; var m = g.measureText(ch); return { a: m.actualBoundingBoxAscent || 72, d: m.actualBoundingBoxDescent || 8 }; }
+    var k = ink(fk(100), '가'), j = ink(fj(100), 'あ'), r = (k.a + k.d) / ((j.a + j.d) || 1);
+    return { k: { z: 1, a: k.a / 100, d: k.d / 100 }, j: { z: r, a: j.a * r / 100, d: j.d * r / 100 } };
+  }
   function draw(c, k) {   /* k：每公釐幾 px */
     var L = LAY[S.lay], W = Math.round(L.w * k), H = Math.round(L.h * k), g = c.getContext('2d');
     c.width = W; c.height = H; g.clearRect(0, 0, W, H);
@@ -134,25 +162,53 @@ var HY_TOOL_LANG = function(){ return LANG; };
     if (!lines.length) return;
     /* 可以放字的範圍：圓形取內接方形，四邊留白 */
     var bw = (L.round ? W * 0.7 : W * 0.9), bh = (L.round ? H * 0.7 : H * 0.84);
-    g.font = font(100); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.miterLimit = 2;
-    var widest = Math.max.apply(null, lines.map(function (s) { return g.measureText(s).width; })) / 100;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.miterLimit = 2;
+    var M = metrics(g), F = { k: fk, j: fj };
+    /* 先用 100px 量寬度：每段字用自己的字體和縮放 */
+    var rows = lines.map(function (s) {
+      var rs = runs(s), w = 0;
+      rs.forEach(function (r) { g.font = F[r.k](100 * M[r.k].z); r.w = g.measureText(r.s).width / 100; w += r.w; });
+      return { rs: rs, w: w };
+    });
+    var widest = Math.max.apply(null, rows.map(function (r) { return r.w; }));
     var ring = S.ol ? 0.3 : 0;   /* 描邊佔掉的寬度（以字高為單位） */
     var px = Math.min(bh / (lines.length * 1.12 + ring), bw / (widest + ring));
-    g.font = font(px);
+    if (L.round) {
+      /* 圓形：每一行能用的寬度是那個高度的弦長，字可以比內接正方形放得更大 */
+      var R = W / 2 * 0.9, fits = function (p) {
+        var lh = p * 1.12, top = -lh * lines.length / 2;
+        if (lh * lines.length + ring * p > R * 2) return false;
+        return rows.every(function (r, i) {
+          var y1 = Math.abs(top + lh * i), y2 = Math.abs(top + lh * (i + 1)), y = Math.max(y1, y2);
+          if (y >= R) return false;
+          return (r.w + ring) * p <= 2 * Math.sqrt(R * R - y * y);
+        });
+      };
+      var lo = px, hi = px * 2.5;
+      for (var n = 0; n < 24; n++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+      px = lo;
+    }
     var lh = px * 1.12, y0 = H / 2 - lh * (lines.length - 1) / 2;
-    lines.forEach(function (s, i) {
-      var y = y0 + lh * i;
-      if (S.ol) {   /* 兩層描邊：外圈是外框色，內圈白色 */
-        g.strokeStyle = S.ol; g.lineWidth = px * 0.3; g.strokeText(s, W / 2, y);
-        g.strokeStyle = '#ffffff'; g.lineWidth = px * 0.14; g.strokeText(s, W / 2, y);
-      }
-      g.fillStyle = S.fg; g.fillText(s, W / 2, y);
+    /* 三層依序畫完整行：外框色 → 白邊 → 字，前一個字的描邊才不會蓋到後一個字 */
+    var layers = S.ol ? [[S.ol, 0.3], ['#ffffff', 0.14], [null]] : [[null]];
+    rows.forEach(function (row, i) {
+      var yc = y0 + lh * i;
+      layers.forEach(function (ly) {
+        var x = W / 2 - row.w * px / 2;
+        row.rs.forEach(function (r) {
+          var m = M[r.k], y = yc + (m.a - m.d) * px / 2;   /* 讓這段字的墨水中線對齊這一行的中線 */
+          g.font = F[r.k](px * m.z);
+          if (ly[0]) { g.strokeStyle = ly[0]; g.lineWidth = px * ly[1]; g.strokeText(r.s, x, y); }
+          else { g.fillStyle = S.fg; g.fillText(r.s, x, y); }
+          x += r.w * px;
+        });
+      });
     });
   }
   var view = $('fs-view');
   function paint() {
     var L = LAY[S.lay], box = view.parentNode.clientWidth || 340, k = Math.min(1100, box * 2) / L.w;
-    D.fonts && D.fonts.load(font(60), S.text || '가').then(go, go);
+    ready().then(go, go);
     function go() { draw(view, k); view.style.aspectRatio = L.w + '/' + L.h; }
     go();
     $('fs-size').textContent = L.name + '：' + (L.w / 10) + ' × ' + (L.h / 10) + ' 公分，印成 ' + L.tiles.length + ' 張 A4';
@@ -200,7 +256,11 @@ var HY_TOOL_LANG = function(){ return LANG; };
 
   /* ---------- 輸出 ---------- */
   function full() { var c = D.createElement('canvas'); draw(c, PX); return c; }
-  function ready() { return D.fonts ? D.fonts.load(font(60), S.text || '가').catch(function () {}) : Promise.resolve(); }
+  function ready() {
+    if (!D.fonts) return Promise.resolve();
+    var s = (S.text || '') + '가あ';
+    return Promise.all([D.fonts.load(fk(60), s), D.fonts.load(fj(60), s)]).catch(function () {});
+  }
   function empty() { if ((S.text || '').trim()) return false; toast('先選一句或打字'); return true; }
   $('fs-print').addEventListener('click', function () {
     if (empty()) return;

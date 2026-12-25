@@ -1,5 +1,5 @@
 {
- "_說明": "韓文、日文應援句共用句庫。手機跑馬燈（led-banner）與韓文應援牌產生器（korean-fan-sign-maker）在 build 時從這裡產生按鈕；改句子只改這裡，再跑 python3 build.py。name：v＝前面接名字並自動加 아／야，n＝前面接名字，空白＝不接名字。韓文 40 句出自主站〈韓文應援句大全〉（2026-12-23），日文出自〈日本演唱會應援扇規定〉（2026-12-24）。尚未經母語者校對。",
+ "_說明": "韓文、日文應援句共用句庫。手機跑馬燈（led-banner）與韓文應援牌產生器（korean-fan-sign-maker）在 build 時從這裡產生按鈕；改句子只改這裡，再跑 python3 build.py。name：v＝前面接名字並自動加 아／야，n＝前面接名字，空白＝不接名字。韓文 40 句出自主站〈韓文應援句大全〉（2026-12-23），日文出自〈日本演唱會應援扇規定〉（2026-12-24）。2026-12-25 依韓、日母語用法檢視過一次（내 최애、파이팅 改成名字直接接；日文改用 うちわ 常見寫法 投げキッス、加 指さして、バーンして），正式母語者校對仍待做。",
  "cats": {
   "love": {
    "zh": "告白",
@@ -43,7 +43,7 @@
   {"id": "ko03", "t": "보고 싶었어", "rom": "bogo sipeosseo", "zh": "好想你", "cat": "love", "name": "v", "en": "I missed you", "ja": "会いたかった"},
   {"id": "ko04", "t": "항상 응원할게", "rom": "hangsang eungwonhalge", "zh": "我會一直支持你", "cat": "love", "name": "v"},
   {"id": "ko05", "t": "너만 보여", "rom": "neoman boyeo", "zh": "我眼裡只有你", "cat": "love", "name": "v"},
-  {"id": "ko06", "t": "내 최애", "rom": "nae choeae", "zh": "我的本命", "cat": "love", "name": "v"},
+  {"id": "ko06", "t": "내 최애", "rom": "nae choeae", "zh": "我的本命", "cat": "love", "name": "n"},
   {"id": "ko07", "t": "덕분에 행복해", "rom": "deokbune haengbokhae", "zh": "因為你，我很幸福", "cat": "love", "name": "v"},
   {"id": "ko08", "t": "여기 봐 줘", "rom": "yeogi bwa jwo", "zh": "看這裡", "cat": "act", "name": "v", "en": "Look here", "ja": "こっち見て"},
   {"id": "ko09", "t": "손 흔들어 줘", "rom": "son heundeureo jwo", "zh": "對我揮揮手", "cat": "act", "name": "v", "en": "Wave at me", "ja": "手を振って"},
@@ -54,7 +54,7 @@
   {"id": "ko14", "t": "웃어 줘", "rom": "useo jwo", "zh": "對我笑一個", "cat": "act", "name": "v"},
   {"id": "ko15", "t": "최고야", "rom": "choegoya", "zh": "你最棒", "cat": "cheer", "name": "v", "en": "You’re the best", "ja": "最高"},
   {"id": "ko16", "t": "오늘도 최고", "rom": "oneuldo choego", "zh": "今天也最棒", "cat": "cheer", "name": "v"},
-  {"id": "ko17", "t": "파이팅", "rom": "paiting", "zh": "加油", "cat": "cheer", "name": "v", "en": "You can do it", "ja": "がんばって"},
+  {"id": "ko17", "t": "파이팅", "rom": "paiting", "zh": "加油", "cat": "cheer", "name": "n", "en": "You can do it", "ja": "がんばって"},
   {"id": "ko18", "t": "잘하고 있어", "rom": "jalhago isseo", "zh": "你做得很好", "cat": "cheer", "name": "v"},
   {"id": "ko19", "t": "수고했어", "rom": "sugohaesseo", "zh": "辛苦了", "cat": "cheer", "name": "v"},
   {"id": "ko20", "t": "아프지 마", "rom": "apeuji ma", "zh": "不要生病", "cat": "cheer", "name": "v"},
@@ -92,11 +92,13 @@
   {"id": "ja10", "t": "台湾に来てくれてありがとう", "rom": "taiwan ni kite kurete arigatou", "zh": "謝謝你來台灣", "cat": "tw", "name": ""},
   {"id": "ja11", "t": "また台湾に来てね", "rom": "mata taiwan ni kite ne", "zh": "要再來台灣喔", "cat": "tw", "name": ""},
   {"id": "ja12", "t": "ウインクして", "rom": "uinku shite", "zh": "眨眼", "cat": "act", "name": "n"},
-  {"id": "ja13", "t": "投げキスして", "rom": "nagekisu shite", "zh": "飛吻", "cat": "act", "name": "n"},
+  {"id": "ja13", "t": "投げキッスして", "rom": "nagekissu shite", "zh": "飛吻", "cat": "act", "name": "n"},
+  {"id": "ja20", "t": "指さして", "rom": "yubi sashite", "zh": "指我一下", "cat": "act", "name": "n"},
+  {"id": "ja21", "t": "バーンして", "rom": "baan shite", "zh": "比手槍對我「砰」一下", "cat": "act", "name": "n"},
   {"id": "ja14", "t": "最高", "rom": "saikou", "zh": "太棒了", "cat": "cheer", "name": "n"},
   {"id": "ja15", "t": "ありがとう", "rom": "arigatou", "zh": "謝謝", "cat": "cheer", "name": "n"},
-  {"id": "ja16", "t": "台湾から来ました", "rom": "taiwan kara kimashita", "zh": "我從台灣來", "cat": "self", "name": ""},
-  {"id": "ja17", "t": "台湾にも来て", "rom": "taiwan ni mo kite", "zh": "也來台灣", "cat": "tw", "name": ""},
+  {"id": "ja16", "t": "台湾から来たよ", "rom": "taiwan kara kita yo", "zh": "我從台灣來", "cat": "self", "name": ""},
+  {"id": "ja17", "t": "台湾にも来てね", "rom": "taiwan ni mo kite ne", "zh": "也來台灣", "cat": "tw", "name": ""},
   {"id": "ja18", "t": "初参戦です", "rom": "hatsu sansen desu", "zh": "第一次來看", "cat": "self", "name": ""},
   {"id": "ja19", "t": "また会いに来るね", "rom": "mata ai ni kuru ne", "zh": "我會再來看你", "cat": "self", "name": ""}
  ]
