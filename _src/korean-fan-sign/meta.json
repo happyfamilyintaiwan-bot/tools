@@ -1,0 +1,63 @@
+{
+ "tool_id": "fan_sign",
+ "slug": "korean-fan-sign-maker",
+ "cat": "life",
+ "root": "fs",
+ "langs": [
+  "zh"
+ ],
+ "app_category": "DesignApplication",
+ "page_title": "tools|工具|韓文應援牌產生器|手幅、應援扇列印版",
+ "old_url": "https://tools.knittinghiyori.com/korean-fan-sign-maker/",
+ "updated": "2026-12-25",
+ "cheer": {
+  "style": "fsign"
+ },
+ "more_h": {
+  "zh": "追星、去現場也用得到"
+ },
+ "related": [
+  "led_banner",
+  "concert_trip",
+  "kaomoji",
+  "ig_symbols"
+ ],
+ "blog": [
+  {
+   "url": "https://knittinghiyori.com/korean-cheering-phrases/",
+   "zh": "韓文應援句大全：告白、生日、要互動 40 句，附讀音與中文意思"
+  },
+  {
+   "url": "https://knittinghiyori.com/japan-concert-uchiwa-rules/",
+   "zh": "日本演唱會應援扇規定：うちわ尺寸、手燈、手機能不能用，附 15 句日文"
+  },
+  {
+   "url": "https://knittinghiyori.com/concert-phone-light-sign-rules/",
+   "zh": "演唱會可以用手機當應援燈牌嗎？台日韓港與歐美規定整理"
+  }
+ ],
+ "aff": {},
+ "base": {},
+ "i18n_fixes": {},
+ "lang": {
+  "zh": {
+   "name": "韓文應援牌產生器",
+   "title": "韓文應援牌產生器｜手幅、應援扇、A4 應援板免費列印，附 40 句韓文應援句",
+   "desc": "選一句韓文應援句、填偶像名字，自動加 아／야，做成手幅、應援扇或 A4 應援板，用 A4 分張列印，超商就能印。附唸法與意思，不怕寫錯韓文；日本場另有日文句子。",
+   "app_desc": "選韓文或日文應援句、填名字，調整字體與顏色，做成應援扇、手幅、A4 應援板，A4 分張列印或存成圖片；同一句可一鍵改用手機跑馬燈。",
+   "features": [
+    "40 句韓文應援句，附意思與唸法",
+    "19 句日本場用的日文句子",
+    "韓文名字自動加 아／야",
+    "選好的句子可以自己改字、換行",
+    "應援扇、手幅、A4 直式、A4 橫式",
+    "4 款韓文字體，粗字加雙層描邊",
+    "A4 分張列印，附裁切線與拼貼編號",
+    "存成圖片",
+    "一鍵改用手機跑馬燈",
+    "輸入的字不上傳"
+   ],
+   "howto": "韓文應援牌產生器怎麼用"
+  }
+ }
+}

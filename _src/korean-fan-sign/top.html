@@ -1,0 +1,50 @@
+<h1>韓文應援牌產生器：<span class="hl">手幅、應援扇</span>列印版</h1>
+<p class="lead">選一句韓文應援句、填上名字，印出來就能舉。日本場內多半不能用手機燈牌，紙本的應援扇和手幅反而可以帶。</p>
+<div class="fs-tool" data-clarity-mask="true" id="tool">
+<div class="fs-left">
+<div class="fs-pre"><canvas aria-label="應援牌預覽" id="fs-view" role="img"></canvas><p class="fs-size" id="fs-size"></p></div>
+<div>
+<label class="fs-l" for="fs-text">牌子上的字（可以自己改字，按 Enter 換行）</label>
+<textarea autocomplete="off" enterkeyhint="enter" id="fs-text" maxlength="60" placeholder="例：지우야&#10;사랑해" rows="2"></textarea>
+<p class="hint" id="fs-mean" role="status">先從右邊（手機在下面）點一句，或直接打字。</p>
+<button class="btn go" id="fs-print" type="button">列印（A4 分張）</button>
+<div class="fs-two"><button class="btn" id="fs-png" type="button">存成圖片</button><a class="btn" data-cta="to_led" data-cta-type="tool" href="/led-banner/" id="fs-led">場外改用手機燈牌</a></div>
+<p class="hint">字只存在你的瀏覽器裡，不會上傳。</p>
+</div>
+</div>
+<div class="fs-set">
+<section aria-labelledby="fs-h1">
+<h2 class="fs-h" id="fs-h1">① 選一句，點了還能自己改</h2>
+<div aria-label="句子語言" class="fs-seg" id="fs-lang" role="group"><button aria-pressed="true" data-v="ko" type="button">韓文</button><button aria-pressed="false" data-v="ja" type="button">日本場（日文）</button></div>
+<div class="fs-ph" data-l="ko"><!--CHEER:ko--></div>
+<div class="fs-ph" data-l="ja" hidden=""><!--CHEER:ja--></div>
+<p class="hint">句子出自〈<a data-cta="blog_read" data-cta-type="article" href="https://knittinghiyori.com/korean-cheering-phrases/">韓文應援句大全</a>〉。自己打的長句，印之前請看得懂韓文的朋友檢查一次。</p>
+</section>
+<section aria-labelledby="fs-h2">
+<h2 class="fs-h" id="fs-h2">② 名字（可以不填）</h2>
+<input autocomplete="off" class="in" id="fs-who" maxlength="20" placeholder="例：지우、ゆうと"/>
+<label class="fs-chk"><input checked="" id="fs-voc" type="checkbox"/><span>韓文名字後面自動加 <span lang="ko">아／야</span>（叫名字的說法）</span></label>
+<p class="hint">名字請照偶像官方的韓文寫法，從官方 IG 或 Naver 複製最保險。</p>
+</section>
+<section aria-labelledby="fs-h3">
+<h2 class="fs-h" id="fs-h3">③ 樣式</h2>
+<p class="fs-l">大小</p>
+<div aria-label="大小" class="fs-seg fs-wrap" id="fs-lay" role="group"><button aria-pressed="true" data-v="uchiwa" type="button">應援扇<small>28 × 28 cm</small></button><button aria-pressed="false" data-v="banner" type="button">手幅<small>50 × 17 cm</small></button><button aria-pressed="false" data-v="a4p" type="button">A4 直式</button><button aria-pressed="false" data-v="a4l" type="button">A4 橫式</button></div>
+<p class="fs-l">字體</p>
+<div aria-label="字體" class="fs-seg fs-wrap" id="fs-font" role="group"><button aria-pressed="true" data-v="Black Han Sans" style="font-family:'Black Han Sans'" type="button">粗黑</button><button aria-pressed="false" data-v="Jua" style="font-family:Jua" type="button">圓體</button><button aria-pressed="false" data-v="Do Hyeon" style="font-family:'Do Hyeon'" type="button">方正</button><button aria-pressed="false" data-v="Gaegu" style="font-family:Gaegu" type="button">手寫</button></div>
+<p class="fs-l">底色</p>
+<div class="fs-sw" data-k="bg" id="fs-bg"><button aria-label="黑" data-c="#1d1d1f" style="background:#1d1d1f" type="button"></button><button aria-label="白" data-c="#ffffff" style="background:#ffffff" type="button"></button><button aria-label="粉紅" data-c="#ffc2d8" style="background:#ffc2d8" type="button"></button><button aria-label="紫" data-c="#7d5bc9" style="background:#7d5bc9" type="button"></button><button aria-label="藍" data-c="#2c5bc7" style="background:#2c5bc7" type="button"></button><button aria-label="薄荷" data-c="#a6e3d0" style="background:#a6e3d0" type="button"></button><button aria-label="黃" data-c="#ffe27a" style="background:#ffe27a" type="button"></button><label class="fs-pick" aria-label="自選底色"><input type="color" value="#1d1d1f"/></label></div>
+<p class="fs-l">字的顏色</p>
+<div class="fs-sw" data-k="fg" id="fs-fg"><button aria-label="白" data-c="#ffffff" style="background:#ffffff" type="button"></button><button aria-label="黃" data-c="#ffd400" style="background:#ffd400" type="button"></button><button aria-label="粉紅" data-c="#ff5fa2" style="background:#ff5fa2" type="button"></button><button aria-label="天藍" data-c="#4fc3ff" style="background:#4fc3ff" type="button"></button><button aria-label="紅" data-c="#ff3b30" style="background:#ff3b30" type="button"></button><button aria-label="紫" data-c="#a46bff" style="background:#a46bff" type="button"></button><button aria-label="黑" data-c="#111111" style="background:#111111" type="button"></button><label class="fs-pick" aria-label="自選字的顏色"><input type="color" value="#ff5fa2"/></label></div>
+<p class="fs-l">外框（字外面那一圈）</p>
+<div class="fs-sw" data-k="ol" id="fs-ol"><button aria-label="白" data-c="#ffffff" style="background:#ffffff" type="button"></button><button aria-label="黑" data-c="#111111" style="background:#111111" type="button"></button><button aria-label="粉紅" data-c="#ff5fa2" style="background:#ff5fa2" type="button"></button><button aria-label="紫" data-c="#7d5bc9" style="background:#7d5bc9" type="button"></button><button aria-label="藍" data-c="#2c5bc7" style="background:#2c5bc7" type="button"></button><button aria-label="不要外框" class="fs-none" data-c="" type="button">無</button><label class="fs-pick" aria-label="自選外框顏色"><input type="color" value="#ffffff"/></label></div>
+<p class="hint">深色底配亮色字，再加一圈白色外框，遠遠也看得清楚。</p>
+</section>
+<section aria-labelledby="fs-h4" class="fs-app">
+<h2 class="fs-h" id="fs-h4">場外、接機用手機：日和應援燈 App</h2>
+<p>同一套應援句也在 App 裡。播放時自動調到最亮，場外沒網路也能播；朋友開團，最多 12 支手機拼成一整排。</p>
+<a class="btn go" data-cta="app_download_tool" data-cta-type="other" href="https://apps.apple.com/app/apple-store/id6849196862?pt=129119700&amp;ct=webpage-fan-sign&amp;mt=8" rel="noopener" target="_blank">免費下載日和應援燈</a>
+<p class="hint">免費版沒有廣告。Pro 一次買斷，早鳥價 NT$690（US$19.99）到 2027/1/31，以 App Store 顯示為準。需要 iPhone 或 iPad。Android 可以用<a data-cta="to_led" data-cta-type="tool" href="/led-banner/">網頁版手機跑馬燈</a>。</p>
+</section>
+</div>
+</div>

@@ -36,6 +36,7 @@
 - [毛線配色產生器](https://tools.knittinghiyori.com/yarn-color-palette/)：選顏色、作品和織圖，開織前先看配色，還能複製 AI 圖片指令（en: https://tools.knittinghiyori.com/en/yarn-color-palette/、ja: https://tools.knittinghiyori.com/ja/yarn-color-palette/）
 - [手沖新手計時器](https://tools.knittinghiyori.com/pour-over-timer/)：V60、法式濾壓壺跟著步驟倒水，沖完告訴你下一杯怎麼調
 - [織圖換色編輯器](https://tools.knittinghiyori.com/knitting-chart-maker/)：黑白織圖拍下來，換成自己的毛線顏色，直接套到毛帽、毛衣上看（en: https://tools.knittinghiyori.com/en/knitting-chart-maker/、ja: https://tools.knittinghiyori.com/ja/knitting-chart-maker/）
+- [韓文應援牌產生器](https://tools.knittinghiyori.com/korean-fan-sign-maker/)：選韓文應援句、填名字，做成應援扇、手幅，A4 分張列印
 
 ## 文字與社群排版
 - [大型顏文字產生器](https://tools.knittinghiyori.com/kaomoji-symbols/)：兔兔顏文字、表情組合器、特殊符號，一鍵複製（en: https://tools.knittinghiyori.com/en/kaomoji-symbols/、ja: https://tools.knittinghiyori.com/ja/kaomoji-symbols/、es: https://tools.knittinghiyori.com/es/kaomoji-symbols/）

@@ -49,11 +49,11 @@ def _fsign(lib, top):
             groups.setdefault(p['cat'], []).append(p)
         out = ''
         for cat, ps in groups.items():
-            out += f'<fieldset class="fs-grp"><legend>{_e(cats[cat]["zh"])}</legend>'
+            out += f'<div class="fs-grp" role="group" aria-label="{_e(cats[cat]["zh"])}"><p class="fs-gl" aria-hidden="true">{_e(cats[cat]["zh"])}</p>'
             for p in ps:
                 out += (f'<button type="button" class="fs-p" aria-pressed="false" data-id="{p["id"]}" data-p="{_e(NAME_PRE[p["name"]] + p["t"])}"'
                         f' data-m="{_e(p["zh"])}" data-r="{_e(p["rom"])}"><b lang="{L}">{_e(p["t"])}</b><small>{_e(p["zh"])}</small></button>')
-            out += '</fieldset>'
+            out += '</div>'
         top = top.replace(f'<!--CHEER:{L}-->', out)
     return top
 
