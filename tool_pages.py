@@ -26,6 +26,7 @@ meta.json 可選欄位（沒寫就用旅費分帳的預設值）：
 import json, html, re, shutil, datetime, hashlib
 from urllib.parse import quote
 from bs4 import BeautifulSoup
+import cheer
 
 SHELL = {
   'zh': dict(tools='小工具', more_l='More tools', more_h='旅行時也用得到', blog_l='From the blog', blog_h='編織日和部落格・延伸閱讀',
@@ -138,6 +139,9 @@ def build_tool(B, tool):
     shutil.copyfile(src / 'style.css', asset_dir / f'{tool["src"]}.css')
     shutil.copyfile(src / 'main.js', asset_dir / f'{tool["src"]}.js')
     parts = {k: (src / f'{k}.html').read_text(encoding='utf-8') for k in ('top', 'install', 'tail') if (src / f'{k}.html').exists()}
+    # 應援句共用句庫（_src/_shared/cheer-phrases.json），見 cheer.py
+    if 'top' in parts:
+        parts['top'] = cheer.apply(B.ROOT, M, parts['top'], I18N)
     ROOTID = M.get('root', 'ts')
     AFF_VAR = M.get('aff_var', ROOTID.upper() + '_AFF')
     FIX = M.get('i18n_fixes', {'#ts-dlg-t': 'dlgNew', '#ts-eall': 'selAll', '#ts-fab-l': 'fabNone'})

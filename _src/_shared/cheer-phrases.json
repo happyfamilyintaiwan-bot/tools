@@ -1,0 +1,103 @@
+{
+ "_說明": "韓文、日文應援句共用句庫。手機跑馬燈（led-banner）與韓文應援牌產生器（korean-fan-sign-maker）在 build 時從這裡產生按鈕；改句子只改這裡，再跑 python3 build.py。name：v＝前面接名字並自動加 아／야，n＝前面接名字，空白＝不接名字。韓文 40 句出自主站〈韓文應援句大全〉（2026-12-23），日文出自〈日本演唱會應援扇規定〉（2026-12-24）。尚未經母語者校對。",
+ "cats": {
+  "love": {
+   "zh": "告白",
+   "ja": "告白",
+   "en": "Love"
+  },
+  "act": {
+   "zh": "要互動",
+   "ja": "ファンサ",
+   "en": "Fan service"
+  },
+  "cheer": {
+   "zh": "打氣",
+   "ja": "応援",
+   "en": "Cheer"
+  },
+  "celebrate": {
+   "zh": "慶祝",
+   "ja": "お祝い",
+   "en": "Celebrate"
+  },
+  "tw": {
+   "zh": "來台灣",
+   "ja": "台湾",
+   "en": "Taiwan"
+  },
+  "encore": {
+   "zh": "安可、尾聲",
+   "ja": "アンコール",
+   "en": "Encore"
+  },
+  "self": {
+   "zh": "自我介紹",
+   "ja": "自己紹介",
+   "en": "About me"
+  }
+ },
+ "ko": [
+  {"id": "ko01", "t": "사랑해", "rom": "saranghae", "zh": "我愛你", "cat": "love", "name": "v", "en": "I love you", "ja": "愛してる"},
+  {"id": "ko02", "t": "진짜 사랑해", "rom": "jinjja saranghae", "zh": "真的很愛你", "cat": "love", "name": "v"},
+  {"id": "ko03", "t": "보고 싶었어", "rom": "bogo sipeosseo", "zh": "好想你", "cat": "love", "name": "v", "en": "I missed you", "ja": "会いたかった"},
+  {"id": "ko04", "t": "항상 응원할게", "rom": "hangsang eungwonhalge", "zh": "我會一直支持你", "cat": "love", "name": "v"},
+  {"id": "ko05", "t": "너만 보여", "rom": "neoman boyeo", "zh": "我眼裡只有你", "cat": "love", "name": "v"},
+  {"id": "ko06", "t": "내 최애", "rom": "nae choeae", "zh": "我的本命", "cat": "love", "name": "v"},
+  {"id": "ko07", "t": "덕분에 행복해", "rom": "deokbune haengbokhae", "zh": "因為你，我很幸福", "cat": "love", "name": "v"},
+  {"id": "ko08", "t": "여기 봐 줘", "rom": "yeogi bwa jwo", "zh": "看這裡", "cat": "act", "name": "v", "en": "Look here", "ja": "こっち見て"},
+  {"id": "ko09", "t": "손 흔들어 줘", "rom": "son heundeureo jwo", "zh": "對我揮揮手", "cat": "act", "name": "v", "en": "Wave at me", "ja": "手を振って"},
+  {"id": "ko10", "t": "손하트 해 줘", "rom": "sonhateu hae jwo", "zh": "比手指愛心", "cat": "act", "name": "v", "en": "Make a finger heart", "ja": "指ハートして"},
+  {"id": "ko11", "t": "볼하트 해 줘", "rom": "bolhateu hae jwo", "zh": "比臉頰愛心", "cat": "act", "name": "v"},
+  {"id": "ko12", "t": "윙크해 줘", "rom": "wingkeuhae jwo", "zh": "對我眨眼", "cat": "act", "name": "v", "en": "Wink at me", "ja": "ウインクして"},
+  {"id": "ko13", "t": "브이 해 줘", "rom": "beui hae jwo", "zh": "比個 YA", "cat": "act", "name": "v"},
+  {"id": "ko14", "t": "웃어 줘", "rom": "useo jwo", "zh": "對我笑一個", "cat": "act", "name": "v"},
+  {"id": "ko15", "t": "최고야", "rom": "choegoya", "zh": "你最棒", "cat": "cheer", "name": "v", "en": "You’re the best", "ja": "最高"},
+  {"id": "ko16", "t": "오늘도 최고", "rom": "oneuldo choego", "zh": "今天也最棒", "cat": "cheer", "name": "v"},
+  {"id": "ko17", "t": "파이팅", "rom": "paiting", "zh": "加油", "cat": "cheer", "name": "v", "en": "You can do it", "ja": "がんばって"},
+  {"id": "ko18", "t": "잘하고 있어", "rom": "jalhago isseo", "zh": "你做得很好", "cat": "cheer", "name": "v"},
+  {"id": "ko19", "t": "수고했어", "rom": "sugohaesseo", "zh": "辛苦了", "cat": "cheer", "name": "v"},
+  {"id": "ko20", "t": "아프지 마", "rom": "apeuji ma", "zh": "不要生病", "cat": "cheer", "name": "v"},
+  {"id": "ko21", "t": "무리하지 마", "rom": "murihaji ma", "zh": "不要太勉強", "cat": "cheer", "name": "v"},
+  {"id": "ko22", "t": "생일 축하해", "rom": "saengil chukahae", "zh": "生日快樂", "cat": "celebrate", "name": "v", "en": "Happy birthday", "ja": "誕生日おめでとう"},
+  {"id": "ko23", "t": "태어나 줘서 고마워", "rom": "taeeona jwoseo gomawo", "zh": "謝謝你來到這個世界", "cat": "celebrate", "name": "v"},
+  {"id": "ko24", "t": "데뷔 축하해", "rom": "debwi chukahae", "zh": "恭喜出道", "cat": "celebrate", "name": "v"},
+  {"id": "ko25", "t": "5주년 축하해", "rom": "ojunyeon chukahae", "zh": "五週年快樂", "cat": "celebrate", "name": "v"},
+  {"id": "ko26", "t": "1위 축하해", "rom": "irwi chukahae", "zh": "恭喜拿第一名", "cat": "celebrate", "name": "v"},
+  {"id": "ko27", "t": "대만에 와 줘서 고마워", "rom": "daemane wa jwoseo gomawo", "zh": "謝謝你來台灣", "cat": "tw", "name": ""},
+  {"id": "ko28", "t": "대만에 또 와 줘", "rom": "daemane tto wa jwo", "zh": "要再來台灣", "cat": "tw", "name": ""},
+  {"id": "ko29", "t": "대만에서 기다릴게", "rom": "daemaneseo gidarilge", "zh": "我在台灣等你", "cat": "tw", "name": ""},
+  {"id": "ko30", "t": "조심히 가", "rom": "josimhi ga", "zh": "路上小心", "cat": "tw", "name": ""},
+  {"id": "ko31", "t": "또 만나", "rom": "tto manna", "zh": "下次再見", "cat": "tw", "name": ""},
+  {"id": "ko32", "t": "앙코르", "rom": "angkoreu", "zh": "安可", "cat": "encore", "name": "", "en": "Encore", "ja": "アンコール"},
+  {"id": "ko33", "t": "가지 마", "rom": "gaji ma", "zh": "不要走", "cat": "encore", "name": "", "en": "Don’t go", "ja": "行かないで"},
+  {"id": "ko34", "t": "고마워", "rom": "gomawo", "zh": "謝謝你", "cat": "encore", "name": "v", "en": "Thank you", "ja": "ありがとう"},
+  {"id": "ko35", "t": "영원히 함께하자", "rom": "yeongwonhi hamkkehaja", "zh": "永遠在一起", "cat": "encore", "name": "", "en": "Together forever", "ja": "ずっと一緒にいよう"},
+  {"id": "ko36", "t": "오래오래 보자", "rom": "oraeorae boja", "zh": "我們要一直見面，見很久很久", "cat": "encore", "name": ""},
+  {"id": "ko37", "t": "나 대만에서 왔어", "rom": "na daemaneseo wasseo", "zh": "我從台灣來的", "cat": "self", "name": ""},
+  {"id": "ko38", "t": "첫 콘서트야", "rom": "cheot konseoteuya", "zh": "這是我第一次看演唱會", "cat": "self", "name": ""},
+  {"id": "ko39", "t": "오늘 내 생일이야", "rom": "oneul nae saengiriya", "zh": "今天是我生日", "cat": "self", "name": ""},
+  {"id": "ko40", "t": "나랑 결혼해 줄래?", "rom": "narang gyeolhonhae jullae", "zh": "你願意跟我結婚嗎", "cat": "self", "name": ""}
+ ],
+ "ja": [
+  {"id": "ja01", "t": "大好き", "rom": "daisuki", "zh": "最喜歡你", "cat": "love", "name": "n", "en": "I love you", "ko": "정말 좋아해"},
+  {"id": "ja02", "t": "会いたかった", "rom": "aitakatta", "zh": "好想見你", "cat": "love", "name": "n", "en": "I missed you", "ko": "보고 싶었어"},
+  {"id": "ja03", "t": "手振って", "rom": "te futte", "zh": "對我揮揮手", "cat": "act", "name": "n", "en": "Wave at me", "ko": "손 흔들어 줘"},
+  {"id": "ja04", "t": "ピースして", "rom": "piisu shite", "zh": "比個 YA", "cat": "act", "name": "n", "en": "Do a peace sign", "ko": "브이 해 줘"},
+  {"id": "ja05", "t": "指ハートして", "rom": "yubi haato shite", "zh": "比手指愛心", "cat": "act", "name": "n", "en": "Make a finger heart", "ko": "손하트 해 줘"},
+  {"id": "ja06", "t": "こっち見て", "rom": "kotchi mite", "zh": "看這邊", "cat": "act", "name": "n", "en": "Look this way", "ko": "이쪽 봐 줘"},
+  {"id": "ja07", "t": "誕生日おめでとう", "rom": "tanjoubi omedetou", "zh": "生日快樂", "cat": "celebrate", "name": "n", "en": "Happy birthday", "ko": "생일 축하해"},
+  {"id": "ja08", "t": "今日も最高", "rom": "kyou mo saikou", "zh": "今天也最棒", "cat": "cheer", "name": "", "en": "Amazing again today", "ko": "오늘도 최고"},
+  {"id": "ja09", "t": "アンコール", "rom": "ankooru", "zh": "安可", "cat": "encore", "name": "", "en": "Encore", "ko": "앙코르"},
+  {"id": "ja10", "t": "台湾に来てくれてありがとう", "rom": "taiwan ni kite kurete arigatou", "zh": "謝謝你來台灣", "cat": "tw", "name": ""},
+  {"id": "ja11", "t": "また台湾に来てね", "rom": "mata taiwan ni kite ne", "zh": "要再來台灣喔", "cat": "tw", "name": ""},
+  {"id": "ja12", "t": "ウインクして", "rom": "uinku shite", "zh": "眨眼", "cat": "act", "name": "n"},
+  {"id": "ja13", "t": "投げキスして", "rom": "nagekisu shite", "zh": "飛吻", "cat": "act", "name": "n"},
+  {"id": "ja14", "t": "最高", "rom": "saikou", "zh": "太棒了", "cat": "cheer", "name": "n"},
+  {"id": "ja15", "t": "ありがとう", "rom": "arigatou", "zh": "謝謝", "cat": "cheer", "name": "n"},
+  {"id": "ja16", "t": "台湾から来ました", "rom": "taiwan kara kimashita", "zh": "我從台灣來", "cat": "self", "name": ""},
+  {"id": "ja17", "t": "台湾にも来て", "rom": "taiwan ni mo kite", "zh": "也來台灣", "cat": "tw", "name": ""},
+  {"id": "ja18", "t": "初参戦です", "rom": "hatsu sansen desu", "zh": "第一次來看", "cat": "self", "name": ""},
+  {"id": "ja19", "t": "また会いに来るね", "rom": "mata ai ni kuru ne", "zh": "我會再來看你", "cat": "self", "name": ""}
+ ]
+}
