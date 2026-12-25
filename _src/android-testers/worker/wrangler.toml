@@ -8,4 +8,4 @@ routes = [{ pattern = "testers-api.knittinghiyori.com", custom_domain = true }]
 [[d1_databases]]
 binding = "DB"
 database_name = "app-testers"
-database_id = "00000000-0000-0000-0000-000000000000" # wrangler d1 create app-testers 之後換成真的 id
+database_id = "73aa596a-74cf-403c-b6f5-69181e324176"
