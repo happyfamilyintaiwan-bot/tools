@@ -111,6 +111,23 @@ def steps_html(st):
     return '<ol class="steps">' + ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in st) + '</ol>'
 
 
+TERMS = '2026/12/25'
+terms = f'''
+<section id="terms"><div class="k-col"><h2>刊登約定</h2>
+<p>這是一個自助公布欄。開發者自己刊登，測試員自己決定要不要加入。</p>
+<h3>不可以刊登</h3>
+<ul><li>違法內容，或教人做違法的事</li><li>色情、賭博、毒品、暴力或仇恨內容</li><li>詐騙、高利借貸、保證獲利的投資</li><li>冒用別人的名稱、商標或作品</li><li>惡意程式，或偷偷蒐集個人資料的 App</li><li>其他違背善良風俗的內容</li></ul>
+<h3>刊登的人要做到</h3>
+<ul><li>這是你自己的 App，或你有權代表它</li><li>寫了什麼回饋就要做到，也不能要求給好評才送</li><li>要先付費才能安裝的話，在介紹裡寫清楚</li><li>不向測試員要密碼、驗證碼或額外的錢</li><li>測試員的 Email 只用在這次測試和上架通知</li></ul>
+<h3>編織日和的立場</h3>
+<ul><li><b>不審核：</b>刊登後會直接出現，我們不會事先看過。</li><li><b>不背書：</b>出現在名單上，不代表我們推薦這個 App，也不保證它安全、合法或會兌現回饋。</li><li><b>保留刪除權：</b>我們可以隨時刪除任何一則，也可以拒絕再次刊登，不一定會事先通知或說明理由。</li><li><b>雙方自己負責：</b>開發者和測試員之間的約定、付款和糾紛，由雙方自行處理。</li></ul>
+<h3>我們會存什麼</h3>
+<p>刊登的內容、日期和同意的約定版本。為了擋洗版，網路位址會先轉成無法直接看出原址的代號，下次有人刊登時會清掉兩天前的紀錄；檢舉紀錄跟著那一則刊登保留。測試員加入哪個 App，我們不會收到。</p>
+<p class="rm-note">約定版本：{TERMS}</p>
+</div></section>
+'''
+
+
 # ---------------- 開發者頁 ----------------
 dev_steps = [
     ('開一個 Google 群組', '到 Google 群組建立新群組，拿到 xxx@googlegroups.com。設定改成：網路上任何人都能加入、只有管理員看得到成員、只有成員看得到對話、只有管理員能發文。這樣測試員彼此看不到 Gmail。'),
@@ -122,6 +139,7 @@ dev_steps = [
     ('上架後先關群組，再寄兌換碼', '先把群組改成「僅限受邀者加入」，再把群組從授權測試拿掉，最後才寄兌換碼。順序反了，新加入的人看得到舊信裡的代碼。'),
 ]
 dev_faq = [
+    ('q_list', '放上公開名單要審核嗎？', '不用。同意刊登約定、按下刊登就會出現，之後可以自己下架。編織日和不審核，也不為任何 App 背書，並保留隨時刪除的權利。'),
     ('q_who', '每個開發者都要找 12 位測試員嗎？', '不是。這項規定適用於 2023 年 11 月 13 日之後建立的個人開發者帳號。這些帳號要先做封閉測試，至少 12 位測試員連續參與 14 天，才能申請正式版。'),
     ('q_reset', '測試中途有人退出，14 天要重算嗎？', '官方的條件是：申請當下，至少有 12 位測試員在過去 14 天都持續參與。所以人數掉到 12 以下就可能要等補進來的人也滿 14 天。多找幾位最保險，實際進度以 Play 管理中心顯示的為準。'),
     ('q_internal', '內部測試或公開測試的人算不算？', '這項規定要求的是封閉測試。公開測試要等拿到正式版權限後才能開；內部測試可以先用來抓問題，但不能代替封閉測試。'),
@@ -129,7 +147,7 @@ dev_faq = [
     ('q_review', '可以請測試員給五星，再送兌換碼嗎？', '不可以。Google Play 禁止用獎勵交換評分或評論。兌換碼要送給所有測滿的人，不管他說好話還是壞話；請大家評分的信也要和送兌換碼的信分開寄。'),
     ('q_code', '兌換碼一次可以發幾組？', '付費 App 和一次性商品合計，每個 App 每季最多 500 組，活動最長一年。送 12 到 20 位測試員很夠用。一次性商品要先在 App 裡做好應用程式內促銷的串接，建議自己先兌換 1 組，隔 3 天確認完整版還在，再寄給大家。'),
     ('q_swap', '可以和其他開發者互相測試嗎？', '很多人這樣做，但互測的人不一定是你的使用者，裝了可能就不再打開。Google 會看測試的互動程度，所以建議以真的會用這個 App 的人為主，互測只用來補人數。'),
-    ('q_data', '我填的內容和兌換碼會傳到哪裡？', '都留在你的瀏覽器。兌換碼不會儲存，重新整理就不見；App 資料只存在這台裝置，方便下次再用。你自己分享出去的邀請頁網址裡，會帶著 App 名稱、群組和回饋內容。'),
+    ('q_data', '我填的內容和兌換碼會傳到哪裡？', '產生文案和兌換碼信時，都只在你的瀏覽器處理。兌換碼不會儲存，重新整理就不見。只有按下「刊登到公開名單」，App 介紹、群組和回饋內容才會送到我們的伺服器並公開。'),
 ]
 rows = [
     ('免費下載，App 內買斷', '上架後送一次性商品的兌換碼；測試期間用授權測試免費解鎖', '一次性商品的代碼，每季合計最多 500 組'),
@@ -175,7 +193,16 @@ form = '''
 <p class="rm-note">一個網址就有介紹、回饋和三個加入步驟，直接傳給想找的人。</p>
 <p class="url" id="inviteUrl"></p>
 <div class="btns"><button type="button" id="copyInvite">複製邀請頁網址</button><a class="btn" id="inviteOpen" target="_blank" rel="noopener" data-google-vignette="false">打開來看看</a></div>
-<div class="note"><b>也想放上公開名單？</b> <span id="submitWait">公開名單準備中，現在先用邀請頁招募。</span><a id="submitBtn" hidden target="_blank" rel="noopener" data-google-vignette="false">送出邀請頁，看過後會放上去</a></div>
+<h2>放上公開名單</h2>
+<p>按下刊登，想試用新 App 的人馬上就看得到，並且自己加入測試。沒填招募日期會刊登 30 天，最長 60 天，隨時可以自己下架。</p>
+<div class="agree"><p><b>刊登前先說好：</b>不刊登違法、色情、賭博、詐騙或冒用別人的 App；不用回饋換好評；不向測試員要密碼或驗證碼。</p>
+<p>編織日和不審核、不為任何 App 背書，並保留隨時刪除的權利。</p>
+<p><a href="#terms" data-google-vignette="false">看完整的刊登約定</a></p>
+<label class="ck"><input type="checkbox" id="agree">我有權刊登這個 App，也同意刊登約定</label></div>
+<div class="hp" aria-hidden="true"><label for="website">請留空</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<p class="err" id="postErr" role="alert"></p>
+<div class="btns"><button type="button" class="primary" id="postBtn" style="margin-top:0">刊登到公開名單</button></div>
+<div class="note" id="postDone" hidden><span id="postMsg" role="status"></span> <a href="/android-app-testers/join/" data-google-vignette="false">去名單看看</a></div>
 <h2>招募文和通知信</h2>
 <div class="chips" role="group" aria-label="選一份文案">''' + ''.join(f'<button type="button" data-letter="{i}" data-tip="{t}" aria-pressed="{"true" if i == "social" else "false"}">{n}</button>' for i, n, t in letters) + f'''</div>
 <p class="rm-note" id="letterTip">{letters[0][2]}</p>
@@ -183,6 +210,7 @@ form = '''
 <div class="btns"><button type="button" id="copyLetter">複製這一份</button></div>
 </div>
 </div></section>
+<section id="myPosts" hidden><div class="k-col"><h2>我刊登的 App</h2><ul class="mine" id="myPostList"></ul><p class="rm-note">要修改內容，在上面改好再按一次「刊登到公開名單」。</p></div></section>
 <section id="days"><div class="k-col">
 <h2>湊滿了嗎？最快哪天能申請？</h2>
 <div class="grid"><div class="field"><label for="cNow">後台顯示已加入幾位</label><input id="cNow" type="number" inputmode="numeric" min="0" max="99" value="0"></div>
@@ -229,12 +257,12 @@ dev_body = form + f'''
 <div class="btns"><a class="btn" href="https://knittinghiyori.com/apps/absolute-pitch/" data-cta="case_app" data-cta-type="article"{NV}>看這個 App</a></div>
 <p class="rm-note">規定查核日：2026/12/25。Google 可能調整，請以 Play 管理中心顯示的為準。</p>
 </div></section>
-'''
+''' + terms
 page(dict(url=BASE, title='Google Play 封閉測試 12 人怎麼找？測試員招募工具與 14 天教學',
-          desc='Google Play 新的個人帳號要 12 位測試員連續測 14 天。填 App 資料，產生邀請頁、招募文和通知信，算出最快申請日，再把兌換碼做成一封信。附 Google 群組設定教學，免註冊。',
+          desc='Google Play 新的個人帳號要 12 位測試員連續測 14 天。填 App 資料，產生邀請頁、招募文和通知信，算出最快申請日，再把兌換碼做成一封信，還能免費刊登招募，免註冊。',
           ga='tools|工具|Android 測試員招募|開發者招募包與14天教學', h1='Google Play 12 人封閉測試：測試員招募工具', cat='DeveloperApplication',
           lede='填一次 App 資料，拿到邀請頁、招募文，還有上架前後要寄的每一封信。',
-          features=['測試員邀請頁', '招募文與通知信範本', '14 天日期試算', '兌換碼信產生器', 'Google 群組設定教學'],
+          features=['測試員邀請頁', '自助刊登公開名單', '招募文與通知信範本', '14 天日期試算', '兌換碼信產生器', 'Google 群組設定教學'],
           howto='用 Google 群組找 12 位封閉測試員', steps=dev_steps, faq=dev_faq, body=dev_body, share='傳給也在找測試員的開發者',
           related=lcard(BASE + 'join/', '測試員看的頁面', '看看對方會怎麼加入、怎麼回報', 'tool') + lcard('https://knittinghiyori.com/apps/', '編織日和的 App', '我們自己做、已經上架的 App', 'article') + lcard('https://knittinghiyori.com/tools/utm-link-builder-wordpress/', 'UTM 產生器', '分清楚測試員是從哪篇貼文來的', 'tool')))
 
@@ -247,6 +275,7 @@ t_steps = [
     ('看到怪怪的就說', '說做了什麼、發生什麼、用哪支手機。看不懂的地方也算，那常常是開發者自己看不出來的。'),
 ]
 t_faq = [
+    ('q_check', '名單上的 App 有審核過嗎？', '沒有。名單由開發者自己刊登，編織日和不審核，也不保證 App 安全或會兌現回饋。違反約定的可以按「檢舉或刪除」，我們保留刪除任何一則的權利。'),
     ('q_free', '當 App 測試員要付錢嗎？', '大部分不用。免費下載的 App 直接裝就好。付費下載的 App 在封閉測試時要先購買，看到價格時先問開發者。App 裡的購買要不要扣款，付款畫面會寫清楚，沒看到「測試」字樣就先不要按。'),
     ('q_reward', '測試員可以拿到什麼？', '看開發者的安排，常見的是測試期間免費用完整功能、上架後送完整版兌換碼。回饋由開發者自己提供，每個 App 的卡片上會寫。'),
     ('q_safe', '測試版 App 安全嗎？', '只從 Google Play 安裝，不要裝別人傳來的 APK 檔。測試版也可能有錯誤，所以不要放重要資料。App 要求的權限和功能對不上，或要你提供密碼、驗證碼，就不要用。'),
@@ -259,13 +288,15 @@ join_body = f'''
 <section id="invite" hidden style="border-top:0;padding-top:8px"><div class="k-col">
 <h2>你收到一個測試邀請</h2>
 <div id="inviteBody"></div>
-<p class="rm-note">這是開發者自己做的邀請頁，編織日和沒有審核這個 App。</p>
+<p class="rm-note">這是開發者自己做的邀請頁。編織日和沒有審核這個 App，也不為它背書。</p>
 </div></section>
 <section id="mine" hidden><div class="k-col"><h2>我的測試</h2><ul class="mine" id="mineList"></ul><p class="rm-note">只記在這台裝置。</p></div></section>
 <section><div class="k-col"><h2>正在找測試員的 App</h2>
+<p class="note"><b>加入前請知道：</b>名單由開發者自己刊登，編織日和不審核、不背書。請自己判斷要不要加入，看到不對勁的就檢舉。<a href="/android-app-testers/#terms" data-google-vignette="false">刊登約定</a></p>
 <div class="chips" id="filters" hidden role="group" aria-label="篩選回饋"><button type="button" data-f="all" aria-pressed="true">全部</button><button type="button" data-f="code" aria-pressed="false">送兌換碼</button><button type="button" data-f="trial" aria-pressed="false">免費用完整功能</button><button type="button" data-f="thanks" aria-pressed="false">感謝名單</button></div>
 <div class="board" id="board"></div>
-<div class="note" id="boardEmpty">目前沒有公開招募的 App。如果開發者傳了邀請連結給你，直接打開就能加入。你認識正在做 App 的人嗎？<a href="/android-app-testers/" data-cta="board_empty" data-cta-type="tool"{NV}>把招募工具傳給他</a></div>
+<p class="rm-note" id="boardLoad" hidden role="status">正在讀取名單…</p>
+<div class="note" id="boardEmpty">現在沒有招募中的 App。如果開發者傳了邀請連結給你，直接打開就能加入。你自己有 App 要測嗎？<a href="/android-app-testers/" data-cta="board_empty" data-cta-type="tool"{NV}>現在就能刊登</a></div>
 <p class="note" id="boardNone" hidden>沒有符合的 App，換一個條件看看。</p>
 <p class="note" id="boardFail" hidden>名單暫時讀不到，請重新整理再試一次。</p>
 <h3 style="margin-top:26px">已經測完、上架的 App</h3>
@@ -291,5 +322,5 @@ page(dict(url=BASE + 'join/', title='Android App 測試員招募｜搶先試用�
           desc='想搶先試用還沒上架的 Android App？看正在招募測試員的 App 和回饋，照三個步驟加入，還能算 14 天、整理回報。附安全提醒與退出方法，免註冊。',
           ga='tools|工具|Android 測試員招募|搶先試用新App', h1='搶先試用新 App', cat='UtilitiesApplication',
           lede='幫獨立開發者測試還沒上架的 Android App。你的一句話，可能就會改變正式版。',
-          features=['招募中的 App 名單', '14 天測試進度', '問題回報範本'], howto='怎麼當 Android App 測試員', steps=t_steps, faq=t_faq, body=join_body, share='揪朋友一起試用',
+          features=['開發者自助刊登的 App 名單', '14 天測試進度', '問題回報範本'], howto='怎麼當 Android App 測試員', steps=t_steps, faq=t_faq, body=join_body, share='揪朋友一起試用',
           related=lcard(BASE, '開發者的招募工具', '自己也在做 App？用這個找測試員', 'tool') + lcard('https://knittinghiyori.com/apps/', '編織日和的 App', '已經上架，可以直接下載', 'article') + lcard('https://games.knittinghiyori.com/absolute-pitch/', '絕對音感養成所網頁版', '不用安裝，打開就能練', 'game')))

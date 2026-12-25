@@ -1,4 +1,0 @@
-{
- "_說明": "公開名單。用 python3 _src/android-testers/add.py <邀請連結> 新增，不要手打；過了 until 的會自動不顯示。",
- "open": []
-}

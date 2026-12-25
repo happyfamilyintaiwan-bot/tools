@@ -3,8 +3,8 @@
    本檔不含和號字元。App 名稱、群組、兌換碼、回報內容都不送 GA4；兌換碼不存、不離開瀏覽器 */
 (function(){
   "use strict";
-  /* Google 表單建好後填這裡：表單的「邀請連結」題用預先填入網址，最後接邀請連結 */
-  var FORM_URL="";
+  /* 公開名單後端：_src/android-testers/worker/。TERMS 要和 worker 的 TERMS、頁面上的約定日期一致 */
+  var API=location.hostname==="localhost"?"http://localhost:8787":"https://testers-api.knittinghiyori.com",TERMS="2026-12-25";
   var TOOL="app_testers",BASE="https://tools.knittinghiyori.com/android-app-testers/",JOIN=BASE+"join/";
   var DEBUG=location.search.indexOf("hy_debug=1")>-1,NL="\n";
   var started=false,resulted=false,toastT=null;
@@ -52,6 +52,14 @@
   function mk(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e}
   function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+  var ERR={need_agree:"請先勾選同意刊登約定",bad_input:"資料不完整，請回上面檢查 App 名稱、套件名稱和群組",banned_word:"內容有不能刊登的字詞，請看刊登約定",past_date:"招募日期已經過了，請改成今天以後",
+    too_many:"今天的次數用完了，請明天再試",exists:"這個 App 已經在名單上。要修改的話，請用當初刊登的瀏覽器，或先用刪除碼下架",removed:"這個 App 已被站方刪除，不能再刊登",wrong_key:"刪除碼不對，請再確認一次",not_found:"這則已經不在名單上了"};
+  function api(path,body){
+    var opt=body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{};
+    return fetch(API+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw {code:j.error};return j})});
+  }
+  function why(e){return ERR[e?e.code:""]||"現在連不上名單，請過一會兒再試"}
 
   /* ---- 日期（一律用當地日期，不經過 UTC） ---- */
   function pad(n){return (n<10?"0":"")+n}
@@ -151,7 +159,6 @@
       if(errs().length)return;
       var t=L();$("inviteUrl").textContent=t.invite;$("inviteOpen").href=t.invite;
       $("letter").value=t[current];
-      if(FORM_URL)$("submitBtn").href=FORM_URL+encodeURIComponent(t.invite);
     }
     function store(){
       var d={rw:read().rewards};each(["fName","fTag","fPkg","fGroup","fQty","fOs","fFocus","fUntil"],function(i){d[i]=val(i)});save(KEY,d);
@@ -180,7 +187,40 @@
     })});
     $("copyInvite").addEventListener("click",function(){copyText($("inviteUrl").textContent,"已複製邀請頁網址");track("export",{method:"copy_text",option:"invite"})});
     $("copyLetter").addEventListener("click",function(){copyText($("letter").value);track("export",{method:"copy_text",option:current})});
-    if(FORM_URL){$("submitBtn").hidden=false;$("submitWait").hidden=true;$("submitBtn").addEventListener("click",function(){track("apt_submit",{})})}
+
+    /* 公開名單：自己刊登、自己下架。刪除碼只存在這個瀏覽器，後端只存轉換過的代號 */
+    safe(function(){
+      var PK="hy_app_testers_posts",posts=load(PK,[]);if(!Array.isArray(posts))posts=[];
+      function draw(){
+        $("myPosts").hidden=!posts.length;var ul=$("myPostList");ul.textContent="";
+        posts.forEach(function(q){
+          var li=mk("li"),w=mk("div");w.appendChild(mk("b","",q.name));w.appendChild(mk("small","","刊登到 "+q.until));
+          w.appendChild(mk("small","key","刪除碼 "+q.key));li.appendChild(w);
+          var c=mk("button","ghost","複製刪除碼");c.type="button";c.addEventListener("click",function(){copyText(q.key,"已複製刪除碼")});li.appendChild(c);
+          var x=mk("button","ghost","下架");x.type="button";x.setAttribute("aria-label","下架 "+q.name);
+          x.addEventListener("click",function(){
+            if(!confirm("把「"+q.name+"」從公開名單下架？已經加入的測試員不受影響。"))return;
+            x.disabled=true;
+            var gone=function(){posts=posts.filter(function(z){return z.id!==q.id});save(PK,posts);draw();toast("已下架")};
+            api("/remove",{id:q.id,key:q.key}).then(function(){track("apt_unpost",{});gone()},function(e){if((e?e.code:"")==="not_found"){gone();return}x.disabled=false;toast(why(e))});
+          });
+          li.appendChild(x);ul.appendChild(li)});
+      }
+      $("postBtn").addEventListener("click",function(){
+        var er=$("postErr"),btn=this,o=normalize(read());er.textContent="";
+        if(!o){er.textContent=ERR.bad_input;return}
+        if(!$("agree").checked){er.textContent=ERR.need_agree;$("agree").focus();return}
+        var mine=posts.filter(function(q){return q.pkg===o.pkg})[0],body={agree:TERMS,app:o,website:$("website").value};
+        if(mine)body.key=mine.key;
+        btn.disabled=true;
+        api("/post",body).then(function(j){
+          posts=posts.filter(function(q){return q.pkg!==o.pkg});posts.push({id:j.id,key:j.key,pkg:o.pkg,name:o.name,until:j.until});save(PK,posts);draw();btn.disabled=false;
+          $("postDone").hidden=false;$("postMsg").textContent=j.hidden?"內容已更新。這則因為多人檢舉，目前暫時隱藏。":(j.updated?"已更新，名單上馬上看得到。":"已刊登，名單上馬上看得到。請把刪除碼存好，換手機或清除瀏覽器資料後，要靠它才能下架。");
+          track("apt_submit",{result:j.updated?"updated":"new"});
+        },function(e){btn.disabled=false;er.textContent=why(e)});
+      });
+      draw();
+    });
 
     /* 日期 */
     safe(function(){
@@ -254,7 +294,23 @@
       b.addEventListener("click",function(){
         firstTouch();mine.push({o:o,d:iso(new Date())});save(KEY,mine);b.disabled=true;b.className="ghost";b.textContent="已在我的測試裡";drawMine();
         $("mine").scrollIntoView({block:"start"});if(!resulted){resulted=true;track("tool_result",{option:"joined",source:src})}});
-      c.appendChild(b);return c;
+      c.appendChild(b);if(src==="board")c.appendChild(manage(o));return c;
+    }
+    /* 檢舉或刪除：刊登的人用自己的刪除碼，站方用總刪除碼 */
+    function manage(o){
+      var d=mk("details","mng"),id="m"+o.id;d.appendChild(mk("summary","","檢舉或刪除"));
+      var l=mk("label","","這個 App 有什麼問題？"),s=mk("select");l.htmlFor=id;s.id=id;
+      [["illegal","違法或危險"],["adult","色情或賭博"],["scam","詐騙、要錢或要密碼"],["fake","冒用別人的 App"],["reward","用回饋換好評"],["other","其他違反約定"]].forEach(function(x){var p=mk("option","",x[1]);p.value=x[0];s.appendChild(p)});
+      var msg=mk("p","err"),rb=mk("button","ghost","送出檢舉");rb.type="button";msg.setAttribute("role","status");
+      rb.addEventListener("click",function(){rb.disabled=true;api("/report",{id:o.id,reason:s.value}).then(function(){msg.textContent="收到了，謝謝你。";track("apt_report",{option:s.value})},function(e){rb.disabled=false;msg.textContent=why(e)})});
+      var l2=mk("label","","這是我刊登的，輸入刪除碼"),i=mk("input");l2.htmlFor=id+"k";i.id=id+"k";i.autocomplete="off";i.spellcheck=false;
+      var x=mk("button","ghost","刪除這一則");x.type="button";
+      x.addEventListener("click",function(){
+        var k=i.value.trim();if(!k){msg.textContent="請先輸入刪除碼";return}
+        if(!confirm("確定刪除「"+o.name+"」？刪除後無法復原。"))return;
+        x.disabled=true;api("/remove",{id:o.id,key:k}).then(function(){apps=apps.filter(function(a){return a.id!==o.id});drawBoard();toast("已刪除")},function(e){x.disabled=false;msg.textContent=why(e)});
+      });
+      [l,s,rb,l2,i,x,msg].forEach(function(e){d.appendChild(e)});return d;
     }
     function drawMine(){
       var box=$("mineList");box.textContent="";$("mine").hidden=!mine.length;
@@ -292,9 +348,10 @@
       firstTouch();flt=b.getAttribute("data-f");each(document.querySelectorAll("[data-f]"),function(x){x.setAttribute("aria-pressed",String(x===b))});drawBoard();track("apt_filter",{option:flt})})});
     drawMine();drawInvite();drawBoard();
     window.addEventListener("hashchange",drawInvite);
-    fetch("/android-app-testers/apps.json").then(function(r){return r.json()}).then(function(j){
-      apps=(j.open||[]).map(normalize).filter(Boolean);drawBoard();
-    }).catch(function(){$("boardEmpty").hidden=true;$("boardFail").hidden=false});
+    $("boardEmpty").hidden=true;$("boardLoad").hidden=false;
+    api("/list").then(function(j){
+      apps=(j.open||[]).map(function(x){var o=normalize(x);if(o)o.id=String(x.id);return o}).filter(Boolean);$("boardLoad").hidden=true;drawBoard();
+    }).catch(function(){$("boardLoad").hidden=true;$("boardEmpty").hidden=true;$("boardFail").hidden=false});
 
     /* 回報小幫手 */
     safe(function(){

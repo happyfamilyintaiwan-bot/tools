@@ -173,3 +173,15 @@ button:disabled{opacity:1;cursor:default;color:var(--ink-2)}
 .steps>li::before{content:counter(n);position:absolute;left:0;top:0;font-family:var(--num);font-size:28px;line-height:1.1;color:var(--accent)}
 .steps p{color:var(--ink-2);margin-top:4px}
 #mine,#invite{scroll-margin-top:12px}
+.mng{border-top:1px solid var(--rule);border-bottom:0;padding:8px 0 0}
+.mng summary{font-weight:400;font-size:13px;color:var(--ink-2);min-height:44px;align-items:center}
+.mng>label{display:block;margin-top:12px}
+.mng button{margin-top:8px}
+.key{font-family:var(--mono);overflow-wrap:anywhere}
+.agree{background:var(--block);border-radius:12px;padding:16px;font-size:15px}
+.agree>*+*{margin-top:10px}
+.agree .ck{align-items:flex-start;padding-block:10px;font-weight:700}
+#myPostList li{flex-wrap:wrap}
+#myPostList div{flex:1 1 220px}
+.hp{position:absolute;left:-9999px}
+#terms{scroll-margin-top:12px}

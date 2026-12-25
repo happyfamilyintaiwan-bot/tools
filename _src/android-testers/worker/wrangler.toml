@@ -1,0 +1,11 @@
+# Android 測試員公開名單的後端（Cloudflare Worker＋D1）。部署步驟見同資料夾 README.md
+name = "app-testers-api"
+main = "index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+routes = [{ pattern = "testers-api.knittinghiyori.com", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "app-testers"
+database_id = "00000000-0000-0000-0000-000000000000" # wrangler d1 create app-testers 之後換成真的 id
