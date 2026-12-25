@@ -794,6 +794,7 @@
     "韓国語の応援フレーズでうちわ・スローガンを作ってA4で印刷（中国語UI）"
    ],
    "src": "korean-fan-sign"
-  }
+  },
+  {"id": "app_testers", "cats": ["work"], "url": "https://tools.knittinghiyori.com/android-app-testers/", "ui": ["zh"], "page": "android-app-testers", "subpages": "_src/android-testers/subpages.json", "new": true, "zh": ["Android 測試員招募工具", "找 Google Play 封閉測試的 12 位測試員，產生邀請頁、招募文和兌換碼信"], "en": ["Android Tester Recruiting Kit", "Find 12 closed testers for Google Play with invite pages and email templates (Chinese UI)"], "ja": ["Android テスター募集ツール", "Google Play のクローズドテストに必要な12人を集める招待ページと文面（中国語UI）"]}
 ]
 }
