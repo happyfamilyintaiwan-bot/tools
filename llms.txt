@@ -53,6 +53,7 @@
 - [UTM 快速生產工具](https://knittinghiyori.com/tools/utm-link-builder-wordpress/)：快速組出追蹤網址，看清楚流量從哪來
 - [QR Code 產生器](https://knittinghiyori.com/tools/qr-code-generator/)：貼上網址一鍵產生，永久有效、無浮水印
 - [名片 QR Code 產生器](https://knittinghiyori.com/tools/business-card-qr-code/)：上傳名片，自動加上可追蹤的 QR Code
+- [Android 測試員招募工具](https://tools.knittinghiyori.com/android-app-testers/)：找 Google Play 封閉測試的 12 位測試員，產生邀請頁、招募文和兌換碼信
 
 ## 關於
 - 部落格：https://knittinghiyori.com/

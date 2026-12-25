@@ -1,0 +1,27 @@
+// 後端自動檢查：node test.mjs（用 Node 內建 SQLite 模擬 D1，不連網路）
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import assert from 'node:assert/strict'; import w from './index.js';
+const db = new DatabaseSync(':memory:'); db.exec(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+const st = (q, a = []) => ({ bind: (...x) => st(q, x), first: async () => db.prepare(q).get(...a) ?? null, all: async () => ({ results: db.prepare(q).all(...a) }), run: async () => db.prepare(q).run(...a) });
+const env = { DB: { prepare: q => st(q), batch: async l => { for (const s of l) await s.run(); } }, SALT: 's', ADMIN_KEY: 'master-key' };
+const O = 'https://tools.knittinghiyori.com';
+const call = async (p, body, ip = '1.1.1.1', origin = O) => { const r = await w.fetch(new Request('https://x' + p, { method: body ? 'POST' : 'GET', headers: { Origin: origin, 'CF-Connecting-IP': ip }, body: body && JSON.stringify(body) }), env); return [r.status, await r.json()]; };
+const T = '2026-12-25', app = (n, x = {}) => ({ name: 'App' + n, tag: '介紹 http://x.com', pkg: 'com.t.a' + n, group: 'g1', rewards: ['code', 'evil'], qty: 20, ...x }), post = (a, ip, x = {}) => call('/post', { agree: T, app: a, ...x }, ip);
+const list = async () => (await call('/list'))[1].open;
+let n = 0; const t = async (name, f) => { await f(); n++; console.log('✓', name); };
+let a;
+await t('沒同意約定不能刊登', async () => assert.deepEqual(await call('/post', { app: app(1) }), [400, { error: 'need_agree' }]));
+await t('刊登後馬上出現，網址和不明欄位被拿掉', async () => { let s;[s, a] = await post(app(1)); assert.equal(s, 200); const [x] = await list(); assert.equal(x.tag, '介紹'); assert.deepEqual(x.rewards, ['code']); assert.ok(!('key_hash' in x) && !('key' in x)); });
+await t('別人不能重複刊登或改同一個 App', async () => assert.equal((await post(app(1), '2.2.2.2'))[0], 409));
+await t('本人可以修改', async () => { assert.equal((await post(app(1, { name: '新名' }), '1.1.1.1', { key: a.key }))[1].updated, true); assert.equal((await list())[0].name, '新名'); });
+await t('新欄位有整理：分類、故事、任務、人數', async () => { const [, r] = await post(app(30, { cat: 'evil', why: '因為 https://x.com 想學', tasks: ['一', 5, '三', '四'], have: 8 }), '1.2.3.4'); const x = (await list()).find(y => y.id === r.id); assert.deepEqual([x.cat, x.why, x.tasks, x.have], ['other', '因為  想學', ['一', '', '三'], 8]); assert.match(x.upd, /^\d{4}-/); assert.equal((await post(app(31, { tasks: ['', '去賭場玩', ''] }), '1.2.3.4'))[0], 422); });
+await t('管理連結讀得回自己的刊登，鑰匙錯就不行', async () => { assert.equal((await call('/mine', { id: a.id, key: a.key }))[1].app.name, '新名'); assert.deepEqual(await call('/mine', { id: a.id, key: 'x' }), [403, { error: 'wrong_key' }]); });
+await t('到期後可以重新刊登，舊鑰匙失效；沒到期不行', async () => { const [, r] = await post(app(32), '1.2.3.5'); assert.equal((await post(app(32), '1.2.3.6'))[0], 409); db.prepare('UPDATE posts SET expires=? WHERE id=?').run(Date.now() - 1000, r.id); const [s, q] = await post(app(32), '1.2.3.6'); assert.equal(s, 200); assert.notEqual(q.id, r.id); assert.equal((await call('/mine', { id: r.id, key: r.key }))[0], 404); });
+await t('違禁字、壞套件名稱、過期日期擋下', async () => { assert.equal((await post(app(2, { tag: '線上娛樂城' })))[0], 422); assert.equal((await post(app(2, { pkg: 'bad"><' })))[0], 400); assert.equal((await post(app(2, { until: '2020-01-01' })))[0], 400); });
+await t('最長 60 天', async () => { const [, r] = await post(app(3, { until: '2099-01-01' }), '3.3.3.3'); assert.ok(Date.parse(r.until) < Date.now() + 61 * 864e5); });
+await t('別的網站不能代發', async () => assert.equal((await call('/post', { agree: T, app: app(4) }, '4.4.4.4', 'https://evil.com'))[0], 403));
+await t('同一來源一天最多 3 則', async () => { for (const i of [10, 11, 12]) assert.equal((await post(app(i), '5.5.5.5'))[0], 200); assert.equal((await post(app(13), '5.5.5.5'))[0], 429); });
+await t('刪除碼錯不能刪，對了才刪', async () => { assert.equal((await call('/remove', { id: a.id, key: 'x' }))[0], 403); assert.equal((await call('/remove', { id: a.id, key: a.key }))[0], 200); assert.ok(!(await list()).some(x => x.id === a.id)); });
+await t('站方刪除後不能再刊登', async () => { const [, r] = await post(app(20), '6.6.6.6'); assert.equal((await call('/remove', { id: r.id, key: 'master-key' }))[1].by, 'site'); assert.deepEqual(await post(app(20), '7.7.7.7', { key: r.key }), [403, { error: 'removed' }]); });
+await t('5 個不同來源檢舉才隱藏，同一人重複不算', async () => { const [, r] = await post(app(21), '8.8.8.8'), rep = ip => call('/report', { id: r.id, reason: 'scam' }, ip), on = async () => (await list()).some(x => x.id === r.id); for (let i = 0; i < 6; i++) await rep('9.9.9.9'); for (const i of [1, 2, 3]) await rep('10.0.0.' + i); assert.ok(await on()); await rep('10.0.0.4'); assert.ok(!await on()); });
+await t('資料庫沒有存 IP 或刪除碼原文', async () => { const d = JSON.stringify(['posts', 'reports', 'hits'].map(x => db.prepare('SELECT * FROM ' + x).all())); assert.ok(!d.includes('9.9.9.9') && !d.includes(a.key)); });
+console.log(n, '項全過');
