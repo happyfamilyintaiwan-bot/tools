@@ -1,0 +1,50 @@
+{
+ "tool_id": "magic_kaomoji",
+ "slug": "magic-kaomoji",
+ "langs": [
+  "zh"
+ ],
+ "cat": "social",
+ "root": "mk",
+ "aff_var": "MK_AFF",
+ "app_category": "UtilitiesApplication",
+ "page_title": "tools|工具|魔法顏文字|眼鏡閃電魔杖符號",
+ "old_url": "https://knittinghiyori.com/tools/magic-kaomoji/",
+ "updated": "2026-12-26",
+ "more_h": {
+  "zh": "更多顏文字和符號工具"
+ },
+ "related": [
+  "kaomoji",
+  "emoji_kaomoji",
+  "ig_symbols",
+  "post_formatter"
+ ],
+ "blog": [
+  {
+   "url": "https://knittinghiyori.com/line-hidden-features-tips/",
+   "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀"
+  },
+  {
+   "url": "https://knittinghiyori.com/chatgpt-image-2-line-sticker-guide/",
+   "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架"
+  }
+ ],
+ "aff": {},
+ "i18n_fixes": {},
+ "lang": {
+  "zh": {
+   "name": "魔法顏文字",
+   "title": "魔法顏文字｜哈利波特風眼鏡、閃電、魔杖、9¾ 符號一鍵複製",
+   "desc": "哈利波特風的魔法顏文字和符號：圓眼鏡、閃電、魔杖、貓頭鷹、掃帚、9¾ 月台，還能做一隻戴眼鏡拿魔杖的兔兔。點一下就複製，用不疊字的穩定版，貼到 LINE、IG、Threads 比較不會掉字。",
+   "app_desc": "免費線上魔法顏文字：眼鏡、閃電、魔杖、貓頭鷹等符號，點一下就複製。",
+   "features": [
+    "不疊字的穩定版",
+    "魔法小動物組合器",
+    "大型多行圖案",
+    "免註冊、點一下就複製"
+   ],
+   "howto": "如何複製魔法顏文字"
+  }
+ }
+}
