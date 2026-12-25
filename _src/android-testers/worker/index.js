@@ -1,8 +1,9 @@
 /* Android 測試員公開名單：開發者自助刊登，不審核。
-   GET /list ・ POST /post ・ POST /remove ・ POST /report
+   GET /list ・ POST /post ・ POST /mine（憑管理連結讀回自己的刊登）・ POST /remove ・ POST /report
    秘密值：ADMIN_KEY（總刪除碼）、SALT（把 IP 變成無法還原的代號，只用來擋洗版） */
 const DAY = 864e5, TERMS = '2026-12-25', MAX_DAYS = 60, REPORT_HIDE = 5, MAX_OPEN = 300;
 const REWARDS = ['trial', 'code', 'sub', 'thanks', 'wish'], REASONS = ['illegal', 'adult', 'scam', 'fake', 'reward', 'other'];
+const CATS = ['game', 'learn', 'life', 'health', 'work', 'create', 'travel', 'other'];
 const PKG = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/, GRP = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,62}$/;
 /* 只擋最明顯的字，擋不完的靠檢舉和刪除 */
 const BAD = /賭博|賭場|博弈|娛樂城|百家樂|下注|老虎機|色情|成人影片|約炮|援交|外送茶|裸聊|借貸|小額貸款|代辦貸款|保證獲利|穩賺|飆股|毒品|大麻|外掛程式|casino|gambling|porn|escort|payday loan|五星(好評)?(換|送)|好評(換|送)/i;
@@ -20,10 +21,12 @@ function normalize(o) {
   const r = {
     name: clean(o.name, 40), tag: clean(o.tag, 80), pkg: PKG.test(o.pkg) && o.pkg.length <= 150 ? o.pkg : '', group: GRP.test(o.group) ? o.group : '',
     rewards: Array.isArray(o.rewards) ? REWARDS.filter(k => o.rewards.includes(k)) : [],
-    qty: Math.min(500, Math.max(0, parseInt(o.qty, 10) || 0)), os: clean(o.os, 20), focus: clean(o.focus, 120), until: '',
+    qty: Math.min(500, Math.max(0, parseInt(o.qty, 10) || 0)), os: clean(o.os, 20), until: '',
+    cat: CATS.includes(o.cat) ? o.cat : 'other', why: clean(o.why, 100), tasks: [0, 1, 2].map(i => clean(Array.isArray(o.tasks) ? o.tasks[i] : '', 50)),
+    have: Number.isInteger(o.have) ? Math.min(500, Math.max(0, o.have)) : null,
   };
   if (!r.name || !r.pkg || !r.group) throw new Fail(400, 'bad_input');
-  if (BAD.test([r.name, r.tag, r.focus].join(' '))) throw new Fail(422, 'banned_word');
+  if (BAD.test([r.name, r.tag, r.why, ...r.tasks].join(' '))) throw new Fail(422, 'banned_word');
   return r;
 }
 /* 招募到哪天（台灣時間當天結束）；沒填就 30 天，最長 60 天 */
@@ -59,25 +62,38 @@ async function handle(req, env) {
     if (b.website) throw new Fail(400, 'bad_input'); /* 隱藏欄位，機器人才會填 */
     if (b.agree !== TERMS) throw new Fail(400, 'need_agree');
     const o = normalize(b.app), expires = expiry(b.app.until, now);
+    o.upd = twDate(now); /* 人數是開發者自己填的，附上更新日 */
     await env.DB.batch([
       env.DB.prepare('DELETE FROM hits WHERE created<?').bind(now - 2 * DAY),
       env.DB.prepare("DELETE FROM posts WHERE status!='removed' AND expires<?").bind(now - 30 * DAY),
       env.DB.prepare('DELETE FROM reports WHERE post_id NOT IN (SELECT id FROM posts)'),
     ]);
-    const old = await env.DB.prepare('SELECT id,key_hash,status FROM posts WHERE pkg=?').bind(o.pkg).first();
+    const old = await env.DB.prepare('SELECT id,key_hash,status,expires FROM posts WHERE pkg=?').bind(o.pkg).first();
     if (old && old.status === 'removed') throw new Fail(403, 'removed');
-    if (old) {
-      if (typeof b.key !== 'string' || await sha(b.key) !== old.key_hash) throw new Fail(409, 'exists');
+    const own = old && typeof b.key === 'string' && await sha(b.key) === old.key_hash;
+    /* 管理連結弄丟的人，等舊的到期後可以重新刊登；被檢舉隱藏的不行 */
+    const lapsed = old && !own && old.status === 'open' && old.expires < now;
+    if (old && !lapsed) {
+      if (!own) throw new Fail(409, 'exists');
       await limit(env, who, 'edit', 30, now);
       await env.DB.prepare('UPDATE posts SET data=?,terms=?,expires=? WHERE id=?').bind(JSON.stringify(o), TERMS, expires, old.id).run();
       return { id: old.id, key: b.key, until: twDate(expires), updated: true, hidden: old.status === 'hidden' };
     }
     await limit(env, who, 'post', 3, now);
+    if (lapsed) await env.DB.prepare('DELETE FROM posts WHERE id=?').bind(old.id).run();
     const id = rand(6), key = rand(12);
     try {
       await env.DB.prepare('INSERT INTO posts (id,pkg,data,key_hash,terms,created,expires) VALUES (?,?,?,?,?,?,?)').bind(id, o.pkg, JSON.stringify(o), await sha(key), TERMS, now, expires).run();
     } catch { throw new Fail(409, 'exists'); }
     return { id, key, until: twDate(expires) };
+  }
+  if (path === '/mine') {
+    if (typeof b.id !== 'string' || typeof b.key !== 'string') throw new Fail(400, 'bad_input');
+    await limit(env, who, 'mine', 60, now);
+    const p = await env.DB.prepare('SELECT data,key_hash,status,expires FROM posts WHERE id=?').bind(b.id).first();
+    if (!p || p.status === 'removed') throw new Fail(404, 'not_found');
+    if (await sha(b.key) !== p.key_hash) throw new Fail(403, 'wrong_key');
+    return { app: { ...JSON.parse(p.data), until: twDate(p.expires) }, hidden: p.status === 'hidden', expired: p.expires < now };
   }
   if (path === '/remove') {
     if (typeof b.id !== 'string' || typeof b.key !== 'string') throw new Fail(400, 'bad_input');
