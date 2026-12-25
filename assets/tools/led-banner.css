@@ -136,3 +136,5 @@ body.lb-lock{overflow:hidden}
 .lb-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:.9em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9999;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .lb-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:640px){.lb .card{padding:24px}}
+/* 只有中文版有的連結（應援牌產生器目前只有中文） */
+.lb:not(:lang(zh)) .lb-zhonly{display:none}

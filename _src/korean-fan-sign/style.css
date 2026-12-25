@@ -1,0 +1,94 @@
+/* 韓文應援牌產生器（tool_id=fan_sign）。外框與色票用 assets/site.css 的 k-tool；按鈕寫法跟手機跑馬燈一樣 */
+.fs{font-family:var(--sans);color:var(--ink);line-height:1.7;font-size:16px;padding:0 0 40px;-webkit-tap-highlight-color:transparent}
+.fs [hidden]{display:none!important}
+.fs p{margin:0 0 .8em}
+.fs button,.fs input,.fs textarea{font:inherit;color:inherit;margin:0}
+.fs button{cursor:pointer;line-height:1.3}
+.fs h1{margin:0 0 .3em}
+.fs .lead{color:var(--ink2);font-size:.95em;margin:0 0 12px;max-width:720px}
+.fs .fs-h{font-size:1.02em;font-weight:800;margin:0 0 8px}
+.fs .hint{font-size:.82em;line-height:1.6;color:var(--ink2);margin:8px 0 0}
+.fs .btn{min-height:46px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none!important}
+.fs .btn.go{background:var(--shu);border-color:var(--shu);color:#fff;min-height:54px;font-size:1.08em;width:100%}
+.fs .btn.line{border-color:transparent;color:#fff!important}
+
+/* 工具 */
+.fs-tool{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.fs-left{display:contents}
+.fs-pre{position:sticky;top:0;z-index:20;margin:0 -20px;padding:8px 20px;background:#fff;box-shadow:0 6px 10px -8px rgba(0,0,0,.18);text-align:center}
+.fs-pre canvas{display:block;margin:0 auto;max-width:100%;max-height:24vh;border-radius:6px;background:repeating-conic-gradient(#f1eee9 0 25%,#fbfaf8 0 50%) 0 0/16px 16px}
+.fs-size{font-size:.78em;color:var(--ink2);margin:6px 0 0!important}
+@media (min-width:900px){
+ .fs-tool{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+ .fs-left{display:grid;gap:18px;position:sticky;top:12px}
+ .fs-pre{position:static;margin:0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--wash)}
+ .fs-pre canvas{max-height:46vh}
+}
+.fs textarea,.fs .in{width:100%;border:1.5px solid var(--line2);border-radius:12px;background:#fff;padding:10px 12px;font-size:17px;line-height:1.5}
+.fs textarea{display:block;min-height:76px;resize:vertical;margin-bottom:4px}
+.fs textarea:focus,.fs .in:focus{outline:2px solid var(--shu);outline-offset:1px}
+.fs-left .btn.go{margin-top:12px}
+.fs-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fs-set{display:grid;gap:26px}
+.fs .fs-l{display:block;font-size:.84em;color:var(--ink2);margin:14px 0 6px}
+.fs label.fs-l{margin-top:0}
+
+/* 句子 */
+.fs-seg{display:flex;flex-wrap:wrap;gap:8px}
+.fs-seg button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line2);border-radius:999px;background:#fff;font-size:.92em}
+.fs-seg button small{display:block;font-size:.72em;font-weight:400;color:var(--ink2)}
+.fs-seg button[aria-pressed="true"]{border-color:var(--shu);background:var(--shu-soft);color:#a82a17;font-weight:700}
+.fs-wrap button{border-radius:12px;min-width:5.5em}
+.fs-ph{margin-top:12px;max-height:360px;overflow-y:auto;padding:2px;border-top:1px solid var(--line)}
+.fs-grp{margin:0;padding:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fs .fs-gl{grid-column:1/-1;font-size:.8em;font-weight:700;color:var(--ink2);margin:0;letter-spacing:.06em}
+.fs-p{min-height:58px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px}
+.fs-p[aria-pressed="true"]{border-color:var(--shu);background:var(--shu-soft)}
+.fs-p b{display:block;font-size:.95em;line-height:1.35;overflow-wrap:anywhere}
+.fs-p small{display:block;font-size:.76em;line-height:1.45;color:var(--ink2);margin-top:2px}
+.fs-chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:.88em}
+.fs-chk input{width:20px;height:20px;accent-color:var(--shu);flex:none}
+
+/* 顏色 */
+.fs-sw{display:flex;flex-wrap:wrap;gap:8px}
+.fs-sw button,.fs-sw label{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);padding:0;flex:none;overflow:hidden}
+.fs-sw button[aria-pressed="true"],.fs-sw label.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--shu)}
+.fs-sw .fs-none{background:#fff;font-size:.78em;color:var(--ink2)}
+.fs-sw label{display:grid;place-items:center;cursor:pointer;background:conic-gradient(#f44,#fd3,#4d6,#3cf,#86f,#f5b,#f44)}
+.fs-sw label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.fs-sw label:focus-within{outline:2px solid var(--shu);outline-offset:3px}
+
+/* App */
+.fs-app{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--wash)}
+.fs-app p{font-size:.92em}
+
+/* 文章 */
+.fs .art li{margin-bottom:6px}
+.fs .art a{color:#a82a17}
+.fs .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0 14px}
+.fs table{border-collapse:collapse;width:100%;font-size:.9em}
+.fs th,.fs td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.fs tr:last-child td{border-bottom:0}
+.fs thead th{background:var(--wash);white-space:nowrap}
+.fs details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.fs summary{padding:12px 38px 12px 14px;font-weight:700;cursor:pointer;list-style:none;position:relative}
+.fs summary::-webkit-details-marker{display:none}
+.fs summary::after{content:"+";position:absolute;right:14px;top:10px;font-size:1.25em;color:var(--muted)}
+.fs details[open] summary::after{content:"−"}
+.fs details>div{padding:0 14px 14px;font-size:.95em}
+.fs .share3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fs .share3 .btn{padding:8px;font-size:.9em}
+.fs-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:.9em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9999;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.fs-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:640px){.fs .card{padding:24px}}
+
+/* 列印：只印分張的圖 */
+.fs-print{display:none}
+@media print{
+ body>*:not(main),main>*:not(.fs),.fs>*:not(.fs-print){display:none!important}
+ main,.k-wrap,.fs{margin:0!important;padding:0!important;max-width:none!important}
+ .fs-print{display:block!important}
+ .fs-print figure{margin:0;break-after:page;page-break-after:always;display:flex;align-items:center;justify-content:center;height:100vh}
+ .fs-print figure:last-child{break-after:auto;page-break-after:auto}
+ .fs-print img{display:block}
+}

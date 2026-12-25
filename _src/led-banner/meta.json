@@ -122,5 +122,140 @@
    ],
    "howto": "휴대폰 LED 전광판 사용법"
   }
+ },
+ "cheer": {
+  "style": "led",
+  "ko": [
+   {
+    "id": "ko01",
+    "k": "ps1"
+   },
+   {
+    "id": "ko03",
+    "k": "ps2"
+   },
+   {
+    "id": "ko34",
+    "k": "ps3"
+   },
+   {
+    "id": "ko08",
+    "k": "ps4"
+   },
+   {
+    "id": "ko09",
+    "k": "ps5"
+   },
+   {
+    "id": "ko10",
+    "k": "ps6"
+   },
+   {
+    "id": "ko12",
+    "k": "ps7"
+   },
+   {
+    "id": "ko22",
+    "k": "ps8"
+   },
+   {
+    "id": "ko17",
+    "k": "ps9"
+   },
+   {
+    "id": "ko15",
+    "k": "ps10"
+   },
+   {
+    "id": "ko32",
+    "k": "ps11"
+   },
+   {
+    "id": "ko33",
+    "k": "ps12"
+   },
+   {
+    "id": "ko35",
+    "k": "ps13"
+   },
+   {
+    "id": "ko27",
+    "k": "ps14",
+    "tx": "pt14",
+    "i18n": {
+     "en": "Thank you for coming · wa jwoseo gomawo",
+     "ja": "来てくれてありがとう・wa jwoseo gomawo",
+     "ko": ""
+    }
+   },
+   {
+    "id": "ko28",
+    "k": "ps15",
+    "tx": "pt15",
+    "i18n": {
+     "en": "Come back again · tto wa jwo",
+     "ja": "また来てね・tto wa jwo",
+     "ko": ""
+    }
+   }
+  ],
+  "ja": [
+   {
+    "id": "ja01",
+    "k": "ps16"
+   },
+   {
+    "id": "ja02",
+    "k": "ps17"
+   },
+   {
+    "id": "ja03",
+    "k": "ps18"
+   },
+   {
+    "id": "ja04",
+    "k": "ps19"
+   },
+   {
+    "id": "ja05",
+    "k": "ps20"
+   },
+   {
+    "id": "ja06",
+    "k": "ps21"
+   },
+   {
+    "id": "ja07",
+    "k": "ps22"
+   },
+   {
+    "id": "ja08",
+    "k": "ps23"
+   },
+   {
+    "id": "ja09",
+    "k": "ps24"
+   },
+   {
+    "id": "ja10",
+    "k": "ps25",
+    "tx": "pt25",
+    "i18n": {
+     "en": "Thank you for coming · kite kurete arigatou",
+     "ja": "",
+     "ko": "와 줘서 고마워 · kite kurete arigatou"
+    }
+   },
+   {
+    "id": "ja11",
+    "k": "ps26",
+    "tx": "pt26",
+    "i18n": {
+     "en": "Come back again · mata kite ne",
+     "ja": "",
+     "ko": "또 와 줘 · mata kite ne"
+    }
+   }
+  ]
  }
 }
