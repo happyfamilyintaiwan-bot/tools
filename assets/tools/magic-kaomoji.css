@@ -27,10 +27,19 @@
 .mk-sec{padding:28px 0 6px;scroll-margin-top:16px}
 .mk-hd h2{margin:0;font-size:1.2em;line-height:1.45}
 .mk-hd p{margin:4px 0 12px;color:var(--sub);font-size:14px;max-width:680px}
-.mk-raw .mk-list button{border-style:dashed}
-/* 疊字放示意圖，見 make_top.py */
-.mk-raw .mk-g{display:flex;align-items:center;gap:4px;font-size:26px;line-height:1.7}
-@media(hover:hover){.mk-list button:hover,.mk-o button:hover{background:var(--rice)}}
+.mk-item{display:flex;flex-direction:column;min-width:0;border:1px solid var(--hair);border-radius:6px;overflow:hidden}
+.mk-item:nth-last-child(-n+2){grid-column:span 2}
+.mk .mk-item button{border:0;border-radius:0}
+.mk .mk-item .mk-rawc{flex:1;min-height:92px;width:100%}
+.mk-rawc svg{max-width:100%;height:auto}
+.mk .mk-item .mk-save{display:block;min-height:44px;border-top:1px solid var(--hair);background:var(--rice);color:var(--acc);font-size:14px;font-weight:700}
+.mk-raw.dark .mk-rawc{background:#26223a;color:#fff}
+.mk-raw.dark .mk-rawc small{color:#d9d4ea}
+.mk-color{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;font-size:14px}
+.mk-color span{color:var(--sub);margin-right:4px}
+.mk-color button{min-height:44px;padding:0 14px;border:1px solid var(--hair);border-radius:4px;background:#fff}
+.mk-color button[aria-pressed="true"]{background:var(--sel);border-color:var(--acc)}
+@media(hover:hover){.mk-list>button:hover,.mk-o button:hover{background:var(--rice)}}
 @media(max-width:430px){.mk-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-g{font-size:16px}.mk-list[data-sec="wand"] .mk-g{font-size:14px}}
 @media(min-width:800px){.mk-mix{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .mk>.art{margin-top:30px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}

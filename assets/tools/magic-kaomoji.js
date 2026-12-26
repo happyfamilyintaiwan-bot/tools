@@ -108,6 +108,33 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
     }
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,fb); else fb();
   }
+  /* 把按鈕上的向量圖轉成透明 PNG：手機開分享選單（可存到照片），電腦直接下載 */
+  var ink='#111111';
+  function saveImage(b){
+    var node=b.parentNode.querySelector('svg').cloneNode(true), v=b.parentNode.querySelector('svg').viewBox.baseVal, k=Math.min(8,1600/v.width);
+    node.setAttribute('width',v.width*k); node.setAttribute('height',v.height*k);
+    var src=new XMLSerializer().serializeToString(node).split('currentColor').join(ink), im=new Image();
+    function fail(){toast('圖片做不出來，請用截圖')}
+    function done(m){hyTool.event('export',{method:m,option:'stacked'});hyTool.result({option:'stacked'})}
+    im.onerror=fail;
+    im.onload=function(){
+      var c=document.createElement('canvas'); c.width=Math.round(v.width*k); c.height=Math.round(v.height*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      c.toBlob(function(bl){
+        if(!bl) return fail();
+        function dl(){
+          var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='magic-kaomoji.png';
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+          toast('已存成圖片'); done('png');
+        }
+        var f=null; try{f=new File([bl],'magic-kaomoji.png',{type:'image/png'})}catch(e){}
+        if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){
+          navigator.share({files:[f]}).then(function(){done('share')},function(e){if(!e||e.name!=='AbortError') dl()});
+        } else dl();
+      },'image/png');
+    };
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
+  }
   function pick(a){return a[Math.floor(Math.random()*a.length)]}
   root.addEventListener('click',function(ev){
     var b=ev.target.closest('button'); if(!b) return;
@@ -116,6 +143,11 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
       var before=compose();
       do{['n','f','i','m'].forEach(function(k){st[k]=pick($$('.mk-o [data-'+k+']')).dataset[k]})}while(compose()===before);
       return draw();
+    }
+    if(b.dataset.save) return saveImage(b);
+    if(b.dataset.ink){
+      ink=b.dataset.ink; $$('[data-ink]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+      $('#stacked').classList.toggle('dark',ink==='#ffffff'); return;
     }
     if(b.closest('.mk-list')){
       $$('.mk-list .on').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
