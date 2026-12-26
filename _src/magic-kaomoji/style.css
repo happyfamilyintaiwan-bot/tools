@@ -59,7 +59,15 @@
 .mk-w button{min-height:52px;border:0;background:#fff;padding:4px 12px 8px;text-align:left;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
 .mk-w button+button{border-left:1px dotted var(--hair);font-size:15px}
 .mk-w button.on{background:var(--sel)}
-@media(hover:hover){.mk-list>button:hover,.mk-w button:hover,.mk-o button:hover{background:var(--rice)}}
+.mk-trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.mk-trip{display:flex;flex-direction:column;gap:8px;border:1px solid var(--hair);border-radius:8px;padding:14px}
+.mk .mk-trip h3{margin:0;font-size:1.05em}
+.mk-trip p{flex:1;margin:0;font-size:14px;color:var(--sub)}
+.mk .mk-trip a{display:block;border:1px solid var(--acc);border-radius:6px;padding:9px 12px;color:var(--acc);text-decoration:none;line-height:1.4}
+.mk-trip b{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.mk-trip span{font-weight:700;font-size:15px}
+.mk .mk-disc{margin:10px 0 0;font-size:13px;color:var(--sub)}
+@media(hover:hover){.mk .mk-trip a:hover{background:var(--rice)}.mk-list>button:hover,.mk-w button:hover,.mk-o button:hover{background:var(--rice)}}
 @media(max-width:430px){.mk-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-g{font-size:16px}.mk-list[data-sec="wand"] .mk-g{font-size:14px}}
 @media(min-width:800px){.mk-mix{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .mk>.art{margin-top:30px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}

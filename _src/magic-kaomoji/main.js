@@ -179,6 +179,7 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
     };
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
   }
+  hyTool.ctaExtra=function(a){return a.dataset.opt?{option:a.dataset.opt}:{}};
   function pick(a){return a[Math.floor(Math.random()*a.length)]}
   root.addEventListener('click',function(ev){
     var b=ev.target.closest('button'); if(!b) return;

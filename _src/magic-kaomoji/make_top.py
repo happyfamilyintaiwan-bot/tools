@@ -92,7 +92,20 @@ SPELLS = [
  ('Geminio', '雙雙製', '複製一個'), ('Levicorpus', '倒倒吊', '倒吊起來'), ('Petrificus Totalus', '整整，石化', '全身動不了'), ('Rictusempra', '哩吐三卜啦', '搔癢'),
 ]
 FONTS = [('script', '𝓛 花體'), ('fraktur', '𝕷 哥德'), ('serif', '𝑳 古書'), ('plain', 'L 一般')]
-NAV = [('mine', '★ 我的'), ('stacked', '原版疊字'), ('words', '咒語'), ('house', '學院'), ('patronus', '護法'), ('spell', '施法'), ('glasses', '眼鏡閃電'), ('owl', '貓頭鷹'), ('caption', '限動整串'), ('big', '大圖'), ('mix', '做小動物')]
+NAV = [('mine', '★ 我的'), ('stacked', '原版疊字'), ('words', '咒語'), ('house', '學院'), ('patronus', '護法'), ('spell', '施法'), ('glasses', '眼鏡閃電'), ('owl', '貓頭鷹'), ('caption', '限動整串'), ('big', '大圖'), ('mix', '做小動物'), ('trip', '旅遊')]
+# 聯盟連結集中在這裡：（地點, 說明, [(平台代號=cta_type, 平台名, 按鈕字, option, 網址)]）。不寫價格。
+# 東京《被詛咒的孩子》演到 2026-12-27 為止，所以不放東京場的票。
+TRIPS = [
+ ('倫敦與英國', '華納兄弟片場、國王十字車站的 9¾ 月台，還有電影取景地。', [
+  ('klook', 'Klook', '看英國哈利波特主題行程', 'uk_tours', 'https://klook.tpk.ro/yVSg7WvN'),
+  ('getyourguide', 'GetYourGuide', '看英國 10 個哈利波特景點', 'uk_spots', 'https://getyourguide.tpk.ro/9C5TQaLK')]),
+ ('東京', '華納兄弟東京製片廠之旅，可以走進大廳、斜角巷和 9¾ 月台的場景。', [
+  ('trip', 'Trip.com', '看東京製片廠之旅', 'tokyo_studio', 'https://trip.tpk.ro/TqiwKRPz'),
+  ('kkday', 'KKday', '看東京製片廠門票', 'tokyo_studio', 'https://kkday.tpk.ro/ZbixNGZm')]),
+ ('舞台劇與其他門票', '《哈利波特與被詛咒的孩子》在紐約百老匯演出。東京場只演到 2026 年 12 月 27 日。', [
+  ('kkday', 'KKday', '看紐約百老匯門票', 'ny_cursed_child', 'https://kkday.tpk.ro/8HuBNHEL'),
+  ('getyourguide', 'GetYourGuide', '找各地的哈利波特門票', 'all_tickets', 'https://getyourguide.tpk.ro/OSYJh82D')]),
+]
 ORDER = ['house', 'patronus', 'spell', 'wand', 'glasses', 'owl', 'caption']
 ANIMALS = [('bunny', '兔兔'), ('cat', '貓咪'), ('bear', '熊熊'), ('owl', '貓頭鷹')]
 FACES = [('o-o', '圓眼鏡'), ('⚯', '細眼鏡'), ('•ᴗ•', '開心'), ('-ᴗ-', '瞇眼')]
@@ -139,6 +152,12 @@ def main():
                '<button type="button" data-star aria-pressed="false">✧ 加星光</button></div>'
                f'<div class="mk-words">{words}</div></section>\n')
     nav = '<nav class="mk-nav" aria-label="分類">' + ''.join(f'<a href="#{k}">{v}</a>' for k, v in NAV) + '</nav>'
+    trip = ('<section class="mk-sec" id="trip" aria-labelledby="mk-h-trip"><div class="mk-hd"><h2 id="mk-h-trip">哈利波特旅遊：倫敦、東京、紐約</h2>'
+            '<p>看完影集想親自走一趟，可以從這裡開始查。同一個地方有不同平台，選你習慣的就好。</p></div><div class="mk-trips">' + ''.join(
+                f'<div class="mk-trip"><h3>{E(p)}</h3><p>{E(d)}</p>' + ''.join(
+                    f'<a href="{u}" data-cta="trip_card" data-cta-type="{k}" data-opt="{o}" target="_blank" rel="sponsored nofollow noopener"><b>{b}</b><span>{E(t)} →</span></a>' for k, b, t, o, u in ls) + '</div>'
+                for p, d, ls in TRIPS) +
+            '</div><p class="mk-disc">以上為聯盟連結：透過連結購買，我會收到小額回饋，不會影響你的價格。平台沒有看過或修改這裡的內容。場次與票券以平台頁面為準。</p></section>')
     n = sum(len(s[3]) for s in SECTIONS) + len(BIG)
     top = f'''<!-- 由 make_top.py 產生，請勿手改 -->
 <h1><span class="hl">魔法顏文字</span>：<span class="nb">哈利波特咒語、</span><span class="nb">符號一鍵複製</span></h1>
@@ -156,7 +175,8 @@ def main():
     <div class="mk-row"><p class="mk-l">拿著</p><div class="mk-o mk-em" role="group" aria-label="拿著">{opts('i', [(x, x) for x in ITEMS])}</div></div>
     <div class="mk-row"><p class="mk-l">旁邊</p><div class="mk-o" role="group" aria-label="旁邊">{opts('m', MARKS)}</div></div></div>
 </div>
-</section>'''
+</section>
+{trip}'''
     (HERE / 'top.zh.html').write_text(top, encoding='utf-8')
     print('ok', n)
 
