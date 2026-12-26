@@ -4,7 +4,9 @@
  "og_ver": "-2",
  "og_custom": true,
  "langs": [
-  "zh"
+  "zh",
+  "en",
+  "ja"
  ],
  "cat": "social",
  "root": "mk",
@@ -14,7 +16,9 @@
  "old_url": "https://knittinghiyori.com/tools/magic-kaomoji/",
  "updated": "2026-12-26",
  "more_h": {
-  "zh": "更多顏文字和符號工具"
+  "zh": "更多顏文字和符號工具",
+  "en": "More kaomoji and symbol tools",
+  "ja": "顔文字・記号のほかのツール"
  },
  "related": [
   "kaomoji",
@@ -25,11 +29,15 @@
  "blog": [
   {
    "url": "https://knittinghiyori.com/line-hidden-features-tips/",
-   "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀"
+   "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀",
+   "en": "5 hidden LINE features worth knowing",
+   "ja": "LINEの隠れた便利機能5選"
   },
   {
    "url": "https://knittinghiyori.com/chatgpt-image-2-line-sticker-guide/",
-   "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架"
+   "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架",
+   "en": "Making LINE stickers with ChatGPT, start to finish",
+   "ja": "ChatGPTでLINEスタンプを作って販売するまで"
   }
  ],
  "aff": {},
@@ -37,8 +45,8 @@
  "lang": {
   "zh": {
    "name": "魔法顏文字",
-   "title": "哈利波特咒語、顏文字符號一鍵複製｜魔法字體、四學院、9¾",
-   "desc": "哈利波特咒語大全和魔法顏文字，點一下就複製：路摸思、去去武器走等 24 個咒語中英對照，可換花體字。還有眼鏡閃電、9¾ 月台、四學院顏色、護法，追 HBO 影集時貼到 LINE、IG、Threads。",
+   "title": "魔法咒語大全、魔法顏文字一鍵複製｜花體字、眼鏡閃電、9¾、四學院",
+   "desc": "給哈利波特迷的魔法咒語大全和顏文字，點一下就複製：路摸思、去去武器走等 24 個咒語中英對照，可換花體字。還有眼鏡閃電、9¾ 月台、四學院顏色、護法，追 HBO 影集時貼到 LINE、IG、Threads。",
    "app_desc": "免費線上工具：哈利波特風的眼鏡閃電、學院、護法符號和 24 個咒語，點一下就複製。",
    "features": [
     "24 個咒語中英對照，中文用台灣版譯名",
@@ -50,7 +58,39 @@
     "魔法小動物組合器",
     "免註冊、點一下就複製"
    ],
-   "howto": "如何複製哈利波特咒語和顏文字"
+   "howto": "如何複製魔法咒語和顏文字"
+  },
+  "en": {
+   "name": "Magic Kaomoji",
+   "title": "Wizard Spells and Magic Symbols to Copy and Paste: Fancy Fonts, 9¾",
+   "desc": "Tap to copy wizard spells in fancy fonts, house emoji, glasses with a lightning bolt, 9¾ and patronus animals. Made for Harry Potter fans. Free, no sign-up, for Instagram, TikTok and Discord.",
+   "app_desc": "Free fan-made tool: tap to copy 24 spells in fancy fonts, house colors, lightning glasses and patronus kaomoji.",
+   "features": [
+    "24 spells with what they do",
+    "Script, Gothic and old-book fonts",
+    "House colors and patronus animals",
+    "Recent items and favorites",
+    "Stacked symbols you can save as transparent images",
+    "Magic animal maker",
+    "No sign-up, tap to copy"
+   ],
+   "howto": "How to copy and paste wizard spells and magic symbols"
+  },
+  "ja": {
+   "name": "魔法の顔文字",
+   "title": "魔法の呪文一覧と特殊文字コピペ｜筆記体・めがねと稲妻・9¾・守護霊の顔文字",
+   "desc": "魔法の呪文24個を英語・カタカナ・意味つきで一覧に。タップでコピペでき、筆記体などのフォントにも変えられます。めがねと稲妻、9¾、4つの寮のカラー、守護霊の顔文字も。ハリーポッター好きの方へ。",
+   "app_desc": "ファンが作った無料ツール。呪文24個、寮のカラー、めがねと稲妻、守護霊の顔文字をタップでコピーできます。",
+   "features": [
+    "呪文24個を英語・カタカナ・意味で一覧",
+    "筆記体・ブラックレター・古書ふうのフォント",
+    "4つの寮のカラーと守護霊",
+    "最近使ったものとお気に入り",
+    "重ね文字は透明な画像で保存",
+    "魔法のどうぶつメーカー",
+    "登録不要・タップでコピー"
+   ],
+   "howto": "魔法の呪文と特殊文字をコピペする方法"
   }
  }
 }

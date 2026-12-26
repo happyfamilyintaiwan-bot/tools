@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""產生魔法顏文字的 top.zh.html。改素材只改這支，再跑 python3 _src/magic-kaomoji/make_top.py。
+"""產生魔法顏文字的 top.zh.html、top.en.html、top.ja.html（英、日文字在 lang.py）。改素材只改這支，再跑 python3 _src/magic-kaomoji/make_top.py。
 穩定版的規則（會自動檢查）：不用疊加字元、不用隱形字元、開頭結尾沒有空白，貼到別的 App 才不會掉字。"""
-import html, pathlib, unicodedata
+import html, pathlib, re, unicodedata
+import lang as LG
 E = html.escape
 HERE = pathlib.Path(__file__).parent
 
 SECTIONS = [
- ('house', '哈利波特四學院：顏色、動物和圍巾', '葛來分多是紅金獅子，史萊哲林是綠銀蛇，雷文克勞是藍銅老鷹，赫夫帕夫是黃黑獾。圍巾用色塊拼成，貼到哪裡都不容易歪。', [
+ ('house', '魔法四學院：顏色、動物和圍巾', '葛來分多是紅金獅子，史萊哲林是綠銀蛇，雷文克勞是藍銅老鷹，赫夫帕夫是黃黑獾。圍巾用色塊拼成，貼到哪裡都不容易歪。', [
   ('獅子圍巾', '🟥🟨🟥🟨🟥🟨'), ('蛇圍巾', '🟩⬜🟩⬜🟩⬜'), ('老鷹圍巾', '🟦🟫🟦🟫🟦🟫'), ('獾圍巾', '🟨⬛🟨⬛🟨⬛'),
   ('紅金獅子', '🦁❤️💛'), ('綠銀蛇', '🐍💚🤍'), ('藍銅老鷹', '🦅💙🤎'), ('黃黑獾', '🦡💛🖤'),
   ('獅子吼', '(ミ≧∀≦ミ)ﾉ❤️💛'), ('小蛇滑過', '~>゜)～～～ 💚'), ('老鷹展翅', '＼(•ө•)／💙'), ('獾抱抱', '(っ=•ᴥ•=)っ💛'),
@@ -155,6 +156,33 @@ TRIPS = [
   ('kkday', 'KKday', '看紐約百老匯門票', 'ny_cursed_child', 'https://kkday.tpk.ro/KTdmglgX'),
   ('getyourguide', 'GetYourGuide', '找各地的哈利波特門票', 'all_tickets', 'https://getyourguide.tpk.ro/OSYJh82D')]),
 ]
+# 英、日文版的聯盟連結（標題, 說明, 揭露, 地點）；網址要用該語言的頁面產生。
+TRIPS_L = {
+ 'en': ('Magical places to visit: London, Tokyo, New York', 'Watching the new series and want to see it for yourself? Start here. Some trips are on more than one site, so pick the one you like.',
+  'These are affiliate links: if you book through them, I may earn a small commission at no extra cost to you. The booking sites have not reviewed this page. Check their pages for current dates and tickets.', [
+  ('London and the UK', 'The film studio near London, Platform 9¾ at King’s Cross, and filming locations around the country.', [
+   ('klook', 'Klook', 'See Harry Potter tours in the UK', 'uk_tours', 'https://klook.tpk.ro/uO1BRTkc'),
+   ('getyourguide', 'GetYourGuide', 'See 10 places to visit in the UK', 'uk_spots', 'https://getyourguide.tpk.ro/vIaxuQld')]),
+  ('Tokyo', 'Walk through the Great Hall, Diagon Alley and Platform 9¾ sets at the Tokyo studio tour.', [
+   ('klook', 'Klook', 'See Tokyo studio tour tickets', 'tokyo_studio', 'https://klook.tpk.ro/MuoJs6b8'),
+   ('kkday', 'KKday', 'See Tokyo studio tour tickets', 'tokyo_studio', 'https://kkday.tpk.ro/VcVHeNEW'),
+   ('trip', 'Trip.com', 'See the Tokyo studio tour', 'tokyo_studio', 'https://trip.tpk.ro/J24tDAvN')]),
+  ('New York', '“Harry Potter and the Cursed Child” on Broadway.', [
+   ('klook', 'Klook', 'See Broadway tickets', 'ny_cursed_child', 'https://klook.tpk.ro/dez4elfd'),
+   ('kkday', 'KKday', 'See Broadway tickets', 'ny_cursed_child', 'https://kkday.tpk.ro/h3m2Khe0')])]),
+ 'ja': ('魔法の世界を旅する：東京・イギリス・ニューヨーク', 'ドラマを見て行ってみたくなったら、ここからどうぞ。同じ場所でも予約サイトがいくつかあるので、使いやすいところを選んでください。',
+  '【広告】以下はアフィリエイトリンクです。リンク経由で購入されると、運営者に少額の報酬が入りますが、お客様の料金は変わりません。各予約サイトがこのページの内容を確認したものではありません。日程やチケットは予約サイトでご確認ください。', [
+  ('東京', 'スタジオツアー東京では、大広間やダイアゴン横丁、9¾番線のセットを歩けます。', [
+   ('klook', 'Klook', 'スタジオツアー東京のチケットを見る', 'tokyo_studio', 'https://klook.tpk.ro/TB61ZHMF'),
+   ('kkday', 'KKday', 'スタジオツアー東京のチケットを見る', 'tokyo_studio', 'https://kkday.tpk.ro/JBuApUoQ'),
+   ('trip', 'Trip.com', 'スタジオツアー東京を見る', 'tokyo_studio', 'https://trip.tpk.ro/PY22QKxx')]),
+  ('ロンドン・イギリス', 'ロンドン近郊のスタジオ、キングス・クロス駅の9¾番線、各地のロケ地へ。', [
+   ('klook', 'Klook', 'イギリスのハリー・ポッターツアーを見る', 'uk_tours', 'https://klook.tpk.ro/u352LBmu'),
+   ('getyourguide', 'GetYourGuide', 'イギリスの名所10か所を見る', 'uk_spots', 'https://getyourguide.tpk.ro/q7AYsRyc')]),
+  ('ニューヨーク', 'ブロードウェイの舞台『ハリー・ポッターと呪いの子』。', [
+   ('klook', 'Klook', 'ブロードウェイのチケットを見る', 'ny_cursed_child', 'https://klook.tpk.ro/syHgRJcy'),
+   ('kkday', 'KKday', 'ブロードウェイのチケットを見る', 'ny_cursed_child', 'https://kkday.tpk.ro/f8CFKRXY')])]),
+}
 ORDER = ['house', 'patronus', 'spell', 'wand', 'glasses', 'owl', 'caption']
 ANIMALS = [('bunny', '兔兔'), ('cat', '貓咪'), ('bear', '熊熊'), ('owl', '貓頭鷹')]
 FACES = [('o-o', '圓眼鏡'), ('⚯', '細眼鏡'), ('•ᴗ•', '開心'), ('-ᴗ-', '瞇眼')]
@@ -176,7 +204,60 @@ def opts(attr, items):
     return ''.join(f'<button type="button" data-{attr}="{E(v)}" aria-pressed="{"true" if i == 0 else "false"}">{E(l)}</button>' for i, (v, l) in enumerate(items))
 
 
-def main():
+
+HAN = re.compile('[\u4e00-\u9fff]')
+
+
+def localize(h, lang):
+    # 逐字查對照表：標籤間的文字和給人看的屬性。顏文字本身（mk-g、data-c 等）不動
+    i = ('en', 'ja').index(lang)
+
+    def t(x):
+        k = html.unescape(x)
+        if k in LG.DICT:
+            return E(LG.DICT[k][i])
+        assert not HAN.search(k), ('漏翻', k)
+        return x
+    keep = []
+
+    def hide(m):
+        keep.append(m[0])
+        return f'<x{len(keep) - 1}>'
+    h = re.sub(r'<!--.*?-->|<span class="mk-g">.*?</span>|<svg.*?</svg>', hide, h, flags=re.S)
+    h = re.sub(r'>([^<>]*[^<>\s][^<>]*)<', lambda m: '>' + t(m[1]) + '<', h)
+    h = re.sub(r'(aria-label|data-save|data-copied|data-fail)="([^"]*)"', lambda m: f'{m[1]}="{t(m[2])}"', h)
+    return re.sub(r'<x(\d+)>', lambda m: keep[int(m[1])], h)
+
+
+def words_html(lang):
+    a, b = LG.WORDS_HEAD[lang]
+    out = ''
+    for e, _, _ in SPELLS:
+        en, kana, mean, eff = LG.SPELLS[e]
+        if lang == 'en':
+            out += f'<div class="mk-w"><p>{E(en)}</p><button type="button" data-en="{E(e)}">{E(e)}</button></div>'
+        else:
+            out += f'<div class="mk-w"><p>{mean}｜{eff}</p><button type="button" data-en="{E(e)}">{E(e)}</button><button type="button" data-zh="{kana}">{kana}</button></div>'
+    return a, b.format(n=len(SPELLS)), out
+
+
+def trip_html(lang):
+    if lang == 'zh':
+        h, p, trips = '魔法景點旅遊：倫敦、東京、紐約', '看完影集想親自走一趟，可以從這裡開始查。同一個地方有不同平台，選你習慣的就好。', TRIPS
+        disc = '以上為聯盟連結：透過連結購買，我會收到小額回饋，不會影響你的價格。平台沒有看過或修改這裡的內容。場次與票券以平台頁面為準。'
+    else:
+        h, p, disc, trips = TRIPS_L[lang]
+    disc = f'<p class="mk-disc">{disc}</p>'
+    cards = '<div class="mk-trips">' + ''.join(
+        f'<div class="mk-trip"><h3>{E(a)}</h3><p>{E(d)}</p>' + ''.join(
+            f'<a href="{u}" data-cta="trip_card" data-cta-type="{k}" data-opt="{o}" target="_blank" rel="sponsored nofollow noopener"><b>{b}</b><span>{E(t)} →</span></a>' for k, b, t, o, u in ls) + '</div>'
+        for a, d, ls in trips) + '</div>'
+    # 英、日文的揭露放在連結前面（當地的廣告標示習慣）
+    return (f'<section class="mk-sec" id="trip" aria-labelledby="mk-h-trip"><div class="mk-hd"><h2 id="mk-h-trip">{h}</h2><p>{p}</p></div>'
+            + (cards + disc if lang == 'zh' else disc + cards) + '</section>')
+
+
+def main(lang='zh'):
     secs = ''
     for sid, h, p, items in sorted(SECTIONS, key=lambda x: ORDER.index(x[0])):
         for n, t in items:
@@ -197,21 +278,24 @@ def main():
               '<div class="mk-list" data-sec="stacked">' + ''.join(raw(*r) for r in RAW_NEW) + '</div></section>\n')
     words = ''.join(
         f'<div class="mk-w"><p>{E(k)}</p><button type="button" data-en="{E(e)}">{E(e)}</button><button type="button" data-zh="{E(z)}">{E(z)}</button></div>' for e, z, k in SPELLS)
-    wordsec = ('<section class="mk-sec" id="words" aria-labelledby="mk-h-words"><div class="mk-hd"><h2 id="mk-h-words">哈利波特咒語大全：中英對照＋魔法字體</h2>'
+    wordsec = ('<section class="mk-sec" id="words" aria-labelledby="mk-h-words"><div class="mk-hd"><h2 id="mk-h-words">魔法咒語大全：中英對照＋花體字</h2>'
                '<p>' f'{len(SPELLS)} 個常見咒語，中文是台灣版譯名。先選字體，再點咒語就複製。中文字沒有花體，可以加上星光。{OK_TAG}</p></div>'
                '<div class="mk-seg" role="group" aria-label="英文字體">' + ''.join(f'<button type="button" data-font="{k}" aria-pressed="{"true" if x == 0 else "false"}">{l}</button>' for x, (k, l) in enumerate(FONTS)) +
                '<button type="button" data-star aria-pressed="false">✧ 加星光</button></div>'
                f'<div class="mk-words">{words}</div></section>\n')
-    nav = '<nav class="mk-nav" aria-label="分類">' + ''.join(f'<a href="#{k}">{v}</a>' for k, v in NAV) + '</nav>'
-    trip = ('<section class="mk-sec" id="trip" aria-labelledby="mk-h-trip"><div class="mk-hd"><h2 id="mk-h-trip">哈利波特旅遊：倫敦、東京、紐約</h2>'
-            '<p>看完影集想親自走一趟，可以從這裡開始查。同一個地方有不同平台，選你習慣的就好。</p></div><div class="mk-trips">' + ''.join(
-                f'<div class="mk-trip"><h3>{E(p)}</h3><p>{E(d)}</p>' + ''.join(
-                    f'<a href="{u}" data-cta="trip_card" data-cta-type="{k}" data-opt="{o}" target="_blank" rel="sponsored nofollow noopener"><b>{b}</b><span>{E(t)} →</span></a>' for k, b, t, o, u in ls) + '</div>'
-                for p, d, ls in TRIPS) +
-            '</div><p class="mk-disc">以上為聯盟連結：透過連結購買，我會收到小額回饋，不會影響你的價格。平台沒有看過或修改這裡的內容。場次與票券以平台頁面為準。</p></section>')
+    nav_items = NAV
+    if lang != 'zh':
+        wh, wp, words = words_html(lang)
+        seg = wordsec[wordsec.index('<div class="mk-seg"'):wordsec.index('<div class="mk-words">')]
+        wordsec = (f'<section class="mk-sec" id="words" aria-labelledby="mk-h-words"><div class="mk-hd"><h2 id="mk-h-words">{wh}</h2><p>{wp}</p></div>'
+                   f'{localize(seg, lang)}<div class="mk-words">{words}</div></section>\n')
+        nav_items = list(NAV)
+        nav_items.insert(1, nav_items.pop(2))  # 美國、日本都比較常搜咒語，放最前面
+    nav = '<nav class="mk-nav" aria-label="分類">' + ''.join(f'<a href="#{k}">{v}</a>' for k, v in nav_items) + '</nav>'
+    trip = trip_html(lang)
     n = sum(len(s[3]) for s in SECTIONS) + len(BIG)
     top = f'''<!-- 由 make_top.py 產生，請勿手改 -->
-<h1><span class="hl">魔法顏文字</span>：<span class="nb">哈利波特咒語、</span><span class="nb">符號一鍵複製</span></h1>
+<h1><span class="hl">魔法咒語</span><span class="nb">和魔法顏文字，</span><span class="nb">一鍵複製</span></h1>
 <p class="lead">追 HBO 哈利波特影集時用得到的眼鏡閃電、9¾、四學院、護法和咒語。點一下就複製，貼到 LINE、IG、Threads。</p>
 <div class="mk-quick mk-list" data-sec="top">{''.join(btn(a, b) for a, b in [('眼鏡＋閃電', '⚯ ϟ'), ('月台', '[ 9¾ ]'), ('獅子圍巾', '🟥🟨🟥🟨🟥🟨'), ('公鹿護法', '✧･ﾟ🦌･ﾟ✧'), ('送信的貓頭鷹', '(◉Θ◉)っ✉'), ('戴眼鏡施咒', '(o-o)⊃━☆ﾟ.*ϟ')])}</div>
 <section id="mine" class="mk-mine" aria-label="最近用過和我的收藏"><div class="mk-seg" role="group" aria-label="切換清單"><button type="button" data-mine="recent" aria-pressed="true">最近用過</button><button type="button" data-mine="fav" aria-pressed="false">我的收藏</button></div><div class="mk-strip"></div></section>
@@ -228,8 +312,16 @@ def main():
 </div>
 </section>
 {trip}'''
-    (HERE / 'top.zh.html').write_text(top, encoding='utf-8')
-    print('ok', n)
+    if lang != 'zh':
+        i = top.index('<div class="mk-quick')
+        body = top[i:top.index(trip)].replace(wordsec, '<!--WORDS-->')
+        body = localize(body, lang)
+        body = body.replace('<!--WORDS-->', '').replace('<section class="mk-sec mk-raw"', '<!--WORDS--><section class="mk-sec mk-raw"')
+        h1, lead = LG.HEAD[lang]
+        top = f'<!-- 由 make_top.py 產生，請勿手改 -->\n{h1}\n<p class="lead">{lead}</p>\n' + body.replace('<!--WORDS-->', wordsec) + trip
+    (HERE / f'top.{lang}.html').write_text(top, encoding='utf-8')
+    print('ok', lang, n)
 
 
-main()
+for x in ('zh', 'en', 'ja'):
+    main(x)

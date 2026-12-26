@@ -59,6 +59,7 @@
 .mk-w button{min-height:52px;border:0;background:#fff;padding:4px 12px 8px;text-align:left;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
 .mk-w button+button{border-left:1px dotted var(--hair);font-size:15px}
 .mk-w button.on{background:var(--sel)}
+.mk-disc+.mk-trips{margin-top:12px}
 .mk-trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
 .mk-trip{display:flex;flex-direction:column;gap:8px;border:1px solid var(--hair);border-radius:8px;padding:14px}
 .mk .mk-trip h3{margin:0;font-size:1.05em}
@@ -92,3 +93,6 @@
 .mk-tag.img{background:#fbeadf;color:#8a3d12}
 .mk-hd .mk-tag{margin-left:6px}
 .mk .mk-h3{margin:20px 0 10px;font-size:1.05em}
+.mk-w button:only-of-type{grid-column:1/-1}
+/* 日文頁用日文字型：台灣字型會把「、」「。」放在正中間 */
+html[lang="ja"] body,html[lang="ja"] .mk{--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-family:var(--sans)}
