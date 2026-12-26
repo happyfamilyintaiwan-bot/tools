@@ -5,7 +5,7 @@
 DICT = {
  # 導覽與介面
  '★ 我的': ('★ Saved', '★ マイリスト'), '原版疊字': ('Stacked symbols', '重ね文字'), '咒語': ('Spells', '呪文'), '學院': ('Houses', '寮'), '護法': ('Patronus', '守護霊'),
- '施法': ('Casting', '魔法をかける'), '眼鏡閃電': ('Glasses', 'めがね'), '貓頭鷹': ('Owl', 'フクロウ'), '限動整串': ('Captions', 'セット'), '大圖': ('Big text art', '大きいAA'), '做小動物': ('Animal maker', 'どうぶつメーカー'),
+ '施法': ('Casting', '魔法をかける'), '眼鏡閃電': ('Glasses', 'めがね'), '貓頭鷹': ('Owl', 'フクロウ'), '限動整串': ('Captions', 'セット'), '大圖': ('Big text art', '大きいAA'), '旅遊': ('Travel', '旅行'), '做小動物': ('Animal maker', 'どうぶつメーカー'),
  '分類': ('Categories', 'カテゴリー'), '最近用過和我的收藏': ('Recent and favorites', '最近使ったものとお気に入り'), '切換清單': ('Switch list', 'リストの切り替え'), '最近用過': ('Recent', '最近使った'), '我的收藏': ('Favorites', 'お気に入り'),
  '建議存圖': ('Better as an image', '画像保存がおすすめ'), '存成圖片': ('Save image', '画像で保存'), '圖片顏色': ('Image color', '画像の色'), '黑線圖': ('Black lines', '黒い線'), '白線圖（深色背景用）': ('White lines (dark backgrounds)', '白い線（暗い背景用）'),
  '點圖案複製文字；有些 App 會掉一塊，那就按「存成圖片」，透明背景，不會散掉。': ('Tap a symbol to copy it as text. Some apps drop a layer; if that happens, tap “Save image” for a transparent PNG that stays in one piece.', '記号をタップすると文字としてコピーされます。アプリによっては一部が消えるので、その時は「画像で保存」を。背景が透明なので、どこに貼っても崩れません。'),
