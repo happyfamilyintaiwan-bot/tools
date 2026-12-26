@@ -794,6 +794,7 @@
     "韓国語の応援フレーズでうちわ・スローガンを作ってA4で印刷（中国語UI）"
    ],
    "src": "korean-fan-sign"
-  }
-]
+  },
+  {"id": "app_promo", "cats": ["work"], "url": "https://tools.knittinghiyori.com/app-promotion-sites/", "ui": ["zh"], "page": "app-promotion-sites", "new": true, "zh": ["App 宣傳網站篩選工具", "App 做好了去哪裡找使用者？挑出收你 App 的台灣和國外網站，還能請 AI 寫介紹文"], "en": ["Where to Promote Your App", "Filter popular launch sites by platform, language and budget, with submission deadlines (Chinese UI)"], "ja": ["アプリ宣伝先さがし", "対応OS・言語・予算から、個人開発アプリを紹介できる人気サイトと締切を確認（中国語UI）"]}
+ ]
 }
