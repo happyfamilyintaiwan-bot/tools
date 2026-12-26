@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""產生魔法顏文字的 top.zh.html。改素材只改這支，再跑 python3 _src/magic-kaomoji/make_top.py。
+"""產生魔法顏文字的 top.zh.html、top.en.html、top.ja.html（英、日文字在 lang.py）。改素材只改這支，再跑 python3 _src/magic-kaomoji/make_top.py。
 穩定版的規則（會自動檢查）：不用疊加字元、不用隱形字元、開頭結尾沒有空白，貼到別的 App 才不會掉字。"""
-import html, pathlib, unicodedata
+import html, pathlib, re, unicodedata
+import lang as LG
 E = html.escape
 HERE = pathlib.Path(__file__).parent
 
@@ -176,7 +177,44 @@ def opts(attr, items):
     return ''.join(f'<button type="button" data-{attr}="{E(v)}" aria-pressed="{"true" if i == 0 else "false"}">{E(l)}</button>' for i, (v, l) in enumerate(items))
 
 
-def main():
+
+HAN = re.compile('[\u4e00-\u9fff]')
+
+
+def localize(h, lang):
+    # 逐字查對照表：標籤間的文字和給人看的屬性。顏文字本身（mk-g、data-c 等）不動
+    i = ('en', 'ja').index(lang)
+
+    def t(x):
+        k = html.unescape(x)
+        if k in LG.DICT:
+            return E(LG.DICT[k][i])
+        assert not HAN.search(k), ('漏翻', k)
+        return x
+    keep = []
+
+    def hide(m):
+        keep.append(m[0])
+        return f'<x{len(keep) - 1}>'
+    h = re.sub(r'<!--.*?-->|<span class="mk-g">.*?</span>|<svg.*?</svg>', hide, h, flags=re.S)
+    h = re.sub(r'>([^<>]*[^<>\s][^<>]*)<', lambda m: '>' + t(m[1]) + '<', h)
+    h = re.sub(r'(aria-label|data-save|data-copied|data-fail)="([^"]*)"', lambda m: f'{m[1]}="{t(m[2])}"', h)
+    return re.sub(r'<x(\d+)>', lambda m: keep[int(m[1])], h)
+
+
+def words_html(lang):
+    a, b = LG.WORDS_HEAD[lang]
+    out = ''
+    for e, _, _ in SPELLS:
+        en, kana, mean, eff = LG.SPELLS[e]
+        if lang == 'en':
+            out += f'<div class="mk-w"><p>{E(en)}</p><button type="button" data-en="{E(e)}">{E(e)}</button></div>'
+        else:
+            out += f'<div class="mk-w"><p>{mean}｜{eff}</p><button type="button" data-en="{E(e)}">{E(e)}</button><button type="button" data-zh="{kana}">{kana}</button></div>'
+    return a, b.format(n=len(SPELLS)), out
+
+
+def main(lang='zh'):
     secs = ''
     for sid, h, p, items in sorted(SECTIONS, key=lambda x: ORDER.index(x[0])):
         for n, t in items:
@@ -202,7 +240,15 @@ def main():
                '<div class="mk-seg" role="group" aria-label="英文字體">' + ''.join(f'<button type="button" data-font="{k}" aria-pressed="{"true" if x == 0 else "false"}">{l}</button>' for x, (k, l) in enumerate(FONTS)) +
                '<button type="button" data-star aria-pressed="false">✧ 加星光</button></div>'
                f'<div class="mk-words">{words}</div></section>\n')
-    nav = '<nav class="mk-nav" aria-label="分類">' + ''.join(f'<a href="#{k}">{v}</a>' for k, v in NAV) + '</nav>'
+    nav_items = NAV
+    if lang != 'zh':
+        wh, wp, words = words_html(lang)
+        seg = wordsec[wordsec.index('<div class="mk-seg"'):wordsec.index('<div class="mk-words">')]
+        wordsec = (f'<section class="mk-sec" id="words" aria-labelledby="mk-h-words"><div class="mk-hd"><h2 id="mk-h-words">{wh}</h2><p>{wp}</p></div>'
+                   f'{localize(seg, lang)}<div class="mk-words">{words}</div></section>\n')
+        nav_items = [x for x in NAV if x[0] != 'trip']  # 英、日文還沒有當地能用的旅遊連結
+        nav_items.insert(1, nav_items.pop(2))  # 美國、日本都比較常搜咒語，放最前面
+    nav = '<nav class="mk-nav" aria-label="分類">' + ''.join(f'<a href="#{k}">{v}</a>' for k, v in nav_items) + '</nav>'
     trip = ('<section class="mk-sec" id="trip" aria-labelledby="mk-h-trip"><div class="mk-hd"><h2 id="mk-h-trip">哈利波特旅遊：倫敦、東京、紐約</h2>'
             '<p>看完影集想親自走一趟，可以從這裡開始查。同一個地方有不同平台，選你習慣的就好。</p></div><div class="mk-trips">' + ''.join(
                 f'<div class="mk-trip"><h3>{E(p)}</h3><p>{E(d)}</p>' + ''.join(
@@ -228,8 +274,16 @@ def main():
 </div>
 </section>
 {trip}'''
-    (HERE / 'top.zh.html').write_text(top, encoding='utf-8')
-    print('ok', n)
+    if lang != 'zh':
+        i = top.index('<div class="mk-quick')
+        body = top[i:top.index(trip)].replace(wordsec, '<!--WORDS-->')
+        body = localize(body, lang)
+        body = body.replace('<!--WORDS-->', '').replace('<section class="mk-sec mk-raw"', '<!--WORDS--><section class="mk-sec mk-raw"')
+        h1, lead = LG.HEAD[lang]
+        top = f'<!-- 由 make_top.py 產生，請勿手改 -->\n{h1}\n<p class="lead">{lead}</p>\n' + body.replace('<!--WORDS-->', wordsec)
+    (HERE / f'top.{lang}.html').write_text(top, encoding='utf-8')
+    print('ok', lang, n)
 
 
-main()
+for x in ('zh', 'en', 'ja'):
+    main(x)

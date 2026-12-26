@@ -92,3 +92,6 @@
 .mk-tag.img{background:#fbeadf;color:#8a3d12}
 .mk-hd .mk-tag{margin-left:6px}
 .mk .mk-h3{margin:20px 0 10px;font-size:1.05em}
+.mk-w button:only-of-type{grid-column:1/-1}
+/* 日文頁用日文字型：台灣字型會把「、」「。」放在正中間 */
+html[lang="ja"] body,html[lang="ja"] .mk{--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-family:var(--sans)}

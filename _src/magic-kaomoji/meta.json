@@ -4,7 +4,9 @@
  "og_ver": "-2",
  "og_custom": true,
  "langs": [
-  "zh"
+  "zh",
+  "en",
+  "ja"
  ],
  "cat": "social",
  "root": "mk",
@@ -14,7 +16,9 @@
  "old_url": "https://knittinghiyori.com/tools/magic-kaomoji/",
  "updated": "2026-12-26",
  "more_h": {
-  "zh": "更多顏文字和符號工具"
+  "zh": "更多顏文字和符號工具",
+  "en": "More kaomoji and symbol tools",
+  "ja": "顔文字・記号のほかのツール"
  },
  "related": [
   "kaomoji",
@@ -25,11 +29,15 @@
  "blog": [
   {
    "url": "https://knittinghiyori.com/line-hidden-features-tips/",
-   "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀"
+   "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀",
+   "en": "5 hidden LINE features worth knowing",
+   "ja": "LINEの隠れた便利機能5選"
   },
   {
    "url": "https://knittinghiyori.com/chatgpt-image-2-line-sticker-guide/",
-   "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架"
+   "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架",
+   "en": "Making LINE stickers with ChatGPT, start to finish",
+   "ja": "ChatGPTでLINEスタンプを作って販売するまで"
   }
  ],
  "aff": {},
@@ -51,6 +59,38 @@
     "免註冊、點一下就複製"
    ],
    "howto": "如何複製哈利波特咒語和顏文字"
+  },
+  "en": {
+   "name": "Magic Kaomoji",
+   "title": "Harry Potter Spells and Symbols to Copy and Paste: Fancy Fonts, Houses, 9¾",
+   "desc": "Tap to copy Harry Potter spells in fancy fonts, Hogwarts house emoji, glasses with a lightning bolt, 9¾ and patronus animals. Free, no sign-up, for Instagram, TikTok and Discord.",
+   "app_desc": "Free fan-made tool: tap to copy 24 spells in fancy fonts, house colors, lightning glasses and patronus kaomoji.",
+   "features": [
+    "24 spells with what they do",
+    "Script, Gothic and old-book fonts",
+    "House colors and patronus animals",
+    "Recent items and favorites",
+    "Stacked symbols you can save as transparent images",
+    "Magic animal maker",
+    "No sign-up, tap to copy"
+   ],
+   "howto": "How to copy and paste Harry Potter spells and symbols"
+  },
+  "ja": {
+   "name": "魔法の顔文字",
+   "title": "ハリーポッターの呪文一覧と特殊文字をコピペ｜4つの寮・守護霊・9¾の顔文字",
+   "desc": "ハリーポッターの呪文24個を英語・カタカナ・意味つきで一覧に。タップでコピペでき、筆記体などのフォントにも変えられます。めがねと稲妻、9¾、4つの寮のカラー、守護霊の顔文字も。",
+   "app_desc": "ファンが作った無料ツール。呪文24個、寮のカラー、めがねと稲妻、守護霊の顔文字をタップでコピーできます。",
+   "features": [
+    "呪文24個を英語・カタカナ・意味で一覧",
+    "筆記体・ゴシック体・古書ふうのフォント",
+    "4つの寮のカラーと守護霊",
+    "最近使ったものとお気に入り",
+    "重ね文字は透明な画像で保存",
+    "魔法のどうぶつメーカー",
+    "登録不要・タップでコピー"
+   ],
+   "howto": "ハリーポッターの呪文と特殊文字をコピペする方法"
   }
  }
 }
