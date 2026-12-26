@@ -57,6 +57,45 @@ SHAPES = {
 }
 
 
+# 自創疊字：名稱、原文、圖案代號（畫法在 STICKER_SHAPES）。疊加字元一定緊接在底字後面
+T = '\ufe0e'
+RAW_NEW = [
+ ('水晶球', '☾\u20dd', 'a'), ('星星球', '✦\u20dd', 'b'), ('放射魔法陣', '✺\u20dd', 'c'), ('花瓣魔法陣', '❋\u20dd', 'd'),
+ ('四角星', '✦', 'e'), ('閃電鑰匙', '⚷\u035b', 'f'), ('星星鑰匙', '⚷\u20f0', 'g'), ('閃電蠟燭', '❙\u035b', 'h'),
+ ('白蠟燭', '▯\u035b', 'i'), ('細蠟燭', 'ı\u035b', 'j'), ('發光的信', '✉' + T + '\u20f0', 'k'), ('閃電信', '✉' + T + '\u035b', 'l'),
+ ('占卜喵', '(=☾\u20dd=)', 'm'), ('喵喵捧水晶球', '/ᐠ. .ᐟ\\ฅ☾\u20dd', 'n'), ('兔兔捧水晶球', 'ꮚ(•ᴗ•)っ☾\u20dd', 'o'), ('星光劍', '†\u20f0', 'p'),
+]
+
+
+def _at(x, y, p):
+    return f'<g transform="translate({x} {y})">{p}</g>'
+
+
+BALL = '<circle cx="14" cy="14" r="13"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M14 1a13 13 0 1 0 0 26a13 13 0 1 0 0-26zM17 2.6a7.6 7.6 0 1 1 0 15.2a7.6 7.6 0 1 1 0-15.2z"/>'
+STAR4 = '<path fill="currentColor" stroke="none" d="M14 3Q15.5 12.5 25 14 15.5 15.5 14 25 12.5 15.5 3 14 12.5 12.5 14 3z"/>'
+RING = '<circle cx="14" cy="14" r="13"/>'
+BOLT = '<path d="M8 0 1 4.5h7L2 10"/>'  # 寬 9 高 10
+AST = '<path d="M5 0v10M.7 2.5l8.6 5M9.3 2.5l-8.6 5"/>'  # 寬 10 高 10
+KEY = '<circle cx="6" cy="20" r="5"/><path d="M6 15V0M6 3h6M6 8h5"/>'
+MAIL = '<path d="M1 1h28v19H1zM1 1l14 11L29 1"/>'
+SPOKES = ''.join(f'<path stroke-width="1.3" d="M14 11V2" transform="rotate({i * 22.5} 14 14)"/>' for i in range(16))
+PETALS = ''.join(f'<path fill="currentColor" stroke="none" d="M14 12.5 11.6 4.5Q14 1.5 16.4 4.5z" transform="rotate({i * 45} 14 14)"/>' for i in range(8))
+DOT = '<circle cx="{}" cy="{}" r="1.7" fill="currentColor" stroke="none"/>'
+SHAPES.update({
+ 'a': (32, _at(2, 6, BALL)), 'b': (32, _at(2, 6, RING + STAR4)), 'c': (32, _at(2, 6, RING + SPOKES)), 'd': (32, _at(2, 6, RING + PETALS)),
+ 'e': (32, _at(2, 6, STAR4)), 'f': (20, _at(3, 1, BOLT) + _at(2, 13, KEY)), 'g': (20, _at(3, 1, AST) + _at(2, 13, KEY)),
+ 'h': (16, _at(3, 1, BOLT) + '<path fill="currentColor" d="M5 15h6v23H5z"/>'), 'i': (16, _at(3, 1, BOLT) + '<path d="M4 15h8v23H4z"/>'),
+ 'j': (16, _at(3, 1, BOLT) + '<path stroke-width="3" d="M8 16v21"/>'),
+ 'k': (32, _at(11, 1, AST) + _at(1, 16, MAIL)), 'l': (32, _at(11, 1, BOLT) + _at(1, 16, MAIL)),
+ 'm': (76, '<path d="M9 6Q1 20 9 34M67 6q8 14 0 28M13 17h7M13 23h7M56 17h7M56 23h7"/>' + _at(24, 6, BALL)),
+ 'n': (98, '<path d="M3 32 11 9l7 6M49 32 41 9l-7 6"/>' + DOT.format(19, 25) + DOT.format(33, 25)
+       + '<path d="M54 31v-8q0-5 4-5t4 5v8M58 18v-3M53 16l1 3M63 16l-1 3"/>' + _at(67, 6, BALL)),
+ 'o': (106, '<path d="M12 9Q4 20 12 31M46 9q8 11 0 22M9 13Q1 8 3 17M49 13q8-5 6 4M24 22q5 6 10 0M58 20q14-6 14 2 0 6-8 7"/>'
+       + DOT.format(19, 19) + DOT.format(39, 19) + _at(76, 6, BALL)),
+ 'p': (24, _at(7, 1, AST) + '<path d="M12 14v24M5 20h14"/>'),
+})
+
+
 def draw(code):
     x, d = 2, ''
     for c in code:
@@ -77,8 +116,18 @@ def draw(code):
             f'font-family="Helvetica Neue,Arial,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">{d}</svg>')
 
 
+LINE_TESTED = False  # Alison 在 LINE 實測過才改 True，綠色標記才會出現
+OK_TAG = '<i class="mk-tag">LINE 貼得過去</i>' if LINE_TESTED else ''
+
+
+def tag(t):
+    # 有疊加字元（貼紙疊貼紙）的，貼到聊天 App 可能掉一層
+    stacked = any(unicodedata.category(c) in ('Mn', 'Me') and c != '\ufe0f' for c in t)
+    return '<i class="mk-tag img">建議存圖</i>' if stacked else OK_TAG
+
+
 def raw(name, t, code):
-    return (f'<div class="mk-item"><button type="button" class="mk-rawc" data-c="{E(t)}">{draw(code)}<small>{E(name)}</small></button>'
+    return (f'<div class="mk-item"><button type="button" class="mk-rawc" data-c="{E(t)}">{draw(code)}<small>{E(name)}</small>{tag(t)}</button>'
             f'<button type="button" class="mk-save" data-save="{E(name)}">存成圖片</button></div>')
 
 
@@ -120,7 +169,7 @@ def check(name, t):
 
 
 def btn(name, t):
-    return f'<button type="button" data-c="{E(t)}"><span class="mk-g">{E(t)}</span><small>{E(name)}</small></button>'
+    return f'<button type="button" data-c="{E(t)}"><span class="mk-g">{E(t)}</span><small>{E(name)}</small>{tag(t)}</button>'
 
 
 def opts(attr, items):
@@ -143,11 +192,13 @@ def main():
               '<div class="mk-seg" role="group" aria-label="圖片顏色"><button type="button" data-ink="#111111" aria-pressed="true">黑線圖</button>'
               '<button type="button" data-ink="#ffffff" aria-pressed="false">白線圖（深色背景用）</button></div>'
               '<div class="mk-list" data-sec="stacked">' + ''.join(raw(*r) for r in RAW) + '</div>'
-              '<div class="mk-list mk-wide" data-sec="stacked">' + ''.join(raw(*r) for r in RAW_LONG) + '</div></section>\n')
+              '<div class="mk-list mk-wide" data-sec="stacked">' + ''.join(raw(*r) for r in RAW_LONG) + '</div>'
+              '<h3 class="mk-h3">自創疊字：水晶球、魔法陣、閃電鑰匙</h3>'
+              '<div class="mk-list" data-sec="stacked">' + ''.join(raw(*r) for r in RAW_NEW) + '</div></section>\n')
     words = ''.join(
         f'<div class="mk-w"><p>{E(k)}</p><button type="button" data-en="{E(e)}">{E(e)}</button><button type="button" data-zh="{E(z)}">{E(z)}</button></div>' for e, z, k in SPELLS)
     wordsec = ('<section class="mk-sec" id="words" aria-labelledby="mk-h-words"><div class="mk-hd"><h2 id="mk-h-words">哈利波特咒語大全：中英對照＋魔法字體</h2>'
-               '<p>' f'{len(SPELLS)} 個常見咒語，中文是台灣版譯名。先選字體，再點咒語就複製。中文字沒有花體，可以加上星光。</p></div>'
+               '<p>' f'{len(SPELLS)} 個常見咒語，中文是台灣版譯名。先選字體，再點咒語就複製。中文字沒有花體，可以加上星光。{OK_TAG}</p></div>'
                '<div class="mk-seg" role="group" aria-label="英文字體">' + ''.join(f'<button type="button" data-font="{k}" aria-pressed="{"true" if x == 0 else "false"}">{l}</button>' for x, (k, l) in enumerate(FONTS)) +
                '<button type="button" data-star aria-pressed="false">✧ 加星光</button></div>'
                f'<div class="mk-words">{words}</div></section>\n')
@@ -165,7 +216,7 @@ def main():
 <div class="mk-quick mk-list" data-sec="top">{''.join(btn(a, b) for a, b in [('眼鏡＋閃電', '⚯ ϟ'), ('月台', '[ 9¾ ]'), ('獅子圍巾', '🟥🟨🟥🟨🟥🟨'), ('公鹿護法', '✧･ﾟ🦌･ﾟ✧'), ('送信的貓頭鷹', '(◉Θ◉)っ✉'), ('戴眼鏡施咒', '(o-o)⊃━☆ﾟ.*ϟ')])}</div>
 <section id="mine" class="mk-mine" aria-label="最近用過和我的收藏"><div class="mk-seg" role="group" aria-label="切換清單"><button type="button" data-mine="recent" aria-pressed="true">最近用過</button><button type="button" data-mine="fav" aria-pressed="false">我的收藏</button></div><div class="mk-strip"></div></section>
 {nav}
-{rawsec}{wordsec}{secs}<section class="mk-sec" id="mix" aria-labelledby="mk-h-mix"><div class="mk-hd"><h2 id="mk-h-mix">做一隻魔法小動物</h2><p>選動物、表情和手上的東西。</p></div>
+{rawsec}{wordsec}{secs}<section class="mk-sec" id="mix" aria-labelledby="mk-h-mix"><div class="mk-hd"><h2 id="mk-h-mix">做一隻魔法小動物</h2><p>選動物、表情和手上的東西。{OK_TAG}</p></div>
 <div class="mk-mix" data-copied="已複製" data-fail="複製失敗，請長按選取">
   <div class="mk-stage"><button type="button" class="mk-out" id="mk-out" aria-live="polite" aria-label="複製這隻魔法小動物"></button>
     <div class="mk-act"><button type="button" class="mk-copy" id="mk-copy">複製</button><button type="button" class="mk-rand" id="mk-rand">隨機一隻</button></div></div>
