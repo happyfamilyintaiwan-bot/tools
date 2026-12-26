@@ -101,9 +101,9 @@ TRIPS = [
   ('getyourguide', 'GetYourGuide', '看英國 10 個哈利波特景點', 'uk_spots', 'https://getyourguide.tpk.ro/9C5TQaLK')]),
  ('東京', '華納兄弟東京製片廠之旅，可以走進大廳、斜角巷和 9¾ 月台的場景。', [
   ('trip', 'Trip.com', '看東京製片廠之旅', 'tokyo_studio', 'https://trip.tpk.ro/TqiwKRPz'),
-  ('kkday', 'KKday', '看東京製片廠門票', 'tokyo_studio', 'https://kkday.tpk.ro/ZbixNGZm')]),
+  ('kkday', 'KKday', '看東京製片廠門票', 'tokyo_studio', 'https://kkday.tpk.ro/XhqPNeJt')]),
  ('舞台劇與其他門票', '《哈利波特與被詛咒的孩子》在紐約百老匯演出。東京場只演到 2026 年 12 月 27 日。', [
-  ('kkday', 'KKday', '看紐約百老匯門票', 'ny_cursed_child', 'https://kkday.tpk.ro/8HuBNHEL'),
+  ('kkday', 'KKday', '看紐約百老匯門票', 'ny_cursed_child', 'https://kkday.tpk.ro/KTdmglgX'),
   ('getyourguide', 'GetYourGuide', '找各地的哈利波特門票', 'all_tickets', 'https://getyourguide.tpk.ro/OSYJh82D')]),
 ]
 ORDER = ['house', 'patronus', 'spell', 'wand', 'glasses', 'owl', 'caption']
