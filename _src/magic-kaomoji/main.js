@@ -108,7 +108,7 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
   function star1(t){
     var y=has(t);
     mine.fav=y?mine.fav.filter(function(x){return x!==t}):[t].concat(mine.fav).slice(0,60);
-    store('fav'); drawMine(); hyTool.event('symbol_favorite',{symbol_item:t,option:y?'remove':'add'});
+    store('fav'); drawMine(); hyTool.event('magic_favorite',{symbol_item:t,option:y?'remove':'add'});
     toast(y?'已取消收藏':'已加入「我的收藏」');
   }
   function drawMine(){
