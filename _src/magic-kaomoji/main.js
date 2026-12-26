@@ -181,9 +181,9 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
   function mark(){
     var cur=null, y=nav.getBoundingClientRect().bottom+48;
     links.forEach(function(a){if(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<=y) cur=a});
-    if(cur===mark.last) return; mark.last=cur;
+    if(cur===mark.last) return; var first=mark.last===undefined; mark.last=cur;
     links.forEach(function(a){if(a===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current')});
-    if(cur) nav.scrollTo({left:cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2});
+    if(cur&&!(first&&scrollY<10)) nav.scrollTo({left:cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2});
   }
   var wait=false;
   addEventListener('scroll',function(){if(wait) return;wait=true;setTimeout(function(){wait=false;mark()},90)},{passive:true});
