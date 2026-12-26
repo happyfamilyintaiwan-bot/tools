@@ -795,7 +795,7 @@
    ],
    "src": "korean-fan-sign"
   },
-  {"id": "magic_kaomoji", "src": "magic-kaomoji", "cats": ["social"], "url": "https://tools.knittinghiyori.com/magic-kaomoji/", "ui": ["zh", "en", "ja"], "new": true, "zh": ["魔法顏文字", "哈利波特咒語、眼鏡閃電、四學院和護法符號，點一下就複製"], "en": ["Magic Kaomoji", "Harry Potter spells in fancy fonts, house emoji and symbols to copy"], "ja": ["魔法の顔文字", "ハリーポッターの呪文、寮のカラー、めがねと稲妻をタップでコピー"]},
+  {"id": "magic_kaomoji", "src": "magic-kaomoji", "cats": ["social"], "url": "https://tools.knittinghiyori.com/magic-kaomoji/", "ui": ["zh", "en", "ja"], "new": true, "zh": ["魔法顏文字", "魔法咒語、眼鏡閃電、四學院和護法符號，點一下就複製"], "en": ["Magic Kaomoji", "Wizard spells in fancy fonts, house emoji and symbols to copy"], "ja": ["魔法の顔文字", "魔法の呪文、寮のカラー、めがねと稲妻をタップでコピー"]},
   {"id": "app_promo", "cats": ["work"], "url": "https://tools.knittinghiyori.com/app-promotion-sites/", "ui": ["zh"], "page": "app-promotion-sites", "new": true, "zh": ["App 宣傳網站篩選工具", "App 做好了去哪裡找使用者？挑出收你 App 的台灣和國外網站，還能請 AI 寫介紹文"], "en": ["Where to Promote Your App", "Filter popular launch sites by platform, language and budget, with submission deadlines (Chinese UI)"], "ja": ["アプリ宣伝先さがし", "対応OS・言語・予算から、個人開発アプリを紹介できる人気サイトと締切を確認（中国語UI）"]}
 ]
 }
