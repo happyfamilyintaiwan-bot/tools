@@ -319,3 +319,7 @@ color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;max-width:1
 /* 西班牙文選單較長：讓欄位可以縮小，手機才不會被撐寬（2026-12-23） */
 .km .gen-grid>div{min-width:0}
 .km .meter-head select{min-width:0;flex:0 1 auto}
+/* 說明小字不要壓到右邊的＋：窄螢幕讓說明自己一行 */
+@media(max-width:640px){.km details.mood .m-t{flex:0 0 calc(100% - 44px)}}
+/* 日文頁用日文字型：台灣字型會把「、」「。」放在正中間 */
+html[lang="ja"] body,html[lang="ja"] .km{--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-family:var(--sans)}

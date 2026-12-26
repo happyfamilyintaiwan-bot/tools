@@ -675,7 +675,7 @@ en:function(){
   const FONT_AT="read";     // 特殊字型區塊插在哪個分類之前；空字串＝放在最後
   const FONT_T="Fancy fonts for your Instagram name";
   const FONT_N="These are Unicode maths alphanumerics, which only cover A to Z and 0 to 9, so Japanese, Chinese, Korean and accented letters pass through unchanged. They work in your Instagram name field, not your username, and search may not match them.";
-  const MOODS=["read","ask","sorry","tired","happy","thanks","angry","shy","cry","speechless","sleep","eat","go"];
+  const MOODS=["read","ask","sorry","tired","happy","thanks","angry","shy","cry","speechless","sleep","eat","go","laugh","fight"];
 
   /* ---------- 字型對照表（每組須為 62 字：26+26+10） ---------- */
   const U="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -733,16 +733,16 @@ en:function(){
   ];
   const EMOS=[
     "♥️","🎁","💌","✨","🌙","⭐","🔥","☂️","🎀","🫧",
-    "☕","🍵","🧋","🍷","🍺","🍶","🥂","🍾","🥤","🍹",
-    "🍰","🎂","🍪","🍩","🍫","🍡","🍓","🍎","🍌","🥐",
-    "🍞","🍟","🌭","🍜","🍙","📚","📖","📕","📗","📓",
+    "☕","🍵","🧋","🍷","🍺","🍕","🥂","🍾","🥤","🍹",
+    "🍰","🎂","🍪","🍩","🍫","🧁","🍓","🍎","🍌","🥐",
+    "🍞","🍟","🌭","🌮","🥑","📚","🎮","💻","🎄","🎃",
     "✏️","🖊️","🧶","🧵","🪡","✈️","🧳","📷","🎧","🌸"
   ];
   let emo=0;
 
   /* ---------- 符號資料 ---------- */
   const DATA=[
-    {id:"border", en:"DIVIDERS", t:"Text dividers & borders", s:"Frame a line or split two paragraphs. This is the hungriest section. A full divider runs about 13 characters, so check your budget first.", wide:1, items:[
+    {id:"border", en:"DIVIDERS", t:"Text dividers & borders", s:"Frame a line or split up a caption. A full divider takes about 13 characters, so check your bio limit first.", wide:1, items:[
       "୨୧┈┈┈┈┈┈┈┈┈୨୧","୨୧⌒⌒⌒⌒⌒⌒⌒⌒୨୧","ꔫ･–･ꔫ･–･ꔫ･–･ꔫ","･･⋈･-･･–･⋈･-･･–･⋈･･",
       "∴∵∴ ୨୧ ∴∵∴ ୨୧ ∴∵∴","꙳✧˖°⌖꙳✧˖°⌖꙳✧˖°⌖꙳","╭┈┈┈┈┈┈┈┈┈╮","╰┈┈┈┈┈┈┈┈┈╯",
       "✿ ⋆ ✿ ⋆ ✿ ⋆ ✿","♡ ⋆｡˚ ♡ ⋆｡˚ ♡","‧₊˚ ✧ ˚₊‧ ✧ ‧₊˚","─── ⋆⋅☆⋅⋆ ───",
@@ -757,13 +757,16 @@ en:function(){
       "𓆉𓆝 𓆟 𓆞 𓆝 𓆟𓇼","⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖","🫧𓇼𓏲*ੈ✩·🐚ᝰ.ᐟ","✮ ⋆ ˚｡𖦹 ⋆｡°✩",
       "ִׄ˚ • 𖥔 ࣪˖ ⭑ ₊ ⭒ *ೃ༄"
     ]},
+    {id:"heart", en:"HEARTS", t:"Heart kaomoji", s:"Heart eyes, hugs, kisses and little blushes. For the group chat, a crush, or a thank-you that means it.", items:[
+      "(♡ω♡)","(´,,•ω•,,)♡","(づ ◕‿◕ )づ♡","( ˘ ³˘)♡","(っ´ω`c)♡","(｡♥‿♥｡)","♡(>ᴗ•)","(人*´∀｀)｡*ﾟ♡","꒰ᐢ. .ᐢ꒱ ♡","(ෆ˙ᵕ˙ෆ)♡","(◍•ᴗ•◍)♡","♡( ◡‿◡ )"
+    ]},
     {id:"star", en:"STARS", t:"Star symbols & sparkles", s:"One or two characters at the end of a line does most of the work.", items:[
       "★","☆","✦","✧","⋆","✩","✪","✫",
       "✬","✭","✮","✯","✰","⍟","࿐","˚₊·",
       "⁺˖","⊹","✵","✶","✷","✸","❋","✺",
       "｡･:*:･ﾟ★","˚ ✦","⋆｡°✩","· ˚ ✧","༄˖°","꙳","☄","⭑"
     ]},
-    {id:"deco", en:"ORNAMENTS", t:"Heart symbols & flowers", s:"Cheapest decoration there is. One character, whole different mood.", items:[
+    {id:"deco", en:"ORNAMENTS", t:"Heart & flower symbols", ga:"Heart symbols & flowers", s:"One character, whole different mood. Great when your bio is almost full.", items:[
       "♡","♥","❤︎","ღ","꒰ ♡ ꒱","⸝⸝ ♡ ⸝⸝","♡̶","♡⃛",
       "ෆ","❥","♡*｡","˗ˏˋ ♡ ˎˊ˗","✿","❀","ꕥ","❁",
       "✾","♧","☘","༄","☾","☁︎","៚","⌇",
@@ -797,44 +800,50 @@ en:function(){
       "▪︎","▫︎","◆","◇","▸","▹","➤","→",
       "︙","⋮","│","┊","┆","╎","⌁","〰"
     ]},
-    {id:"read", en:"AWKWARD", t:"Left on read", s:"Awkward, waiting, no reply", items:[
+    {id:"read", en:"AWKWARD", t:"Awkward kaomoji", ga:"Left on read", s:"Left on read, waiting, nervous sweat", items:[
       "(´・ω・｀)","(・_・;)","( ˘•ω•˘ )","(；´д｀)","(．．;)","(´-ω-｀)","( ˇωˇ )","(・∀・;)"
     ]},
-    {id:"ask", en:"PLEASE", t:"Asking a favour", s:"Please, pretty please", items:[
+    {id:"ask", en:"PLEASE", t:"Begging kaomoji", ga:"Asking a favour", s:"Please, pretty please, puppy eyes", items:[
       "(＞人＜;)","(っ˘ω˘ς )","(人◕‿◕)","(´･ω･｀)ﾉ","(つ✧ω✧)つ","(๑•̀ㅂ•́)ﾉ","(人´∀｀)","( ˘ ³˘)♡"
     ]},
-    {id:"sorry", en:"SORRY", t:"Apologising", s:"Sorry, bowing, my fault", items:[
+    {id:"sorry", en:"SORRY", t:"Sorry kaomoji", ga:"Apologising", s:"My bad, bowing, feeling guilty", items:[
       "m(_ _)m","<(_ _)>","(*_ _)人","(⌒_⌒;)","(´；ω；｀)","(・_・;)ゞ","ｍ(￣ ￣)ｍ","(＿ ＿*)"
     ]},
-    {id:"tired", en:"EXHAUSTED", t:"Completely done", s:"Drained, blank, over it", items:[
+    {id:"tired", en:"EXHAUSTED", t:"Tired kaomoji", ga:"Completely done", s:"Burned out, flat on the floor, over it", items:[
       "(´-ω-｀)","( ˘_˘ )","_(:3」∠)_","(=____=)","(＿ ＿)zzz","( ×ω× )","(￣ω￣;)","o(_ _)o"
     ]},
-    {id:"happy", en:"JOY", t:"Too happy to sit still", s:"Excited, celebrating", items:[
+    {id:"happy", en:"JOY", t:"Happy & excited kaomoji", ga:"Too happy to sit still", s:"Good news, birthdays, TGIF", items:[
       "(≧▽≦)","٩(◕‿◕)۶","＼(^o^)／","(๑>ᴗ<๑)","ヽ(´▽｀)/","(*^▽^*)","♪(´▽｀)","o(≧∀≦)o"
     ]},
-    {id:"thanks", en:"THANK YOU", t:"Meaning the thank you", s:"Grateful, soft", items:[
+    {id:"thanks", en:"THANK YOU", t:"Thank you kaomoji", ga:"Meaning the thank you", s:"Grateful, touched, warm and fuzzy", items:[
       "(*´꒳｀*)","(ღ˘⌣˘ღ)","(´｡• ᵕ •｡｀)","(o´∀｀o)","♡( ◡‿◡ )","(*ᴗ͈ˬᴗ͈)","( ´ ▽ ` )ﾉ","(⁄ ⁄•⁄ω⁄•⁄ ⁄)"
     ]},
-    {id:"angry", en:"ANNOYED", t:"Angry but still cute", s:"Grumpy, sulking, tsundere", items:[
+    {id:"angry", en:"ANNOYED", t:"Angry kaomoji & table flip", ga:"Angry but still cute", s:"Grumpy, sulking, (╯°□°）╯︵ ┻━┻", items:[
       "(｀^´)","(・`ω´・)","(¬､¬)","(＃`д´)","(｀ε´)","(╬ Ò﹏Ó)","ヽ(`Д´)ﾉ","(╯°□°）╯︵ ┻━┻"
     ]},
-    {id:"shy", en:"BLUSH", t:"A little flustered", s:"Blushing, shy, caught out", items:[
+    {id:"shy", en:"BLUSH", t:"Blushing & shy kaomoji", ga:"A little flustered", s:"Flustered, crushing, caught off guard", items:[
       "(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)","(*/ω＼*)","(〃▽〃)","(♡ω♡ )","(*ﾉ▽ﾉ)","(´,,•ω•,,)♡","(///▽///)","(⁄ ⁄◕⁄ω⁄◕⁄ ⁄)"
     ]},
-    {id:"cry", en:"TEARS", t:"Need a small cry", s:"Sad, hurt, sniffling", items:[
+    {id:"cry", en:"TEARS", t:"Sad & crying kaomoji", ga:"Need a small cry", s:"Teary, heartbroken, one of those days", items:[
       "(ಥ﹏ಥ)","(｡•́︿•̀｡)","(´；ω；｀)","(╥﹏╥)","(っ˘̩╭╮˘̩)っ","ﾟ(つд｀)ﾟ","(个_个)","(TдT)"
     ]},
-    {id:"speechless", en:"SPEECHLESS", t:"No words", s:"Deadpan, done, speechless", items:[
+    {id:"speechless", en:"SPEECHLESS", t:"Shrug & speechless kaomoji", ga:"No words", s:"Side-eye, deadpan, ¯\\_(ツ)_/¯", items:[
       "¯\\_(ツ)_/¯","(¬_¬)","( ˙-˙ )","(・_・)","( ಠ ʖ̯ ಠ)","(-_-;)","(￣▽￣)\"","(・∀・)"
     ]},
-    {id:"sleep", en:"GOOD NIGHT", t:"Sleepy, morning, goodnight", s:"Dozing, greetings", items:[
+    {id:"sleep", en:"GOOD NIGHT", t:"Sleepy & good night kaomoji", ga:"Sleepy, morning, goodnight", s:"Dozing off, good morning, sweet dreams", items:[
       "(´-ω-｀)zZ","(∪｡∪)｡｡｡zzz","( ˘ω˘ )ｽﾔｧ","(=˘ω˘=)","(-, - )~zZ","☆.｡.:*(*´꒳｀*)","(u_u)","(o´ω｀o)ﾉ"
     ]},
-    {id:"eat", en:"CAFE", t:"Coffee & snacks", s:"Eating, drinking, afternoon tea", items:[
+    {id:"eat", en:"CAFE", t:"Eating & coffee kaomoji", ga:"Coffee & snacks", s:"Nom nom, coffee runs, snack time", items:[
       "(っ˘ڡ˘ς)","( ˘ ³˘)☕","（｀・ω・´）旦","( ￣▽￣)旦~~","٩(๑´3｀๑)۶","(*´ч｀*)","☕(๑´ڡ｀๑)","(๑´ㅂ｀๑)"
     ]},
-    {id:"go", en:"CHEER UP", t:"Cheering you on", s:"Go, fight, you can do it", items:[
+    {id:"go", en:"CHEER UP", t:"You got this kaomoji", ga:"Cheering you on", s:"Good luck, flexing, you can do it", items:[
       "(๑•̀ㅂ•́)و✧","٩( 'ω' )و","(ง •̀_•́)ง","o(*￣▽￣*)ブ","(ﾉ>ω<)ﾉ","＼(๑❛ᴗ❛๑)⁄","(*•̀ᴗ•́*)و","ᕦ(ò_óˇ)ᕤ"
+    ]},
+    {id:"laugh", en:"LAUGHING", t:"Laughing kaomoji", s:"LOL, giggling, can't breathe", items:[
+      "(≧∇≦)","(´∀｀)","( ´∀｀)σ","(*≧艸≦)","(^▽^)","(ﾉ∀`*)","ヾ(≧▽≦*)o","( ≧ᗜ≦)"
+    ]},
+    {id:"fight", en:"FIGHTING", t:"Fighting kaomoji", s:"Fists up, ready to throw hands", items:[
+      "(ง'̀-'́)ง","(ง •̀ω•́)ง✧","O=('-'Q)","(҂◡_◡) ᕤ","Q(`⌒´Q)","ᕙ(⇀‸↼‶)ᕗ","(ノಠ益ಠ)ノ彡┻━┻","( •̀ᴗ•́ )و"
     ]},
     {id:"animal", en:"CREATURES", t:"Cats & other animals", s:"Cats, dogs, bears, birds, fish, penguins. Drawn from brackets and punctuation.", wide:1, items:[
       " /\\_/\\\n( o.o )\n > ^ <"," ╱|、\n(˚ˎ 。7\n |、˜〵\n じしˍ,)ノ"," ∧,,,∧\n( ̳• · • ̳)\n/    づ♡","(=^･ω･^=)","(=^･ｪ･^=)","ฅ(^•ω•^ฅ)","ฅ^•ﻌ•^ฅ","/ᐠ｡ꞈ｡ᐟ\\","≽^•⩊•^≼","(=①ω①=)","(=`ω´=)",
@@ -928,8 +937,8 @@ en:function(){
   };
 
   /* 兔兔合成器 */
-  const mixSec=mk("sec-mix","BUNNY TEXT ART","Bunny text art. Pick what it holds",
-    "The copy-and-paste bunny holding a heart, a coffee or a gift. Pick the item once and all 18 bunnies swap it in. Tap a bunny to copy; there is no second button.");
+  const mixSec=mk("sec-mix","BUNNY TEXT ART","Bunny copy and paste",
+    "The little text bunny holding a heart, a coffee or a gift. Pick an item and all 18 bunnies grab it. Tap your favorite to copy.");
   const emoWrap=document.createElement("div");
   emoWrap.innerHTML=`<span class="lbl" style="margin-top:24px">What it holds</span><div class="emo-grid" id="k-emo"></div>`;
   mixSec.appendChild(emoWrap);
@@ -969,7 +978,7 @@ en:function(){
     " {\\__/}\n ( • ᴗ•)"," (\\__ /)\n(⁎˃ᴗ˂⁎)◞♡"," (\\_/) (\\_/)\n( •×•)♡(•×• )"," ꒰\\_/꒱\n꒰ ˶• ᴗ •˶ ꒱"
   ];
   const bunSec=mk("sec-bunny","BUNNY","Plain bunny kaomoji",
-    "Two-line bunnies with empty paws, drawn from brackets and slashes. Good at the end of a sentence or the top of a paragraph. Tap to copy.");
+    "Two-line bunnies with nothing in their paws. Drop one at the end of a caption or in your bio. Tap to copy.");
   const bunGrid=document.createElement("div");
   bunGrid.className="pose-grid";
   BUNNIES.forEach(b=>{
@@ -985,7 +994,7 @@ en:function(){
   /* 貓咪拿東西（2026-11-18）：跟兔兔一樣先選手上的東西 */
   const CATS=[{n:"Classic",f:e=>` /\\_/\\\n( o.o )\n > ${e} <`},{n:"Loaf",f:e=>` ╱|、\n(˚ˎ 。7\n |、˜〵\n じしˍ,)ノ ${e}`},{n:"Here you go",f:e=>` ∧,,,∧\n(  • · •  )\n/    づ${e}`},{n:"Hug",f:e=>` ∧＿∧\n(=･ω･=)\n(っ${e}c)`},{n:"Shy",f:e=>` /\\_/\\\n( ˶•ᴗ•˶)\n/> ${e} <\\`},{n:"Sleepy",f:e=>` /\\_/\\\n( -.- ) zZ\n > ${e} <`},{n:"Together",f:e=>` /\\_/\\   /\\_/\\\n( o.o )${e}( o.o )`}];
   let catEmo=0;
-  const catSec=mk("sec-cat","BIG CAT","Big cat kaomoji: cats holding things","Pick what the cat holds and all seven cats update. Tap one to copy.");
+  const catSec=mk("sec-cat","BIG CAT","Cat kaomoji: cats holding things","Pick what the cat holds and all seven cats update. Tap one to copy.");
   const catEmoWrap=document.createElement("div");
   catEmoWrap.innerHTML=`<span class="lbl" style="margin-top:24px">What it holds</span><div class="emo-grid" id="k-cemo"></div>`;
   catSec.appendChild(catEmoWrap);
@@ -1017,7 +1026,7 @@ en:function(){
   /* dog 拿東西（2026-11-18） */
   const DOG=[{n:"Classic",f:e=>`૮ ˶ᵔ ᵕ ᵔ˶ ა\n  /> ${e} >`},{n:"Shiba",f:e=>`▼・ᴥ・▼\n /> ${e} >`},{n:"Floppy ears",f:e=>`U・ᴥ・U\n /> ${e} <\\`},{n:"Wagging",f:e=>`૮ ･ﻌ･ ა\n( ${e} )～♪`},{n:"Sleepy",f:e=>`૮ ˘ ﻌ ˘ ა zZ\n  /> ${e} >`},{n:"Together",f:e=>`૮ ･ﻌ･ ა ${e} ૮ ･ﻌ･ ა`}];
   let dogEmo=0;
-  const dogSec=mk("sec-dog","BIG DOG","Big dog kaomoji: dogs holding things","Pick what the dog holds and all six dogs update. Tap one to copy.");
+  const dogSec=mk("sec-dog","BIG DOG","Dog kaomoji: dogs holding things","Pick what the dog holds and all six dogs update. Tap one to copy.");
   const dogWrap=document.createElement("div");
   dogWrap.innerHTML=`<span class="lbl" style="margin-top:24px">What it holds</span><div class="emo-grid" id="k-demo"></div>`;
   dogSec.appendChild(dogWrap);
@@ -1083,8 +1092,8 @@ en:function(){
   let eye=12;
   const face=(i,m)=>"("+EYES[i][0]+m+EYES[i][1]+")";
 
-  const faceSec=mk("sec-face","MIX A FACE","Kaomoji face mixer",
-    "Western emoticons carry the feeling in the mouth: :) becomes :( . Kaomoji carry it in the eyes: (^_^) becomes (;_;). That is why a kaomoji comes apart into swappable pieces. Pick a pair of eyes and all 32 mouths reshuffle underneath. 36 × 32 = 1,152 faces. Tap one to copy.");
+  const faceSec=mk("sec-face","MIX A FACE","Kaomoji maker: mix your own face",
+    "Western emoticons carry the feeling in the mouth: :) becomes :( . Kaomoji carry it in the eyes: (^_^) becomes (;_;). That is why a kaomoji comes apart into swappable pieces. Pick a pair of eyes and you get 32 faces to choose from, 1,152 in all. Tap one to copy.");
   const fWrap=document.createElement("div");
   fWrap.innerHTML=`<span class="lbl" style="margin-top:24px">Eyes</span><div class="eye-grid" id="k-eye"></div>
                    <span class="lbl" style="margin-top:26px">With every mouth　tap to copy</span><div class="grid" id="k-face"></div>`;
@@ -1187,7 +1196,7 @@ en:function(){
 
     /* 情境顏文字：十三類收進同一區，點開才展開，手機不用滑那麼長 */
     if(MOODS.includes(d.id)){
-      if(!moodSec) moodSec=mk("sec-mood","MOODS","Kaomoji by mood","Left on read, apologising, exhausted, need a small cry. 13 moods. Tap one to open it.");
+      if(!moodSec) moodSec=mk("sec-mood","MOODS","Kaomoji by mood","Sad, blushing, angry, tired, laughing and more. 15 moods. Tap one to open it.");
       const det=document.createElement("details"); det.className="mood";
       const sm=document.createElement("summary");
       sm.innerHTML=`<span class="m-t"></span><span class="m-s"></span><span class="m-p"></span>`;
@@ -1195,14 +1204,14 @@ en:function(){
       sm.querySelector(".m-s").textContent=d.s;
       sm.querySelector(".m-p").textContent=d.items.slice(0,2).join("　");
       det.appendChild(sm);
-      const g=grid(d.items,false,d.t); g.style.marginTop="14px";
+      const g=grid(d.items,false,d.ga||d.t); g.style.marginTop="14px";
       det.appendChild(g);
       moodSec.appendChild(det);
       return;
     }
 
     const s=mk("sec-"+d.id,d.en,d.t,d.s);
-    s.appendChild(grid(d.items,d.wide,d.t));
+    s.appendChild(grid(d.items,d.wide,d.ga||d.t));
     if(d.risky) sub(s,"Trendy set　fine on most iPhones, some Android phones show boxes. Preview before posting",d.risky,d.t+"-trendy");
     (d.more||[]).forEach(m=>sub(s,m.lbl,m.items,d.t+"-"+m.tag));
     if(d.link){
@@ -1233,6 +1242,8 @@ en:function(){
   /* 版面順序：八成以上的搜尋是衝著大型顏文字來的，所以兔兔放最前面；
      排版產生器只有少數人用，移到表情組合器之後。 */
   const genSec=document.getElementById("sec-gen"), afterSec=document.getElementById("sec-face");
+  /* 愛心與心情分類是當地最常搜的，移到表情組合器前面 */
+  if(afterSec) ["sec-heart","sec-mood"].forEach(id=>{const s=document.getElementById(id); if(s) afterSec.before(s);});
   if(genSec&&afterSec){ afterSec.after(genSec); genSec.style.paddingTop=""; }
   
   /* 先選喜歡的動物（2026-11-18）：選到的動物排最前面，其他依序往後；記在這台裝置，網址 ?a=cat 也可以指定 */
@@ -1289,7 +1300,7 @@ ja:function(){
   const FONT_AT="read";     // 特殊字型區塊插在哪個分類之前；空字串＝放在最後
   const FONT_T="英字の特殊フォント";
   const FONT_N="変わるのはアルファベットと数字だけで、日本語はそのままです。飾りの一言に使い、アカウント名はふつうの文字にしておくと、検索で見つけてもらいやすくなります。";
-  const MOODS=["read","ask","sorry","tired","happy","thanks","angry","shy","cry","speechless","sleep","eat","go"];
+  const MOODS=["read","ask","sorry","tired","happy","thanks","angry","shy","cry","speechless","sleep","eat","go","laugh","doki","kira","nage"];
 
   /* ---------- 字型對照表（每組須為 62 字：26+26+10） ---------- */
   const U="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -1348,15 +1359,15 @@ ja:function(){
   const EMOS=[
     "♥️","🎁","💌","✨","🌙","⭐","🔥","☂️","🎀","🫧",
     "☕","🍵","🧋","🍷","🍺","🍶","🥂","🍾","🥤","🍹",
-    "🍰","🎂","🍪","🍩","🍫","🍡","🍓","🍎","🍌","🥐",
-    "🍞","🍟","🌭","🍜","🍙","📚","📖","📕","📗","📓",
+    "🍰","🎂","🍪","🍩","🍫","🍡","🍓","🍎","🍮","🥐",
+    "🍞","🍟","🍣","🍜","🍙","📚","🎤","🍱","🎄","🎍",
     "✏️","🖊️","🧶","🧵","🪡","✈️","🧳","📷","🎧","🌸"
   ];
   let emo=0;
 
   /* ---------- 符號資料 ---------- */
   const DATA=[
-    {id:"border", en:"DIVIDERS", t:"区切り線・枠", link:{href:"/ja/ig-symbols/",text:"インスタ専用のまとめ：プロフィール整形・区切り線・ストーリーの飾り・名前のフォント"}, s:"インスタの投稿、ストーリー、プロフィールに使える区切り線と枠。文字数を一番使うので、先に残りの文字数を確認してね。", wide:1, items:[
+    {id:"border", en:"DIVIDERS", t:"区切り線・枠", link:{href:"/ja/ig-symbols/",text:"インスタ専用のまとめ：プロフィール作成・区切り線・ストーリーの飾り・名前のフォント"}, s:"インスタの投稿、ストーリー、プロフィールに使える区切り線と枠。文字数を一番使うので、先に残りの文字数を確認してね。", wide:1, items:[
       "୨୧┈┈┈┈┈┈┈┈┈୨୧","୨୧⌒⌒⌒⌒⌒⌒⌒⌒୨୧","ꔫ･–･ꔫ･–･ꔫ･–･ꔫ","･･⋈･-･･–･⋈･-･･–･⋈･･",
       "∴∵∴ ୨୧ ∴∵∴ ୨୧ ∴∵∴","꙳✧˖°⌖꙳✧˖°⌖꙳✧˖°⌖꙳","╭┈┈┈┈┈┈┈┈┈╮","╰┈┈┈┈┈┈┈┈┈╯",
       "✿ ⋆ ✿ ⋆ ✿ ⋆ ✿","♡ ⋆｡˚ ♡ ⋆｡˚ ♡","‧₊˚ ✧ ˚₊‧ ✧ ‧₊˚","─── ⋆⋅☆⋅⋆ ───",
@@ -1387,7 +1398,7 @@ ja:function(){
       "꒰ ꒱","「 」","『 』","【 】","〔 〕","〖 〗","《 》","〈 〉",
       "≡ ≡","༺ ༻","꧁ ꧂","⟢ ⟣","⌜ ⌝","⌞ ⌟","▛ ▟","┌ ┐"
     ]},
-    {id:"music", en:"MUSIC", t:"音楽記号", s:"プレイリスト、歌詞、BGM紹介に。最後の8個は流行りのスタイル系で、iPhoneではほぼ表示されますが、一部のAndroidでは四角になることがあります。貼る前に一度確認してね。", items:[
+    {id:"music", en:"MUSIC", t:"音楽記号", s:"プレイリスト、歌詞、BGM紹介に。最後の8個は最近人気のデザインです。一部のAndroidでは四角（□）になることがあるので、貼る前に確認してください。", items:[
       "♪","♫","♬","♩","♭","♮","♯","🎵",
       "🎶","🎼","🎧","🎤","🎸","🎹","🥁","🎺",
       "♪♫","♫♪","♪⋆","✧♬","˚♪ ₊","♫*•","♪~","･ﾟ♪",
@@ -1411,46 +1422,58 @@ ja:function(){
       "▪︎","▫︎","◆","◇","▸","▹","➤","→",
       "︙","⋮","│","┊","┆","╎","⌁","〰"
     ]},
-    {id:"read", en:"AWKWARD", t:"既読スルーされた時", s:"気まずい・無言・待つ", items:[
+    {id:"read", en:"AWKWARD", t:"しょぼん・気まずい顔文字", ga:"既読スルーされた時", s:"既読スルーされた時・返信待ち", items:[
       "(´・ω・｀)","(・_・;)","( ˘•ω•˘ )","(；´д｀)","(．．;)","(´-ω-｀)","( ˇωˇ )","(・∀・;)"
     ]},
-    {id:"ask", en:"PLEASE", t:"お願いしたい時", s:"甘える・おねだり", items:[
+    {id:"ask", en:"PLEASE", t:"お願いの顔文字", ga:"お願いしたい時", s:"甘える・おねだり", items:[
       "(＞人＜;)","(っ˘ω˘ς )","(人◕‿◕)","(´･ω･｀)ﾉ","(つ✧ω✧)つ","(๑•̀ㅂ•́)ﾉ","(人´∀｀)","( ˘ ³˘)♡"
     ]},
-    {id:"sorry", en:"SORRY", t:"謝りたい時", s:"反省・おじぎ", items:[
+    {id:"sorry", en:"SORRY", t:"おじぎ・ごめんなさいの顔文字", ga:"謝りたい時", s:"土下座・反省・よろしくお願いします", items:[
       "m(_ _)m","<(_ _)>","(*_ _)人","(⌒_⌒;)","(´；ω；｀)","(・_・;)ゞ","ｍ(￣ ￣)ｍ","(＿ ＿*)"
     ]},
-    {id:"tired", en:"EXHAUSTED", t:"今日はもう疲れた", s:"ぐったり・ぼーっと・だらだら", items:[
+    {id:"tired", en:"EXHAUSTED", t:"疲れた時の顔文字", ga:"今日はもう疲れた", s:"ぐったり・ごろごろ・もう無理", items:[
       "(´-ω-｀)","( ˘_˘ )","_(:3」∠)_","(=____=)","(＿ ＿)zzz","( ×ω× )","(￣ω￣;)","o(_ _)o"
     ]},
-    {id:"happy", en:"JOY", t:"うれしくて回りたい", s:"わくわく・お祝い", items:[
+    {id:"happy", en:"JOY", t:"うれしい・喜ぶ顔文字", ga:"うれしくて回りたい", s:"わーい・やったー・おめでとう", items:[
       "(≧▽≦)","٩(◕‿◕)۶","＼(^o^)／","(๑>ᴗ<๑)","ヽ(´▽｀)/","(*^▽^*)","♪(´▽｀)","o(≧∀≦)o"
     ]},
-    {id:"thanks", en:"THANK YOU", t:"ちゃんとありがとう", s:"感謝・やさしい", items:[
+    {id:"thanks", en:"THANK YOU", t:"ありがとうの顔文字", ga:"ちゃんとありがとう", s:"感謝・ほっこり", items:[
       "(*´꒳｀*)","(ღ˘⌣˘ღ)","(´｡• ᵕ •｡｀)","(o´∀｀o)","♡( ◡‿◡ )","(*ᴗ͈ˬᴗ͈)","( ´ ▽ ` )ﾉ","(⁄ ⁄•⁄ω⁄•⁄ ⁄)"
     ]},
-    {id:"angry", en:"ANNOYED", t:"怒ってるけどかわいく", s:"ツンデレ・むすっ", items:[
+    {id:"angry", en:"ANNOYED", t:"怒る顔文字", ga:"怒ってるけどかわいく", s:"ぷんぷん・ツンデレ・むすっ", items:[
       "(｀^´)","(・`ω´・)","(¬､¬)","(＃`д´)","(｀ε´)","(╬ Ò﹏Ó)","ヽ(`Д´)ﾉ","(╯°□°）╯︵ ┻━┻"
     ]},
-    {id:"shy", en:"BLUSH", t:"ちょっと照れる時", s:"ときめき・赤面", items:[
+    {id:"shy", en:"BLUSH", t:"照れる顔文字", ga:"ちょっと照れる時", s:"はずかしい・赤面", items:[
       "(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)","(*/ω＼*)","(〃▽〃)","(♡ω♡ )","(*ﾉ▽ﾉ)","(´,,•ω•,,)♡","(///▽///)","(⁄ ⁄◕⁄ω⁄◕⁄ ⁄)"
     ]},
-    {id:"cry", en:"TEARS", t:"ちょっと泣きたい", s:"しょんぼり・悲しい", items:[
+    {id:"cry", en:"TEARS", t:"泣く・悲しい顔文字", ga:"ちょっと泣きたい", s:"ぴえん・うるうる・しょんぼり", items:[
       "(ಥ﹏ಥ)","(｡•́︿•̀｡)","(´；ω；｀)","(╥﹏╥)","(っ˘̩╭╮˘̩)っ","ﾟ(つд｀)ﾟ","(个_个)","(TдT)"
     ]},
-    {id:"speechless", en:"SPEECHLESS", t:"もう言葉が出ない", s:"ぽかん・無言", items:[
+    {id:"speechless", en:"SPEECHLESS", t:"無表情・あきれ顔の顔文字", ga:"もう言葉が出ない", s:"ぽかん・じとー・無言", items:[
       "¯\\_(ツ)_/¯","(¬_¬)","( ˙-˙ )","(・_・)","( ಠ ʖ̯ ಠ)","(-_-;)","(￣▽￣)\"","(・∀・)"
     ]},
-    {id:"sleep", en:"GOOD NIGHT", t:"おはよう・おやすみ・眠い", s:"ねんね・あいさつ", items:[
+    {id:"sleep", en:"GOOD NIGHT", t:"おはよう・おやすみの顔文字", ga:"おはよう・おやすみ・眠い", s:"眠い・すやすや・あいさつ", items:[
       "(´-ω-｀)zZ","(∪｡∪)｡｡｡zzz","( ˘ω˘ )ｽﾔｧ","(=˘ω˘=)","(-, - )~zZ","☆.｡.:*(*´꒳｀*)","(u_u)","(o´ω｀o)ﾉ"
     ]},
-    {id:"eat", en:"CAFE", t:"ごはん・カフェ", s:"グルメ・おやつ", items:[
+    {id:"eat", en:"CAFE", t:"もぐもぐ・ごはんの顔文字", ga:"ごはん・カフェ", s:"食べる・カフェ・乾杯", items:[
       "(っ˘ڡ˘ς)","( ˘ ³˘)☕","（｀・ω・´）旦","( ￣▽￣)旦~~","٩(๑´3｀๑)۶","(*´ч｀*)","☕(๑´ڡ｀๑)","(๑´ㅂ｀๑)"
     ]},
-    {id:"go", en:"CHEER UP", t:"応援してる", s:"がんばれ・ファイト", items:[
+    {id:"go", en:"CHEER UP", t:"がんばる・応援の顔文字", ga:"応援してる", s:"ファイト・推し活・テスト前に", items:[
       "(๑•̀ㅂ•́)و✧","٩( 'ω' )و","(ง •̀_•́)ง","o(*￣▽￣*)ブ","(ﾉ>ω<)ﾉ","＼(๑❛ᴗ❛๑)⁄","(*•̀ᴗ•́*)و","ᕦ(ò_óˇ)ᕤ"
     ]},
-    {id:"animal", en:"CREATURES", t:"ねこといろいろな動物", s:"猫、犬、くま、鳥、魚、ペンギン。かっこと記号で描いた小さな動物たち。", wide:1, items:[
+    {id:"laugh", en:"LAUGHING", t:"笑う顔文字", s:"にこにこ・爆笑・くすくす", items:[
+      "(≧∇≦)","(´∀｀)","( ´∀｀)σ","(*≧艸≦)","(^▽^)","(ﾉ∀`*)","ヾ(≧▽≦*)o","( ≧ᗜ≦)"
+    ]},
+    {id:"doki", en:"LOVE", t:"ドキドキ・ハートの顔文字", s:"きゅん・大好き・推しが尊い", items:[
+      "(〃ω〃)","(♡´▽`♡)","(๑♡ᴗ♡๑)","(´∩ω∩｀*)","(ﾉ∀＼*)","(⸝⸝⸝´꒳`⸝⸝⸝)","(ෆ˙ᵕ˙ෆ)♡","(*ﾟ▽ﾟ*)"
+    ]},
+    {id:"kira", en:"SPARKLE", t:"キラキラの顔文字", s:"目がキラキラ・わくわく", items:[
+      "(✪ω✪)","(☆ω☆)","✧( •̀ω•́ )✧","(*✧ω✧*)","(๑✧◡✧๑)","｡ﾟ+.(･∀･)ﾟ+.ﾟ","(ﾟ∀ﾟ)✧","✩°｡⋆(ˊᗜˋ*)"
+    ]},
+    {id:"nage", en:"THROW", t:"投げる顔文字", s:"投げキッス・ちゃぶ台返し", items:[
+      "( ﾟ∀ﾟ)ﾉ⌒♡","(っ'-')╮ =͟͟͞͞💌","(ﾉ｡･ω･)⌒♡","( っ・ω・)≡つ","ヽ(･ω･)ﾉ⌒☆","(ﾉ`Д´)ﾉ彡┻━┻","(╯°□°)╯︵ 📱","(ノ>▽<)ノ :｡･:*:･ﾟ★"
+    ]},
+    {id:"animal", en:"CREATURES", t:"ねこ・犬・くまの1行顔文字", ga:"ねこといろいろな動物", s:"猫、犬、くま、鳥、魚、ペンギン。かっこと記号で描いた小さな動物たち。", wide:1, items:[
       " /\\_/\\\n( o.o )\n > ^ <"," ╱|、\n(˚ˎ 。7\n |、˜〵\n じしˍ,)ノ"," ∧,,,∧\n( ̳• · • ̳)\n/    づ♡","(=^･ω･^=)","(=^･ｪ･^=)","ฅ(^•ω•^ฅ)","ฅ^•ﻌ•^ฅ","/ᐠ｡ꞈ｡ᐟ\\","≽^•⩊•^≼","(=①ω①=)","(=`ω´=)",
       "ʕ•ᴥ•ʔ","ʕ ᵔᴥᵔ ʔ","ʕ·ᴥ·ʔ","ʕ￫ᴥ￩ʔ","ʕ；•`ᴥ•´ʔ","ʕ•ᴥ•ʔﾉ♡","U^ェ^U","▽･ω･▽",
       "ᐡ ᐧ ﻌ ᐧ ᐡ","૮ ˶ᵔ ᵕ ᵔ˶ ა","(・θ・)","(･ө･)","ᕕ( ᐛ )ᕗ","(๑･ө･๑)","＜(￣︶￣)＞","(・_・)ゞ",
@@ -1534,7 +1557,7 @@ ja:function(){
 
   /* ---------- 組裝 ---------- */
   const body=$("#k-body"), nav=$("#k-nav");
-  const secs=[{id:"sec-gen",t:"整形ジェネレーター"}];
+  const secs=[{id:"sec-gen",t:"プロフィール作成・文字数カウント"}];
   const mk=(id,en,t,note)=>{
     const s=document.createElement("section"); s.id=id;
     s.innerHTML=`<div class="sec-en">${en}</div><h2>${t}</h2><p class="sec-note">${note}</p>`;
@@ -1542,8 +1565,8 @@ ja:function(){
   };
 
   /* 兔兔合成器 */
-  const mixSec=mk("sec-mix","BIG KAOMOJI","何か持ってるうさぎのAA",
-    "何行かにわたって描く大きな顔文字（AA）です。先にうさぎに持たせるものを選ぶと、下の18匹がまとめて切り替わります。タップするとそのままコピーされます。");
+  const mixSec=mk("sec-mix","BIG KAOMOJI","うさぎの大きい顔文字（AA）",
+    "何かを持ったうさぎの大きい顔文字です。持たせるものを選ぶと18匹がまとめて持ちかえます。タップでコピー。");
   const emoWrap=document.createElement("div");
   emoWrap.innerHTML=`<span class="lbl" style="margin-top:24px">持たせるもの</span><div class="emo-grid" id="k-emo"></div>`;
   mixSec.appendChild(emoWrap);
@@ -1582,8 +1605,8 @@ ja:function(){
     " /)/)\n( . .)"," /)/) (\\(\\\n( . .)(. . )"," (\\(\\\n( -.-)"," (\\_/)\n( •_•)",
     " {\\__/}\n ( • ᴗ•)"," (\\__ /)\n(⁎˃ᴗ˂⁎)◞♡"," (\\_/) (\\_/)\n( •×•)♡(•×• )"," ꒰\\_/꒱\n꒰ ˶• ᴗ •˶ ꒱"
   ];
-  const bunSec=mk("sec-bunny","BUNNY","うさぎのAA図鑑",
-    "何も持っていない、ただかわいいうさぎ。かっことスラッシュで描いた2行のAAで、文の後ろや段落の頭に置くとかわいく決まります。タップでそのままコピー。");
+  const bunSec=mk("sec-bunny","BUNNY","うさぎの顔文字（2行）",
+    "何も持っていない、2行の小さなうさぎ。メッセージの最後やプロフィールにそっと添えるのにぴったりです。");
   const bunGrid=document.createElement("div");
   bunGrid.className="pose-grid";
   BUNNIES.forEach(b=>{
@@ -1599,7 +1622,7 @@ ja:function(){
   /* 貓咪拿東西（2026-11-18）：跟兔兔一樣先選手上的東西 */
   const CATS=[{n:"定番ねこ",f:e=>` /\\_/\\\n( o.o )\n > ${e} <`},{n:"まるまる",f:e=>` ╱|、\n(˚ˎ 。7\n |、˜〵\n じしˍ,)ノ ${e}`},{n:"どうぞ",f:e=>` ∧,,,∧\n(  • · •  )\n/    づ${e}`},{n:"だっこ",f:e=>` ∧＿∧\n(=･ω･=)\n(っ${e}c)`},{n:"てれねこ",f:e=>` /\\_/\\\n( ˶•ᴗ•˶)\n/> ${e} <\\`},{n:"ねむねこ",f:e=>` /\\_/\\\n( -.- ) zZ\n > ${e} <`},{n:"ふたりで",f:e=>` /\\_/\\   /\\_/\\\n( o.o )${e}( o.o )`}];
   let catEmo=0;
-  const catSec=mk("sec-cat","BIG CAT","ねこのAA・何か持ってるねこ","持たせるものを選ぶと、下の7匹がまとめて切り替わります。タップでそのままコピー。");
+  const catSec=mk("sec-cat","BIG CAT","ねこの大きい顔文字（AA）","持たせるものを選ぶと、下の7匹がまとめて切り替わります。タップでそのままコピー。");
   const catEmoWrap=document.createElement("div");
   catEmoWrap.innerHTML=`<span class="lbl" style="margin-top:24px">持たせるもの</span><div class="emo-grid" id="k-cemo"></div>`;
   catSec.appendChild(catEmoWrap);
@@ -1631,7 +1654,7 @@ ja:function(){
   /* dog 拿東西（2026-11-18） */
   const DOG=[{n:"定番いぬ",f:e=>`૮ ˶ᵔ ᵕ ᵔ˶ ა\n  /> ${e} >`},{n:"しばいぬ",f:e=>`▼・ᴥ・▼\n /> ${e} >`},{n:"たれみみ",f:e=>`U・ᴥ・U\n /> ${e} <\\`},{n:"しっぽふりふり",f:e=>`૮ ･ﻌ･ ა\n( ${e} )～♪`},{n:"ねむいぬ",f:e=>`૮ ˘ ﻌ ˘ ა zZ\n  /> ${e} >`},{n:"ふたりで",f:e=>`૮ ･ﻌ･ ა ${e} ૮ ･ﻌ･ ა`}];
   let dogEmo=0;
-  const dogSec=mk("sec-dog","BIG DOG","いぬのAA・何か持ってるいぬ","持たせるものを選ぶと、下の6匹がまとめて切り替わります。タップでそのままコピー。");
+  const dogSec=mk("sec-dog","BIG DOG","犬の大きい顔文字（AA）","持たせるものを選ぶと、下の6匹がまとめて切り替わります。タップでそのままコピー。");
   const dogWrap=document.createElement("div");
   dogWrap.innerHTML=`<span class="lbl" style="margin-top:24px">持たせるもの</span><div class="emo-grid" id="k-demo"></div>`;
   dogSec.appendChild(dogWrap);
@@ -1651,7 +1674,7 @@ ja:function(){
   });
   draw_dog();
 
-  { const lb=document.createElement("span"); lb.className="lbl"; lb.style.marginTop="26px"; lb.textContent="1行のいぬ顔文字"; dogSec.appendChild(lb);
+  { const lb=document.createElement("span"); lb.className="lbl"; lb.style.marginTop="26px"; lb.textContent="1行の犬の顔文字"; dogSec.appendChild(lb);
     const g=grid(["U・ᴥ・U","૮ ・ﻌ・ა","໒・ﻌ・७","૮ – ﻌ–ა","૮ ˙ ﻌ˙ ა","▽・ᴥ・▽","૮ฅ・ﻌ・აฅ","｡:ﾟ૮ ˶ˆ ﻌ ˆ˶ ა ﾟ:｡","૮ ⚆ﻌ⚆ა"],false,"いぬの顔文字"); g.style.marginTop="10px"; dogSec.appendChild(g); }
 
   /* whale 拿東西（2026-11-18） */
@@ -1698,7 +1721,7 @@ ja:function(){
   const face=(i,m)=>"("+EYES[i][0]+m+EYES[i][1]+")";
 
   const faceSec=mk("sec-face","MIX A FACE","顔文字メーカー",
-    "1行の顔文字を組み立てるメーカーです。上で目を選ぶと、下の口がすべて自動で組み合わさり、顔をタップするとコピーできます。目36種類×口32種類で、1,100種類以上の顔が作れます。何行もある大きな顔文字は、うさぎのコーナーへどうぞ。");
+    "目を選ぶと、口ちがいの顔が32個ならびます。好きな顔をタップすればコピー完了。全部で1,152通り作れます。");
   const fWrap=document.createElement("div");
   fWrap.innerHTML=`<span class="lbl" style="margin-top:24px">目</span><div class="eye-grid" id="k-eye"></div>
                    <span class="lbl" style="margin-top:26px">口と組み合わせ　タップでコピー</span><div class="grid" id="k-face"></div>`;
@@ -1801,7 +1824,7 @@ ja:function(){
 
     /* 情境顏文字：十三類收進同一區，點開才展開，手機不用滑那麼長 */
     if(MOODS.includes(d.id)){
-      if(!moodSec) moodSec=mk("sec-mood","MOODS","気持ち別の顔文字","既読スルー、謝りたい、疲れた、泣きたい⋯⋯13のシーン別。開くとすぐコピーできます。");
+      if(!moodSec) moodSec=mk("sec-mood","MOODS","気持ち別の顔文字","泣く、照れる、笑う、おじぎ、もぐもぐなど17種類。開いてタップするだけでコピーできます。");
       const det=document.createElement("details"); det.className="mood";
       const sm=document.createElement("summary");
       sm.innerHTML=`<span class="m-t"></span><span class="m-s"></span><span class="m-p"></span>`;
@@ -1809,15 +1832,15 @@ ja:function(){
       sm.querySelector(".m-s").textContent=d.s;
       sm.querySelector(".m-p").textContent=d.items.slice(0,2).join("　");
       det.appendChild(sm);
-      const g=grid(d.items,false,d.t); g.style.marginTop="14px";
+      const g=grid(d.items,false,d.ga||d.t); g.style.marginTop="14px";
       det.appendChild(g);
       moodSec.appendChild(det);
       return;
     }
 
     const s=mk("sec-"+d.id,d.en,d.t,d.s);
-    s.appendChild(grid(d.items,d.wide,d.t));
-    if(d.risky) sub(s,"スタイル系　iPhoneではほぼ表示されますが、一部のAndroidでは四角になることがあります。貼る前に確認してね",d.risky,d.t+"-スタイル系");
+    s.appendChild(grid(d.items,d.wide,d.ga||d.t));
+    if(d.risky) sub(s,"人気のデザイン　一部のAndroidでは四角（□）になることがあるので、貼る前に確認してください",d.risky,d.t+"-スタイル系");
     (d.more||[]).forEach(m=>sub(s,m.lbl,m.items,d.t+"-"+m.tag));
     if(d.link){
       const a=document.createElement("a");
@@ -1847,13 +1870,15 @@ ja:function(){
   /* 版面順序：八成以上的搜尋是衝著大型顏文字來的，所以兔兔放最前面；
      排版產生器只有少數人用，移到表情組合器之後。 */
   const genSec=document.getElementById("sec-gen"), afterSec=document.getElementById("sec-face"), blankSec2=document.getElementById("sec-blank");
+  /* 愛心與心情分類是當地最常搜的，移到表情組合器前面 */
+  if(afterSec&&document.getElementById("sec-mood")) afterSec.before(document.getElementById("sec-mood"));
   if(genSec&&afterSec){ afterSec.after(genSec); genSec.style.paddingTop=""; if(blankSec2) genSec.after(blankSec2); }
   
   /* 先選喜歡的動物（2026-11-18）：選到的動物排最前面，其他依序往後；記在這台裝置，網址 ?a=cat 也可以指定 */
   const GROUPS={bunny:["sec-mix","sec-bunny"],cat:["sec-cat","sec-animal"],dog:["sec-dog"],whale:["sec-whale"]};
-  const ORDER=["bunny","cat","dog","whale"];
+  const ORDER=["cat","bunny","dog","whale"];
   const pick=document.createElement("div"); pick.className="pick"; pick.id="km-pick";
-  pick.innerHTML=`<p class="pick-q">どの動物が好き？</p><p class="pick-s">選ぶとその動物の顔文字がいちばん上に。次に開いた時も覚えています。</p><div class="pick-row" role="group" aria-label="どの動物が好き？"><button type="button" data-a="bunny"><b>🐰</b><span>うさぎ</span></button><button type="button" data-a="cat"><b>🐱</b><span>ねこ</span></button><button type="button" data-a="dog"><b>🐶</b><span>いぬ</span></button><button type="button" data-a="whale"><b>🐳</b><span>くじら</span></button></div>`;
+  pick.innerHTML=`<p class="pick-q">どの動物が好き？</p><p class="pick-s">選ぶとその動物の顔文字がいちばん上に。次に開いた時も覚えています。</p><div class="pick-row" role="group" aria-label="どの動物が好き？"><button type="button" data-a="cat"><b>🐱</b><span>ねこ</span></button><button type="button" data-a="bunny"><b>🐰</b><span>うさぎ</span></button><button type="button" data-a="dog"><b>🐶</b><span>いぬ</span></button><button type="button" data-a="whale"><b>🐳</b><span>くじら</span></button></div>`;
   body.before(pick);
   function buildNav(){
     nav.innerHTML="";
@@ -1866,7 +1891,7 @@ ja:function(){
   }
   function sortSecs(){ secs.sort((x,y)=>document.getElementById(x.id).compareDocumentPosition(document.getElementById(y.id))&Node.DOCUMENT_POSITION_FOLLOWING?-1:1); }
   function setAnimal(a,user){
-    if(!GROUPS[a]) a="bunny";
+    if(!GROUPS[a]) a="cat";
     const seq=[a].concat(ORDER.filter(x=>x!==a)).flatMap(x=>GROUPS[x]).map(id=>document.getElementById(id)).filter(Boolean);
     for(let i=seq.length-1;i>=0;i--) body.prepend(seq[i]);
     placeBig(seq,bigSec,treeSec);
@@ -1880,7 +1905,7 @@ ja:function(){
   }
   pick.querySelectorAll("button").forEach(b=>b.onclick=()=>setAnimal(b.dataset.a,true));
   let first="bunny";
-  try{ first=new URLSearchParams(location.search).get("a")||localStorage.getItem("km-animal")||"bunny"; }catch(e){}
+  try{ first=new URLSearchParams(location.search).get("a")||localStorage.getItem("km-animal")||"cat"; }catch(e){}
   setAnimal(first,false);
 
   /* 導覽：buildNav() 在上面的動物選擇裡 */

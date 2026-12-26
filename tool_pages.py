@@ -247,7 +247,7 @@ def build_tool(B, tool):
 <meta property="og:description" content="{B.E(L["desc"])}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="{H["og_locale"]}">
-{B.og_tags(f"/assets/og/{tool['id']}-{lang}.png", L["name"], lang)}
+{B.og_tags(f"/assets/og/{tool['id']}-{lang}{B.og_ver(M, lang)}.png", L["name"], lang)}
 <meta name="author" content="Zoe">
 {B.ICON_LINKS}
 <link rel="preconnect" href="https://fonts.googleapis.com">
