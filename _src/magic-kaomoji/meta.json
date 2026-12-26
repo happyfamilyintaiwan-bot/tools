@@ -1,0 +1,54 @@
+{
+ "tool_id": "magic_kaomoji",
+ "slug": "magic-kaomoji",
+ "langs": [
+  "zh"
+ ],
+ "cat": "social",
+ "root": "mk",
+ "aff_var": "MK_AFF",
+ "app_category": "UtilitiesApplication",
+ "page_title": "tools|工具|魔法顏文字|眼鏡閃電魔杖符號",
+ "old_url": "https://knittinghiyori.com/tools/magic-kaomoji/",
+ "updated": "2026-12-26",
+ "more_h": {
+  "zh": "更多顏文字和符號工具"
+ },
+ "related": [
+  "kaomoji",
+  "emoji_kaomoji",
+  "ig_symbols",
+  "post_formatter"
+ ],
+ "blog": [
+  {
+   "url": "https://knittinghiyori.com/line-hidden-features-tips/",
+   "zh": "LINE 5 大隱藏功能：聊天室分類、無聲訊息、全部已讀"
+  },
+  {
+   "url": "https://knittinghiyori.com/chatgpt-image-2-line-sticker-guide/",
+   "zh": "LINE 貼圖製作教學：用 ChatGPT 做圖到上架"
+  }
+ ],
+ "aff": {},
+ "i18n_fixes": {},
+ "lang": {
+  "zh": {
+   "name": "魔法顏文字",
+   "title": "哈利波特咒語、顏文字符號一鍵複製｜魔法字體、四學院、9¾",
+   "desc": "哈利波特咒語大全和魔法顏文字，點一下就複製：路摸思、去去武器走等 24 個咒語中英對照，可換花體字。還有眼鏡閃電、9¾ 月台、四學院顏色、護法，追 HBO 影集時貼到 LINE、IG、Threads。",
+   "app_desc": "免費線上工具：哈利波特風的眼鏡閃電、學院、護法符號和 24 個咒語，點一下就複製。",
+   "features": [
+    "24 個咒語中英對照，中文用台灣版譯名",
+    "花體、哥德、古書三種魔法字體",
+    "四學院顏色與護法主題",
+    "最近用過、我的收藏",
+    "原版疊字，可存成透明圖片",
+    "不疊字的穩定版",
+    "魔法小動物組合器",
+    "免註冊、點一下就複製"
+   ],
+   "howto": "如何複製哈利波特咒語和顏文字"
+  }
+ }
+}

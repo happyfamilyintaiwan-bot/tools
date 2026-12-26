@@ -26,6 +26,7 @@ js_json = lambda o: json.dumps(o, ensure_ascii=False).replace('&', '\\u0026')  #
 
 # 每個工具的線條圖示（24×24，stroke 繪製）
 ICONS = {
+  'magic_kaomoji': '<circle cx="6.6" cy="15" r="3.8"/><circle cx="17.4" cy="15" r="3.8"/><path d="M10.4 14.4q1.6-1.2 3.2 0"/><path d="M13.2 2.6 10.6 6h3L11 9.4"/>',
   'emoji_kaomoji': '<circle cx="9.6" cy="13.4" r="6.6"/><path d="M7.4 12.6h.01M11.6 12.6h.01" stroke-width="2.4"/><path d="M8.2 15.6q1.3 1 2.6 0"/><path d="M18.4 9.6c-1.7-1.2-2.8-2.2-2.8-3.5a1.5 1.5 0 0 1 2.8-.8 1.5 1.5 0 0 1 2.8.8c0 1.3-1.1 2.3-2.8 3.5z"/>',
   'led_banner': '<rect x="2.6" y="6" width="18.8" height="12" rx="2.6"/><path d="M6.4 10h.01M9.2 10h.01M6.4 14h.01M9.2 14h.01M12 12h.01" stroke-width="2"/><path d="M14.6 9.4l3 2.6-3 2.6"/>',
   'fan_sign': '<circle cx="10" cy="9" r="6.4"/><path d="M10 15.4V21.4"/><path d="M7.6 9.4c0-1.4 2.4-2.2 2.4-.4 0-1.8 2.4-1 2.4.4 0 1.2-1.4 2-2.4 2.8-1-.8-2.4-1.6-2.4-2.8z"/><path d="M17.6 4.6l1.6-1.6M18.6 8h2.2"/>',

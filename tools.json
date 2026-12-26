@@ -794,6 +794,7 @@
     "韓国語の応援フレーズでうちわ・スローガンを作ってA4で印刷（中国語UI）"
    ],
    "src": "korean-fan-sign"
-  }
+  },
+  {"id": "magic_kaomoji", "src": "magic-kaomoji", "cats": ["social"], "url": "https://tools.knittinghiyori.com/magic-kaomoji/", "ui": ["zh"], "new": true, "zh": ["魔法顏文字", "哈利波特咒語、眼鏡閃電、四學院和護法符號，點一下就複製"], "en": ["Magic Kaomoji", "Wizard-style glasses, lightning, wands and owls to copy (Chinese UI)"], "ja": ["魔法の顔文字", "めがね、稲妻、杖、フクロウの記号をタップでコピー（中国語UI）"]}
 ]
 }
