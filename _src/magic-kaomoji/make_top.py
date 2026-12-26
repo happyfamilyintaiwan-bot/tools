@@ -116,10 +116,14 @@ def draw(code):
             f'font-family="Helvetica Neue,Arial,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">{d}</svg>')
 
 
+LINE_TESTED = False  # Alison 在 LINE 實測過才改 True，綠色標記才會出現
+OK_TAG = '<i class="mk-tag">LINE 貼得過去</i>' if LINE_TESTED else ''
+
+
 def tag(t):
     # 有疊加字元（貼紙疊貼紙）的，貼到聊天 App 可能掉一層
     stacked = any(unicodedata.category(c) in ('Mn', 'Me') and c != '\ufe0f' for c in t)
-    return '<i class="mk-tag img">建議存圖</i>' if stacked else '<i class="mk-tag">LINE 貼得過去</i>'
+    return '<i class="mk-tag img">建議存圖</i>' if stacked else OK_TAG
 
 
 def raw(name, t, code):
@@ -194,7 +198,7 @@ def main():
     words = ''.join(
         f'<div class="mk-w"><p>{E(k)}</p><button type="button" data-en="{E(e)}">{E(e)}</button><button type="button" data-zh="{E(z)}">{E(z)}</button></div>' for e, z, k in SPELLS)
     wordsec = ('<section class="mk-sec" id="words" aria-labelledby="mk-h-words"><div class="mk-hd"><h2 id="mk-h-words">哈利波特咒語大全：中英對照＋魔法字體</h2>'
-               '<p>' f'{len(SPELLS)} 個常見咒語，中文是台灣版譯名。先選字體，再點咒語就複製。中文字沒有花體，可以加上星光。<i class="mk-tag">LINE 貼得過去</i></p></div>'
+               '<p>' f'{len(SPELLS)} 個常見咒語，中文是台灣版譯名。先選字體，再點咒語就複製。中文字沒有花體，可以加上星光。{OK_TAG}</p></div>'
                '<div class="mk-seg" role="group" aria-label="英文字體">' + ''.join(f'<button type="button" data-font="{k}" aria-pressed="{"true" if x == 0 else "false"}">{l}</button>' for x, (k, l) in enumerate(FONTS)) +
                '<button type="button" data-star aria-pressed="false">✧ 加星光</button></div>'
                f'<div class="mk-words">{words}</div></section>\n')
@@ -212,7 +216,7 @@ def main():
 <div class="mk-quick mk-list" data-sec="top">{''.join(btn(a, b) for a, b in [('眼鏡＋閃電', '⚯ ϟ'), ('月台', '[ 9¾ ]'), ('獅子圍巾', '🟥🟨🟥🟨🟥🟨'), ('公鹿護法', '✧･ﾟ🦌･ﾟ✧'), ('送信的貓頭鷹', '(◉Θ◉)っ✉'), ('戴眼鏡施咒', '(o-o)⊃━☆ﾟ.*ϟ')])}</div>
 <section id="mine" class="mk-mine" aria-label="最近用過和我的收藏"><div class="mk-seg" role="group" aria-label="切換清單"><button type="button" data-mine="recent" aria-pressed="true">最近用過</button><button type="button" data-mine="fav" aria-pressed="false">我的收藏</button></div><div class="mk-strip"></div></section>
 {nav}
-{rawsec}{wordsec}{secs}<section class="mk-sec" id="mix" aria-labelledby="mk-h-mix"><div class="mk-hd"><h2 id="mk-h-mix">做一隻魔法小動物</h2><p>選動物、表情和手上的東西。<i class="mk-tag">LINE 貼得過去</i></p></div>
+{rawsec}{wordsec}{secs}<section class="mk-sec" id="mix" aria-labelledby="mk-h-mix"><div class="mk-hd"><h2 id="mk-h-mix">做一隻魔法小動物</h2><p>選動物、表情和手上的東西。{OK_TAG}</p></div>
 <div class="mk-mix" data-copied="已複製" data-fail="複製失敗，請長按選取">
   <div class="mk-stage"><button type="button" class="mk-out" id="mk-out" aria-live="polite" aria-label="複製這隻魔法小動物"></button>
     <div class="mk-act"><button type="button" class="mk-copy" id="mk-copy">複製</button><button type="button" class="mk-rand" id="mk-rand">隨機一隻</button></div></div>
