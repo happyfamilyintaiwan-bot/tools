@@ -94,10 +94,41 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
     out.textContent=compose();
     ['n','f','i','m'].forEach(function(k){$$('.mk-o [data-'+k+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset[k]===st[k]))})});
   }
-  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tid);tid=setTimeout(function(){toastEl.classList.remove('on')},1600)}
+  function toast(m,t){
+    toastEl.textContent=m;
+    if(t){var b=document.createElement('button');b.type='button';b.dataset.star1='';b._t=t;b.textContent=has(t)?'★ 已收藏':'☆ 收藏';toastEl.appendChild(b)}
+    toastEl.classList.add('on');clearTimeout(tid);tid=setTimeout(function(){toastEl.classList.remove('on')},t?3500:1600);
+  }
+  /* 最近用過、我的收藏：只存在這個瀏覽器，不上傳。整排高度固定，內容變動時下面的頁面不會跳 */
+  var mine={recent:read('recent'),fav:read('fav')}, tab='recent', strip=$('.mk-strip');
+  function read(k){try{var a=JSON.parse(localStorage.getItem('mk-'+k));return Array.isArray(a)?a.filter(function(x){return typeof x==='string'&&x}):[]}catch(e){return[]}}
+  function store(k){try{localStorage.setItem('mk-'+k,JSON.stringify(mine[k]))}catch(e){}}
+  function has(t){return mine.fav.indexOf(t)>=0}
+  function remember(t){mine.recent=[t].concat(mine.recent.filter(function(x){return x!==t})).slice(0,12);store('recent');drawMine()}
+  function star1(t){
+    var y=has(t);
+    mine.fav=y?mine.fav.filter(function(x){return x!==t}):[t].concat(mine.fav).slice(0,60);
+    store('fav'); drawMine(); hyTool.event('symbol_favorite',{symbol_item:t,option:y?'remove':'add'});
+    toast(y?'已取消收藏':'已加入「我的收藏」');
+  }
+  function drawMine(){
+    var x=strip.scrollLeft; strip.textContent='';
+    $$('[data-mine]').forEach(function(b){var k=b.dataset.mine;b.setAttribute('aria-pressed',String(k===tab));b.textContent=(k==='fav'?'我的收藏':'最近用過')+(mine[k].length?' '+mine[k].length:'')});
+    if(!mine[tab].length){var p=document.createElement('p');p.textContent=tab==='fav'?'複製之後按「☆ 收藏」，就會留在這裡。':'點過的會自動留在這裡，下次不用再找。';strip.appendChild(p);return}
+    mine[tab].forEach(function(t){
+      var w=document.createElement('div'),c=document.createElement('button'),f=document.createElement('button'),raw=$$('.mk-rawc').filter(function(b){return b.dataset.c===t})[0];
+      w.className='mk-chip'; c.type=f.type='button'; c._t=f._t=t; c.dataset.again=''; f.dataset.star1='';
+      if(raw){c.appendChild(raw.querySelector('svg').cloneNode(true));c.setAttribute('aria-label','複製 '+raw.querySelector('small').textContent)}
+      else{c.textContent=t;if(t.indexOf('\n')>=0) c.className='multi'}
+      f.textContent=has(t)?'★':'☆'; f.setAttribute('aria-label',has(t)?'取消收藏':'收藏'); f.setAttribute('aria-pressed',String(has(t)));
+      w.appendChild(c);w.appendChild(f);strip.appendChild(w);
+    });
+    strip.scrollLeft=x;
+  }
   function copy(t,section){
     function ok(){
-      toast(txt.copied+(t.indexOf('\n')<0?'　'+t:''));
+      toast(txt.copied,t);
+      if(section!=='recent'&&section!=='fav') remember(t);
       hyTool.event('copy_symbol',{symbol_item:t,symbol_section:'MAG-'+section});
       hyTool.result({option:section});
     }
@@ -157,6 +188,9 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
       do{['n','f','i','m'].forEach(function(k){st[k]=pick($$('.mk-o [data-'+k+']')).dataset[k]})}while(compose()===before);
       return draw();
     }
+    if('star1' in b.dataset) return star1(b._t);
+    if('again' in b.dataset) return copy(b._t,tab);
+    if(b.dataset.mine){tab=b.dataset.mine;strip.scrollLeft=0;return drawMine()}
     if(b.dataset.save) return saveImage(b);
     if(b.dataset.font){font=b.dataset.font;return drawWords()}
     if('star' in b.dataset){star=!star;return drawWords()}
@@ -187,5 +221,5 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
   }
   var wait=false;
   addEventListener('scroll',function(){if(wait) return;wait=true;setTimeout(function(){wait=false;mark()},90)},{passive:true});
-  drawWords(); draw(); mark();
+  drawWords(); draw(); drawMine(); mark();
 })();

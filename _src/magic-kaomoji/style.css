@@ -23,7 +23,7 @@
 .mk-o button{min-height:44px;min-width:44px;border:1px solid var(--hair);border-radius:4px;background:#fff;padding:0 12px;font-size:15px}
 .mk-em button{padding:0 6px;font-size:22px;line-height:1}
 .mk-o button[aria-pressed="true"]{background:var(--sel);border-color:var(--acc)}
-.mk h1{text-wrap:balance}
+.mk h1 .nb{display:inline-block}
 .mk-sec{padding:28px 0 6px;scroll-margin-top:0}
 .mk-sec#stacked{padding-top:20px}
 .mk-hd h2{margin:0;font-size:1.2em;line-height:1.45}
@@ -43,6 +43,16 @@
 .mk-nav::-webkit-scrollbar{display:none}
 .mk .mk-nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:22px;color:var(--sub);font-size:14px;text-decoration:none}
 .mk .mk-nav a[aria-current]{background:var(--sel);color:var(--acc);font-weight:700}
+.mk-mine{margin:0 0 10px}
+.mk-mine .mk-seg{margin-bottom:8px}
+.mk-strip{display:flex;gap:8px;height:62px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mk-strip::-webkit-scrollbar{display:none}
+.mk-strip p{align-self:center;margin:0;font-size:14px;color:var(--sub)}
+.mk-chip{flex:none;display:flex;border:1px solid var(--hair);border-radius:6px;overflow:hidden;background:#fff}
+.mk-chip button{border:0;background:none;min-width:44px;padding:0 4px 0 12px;font-family:var(--kao);font-size:16px;white-space:pre;text-align:left}
+.mk-chip svg{height:30px;width:auto;display:block}
+.mk-chip .multi{font-size:10px;line-height:1.25}
+.mk-chip button+button{padding:0;font-size:18px;color:var(--acc);text-align:center}
 .mk-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px}
 .mk-w{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);border:1px solid var(--hair);border-radius:6px;overflow:hidden}
 .mk-w p{grid-column:1/-1;margin:0;padding:6px 12px 0;font-size:12px;color:var(--sub)}
@@ -65,6 +75,7 @@
 .mk details[open] summary::after{content:"−"}
 .mk details>div{padding:0 0 14px;color:var(--sub);font-size:.95em}
 .mk details p{margin:0}
-.mk .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#fff;color:var(--ink);border:1px solid var(--acc);border-radius:4px;padding:12px 20px;font-size:15px;white-space:pre;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 6px 20px rgba(90,55,30,.14);z-index:50}
-.mk .toast.on{opacity:1;transform:translate(-50%,0)}
+.mk .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#fff;color:var(--ink);border:1px solid var(--acc);border-radius:4px;padding:12px 20px;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s;box-shadow:0 6px 20px rgba(90,55,30,.14);z-index:50}
+.mk .toast.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.mk .toast button{min-height:44px;margin:-8px -12px -8px 0;padding:0 14px;border:0;border-radius:4px;background:var(--sel);color:var(--acc);font-weight:700}
 @media(prefers-reduced-motion:reduce){.mk .toast{transition:none}}

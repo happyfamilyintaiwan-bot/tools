@@ -6,12 +6,12 @@ E = html.escape
 HERE = pathlib.Path(__file__).parent
 
 SECTIONS = [
- ('house', '四個學院：動物、顏色和圍巾', '葛來分多是紅金獅子，史萊哲林是綠銀蛇，雷文克勞是藍銅老鷹，赫夫帕夫是黃黑獾。圍巾用色塊拼成，貼到哪裡都不容易歪。', [
+ ('house', '哈利波特四學院：顏色、動物和圍巾', '葛來分多是紅金獅子，史萊哲林是綠銀蛇，雷文克勞是藍銅老鷹，赫夫帕夫是黃黑獾。圍巾用色塊拼成，貼到哪裡都不容易歪。', [
   ('獅子圍巾', '🟥🟨🟥🟨🟥🟨'), ('蛇圍巾', '🟩⬜🟩⬜🟩⬜'), ('老鷹圍巾', '🟦🟫🟦🟫🟦🟫'), ('獾圍巾', '🟨⬛🟨⬛🟨⬛'),
   ('紅金獅子', '🦁❤️💛'), ('綠銀蛇', '🐍💚🤍'), ('藍銅老鷹', '🦅💙🤎'), ('黃黑獾', '🦡💛🖤'),
   ('獅子吼', '(ミ≧∀≦ミ)ﾉ❤️💛'), ('小蛇滑過', '~>゜)～～～ 💚'), ('老鷹展翅', '＼(•ө•)／💙'), ('獾抱抱', '(っ=•ᴥ•=)っ💛'),
   ('勇敢', '🦁⚔️🔥'), ('野心', '🐍👑🌙'), ('聰明', '🦅📚💡'), ('忠誠', '🦡🌻🤝')]),
- ('patronus', '守護靈', '銀白色的光聚成一隻動物。選一隻最像你的，或想好快樂的回憶再貼。', [
+ ('patronus', '護法：公鹿、水獺等 8 種動物', '也有人叫守護神、守護靈。銀白色的光聚成一隻動物，選一隻最像你的。', [
   ('公鹿', '✧･ﾟ🦌･ﾟ✧'), ('水獺', '✧･ﾟ🦦･ﾟ✧'), ('小獵犬', '✧･ﾟ🐕･ﾟ✧'), ('野兔', '✧･ﾟ🐇･ﾟ✧'), ('馬', '✧･ﾟ🐎･ﾟ✧'), ('貓', '✧･ﾟ🐈･ﾟ✧'), ('天鵝', '✧･ﾟ🦢･ﾟ✧'), ('鳳凰', '✧･ﾟ🔥🪶･ﾟ✧'),
   ('召喚公鹿', '(o-o)⊃━✧･ﾟ🦌'), ('召喚水獺', '( •ᴗ•)⊃━✧･ﾟ🦦'), ('召喚貓', '( -ᴗ-)⊃━✧･ﾟ🐈'), ('擋住黑影', '🦌✧･ﾟ 👤💨')]),
  ('spell', '施法小動作', '看圖就知道你在施什麼法。', [
@@ -26,7 +26,7 @@ SECTIONS = [
  ('owl', '貓頭鷹、信和掃帚', '收信、趕車、飛行課。', [
   ('貓頭鷹', '(◉Θ◉)'), ('送信的貓頭鷹', '(◉Θ◉)っ✉'), ('張開翅膀', 'ʚ(◉Θ◉)ɞ'), ('貓頭鷹來信', '🦉✉️'), ('掃帚', '════≡≡≡彡'), ('騎掃帚', '(o-o)══≡≡彡'),
   ('有翅膀的金球', 'ʚ●ɞ'), ('金球 emoji', '🪽🟡🪽'), ('月台', '[ 9¾ ]'), ('趕火車', '🚂 9¾ 🛒💨')]),
- ('caption', '限動、自介用的一整串', '看劇心得、萬聖節、主題派對，貼在句子後面就好。', [
+ ('caption', '限動、自介用的一整串', '追 HBO 哈利波特影集、寫心得、主題派對都能用，貼在句子後面就好。', [
   ('入學', '🚂 9¾ 🦉⚡👓'), ('城堡夜晚', '🏰🌙🦉🕯️'), ('追劇', '⚡👓📺🍿'), ('魔法課', '🪄📜🧪🔮'), ('飛行課', '🧹💨☁️'), ('飛龍', '🐉🔥🥚'),
   ('分隔線・閃電', '─── ϟ ───'), ('分隔線・魔法', '✧･ﾟ ⚯ ϟ ﾟ･✧')]),
 ]
@@ -82,15 +82,17 @@ def raw(name, t, code):
             f'<button type="button" class="mk-save" data-save="{E(name)}">存成圖片</button></div>')
 
 
-# 咒語：英文、台灣譯名、效果。魔法字體由 main.js 換成 Unicode 花體字
+# 咒語：英文、台灣譯名（以皇冠文化「咒語一點靈」頁為準；Protego 該頁沒有，用遊戲繁中版）、效果。魔法字體由 main.js 換成 Unicode 花體字
 SPELLS = [
- ('Lumos', '路摸思', '點亮魔杖'), ('Nox', '吶剋斯', '熄滅光芒'), ('Expecto Patronum', '疾疾，護法現身', '召喚守護靈'), ('Expelliarmus', '去去，武器走', '繳械'),
- ('Wingardium Leviosa', '溫咖癲啦唯啊薩', '漂浮'), ('Accio', '速速前', '召喚東西'), ('Alohomora', '阿咯哈姆拉', '開鎖'), ('Reparo', '復復修', '修復'),
- ('Riddikulus', '叱叱，荒唐', '把可怕的變好笑'), ('Protego', '破心護', '擋住攻擊'), ('Stupefy', '咄咄失', '昏迷'), ('Silencio', '默默靜', '安靜'),
- ('Obliviate', '空空，遺忘', '忘記這件事'), ('Scourgify', '滅滅淨', '清潔'), ('Finite Incantatem', '止止，魔咒消', '解除魔咒'),
+ ('Lumos', '路摸思', '點亮魔杖'), ('Nox', '吶喀嘶', '熄滅光芒'), ('Expecto Patronum', '疾疾，護法現身', '召喚護法'), ('Expelliarmus', '去去，武器走', '繳械'),
+ ('Wingardium Leviosa', '溫咖癲啦唯啊薩', '讓東西飛起來'), ('Accio', '速速前', '召喚東西'), ('Alohomora', '阿咯哈呣啦', '開門'), ('Reparo', '復復修', '修好壞掉的東西'),
+ ('Riddikulus', '叱叱，荒唐', '把可怕的變好笑'), ('Protego', '破心護', '擋住攻擊'), ('Stupefy', '咄咄失', '讓對方昏過去'), ('Quietus', '噓噓靜', '安靜'),
+ ('Obliviate', '空空，遺忘', '忘記這件事'), ('Tergeo', '哆哆潔', '清除污漬'), ('Finite Incantatem', '止止止，魔咒消', '解除魔法'), ('Episkey', '復復元', '治好小傷'),
+ ('Aguamenti', '水水噴', '變出水'), ('Orchideous', '噗噗蘭', '變出一束花'), ('Sonorus', '哄哄響', '放大聲音'), ('Reducio', '啾啾縮', '縮小'),
+ ('Geminio', '雙雙製', '複製一個'), ('Levicorpus', '倒倒吊', '倒吊起來'), ('Petrificus Totalus', '整整，石化', '全身動不了'), ('Rictusempra', '哩吐三卜啦', '搔癢'),
 ]
 FONTS = [('script', '𝓛 花體'), ('fraktur', '𝕷 哥德'), ('serif', '𝑳 古書'), ('plain', 'L 一般')]
-NAV = [('stacked', '原版疊字'), ('words', '咒語'), ('house', '學院'), ('patronus', '守護靈'), ('spell', '施法'), ('glasses', '眼鏡閃電'), ('owl', '貓頭鷹'), ('caption', '限動整串'), ('big', '大圖'), ('mix', '做小動物')]
+NAV = [('mine', '★ 我的'), ('stacked', '原版疊字'), ('words', '咒語'), ('house', '學院'), ('patronus', '護法'), ('spell', '施法'), ('glasses', '眼鏡閃電'), ('owl', '貓頭鷹'), ('caption', '限動整串'), ('big', '大圖'), ('mix', '做小動物')]
 ORDER = ['house', 'patronus', 'spell', 'wand', 'glasses', 'owl', 'caption']
 ANIMALS = [('bunny', '兔兔'), ('cat', '貓咪'), ('bear', '熊熊'), ('owl', '貓頭鷹')]
 FACES = [('o-o', '圓眼鏡'), ('⚯', '細眼鏡'), ('•ᴗ•', '開心'), ('-ᴗ-', '瞇眼')]
@@ -131,17 +133,18 @@ def main():
               '<div class="mk-list mk-wide" data-sec="stacked">' + ''.join(raw(*r) for r in RAW_LONG) + '</div></section>\n')
     words = ''.join(
         f'<div class="mk-w"><p>{E(k)}</p><button type="button" data-en="{E(e)}">{E(e)}</button><button type="button" data-zh="{E(z)}">{E(z)}</button></div>' for e, z, k in SPELLS)
-    wordsec = ('<section class="mk-sec" id="words" aria-labelledby="mk-h-words"><div class="mk-hd"><h2 id="mk-h-words">咒語：一般字和魔法字體</h2>'
-               '<p>選字體，再點咒語就複製。中文字沒有花體，可以加上星光。</p></div>'
+    wordsec = ('<section class="mk-sec" id="words" aria-labelledby="mk-h-words"><div class="mk-hd"><h2 id="mk-h-words">哈利波特咒語大全：中英對照＋魔法字體</h2>'
+               '<p>' f'{len(SPELLS)} 個常見咒語，中文是台灣版譯名。先選字體，再點咒語就複製。中文字沒有花體，可以加上星光。</p></div>'
                '<div class="mk-seg" role="group" aria-label="英文字體">' + ''.join(f'<button type="button" data-font="{k}" aria-pressed="{"true" if x == 0 else "false"}">{l}</button>' for x, (k, l) in enumerate(FONTS)) +
                '<button type="button" data-star aria-pressed="false">✧ 加星光</button></div>'
                f'<div class="mk-words">{words}</div></section>\n')
     nav = '<nav class="mk-nav" aria-label="分類">' + ''.join(f'<a href="#{k}">{v}</a>' for k, v in NAV) + '</nav>'
     n = sum(len(s[3]) for s in SECTIONS) + len(BIG)
     top = f'''<!-- 由 make_top.py 產生，請勿手改 -->
-<h1><span class="hl">魔法顏文字</span>和咒語，一鍵複製</h1>
-<p class="lead">哈利波特風的眼鏡閃電、學院、守護靈和咒語。點一下就複製，貼到 LINE、IG、Threads。</p>
-<div class="mk-quick mk-list" data-sec="top">{''.join(btn(a, b) for a, b in [('眼鏡＋閃電', '⚯ ϟ'), ('月台', '[ 9¾ ]'), ('獅子圍巾', '🟥🟨🟥🟨🟥🟨'), ('守護靈', '✧･ﾟ🦌･ﾟ✧'), ('送信的貓頭鷹', '(◉Θ◉)っ✉'), ('戴眼鏡施咒', '(o-o)⊃━☆ﾟ.*ϟ')])}</div>
+<h1><span class="hl">魔法顏文字</span>：<span class="nb">哈利波特咒語、</span><span class="nb">符號一鍵複製</span></h1>
+<p class="lead">追 HBO 哈利波特影集時用得到的眼鏡閃電、9¾、四學院、護法和咒語。點一下就複製，貼到 LINE、IG、Threads。</p>
+<div class="mk-quick mk-list" data-sec="top">{''.join(btn(a, b) for a, b in [('眼鏡＋閃電', '⚯ ϟ'), ('月台', '[ 9¾ ]'), ('獅子圍巾', '🟥🟨🟥🟨🟥🟨'), ('公鹿護法', '✧･ﾟ🦌･ﾟ✧'), ('送信的貓頭鷹', '(◉Θ◉)っ✉'), ('戴眼鏡施咒', '(o-o)⊃━☆ﾟ.*ϟ')])}</div>
+<section id="mine" class="mk-mine" aria-label="最近用過和我的收藏"><div class="mk-seg" role="group" aria-label="切換清單"><button type="button" data-mine="recent" aria-pressed="true">最近用過</button><button type="button" data-mine="fav" aria-pressed="false">我的收藏</button></div><div class="mk-strip"></div></section>
 {nav}
 {rawsec}{wordsec}{secs}<section class="mk-sec" id="mix" aria-labelledby="mk-h-mix"><div class="mk-hd"><h2 id="mk-h-mix">做一隻魔法小動物</h2><p>選動物、表情和手上的東西。</p></div>
 <div class="mk-mix" data-copied="已複製" data-fail="複製失敗，請長按選取">
