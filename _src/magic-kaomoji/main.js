@@ -108,6 +108,19 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
     }
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,fb); else fb();
   }
+  /* 魔法字體：把英文字母換成 Unicode 的數學字母，貼到哪裡都還是文字 */
+  var FONT={script:0x1D4D0,fraktur:0x1D56C,serif:0x1D468}, font='script', star=false;
+  function styled(t){
+    var b=FONT[font]; if(!b) return t;
+    return t.replace(/[A-Za-z]/g,function(c){var n=c.charCodeAt(0);return String.fromCodePoint(b+(n>96?n-71:n-65))});
+  }
+  function glow(t){return star?'✧･ﾟ'+t+'･ﾟ✧':t}
+  function drawWords(){
+    $$('[data-en]').forEach(function(b){b.textContent=glow(styled(b.dataset.en));b.setAttribute('aria-label','複製 '+b.dataset.en)});
+    $$('[data-zh]').forEach(function(b){b.textContent=glow(b.dataset.zh)});
+    $$('[data-font]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.font===font))});
+    $('[data-star]').setAttribute('aria-pressed',String(star));
+  }
   /* 把按鈕上的向量圖轉成透明 PNG：手機開分享選單（可存到照片），電腦直接下載 */
   var ink='#111111';
   function saveImage(b){
@@ -145,17 +158,34 @@ var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
       return draw();
     }
     if(b.dataset.save) return saveImage(b);
+    if(b.dataset.font){font=b.dataset.font;return drawWords()}
+    if('star' in b.dataset){star=!star;return drawWords()}
+    if(b.dataset.en||b.dataset.zh){
+      $$('.on').forEach(function(x){if(x!==toastEl) x.classList.remove('on')}); b.classList.add('on');
+      return copy(b.textContent,b.dataset.en?'words-'+font:'words-zh');
+    }
     if(b.dataset.ink){
       ink=b.dataset.ink; $$('[data-ink]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
       $('#stacked').classList.toggle('dark',ink==='#ffffff'); return;
     }
     if(b.closest('.mk-list')){
-      $$('.mk-list .on').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+      $$('.on').forEach(function(x){if(x!==toastEl) x.classList.remove('on')}); b.classList.add('on');
       return copy(b.dataset.c,b.closest('.mk-list').dataset.sec);
     }
     ['n','f','i','m'].forEach(function(k){if(k in b.dataset) st[k]=b.dataset[k]});
     draw();
   });
   $$('details').forEach(function(d,i){d.addEventListener('toggle',function(){if(d.open) hyTool.event('faq_open',{option:'q'+(i+1)})})});
-  draw();
+  /* 分類捷徑：捲到哪一區就標出哪一個 */
+  var nav=$('.mk-nav'), links=$$('.mk-nav a');
+  function mark(){
+    var cur=null, y=nav.getBoundingClientRect().bottom+48;
+    links.forEach(function(a){if(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<=y) cur=a});
+    if(cur===mark.last) return; mark.last=cur;
+    links.forEach(function(a){if(a===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current')});
+    if(cur) nav.scrollTo({left:cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2});
+  }
+  var wait=false;
+  addEventListener('scroll',function(){if(wait) return;wait=true;setTimeout(function(){wait=false;mark()},90)},{passive:true});
+  drawWords(); draw(); mark();
 })();

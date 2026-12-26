@@ -2,7 +2,7 @@
 .mk{--rice:#faf5ea;--acc:#4a3f73;--sel:#ebe6f5;--hair:#e4dccb;--kao:"PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif}
 .mk .lead{color:var(--sub);margin:0 0 16px;max-width:660px}
 .mk button{font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.mk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.mk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .mk-list button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:76px;border:1px solid var(--hair);border-radius:6px;background:#fff;padding:10px 6px}
 .mk-g{font-family:var(--kao);font-size:19px;line-height:1.35;white-space:pre;text-align:left;max-width:100%}
 .mk-list small{font-size:12px;color:var(--sub)}
@@ -17,29 +17,39 @@
 .mk .mk-copy{background:var(--acc);color:#fff}
 .mk .mk-rand{background:transparent;color:var(--acc)}
 .mk-ctl{padding:18px 16px}
-.mk .mk-t{margin:0 0 6px;font-size:1.15em}
 .mk-row{padding:8px 0}
 .mk-l{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--acc)}
 .mk-o{display:flex;flex-wrap:wrap;gap:6px}
 .mk-o button{min-height:44px;min-width:44px;border:1px solid var(--hair);border-radius:4px;background:#fff;padding:0 12px;font-size:15px}
 .mk-em button{padding:0 6px;font-size:22px;line-height:1}
 .mk-o button[aria-pressed="true"]{background:var(--sel);border-color:var(--acc)}
-.mk-sec{padding:28px 0 6px;scroll-margin-top:16px}
+.mk h1{text-wrap:balance}
+.mk-sec{padding:28px 0 6px;scroll-margin-top:0}
+.mk-sec#stacked{padding-top:20px}
 .mk-hd h2{margin:0;font-size:1.2em;line-height:1.45}
 .mk-hd p{margin:4px 0 12px;color:var(--sub);font-size:14px;max-width:680px}
 .mk-item{display:flex;flex-direction:column;min-width:0;border:1px solid var(--hair);border-radius:6px;overflow:hidden}
-.mk-item:nth-last-child(-n+2){grid-column:span 2}
 .mk .mk-item button{border:0;border-radius:0}
 .mk .mk-item .mk-rawc{flex:1;min-height:92px;width:100%}
 .mk-rawc svg{max-width:100%;height:auto}
 .mk .mk-item .mk-save{display:block;min-height:44px;border-top:1px solid var(--hair);background:var(--rice);color:var(--acc);font-size:14px;font-weight:700}
 .mk-raw.dark .mk-rawc{background:#26223a;color:#fff}
 .mk-raw.dark .mk-rawc small{color:#d9d4ea}
-.mk-color{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;font-size:14px}
-.mk-color span{color:var(--sub);margin-right:4px}
-.mk-color button{min-height:44px;padding:0 14px;border:1px solid var(--hair);border-radius:4px;background:#fff}
-.mk-color button[aria-pressed="true"]{background:var(--sel);border-color:var(--acc)}
-@media(hover:hover){.mk-list>button:hover,.mk-o button:hover{background:var(--rice)}}
+.mk-raw .mk-wide{margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.mk-seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mk-seg button{min-height:44px;padding:0 14px;border:1px solid var(--hair);border-radius:22px;background:#fff;font-size:14px}
+.mk-seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.mk-nav{position:sticky;top:0;z-index:6;display:flex;gap:4px;overflow-x:auto;margin:0 -20px;padding:6px 20px;background:#fff;border-bottom:1px solid var(--hair);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mk-nav::-webkit-scrollbar{display:none}
+.mk .mk-nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:22px;color:var(--sub);font-size:14px;text-decoration:none}
+.mk .mk-nav a[aria-current]{background:var(--sel);color:var(--acc);font-weight:700}
+.mk-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px}
+.mk-w{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);border:1px solid var(--hair);border-radius:6px;overflow:hidden}
+.mk-w p{grid-column:1/-1;margin:0;padding:6px 12px 0;font-size:12px;color:var(--sub)}
+.mk-w button{min-height:52px;border:0;background:#fff;padding:4px 12px 8px;text-align:left;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.mk-w button+button{border-left:1px dotted var(--hair);font-size:15px}
+.mk-w button.on{background:var(--sel)}
+@media(hover:hover){.mk-list>button:hover,.mk-w button:hover,.mk-o button:hover{background:var(--rice)}}
 @media(max-width:430px){.mk-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-g{font-size:16px}.mk-list[data-sec="wand"] .mk-g{font-size:14px}}
 @media(min-width:800px){.mk-mix{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .mk>.art{margin-top:30px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
