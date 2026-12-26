@@ -198,3 +198,9 @@ button:disabled{opacity:1;cursor:default;color:var(--ink-2)}
 #mineList li>div{flex:1 1 260px}
 a.btn.ghost{font-size:13px;border-color:var(--rule-2);color:var(--ink-2)}
 #myPostList .btn,#myPostList button{flex:0 0 auto}
+#group-guide{scroll-margin-top:12px}
+#more{border-top:1px solid var(--rule);border-bottom:0;margin-top:14px;padding-bottom:0}
+#more summary{min-height:44px;align-items:center}
+.agree ol{padding-left:1.4em}
+.agree ol .url{background:var(--paper);margin:8px 0}
+#human:not(:empty){min-height:65px}

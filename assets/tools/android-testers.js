@@ -4,7 +4,9 @@
 (function(){
   "use strict";
   /* 公開名單後端：_src/android-testers/worker/。TERMS 要和 worker 的 TERMS、頁面上的約定日期一致 */
-  var API=location.hostname==="localhost"?"http://localhost:8787":"https://testers-api.knittinghiyori.com",TERMS="2026-12-25";
+  var API=location.hostname==="localhost"?"http://localhost:8787":"https://testers-api.knittinghiyori.com",TERMS="2026-12-26";
+  /* Cloudflare 真人驗證的公開代號；本機用官方測試代號 */
+  var TS_KEY=location.hostname==="localhost"?"1x00000000000000000000AA":"TURNSTILE_SITE_KEY";
   var TOOL="app_testers",BASE="https://tools.knittinghiyori.com/android-app-testers/",JOIN=BASE+"join/";
   var DEBUG=location.search.indexOf("hy_debug=1")>-1,NL="\n";
   var started=false,resulted=false,toastT=null;
@@ -59,7 +61,8 @@
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
   var ERR={need_agree:"請先勾選同意刊登約定",bad_input:"資料不完整，請回上面檢查 App 名稱、套件名稱和群組",banned_word:"內容有不能刊登的字詞，請看刊登約定",past_date:"招募日期已經過了，請改成今天以後",
-    too_many:"今天的次數用完了，請明天再試",exists:"這個 App 已經在名單上。要修改的話，請打開當初存的管理連結",removed:"這個 App 已被站方刪除，不能再刊登",wrong_key:"管理連結不對，請確認有沒有複製完整",not_found:"這則已經不在名單上了"};
+    too_many:"今天的次數用完了，請明天再試",has_link:"介紹裡不能放網址，測試員會從群組和 Google Play 連結加入",exists:"這個 App 已經在名單上。是你刊登的，請打開管理連結，或填當初那個群組再試一次；是別人冒用的，請到名單按「檢舉」",
+    need_human:"請先完成真人驗證",group_code:"群組說明裡還找不到確認碼。確認有按儲存，等 1 分鐘再試",group_private:"讀不到這個群組。請確認網址沒打錯，而且設定成網路上任何人都能加入",group_busy:"Google 群組暫時連不上，請過幾分鐘再試",full:"今天的刊登名額滿了，請明天再來。邀請頁和文案現在就能用",removed:"這個 App 已被站方刪除，不能再刊登",wrong_key:"管理連結不對，請確認有沒有複製完整",not_found:"這則已經不在名單上了"};
   function api(path,body){
     var opt=body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{};
     return fetch(API+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw {code:j.error};return j})});
@@ -123,13 +126,13 @@
 
   /* ================= 開發者頁 ================= */
   function devPage(){
-    var KEY="hy_app_testers_dev",IDS=["fName","fTag","fCat","fWhy","fPkg","fGroup","fT1","fT2","fT3","fQty","fOs","fUntil"],form=$("aptForm"),current="social";
+    var KEY="hy_app_testers_dev",IDS=["fName","fTag","fCat","fWhy","fPkg","fGroup","fT1","fT2","fT3","fQty","fOs","fUntil","fHave"],form=$("aptForm"),current="social";
     function val(id){return $(id).value}
     function read(){
       var rw=[];each(form.querySelectorAll("[name=rw]:checked"),function(x){rw.push(x.value)});
       return {name:clean(val("fName"),40),tag:clean(val("fTag"),80),pkg:parsePkg(val("fPkg")),group:parseGroup(val("fGroup")),rewards:rw,
         qty:rw.indexOf("code")>-1?Math.min(500,Math.max(0,parseInt(val("fQty"),10)||0)):0,os:clean(val("fOs"),20),until:val("fUntil"),
-        cat:val("fCat"),why:clean(val("fWhy"),100),tasks:["fT1","fT2","fT3"].map(function(i){return clean(val(i),50)}),have:val("cNow")===""?null:parseInt(val("cNow"),10)||0};
+        cat:val("fCat"),why:clean(val("fWhy"),100),tasks:["fT1","fT2","fT3"].map(function(i){return clean(val(i),50)}),have:val("fHave")===""?null:parseInt(val("fHave"),10)||0};
     }
     function gifts(o,en){
       var out=o.rewards.map(function(k){return "・"+(en?REWARDS_EN[k]:rewardText(k,o))});
@@ -178,7 +181,10 @@
       if(Array.isArray(d.rw))each(form.querySelectorAll("[name=rw]"),function(x){x.checked=d.rw.indexOf(x.value)>-1});
     });
     function qty(){$("qtyBox").hidden=!form.querySelector("[name=rw][value=code]").checked}
-    qty();
+    /* 選填欄位有內容就先打開，免得漏看 */
+    function more(){$("more").open=["fTag","fWhy","fOs","fUntil","fT1","fT2","fT3"].some(function(i){return !!val(i)})}
+    qty();more();
+    $("fHave").addEventListener("input",function(){$("cNow").value=this.value;$("cNow").dispatchEvent(new Event("input"))});
     form.addEventListener("input",function(){firstTouch();qty();store();render()});
     form.addEventListener("submit",function(ev){
       ev.preventDefault();firstTouch();
@@ -199,14 +205,14 @@
 
     /* 公開名單：拿著管理連結的人才能改或下架。鑰匙放在 # 後面，不會送到網頁伺服器；後端只存轉換過的代號 */
     safe(function(){
-      var PK="hy_app_testers_posts",posts=load(PK,[]);if(!Array.isArray(posts))posts=[];
+      var PK="hy_app_testers_posts",posts=load(PK,[]),cur=null,pend=load("hy_app_testers_pend",{}),token="",tsId=null;if(!Array.isArray(posts))posts=[];
       var link=function(q){return BASE+"#m="+q.id+"."+q.key};
       function fill(a){
         var o=normalize(a);if(!o)return;
-        var v={fName:o.name,fTag:o.tag,fCat:o.cat,fWhy:o.why,fPkg:o.pkg,fGroup:o.group,fT1:o.tasks[0],fT2:o.tasks[1],fT3:o.tasks[2],fQty:o.qty||20,fOs:o.os,fUntil:o.until};
-        IDS.forEach(function(i){$(i).value=v[i]});if(o.have!=null){$("cNow").value=o.have;$("cNow").dispatchEvent(new Event("input"))}
+        var v={fName:o.name,fTag:o.tag,fCat:o.cat,fWhy:o.why,fPkg:o.pkg,fGroup:o.group,fT1:o.tasks[0],fT2:o.tasks[1],fT3:o.tasks[2],fQty:o.qty||20,fOs:o.os,fUntil:o.until,fHave:o.have==null?"":o.have};
+        IDS.forEach(function(i){$(i).value=v[i]});more();if(o.have!=null){$("cNow").value=o.have;$("cNow").dispatchEvent(new Event("input"))}
         each(form.querySelectorAll("[name=rw]"),function(x){x.checked=o.rewards.indexOf(x.value)>-1});
-        qty();store();$("aptOut").hidden=false;render();$("postBtn").textContent="更新刊登內容";
+        qty();store();$("aptOut").hidden=false;render();
       }
       /* 打開管理連結或按「修改」：讀回目前的內容 */
       function edit(id,key,el){
@@ -214,7 +220,7 @@
         api("/mine",{id:id,key:key}).then(function(j){
           posts=posts.filter(function(q){return q.pkg!==j.app.pkg});posts.push({id:id,key:key,pkg:j.app.pkg,name:j.app.name,until:j.app.until});save(PK,posts);draw();
           if(j.expired)j.app.until="";
-          fill(j.app);say.textContent=(j.hidden?"這則因為多人檢舉，目前暫時隱藏。":"")+(j.expired?"這則已經到期，更新後會重新出現在名單上。":"")+"已讀回「"+j.app.name+"」。在下面改好，再按「更新刊登內容」。";
+          fill(j.app);setCur({id:id,key:key,name:j.app.name});say.textContent=(j.hidden?"這則因為多人檢舉，目前暫時隱藏。":"")+(j.expired?"這則已經到期，更新後會重新出現在名單上。":"")+"已讀回「"+j.app.name+"」。在下面改好，再按「更新刊登內容」。";
           say.scrollIntoView({block:"start"});track("apt_manage",{result:"ok"});
         },function(e){say.textContent=why(e);if(el)el.scrollIntoView({block:"nearest"});track("apt_manage",{result:"error"})});
       }
@@ -235,19 +241,64 @@
           });
           li.appendChild(x);ul.appendChild(li)});
       }
+      /* 第一次刊登：拿確認碼 → 放進群組說明 → 真人驗證 → 刊登。修改：有鑰匙就直接更新，換群組才要再確認 */
+      function setCur(c){
+        cur=c;$("postBtn").textContent=c?"更新刊登內容":"下一步：確認群組是你的";$("curBox").hidden=!c;$("proof").hidden=true;$("postErr").textContent="";
+        if(c)$("curName").textContent=c.name;
+      }
+      function check(){
+        var er=$("postErr"),o=normalize(read());er.textContent="";$("proofErr").textContent="";
+        if(!o){er.textContent=ERR.bad_input;return null}
+        if(!$("agree").checked){er.textContent=ERR.need_agree;$("agree").focus();return null}
+        return o;
+      }
+      function proof(o){
+        var b={group:o.group};if(cur)b.key=cur.key;else if(pend.group===o.group)b.key=pend.key;
+        return api("/start",b).then(function(j){
+          pend={group:o.group,key:j.key};save("hy_app_testers_pend",pend);
+          $("proofCode").textContent=j.code;$("proofLink").href="https://groups.google.com/g/"+encodeURIComponent(o.group)+"/settings";
+          $("proof").hidden=false;$("proof").scrollIntoView({block:"nearest"});if(!cur)human();
+        });
+      }
+      /* 真人驗證只在需要時才載入 */
+      function human(){
+        var go=function(){if(tsId!=null){window.turnstile.reset(tsId);return}tsId=window.turnstile.render("#human",{sitekey:TS_KEY,callback:function(t){token=t},"expired-callback":function(){token=""}})};
+        if(window.turnstile){go();return}
+        var c=document.createElement("script");c.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";c.async=true;c.onload=go;
+        c.onerror=function(){$("proofErr").textContent="真人驗證載入失敗。請暫時關掉擋廣告工具，再重新整理"};document.head.appendChild(c);
+      }
+      function send(o,btn,el){
+        var b={agree:TERMS,app:o,website:$("website").value};
+        if(cur){b.id=cur.id;b.key=cur.key}else{b.key=pend.key;b.human=token}
+        btn.disabled=true;el.textContent="";
+        api("/post",b).then(function(j){
+          btn.disabled=false;token="";pend={};save("hy_app_testers_pend",pend);
+          posts=posts.filter(function(q){return q.id!==j.id});var me={id:j.id,key:j.key,pkg:o.pkg,name:o.name,until:j.until};posts.push(me);save(PK,posts);draw();setCur(me);
+          $("postDone").hidden=false;$("postMsg").textContent=j.hidden?"內容已更新。這則因為多人檢舉，目前暫時隱藏。":(j.updated?"已更新，名單上馬上看得到。":"已刊登，名單上馬上看得到。群組說明裡的確認碼可以刪掉了。請到下面「我刊登的 App」把管理連結寄給自己，之後換手機也能回來修改。");
+          $("postDone").scrollIntoView({block:"nearest"});track("apt_submit",{result:j.updated?"updated":"new"});
+        },function(e){
+          btn.disabled=false;token="";var c=e?e.code:"";
+          if(cur){if(c==="group_code"){proof(o).then(function(){$("proofErr").textContent="你換了群組，請再確認一次新群組是你的"},function(x){el.textContent=why(x)});return}}
+          else if(tsId!=null)window.turnstile.reset(tsId);
+          el.textContent=why(e);
+        });
+      }
       $("postBtn").addEventListener("click",function(){
-        var er=$("postErr"),btn=this,o=normalize(read());er.textContent="";
-        if(!o){er.textContent=ERR.bad_input;return}
-        if(!$("agree").checked){er.textContent=ERR.need_agree;$("agree").focus();return}
-        var mine=posts.filter(function(q){return q.pkg===o.pkg})[0],body={agree:TERMS,app:o,website:$("website").value};
-        if(mine)body.key=mine.key;
-        btn.disabled=true;
-        api("/post",body).then(function(j){
-          posts=posts.filter(function(q){return q.pkg!==o.pkg});posts.push({id:j.id,key:j.key,pkg:o.pkg,name:o.name,until:j.until});save(PK,posts);draw();btn.disabled=false;
-          $("postDone").hidden=false;$("postMsg").textContent=j.hidden?"內容已更新。這則因為多人檢舉，目前暫時隱藏。":(j.updated?"已更新，名單上馬上看得到。":"已刊登，名單上馬上看得到。請到下面「我刊登的 App」把管理連結寄給自己，之後換手機也能回來修改。");
-          track("apt_submit",{result:j.updated?"updated":"new"});
-          btn.textContent="更新刊登內容";
-        },function(e){btn.disabled=false;er.textContent=why(e)});
+        var o=check(),btn=this;if(!o)return;
+        if(!cur){var m=posts.filter(function(q){return q.pkg===o.pkg})[0];if(m)setCur(m)}
+        if(cur){send(o,btn,$("postErr"));return}
+        btn.disabled=true;proof(o).then(function(){btn.disabled=false},function(e){btn.disabled=false;$("postErr").textContent=why(e)});
+      });
+      $("proofCopy").addEventListener("click",function(){copyText($("proofCode").textContent,"已複製確認碼")});
+      $("proofBtn").addEventListener("click",function(){
+        var o=check();if(!o)return;
+        if(pend.group!==o.group){proof(o).then(function(){$("proofErr").textContent="群組改過了，請貼上新的確認碼"},function(e){$("proofErr").textContent=why(e)});return}
+        if(!cur){if(!token){$("proofErr").textContent=ERR.need_human;return}}
+        send(o,this,$("proofErr"));
+      });
+      $("newPost").addEventListener("click",function(){
+        setCur(null);IDS.forEach(function(i){$(i).value=i==="fCat"?"other":(i==="fQty"?"20":(i==="fHave"?"0":""))});$("cNow").value="0";$("cNow").dispatchEvent(new Event("input"));
+        $("agree").checked=false;$("postDone").hidden=true;$("aptOut").hidden=true;store();form.scrollIntoView({block:"start"});$("fName").focus({preventScroll:true});
       });
       draw();
       function open(h){var m=/^([0-9a-f]{12})\.([0-9a-f]{24})$/.exec(h||"");if(m)edit(m[1],m[2]);else if(h){$("mngMsg").hidden=false;$("mngMsg").textContent=ERR.wrong_key}}
@@ -258,7 +309,7 @@
     /* 日期 */
     safe(function(){
       var n=$("cNow"),s=$("cStart"),dk=load("hy_app_testers_dates",{});
-      s.value=day(dk.s)?dk.s:"";if(dk.n!=null)n.value=dk.n;
+      s.value=day(dk.s)?dk.s:"";n.value=$("fHave").value||"0";
       function draw(){
         var c=Math.min(99,Math.max(0,parseInt(n.value,10)||0)),d=day(s.value),box=$("seats");box.textContent="";
         for(var i=0;i<12;i++)box.appendChild(mk("i",i<c?"on":""));
@@ -269,34 +320,8 @@
         [[0,"第 12 位加入（第 1 天）","寄歡迎信，說清楚 14 天內不要退出"],[2,"第 3 天","寄關心信，找出還沒打開的人，太安靜就先補人"],[7,"第 8 天","寄中途信，附上這週修好的東西"],[14,"最快可以申請正式版","先看 Play 管理中心的顯示，再整理測試回饋送出"],[21,"審核大約有結果","Google 說通常 7 天內，有時更久"]].forEach(function(r){
           var tr=mk("tr");tr.appendChild(mk("td","num",md(plus(d,r[0]))));var td=mk("td");td.appendChild(mk("b","",r[1]));td.appendChild(mk("small","",r[2]));tr.appendChild(td);tb.appendChild(tr)});
       }
-      function ch(){firstTouch();render();save("hy_app_testers_dates",{n:n.value,s:s.value});draw()}
-      n.addEventListener("input",ch);s.addEventListener("input",ch);draw();
-    });
-
-    /* 兌換碼：只在畫面上處理，不儲存 */
-    safe(function(){
-      var mode="group";
-      function codes(){
-        var seen={};
-        return $("codes").value.split(/[\s,;"']+/).filter(function(x){
-          if(!/^[A-Za-z0-9]{16,30}$/.test(x))return false;if(!/\d/.test(x))return false;
-          if(seen[x])return false;seen[x]=1;return true});
-      }
-      function draw(){
-        var c=codes(),name=clean(val("fName"),40)||"【App 名稱】",end=day($("codeEnd").value),out="";
-        var due=end?"請在 "+end.getFullYear()+"/"+(end.getMonth()+1)+"/"+end.getDate()+" 前兌換。":"請在【兌換期限】前兌換。";
-        var how="怎麼兌換："+NL+"1. 用手機點連結，確認登入的是你自己的 Google 帳號，按「兌換」"+NL+"2. 兌換完，打開一次 App，完整版才會出現"+NL+due;
-        var url=function(x){return "https://play.google.com/redeem?code="+x};
-        $("codeCount").textContent=c.length?"讀到 "+c.length+" 組代碼":"還沒讀到代碼。直接把 CSV 內容貼進來就可以。";
-        $("codeOut").hidden=!c.length;if(!c.length)return;
-        if(mode==="group")out="主旨：「"+name+"」測試夥伴的完整版兌換碼"+NL+NL+"各位測試夥伴好："+NL+NL+"謝謝你陪我測滿 14 天。下面有 "+c.length+" 組兌換碼，一人用一組就好 🙏"+NL+"看到「已使用」代表別人先用了，請換下一組。全部都不行就回信給我。"+NL+NL+c.map(function(x,i){return (i+1)+". "+url(x)}).join(NL)+NL+NL+how;
-        else out=c.map(function(x,i){return "── 第 "+(i+1)+" 封 ──"+NL+"嗨！謝謝你陪「"+name+"」測滿 14 天，這是你的完整版兌換碼："+NL+url(x)+NL+NL+how}).join(NL+NL);
-        $("codeLetter").value=out;
-      }
-      $("codes").addEventListener("input",function(){firstTouch();draw()});$("codeEnd").addEventListener("input",draw);$("fName").addEventListener("input",draw);
-      each(document.querySelectorAll("[data-mode]"),function(b){b.addEventListener("click",function(){mode=b.getAttribute("data-mode");each(document.querySelectorAll("[data-mode]"),function(x){x.setAttribute("aria-pressed",String(x===b))});draw()})});
-      $("copyCodes").addEventListener("click",function(){copyText($("codeLetter").value);track("export",{method:"copy_text",option:"codes_"+mode})});
-      draw();
+      function ch(){firstTouch();render();save("hy_app_testers_dates",{s:s.value});draw()}
+      n.addEventListener("input",function(){$("fHave").value=n.value;store();ch()});s.addEventListener("input",ch);draw();
     });
   }
 
@@ -333,7 +358,7 @@
         $("mine").scrollIntoView({block:"start"});if(!resulted){resulted=true;track("tool_result",{option:"joined",source:src})}});
       c.appendChild(b);if(src==="board")c.appendChild(manage(o));return c;
     }
-    /* 檢舉或刪除：刊登的人貼自己的管理連結，站方用總刪除碼 */
+    /* 檢舉或刪除：刊登的人貼自己的管理連結，站方用自己電腦上的 admin.mjs，不走網頁 */
     function manage(o){
       var d=mk("details","mng"),id="m"+o.id;d.appendChild(mk("summary","","檢舉或刪除"));
       var l=mk("label","","這個 App 有什麼問題？"),s=mk("select");l.htmlFor=id;s.id=id;
@@ -400,6 +425,17 @@
     each(document.querySelectorAll("[data-f]"),function(b){b.addEventListener("click",function(){
       firstTouch();flt=b.getAttribute("data-f");each(document.querySelectorAll("[data-f]"),function(x){x.setAttribute("aria-pressed",String(x===b))});drawBoard();track("apt_filter",{option:flt})})});
     $("fltCat").addEventListener("change",function(){firstTouch();cat=this.value;drawBoard();track("apt_filter",{option:"cat_"+cat})});
+    /* iPhone 不能參加；LINE、Facebook 這類內建瀏覽器常常不能登入 Google，也會丟掉進度 */
+    safe(function(){
+      var ua=navigator.userAgent,box=$("envWarn"),ios=/iPhone|iPad|iPod/.test(ua),line=/ Line\//.test(ua),inapp=line||/FBAN|FBAV|Instagram|Barcelona|Threads|MicroMessenger|; wv\)/.test(ua);
+      if(!(ios||inapp))return;
+      box.hidden=false;track("apt_env",{option:ios?"ios":"inapp"});
+      if(ios){box.appendChild(mk("p","","你現在用的是 iPhone 或 iPad，這裡的 App 要用 Android 手機或平板才能測試。可以先把網址存下來，改用 Android 打開。"))}
+      else box.appendChild(mk("p","","你現在是在別的 App 裡打開這頁，可能登不進 Google，14 天進度也可能不見。請改用 Chrome 打開。"));
+      var r=mk("div","btns");
+      if(line){if(!ios){var a=mk("a","btn go","用瀏覽器打開");a.href=location.pathname+"?openExternalBrowser=1"+location.hash;a.setAttribute("data-google-vignette","false");r.appendChild(a)}}
+      var c=mk("button","","複製這頁網址");c.type="button";c.addEventListener("click",function(){copyText(location.href,"已複製，到 Chrome 貼上")});r.appendChild(c);box.appendChild(r);
+    });
     drawMine();drawInvite();drawBoard();
     window.addEventListener("hashchange",drawInvite);
     $("boardEmpty").hidden=true;$("boardLoad").hidden=false;
