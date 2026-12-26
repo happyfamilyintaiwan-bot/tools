@@ -43,6 +43,9 @@ h1{font:900 82px/1.15 "Noto Serif CJK TC","Noto Serif TC",serif;margin-top:18px;
 .frame img{height:100%;width:auto;display:block}
 '''
 
+# 日文用日文字型，標點位置才對
+JA_CSS = 'body{font-family:"Noto Sans CJK JP","Hiragino Sans",sans-serif}h1{font-family:"Noto Serif CJK JP","Hiragino Mincho ProN",serif}'
+
 
 def bar(lang, url):
     return (f'<div class="bar"><div class="brand"><img src="data:image/webp;base64,{LOGO}">'
@@ -69,10 +72,12 @@ def jobs():
     for t in B.DATA:
         if t.get('src'):
             M = json.loads((ROOT / '_src' / t['src'] / 'meta.json').read_text(encoding='utf-8'))
+            if M.get('og_custom'):  # 分享圖是另外設計的，不要用版型蓋掉
+                continue
             for lang in M.get('langs', B.ORDER):
                 L = M['lang'][lang]
                 cat = B.LANGS[lang]['cats'][t['cats'][0]]
-                yield (ROOT / 'assets' / 'og' / f'{t["id"]}-{lang}.png', lang,
+                yield (ROOT / 'assets' / 'og' / f'{t["id"]}-{lang}{B.og_ver(M, lang)}.png', lang,
                        card(lang, L['name'], B.names(t, lang)[1], host + B.LANGS[lang]['path'] + M['slug'] + '/',
                             f'No.{B.tool_no(t["id"]):02d} · {cat}'))
         elif t.get('page'):
@@ -96,7 +101,7 @@ def main():
         n = 0
         for out, lang, body in jobs():
             out.parent.mkdir(parents=True, exist_ok=True)
-            pg.set_content(f'<!doctype html><html lang="{B.LANGS[lang]["html_lang"]}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>')
+            pg.set_content(f'<!doctype html><html lang="{B.LANGS[lang]["html_lang"]}"><head><meta charset="utf-8"><style>{CSS}{JA_CSS if lang == "ja" else ""}</style></head><body>{body}</body></html>')
             pg.wait_for_timeout(150)
             pg.screenshot(path=str(out))
             n += 1

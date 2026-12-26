@@ -314,6 +314,12 @@ ICON_LINKS = '\n'.join([
     '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">'])
 
 
+def og_ver(meta, lang):
+    """分享圖版本：meta.json 的 og_ver，字串＝全部語言，物件＝各語言（換圖要換檔名，社群平台才會重抓）"""
+    v = meta.get('og_ver', '')
+    return v.get(lang, '') if isinstance(v, dict) else v
+
+
 def og_tags(img_path, alt, lang='zh'):
     """分享預覽圖（og.py 產生，左上角品牌列＋網址）。檔案不存在就只放 summary 卡"""
     if not (ROOT / img_path.lstrip('/')).exists():
