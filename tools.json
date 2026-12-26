@@ -353,12 +353,12 @@
     "兔兔顏文字、表情組合器、特殊符號，一鍵複製"
    ],
    "en": [
-    "Kaomoji & Symbol Generator",
-    "Bunny kaomoji, a face builder and special symbols, tap to copy"
+    "Kaomoji Copy and Paste",
+    "Cute bunnies, cats, hearts and moods. Tap to copy"
    ],
    "ja": [
-    "顔文字ジェネレーター",
-    "うさぎ顔文字・顔パーツの組み合わせ・特殊記号をワンタップでコピー"
+    "かわいい顔文字コピペ",
+    "ねこ・うさぎの大きいAA、気持ち別の顔文字、顔文字メーカー"
    ], "es": ["Kaomoji para copiar y pegar", "Conejitos, caritas, letras bonitas y símbolos. Toca y copia"],
    "src": "kaomoji",
    "alt": {
@@ -795,6 +795,7 @@
    ],
    "src": "korean-fan-sign"
   },
+  {"id": "magic_kaomoji", "src": "magic-kaomoji", "cats": ["social"], "url": "https://tools.knittinghiyori.com/magic-kaomoji/", "ui": ["zh"], "new": true, "zh": ["魔法顏文字", "哈利波特咒語、眼鏡閃電、四學院和護法符號，點一下就複製"], "en": ["Magic Kaomoji", "Wizard-style glasses, lightning, wands and owls to copy (Chinese UI)"], "ja": ["魔法の顔文字", "めがね、稲妻、杖、フクロウの記号をタップでコピー（中国語UI）"]},
   {"id": "app_promo", "cats": ["work"], "url": "https://tools.knittinghiyori.com/app-promotion-sites/", "ui": ["zh"], "page": "app-promotion-sites", "new": true, "zh": ["App 宣傳網站篩選工具", "App 做好了去哪裡找使用者？挑出收你 App 的台灣和國外網站，還能請 AI 寫介紹文"], "en": ["Where to Promote Your App", "Filter popular launch sites by platform, language and budget, with submission deadlines (Chinese UI)"], "ja": ["アプリ宣伝先さがし", "対応OS・言語・予算から、個人開発アプリを紹介できる人気サイトと締切を確認（中国語UI）"]}
- ]
+]
 }
