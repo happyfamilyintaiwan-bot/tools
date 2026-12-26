@@ -1,6 +1,7 @@
 {
  "tool_id": "magic_kaomoji",
  "slug": "magic-kaomoji",
+ "og_ver": "-2",
  "langs": [
   "zh"
  ],
