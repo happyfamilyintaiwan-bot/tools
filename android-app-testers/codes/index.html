@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Google Play 兌換碼變成一封信｜貼上促銷代碼 CSV，產生兌換連結</title>
+<meta name="description" content="把 Play 管理中心下載的促銷代碼整份貼上，每組變成點了就能兌換的連結，附好兌換教學，直接寄給測試員。代碼只在你的瀏覽器處理，這頁不放廣告和統計。">
+<link rel="canonical" href="https://tools.knittinghiyori.com/android-app-testers/codes/">
+<meta property="og:title" content="Google Play 兌換碼變成一封信｜貼上促銷代碼 CSV，產生兌換連結">
+<meta property="og:description" content="把 Play 管理中心下載的促銷代碼整份貼上，每組變成點了就能兌換的連結，附好兌換教學，直接寄給測試員。代碼只在你的瀏覽器處理，這頁不放廣告和統計。">
+<meta property="og:url" content="https://tools.knittinghiyori.com/android-app-testers/codes/">
+<meta property="og:image" content="https://tools.knittinghiyori.com/android-app-testers/codes/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="編織日和・小工具｜把兌換碼變成一封信">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.knittinghiyori.com/android-app-testers/codes/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/assets/tools/android-testers.css?v=3">
+<meta name="spec-version" content="core-v1.7/tools-v2.6">
+</head>
+<body>
+<div class="k-wrap">
+<!--k-head:start（build.py 產生，請勿手改）-->
+<style>.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16120f;text-decoration:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14.4px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}.kh-brand img{width:40px;height:40px;border-radius:8px;flex:none}.kh-brand:hover{text-decoration:underline;text-underline-offset:4px}@media (max-width:400px){.kh-brand-sub{display:none}}</style><header class="k-head kh-brand-row"><a class="kh-brand" href="/" data-cta="brand_hub" data-cta-type="tool" data-google-vignette="false"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub">・小工具</span></span></a><span class="k-label">No.39 · 工作與行銷</span></header>
+<div class="k-crumbrow" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px"><nav class="k-crumb" aria-label="麵包屑"><a href="/" data-cta="back_hub" data-cta-type="tool" data-google-vignette="false">小工具</a> / 工作與行銷 / <a href="/android-app-testers/" data-cta="back_tool" data-cta-type="tool" data-google-vignette="false">Android 測試員招募工具</a> / 把兌換碼變成一封信</nav></div>
+<!--k-head:end-->
+<main>
+<div class="k-hero"><div class="k-col"><h1>把兌換碼變成一封信</h1>
+<p class="k-lede">貼上兌換碼，拿到可以直接寄給測試員的信。</p></div></div>
+<section style="border-top:0;padding-top:8px"><div class="k-col">
+<p class="note"><b>這頁不放廣告和流量統計，</b>也不能連到外部網站。代碼只在這個畫面處理，不會儲存或上傳，重新整理就不見。</p>
+<div class="grid"><div class="field full"><label for="codes">兌換碼 <small>從 Play 管理中心的促銷代碼下載 CSV，整份貼進來</small></label><textarea id="codes" rows="5" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea></div>
+<div class="field"><label for="codeName">App 名稱</label><input id="codeName" maxlength="40" autocomplete="off"></div>
+<div class="field"><label for="codeEnd">兌換期限</label><input id="codeEnd" type="date"></div></div>
+<p class="rm-note" id="codeCount" aria-live="polite"></p>
+<div id="codeOut" class="stack" hidden>
+<div class="chips" role="group" aria-label="寄送方式"><button type="button" data-mode="group" aria-pressed="true">群組寄一封</button><button type="button" data-mode="each" aria-pressed="false">一人一封</button></div>
+<textarea id="codeLetter" rows="12" readonly aria-label="兌換碼信內容"></textarea>
+<div class="btns"><button type="button" id="copyCodes">複製</button></div>
+</div>
+<p class="note">群組寄一封最省事，但有人可能拿走兩組，請多準備 2 到 3 組備用。寄之前，先把群組改成「僅限受邀者加入」，新加入的人才看不到代碼。</p>
+</div></section>
+<section><div class="k-col"><div class="btns"><a class="btn" href="/android-app-testers/">回到測試員招募工具</a></div></div></section>
+</main>
+<footer class="k-foot"><div class="k-col"><p class="kh-legal">這一頁沒有使用 Cookie、流量分析或廣告。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a></p></div></footer>
+</div>
+<script src="/assets/tools/android-codes.js?v=3" defer></script>
+</body>
+</html>
