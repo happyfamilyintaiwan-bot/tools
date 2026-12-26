@@ -54,6 +54,7 @@
 - [UTM 快速生產工具](https://knittinghiyori.com/tools/utm-link-builder-wordpress/)：快速組出追蹤網址，看清楚流量從哪來
 - [QR Code 產生器](https://knittinghiyori.com/tools/qr-code-generator/)：貼上網址一鍵產生，永久有效、無浮水印
 - [名片 QR Code 產生器](https://knittinghiyori.com/tools/business-card-qr-code/)：上傳名片，自動加上可追蹤的 QR Code
+- [App 宣傳網站篩選工具](https://tools.knittinghiyori.com/app-promotion-sites/)：App 做好了去哪裡找使用者？挑出收你 App 的台灣和國外網站，還能請 AI 寫介紹文
 
 ## 關於
 - 部落格：https://knittinghiyori.com/
