@@ -401,6 +401,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
         toast(got.length > room ? tn(T.part, room) : T.added);
       };
       $('lb-got-x').onclick = function () { $('lb-got').hidden = true; };
+      if (S.demo) $('lb-got-y').onclick(); /* 第一次來、還沒打過字：直接顯示連結裡的句子和顏色，不用再按一次 */
     } catch (e) { toast(T.bad); }
   }
 

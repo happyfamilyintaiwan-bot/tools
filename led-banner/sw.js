@@ -1,12 +1,12 @@
 /* 手機跑馬燈的離線功能：開過一次，場內沒網路也能打開。只管 /led-banner/ 這一頁。
    頁面：先連網路，2.5 秒沒回應就用手機裡存的。其他檔案：先用存的，背景更新。
    廣告與追蹤不存。 */
-var CACHE = 'led-banner-zh-6e6af248da';
+var CACHE = 'led-banner-zh-7da7d68989';
 var PAGE = '/led-banner/';
 /* 每種語言各存各的：只清自己這個語言的舊版（中文順便清加語言代號之前的舊名字） */
 function mineOld(k) { return k !== CACHE && (k.indexOf('led-banner-zh-') === 0 || ('zh' === 'zh' && /^led-banner-[0-9a-f]{10}$/.test(k))); }
-var FILES = [PAGE, PAGE + 'manifest.webmanifest', '/assets/tools/led-banner.css?v=6e6af248da', '/assets/tools/led-banner.js?v=6e6af248da',
-  '/assets/site.css?v=6e6af248da', '/icons/logo-knitting-120.webp', '/icons/icon-192.png'];
+var FILES = [PAGE, PAGE + 'manifest.webmanifest', '/assets/tools/led-banner.css?v=7da7d68989', '/assets/tools/led-banner.js?v=7da7d68989',
+  '/assets/site.css?v=7da7d68989', '/icons/logo-knitting-120.webp', '/icons/icon-192.png'];
 var FONT = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap';
 
 self.addEventListener('install', function (e) {
