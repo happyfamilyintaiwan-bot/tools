@@ -67,7 +67,6 @@ def shell(lang, X, slug, tid, ga_title, tool, script, extra=''):
     page = f'''<!doctype html>
 <html lang="{H["html_lang"]}" data-ga="{H["ga_lang"]}">
 <head>
-<script data-cfasync="false" data-cmp-ab="2">(function(){{var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="{B.DRIVE}";document.head.appendChild(s)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(X["title"])}</title>
