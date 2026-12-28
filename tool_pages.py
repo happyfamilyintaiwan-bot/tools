@@ -21,7 +21,7 @@ meta.json 可選欄位（沒寫就用旅費分帳的預設值）：
   "langs"          先做哪幾種語言（可加 "ko"、"es"、"th"、"id"，這四種只有個別工具頁、沒有總覽頁；預設三語都做；例 ["zh"]，只有一種語言時不放 hreflang 與語言切換）
   "more_h"         相關工具區的標題（{"zh": "…"}，預設「旅行時也用得到」）
   "pwa"            true 時支援離線與加入主畫面：複製 manifest.webmanifest、sw.js 到 /<slug>/，
-                   並在 <head> 放 head.html（放在 Drive 後面、其他外部程式前面）
+                   並在 <head> 放 head.html（放在其他外部程式前面）
 """
 import json, html, re, shutil, datetime, hashlib
 from urllib.parse import quote
@@ -233,7 +233,6 @@ def build_tool(B, tool):
 <html lang="{H["html_lang"]}">
 <head>
 <meta charset="utf-8">
-<script data-cfasync="false" data-cmp-ab="2">(function(){{var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="{B.DRIVE}";document.head.appendChild(s)}})();</script>
 {head_extra}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{B.E(L["title"])}</title>
 <meta name="description" content="{B.E(L["desc"])}">

@@ -13,7 +13,6 @@ PRIVACY = 'https://knittinghiyori.com/privacy-policy/'
 GA_ID = 'G-ZQZHTYTRMQ'   # GA4 評估 ID
 ADS_CLIENT = 'ca-pub-2022028565680247'   # AdSense 發布商 ID（全站共用）
 ADS_SLOT = '3114811513'                  # AdSense 廣告單元「tools」
-DRIVE = 'https://emrld.ltd/NTc5OTI2.js?t=579926'   # Travelpayouts Drive（tools 專屬）
 SPEC = 'core-v1.7/tools-v2.6'   # spec-version meta（core §0）：規範升版時改這裡，build 會套到所有頁面
 VER = datetime.date.today().strftime('%Y%m%d')  # 改版時更新快取
 YEAR = datetime.date.today().year
@@ -273,7 +272,6 @@ def head(L, title, desc, canonical, extra='', glyphs='', page_title='tools|工�
 <html lang="{L["html_lang"]}" class="{L["cls"]}">
 <head>
 <meta charset="utf-8">
-<script data-cfasync="false" data-cmp-ab="2">(function(){{var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="{DRIVE}";document.head.appendChild(s)}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
