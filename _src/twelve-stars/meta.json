@@ -1,0 +1,47 @@
+{
+ "tool_id": "twelve_stars",
+ "slug": "12-week-goal-planner",
+ "cat": "life",
+ "root": "tstar",
+ "langs": [
+  "zh"
+ ],
+ "app_category": "LifestyleApplication",
+ "page_title": "tools|工具|星點日和|12 週目標計畫表",
+ "old_url": "https://tools.knittinghiyori.com/12-week-goal-planner/",
+ "updated": "2026-12-25",
+ "no_clarity": true,
+ "more_h": {
+  "zh": "想好好過日子，也用得到"
+ },
+ "related": [
+  "yoshuku",
+  "shiguang_hiyori",
+  "pour_over",
+  "phone_wallpaper"
+ ],
+ "blog": [],
+ "aff": {},
+ "base": {},
+ "i18n_fixes": {},
+ "lang": {
+  "zh": {
+   "name": "星點日和",
+   "title": "星點日和｜12 週目標計畫表：每週計分、養成好習慣",
+   "desc": "把一年的目標縮短成 12 週。寫下 1～3 個目標和每週要做的事，打勾就自動計分；每週做到 85% 夜空就多一顆亮星，第 13 週回頭看，12 顆星才連成一個真實星座。免註冊、資料只存在你的瀏覽器。",
+   "app_desc": "12 週目標計畫表：設定 3 年願景、1～3 個目標與每週行動，打勾自動算出執行率；每週日把這週的星星連起來，第 13 週揭曉真實星座並收進圖鑑，可存成星座卡圖片、列印、下載備份。",
+   "features": [
+    "12 週一圈，目標不拖到年底",
+    "1～3 個目標，每件事設定一週幾次",
+    "打勾自動算執行率，85% 是亮星",
+    "每週日寫一句話、把星星連起來",
+    "第 13 週揭曉 12 個真實星座之一",
+    "星座圖鑑，收集春夏秋冬 12 個星座",
+    "存成星座卡圖片、列印這一圈",
+    "下載備份檔，換手機也能接著用",
+    "免註冊，寫的字不上傳"
+   ],
+   "howto": "星點日和怎麼用"
+  }
+ }
+}
