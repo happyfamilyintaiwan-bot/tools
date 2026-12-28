@@ -7,7 +7,7 @@
  "app_category": "UtilitiesApplication",
  "page_title": "tools|工具|大型顏文字產生器|兔兔顏文字與表情組合器",
  "old_url": "https://knittinghiyori.com/tools/kaomoji-symbols/",
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "related": [
   "ig_symbols",
   "post_formatter",
@@ -58,38 +58,38 @@
    "howto": "如何用大型顏文字產生器複製顏文字"
   },
   "en": {
-   "name": "Kaomoji Generator",
-   "title": "Kaomoji Generator: Bunny Text Art & 1,152-Face Mixer (Free, Tap to Copy)",
-   "desc": "Free kaomoji generator: bunny text art holding 50 different things, a face mixer with 36 eyes × 32 mouths (1,152 kaomoji), text dividers, story decorations, invisible characters and fancy fonts. Tap once to copy for Instagram, Threads, X and Discord.",
-   "app_desc": "Free online kaomoji generator with bunny text art, a face mixer (36 eyes × 32 mouths, 1,152 faces), text dividers, story decorations, special symbols, invisible characters and fancy fonts. Tap to copy.",
+   "name": "Kaomoji Copy and Paste",
+   "title": "Cute Kaomoji Copy and Paste: Bunny, Cat & Heart Kaomoji (Free)",
+   "desc": "Cute kaomoji to copy and paste: bunnies and cats holding hearts or coffee, heart kaomoji, sad, blushing and angry faces, bows and fancy fonts. Tap to copy for Instagram, TikTok and Discord.",
+   "app_desc": "Free cute kaomoji to copy and paste: bunny and cat text art, heart kaomoji, 15 moods, a 1,152-face kaomoji maker, bows, dividers, invisible characters and fancy fonts.",
    "features": [
-    "Bunny text art (18 poses × 50 items)",
-    "Face mixer with 1,152 kaomoji",
-    "Text dividers and story decorations",
-    "Special symbols and circled numbers",
-    "Fancy fonts",
+    "Bunnies and cats holding 50 different items",
+    "Heart kaomoji",
+    "15 moods: sad, blushing, angry, laughing and more",
+    "Kaomoji maker with 1,152 faces",
+    "Bow and star text art",
+    "Text dividers and fancy fonts",
     "Invisible characters for line breaks",
-    "Bio layout with character counter",
     "No sign-up, tap to copy"
    ],
-   "howto": "How to copy kaomoji with the kaomoji generator"
+   "howto": "How to copy and paste kaomoji"
   },
   "ja": {
-   "name": "顔文字ジェネレーター",
-   "title": "顔文字ジェネレーター｜うさぎのAA・顔文字メーカー・特殊記号をワンタップでコピー（無料）",
-   "desc": "無料の顔文字ジェネレーター。50種類のものを持つうさぎのAA、目36種類×口32種類で1,152通りの顔文字メーカー、インスタの区切り線、ストーリーの飾り、特殊記号、見えない空白をタップでコピー。インスタ、X、Threads、LINEで使えます。",
-   "app_desc": "うさぎのAA、顔文字メーカー（目36種類×口32種類、1,152通り）、区切り線、ストーリーの飾り、特殊記号、見えない空白、英字の特殊フォントをタップでコピーできる無料オンラインツール。",
+   "name": "かわいい顔文字コピペ",
+   "title": "かわいい顔文字コピペ｜ねこ・うさぎの大きいAA・顔文字メーカー（無料）",
+   "desc": "かわいい顔文字をタップでコピペ。ねこ・うさぎの大きい顔文字（AA）、泣く・照れる・笑う・おじぎなど気持ち別の顔文字、リボンやキラキラの特殊文字、顔文字メーカーも。LINE、インスタ、Xで使えます。",
+   "app_desc": "かわいい顔文字をタップでコピーできる無料ツール。ねこ・うさぎの大きいAA、気持ち別17種類の顔文字、顔文字メーカー（1,152通り）、特殊文字、区切り線、見えない空白をまとめました。",
    "features": [
-    "うさぎのAA（18ポーズ×50種類）",
+    "ねこ・うさぎ・犬の大きい顔文字（AA）",
+    "気持ち別の顔文字 17種類",
     "顔文字メーカー 1,152通り",
+    "リボン・星・ハートの特殊文字",
     "区切り線とストーリーの飾り",
-    "特殊記号と丸数字",
-    "英字の特殊フォント",
     "改行用の見えない空白",
-    "プロフィール整形と文字数カウンター",
+    "プロフィールの文字数カウント",
     "登録不要・タップでコピー"
    ],
-   "howto": "顔文字ジェネレーターで顔文字をコピーする方法"
+   "howto": "顔文字をコピペする方法"
   },
   "es": {
    "name": "Kaomoji para copiar y pegar",
@@ -117,5 +117,9 @@
  ],
  "more_h": {
   "es": "Más herramientas para tus redes"
+ },
+ "og_ver": {
+  "en": "-2",
+  "ja": "-2"
  }
 }
