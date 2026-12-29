@@ -56,6 +56,13 @@
 .tstar #tstar-addgoal,.tstar #tstar-showv{display:block;margin:4px 0 0;padding:0}
 .tstar-goal[hidden]{display:none!important}
 
+/* 週日提示與提醒卡 */
+.tstar-sunday{margin:0 0 14px;padding:12px 14px;border:1.5px solid var(--shu);border-radius:14px;background:var(--shu-soft)}
+.tstar-sunday p{margin:0;font-weight:700;color:#a82a17}
+.tstar-sunday .btn.go{margin-top:10px}
+.tstar-remind{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--wash)}
+.tstar-remind .tstar-two{margin-top:10px}
+
 /* 計分 */
 .tstar-score{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:12px 0 6px}
 .tstar-score .big{font:400 72px/.9 "Instrument Serif",Georgia,serif}
