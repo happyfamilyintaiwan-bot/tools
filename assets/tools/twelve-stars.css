@@ -50,6 +50,12 @@
 .tstar-sky svg,.tstar-card svg,.tstar-cell svg{display:block;width:100%;height:auto}
 .tstar-sky .cap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 12px 10px;color:var(--moon);font:12px/1.5 var(--mono)}
 
+/* 願景與提示 */
+.tstar .tstar-vision{margin:8px 2px 0;font-size:.85em;color:var(--ink2)}
+.tstar .tstar-away{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--wash);border:1px solid var(--line);font-size:.9em;color:var(--ink2)}
+.tstar #tstar-addgoal,.tstar #tstar-showv{display:block;margin:4px 0 0;padding:0}
+.tstar-goal[hidden]{display:none!important}
+
 /* 計分 */
 .tstar-score{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:12px 0 6px}
 .tstar-score .big{font:400 72px/.9 "Instrument Serif",Georgia,serif}

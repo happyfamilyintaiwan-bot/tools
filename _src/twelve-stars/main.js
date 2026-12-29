@@ -159,6 +159,22 @@ var HY_TOOL_LANG = function(){ return LANG; };
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
+  /* ---------- 照日期對齊週數：錯過的週自動連上（第一週照實際打勾算分，其餘 0% 微光星） ---------- */
+  function daysBetween(a, b) { return Math.round((b - a) / 864e5); }
+  function weekNow(o) { return Math.floor(daysBetween(parse(o.start), mondayOf(new Date())) / 7) + 1; }
+  function weekStarts(o, w) { var a = parse(o.start); a.setDate(a.getDate() + (w - 1) * 7); return a; }
+  function catchUp() {
+    var o = S.orbit; if (!o || o.closed >= 12) return;
+    var now = weekNow(o), n = 0;
+    while (o.closed < 12 && o.closed + 1 < now) {
+      var sc = n === 0 ? scoreOf(o.cur) : 0;
+      o.weeks.push({ score: sc, level: levelOf(sc), note: '', auto: true, acts: o.cur.map(function (a) { return Object.assign({}, a); }) });
+      if (n === 0) o.cur.forEach(function (a) { a.done = 0; });
+      o.closed++; n++;
+    }
+    if (n) { o.away = n; if (S.view === 'review' || S.view === 'plan') S.view = 'home'; save(); }
+  }
+
   /* ---------- 畫面 ---------- */
   var draft = null;
   function go(v) { S.view = v; save(); render(); var t = $('tool'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ behavior: 'smooth' }); }
@@ -167,23 +183,12 @@ var HY_TOOL_LANG = function(){ return LANG; };
     $('tstar-nav-home').setAttribute('aria-current', String(v !== 'dex'));
     $('tstar-nav-dex').setAttribute('aria-current', String(v === 'dex'));
     if (v === 'dex') return renderDex();
-    if (!S.orbit) return v === 'setup' ? renderSetup() : renderIntro();
+    if (!S.orbit) return renderSetup();
+    catchUp(); v = S.view;
     if (v === 'review') return renderReview();
     if (v === 'plan') return renderPlan();
     if (S.orbit.closed >= 12) return renderReveal();
     return renderWeek();
-  }
-
-  function renderIntro() {
-    var got = Object.keys(S.dex).length;
-    view.innerHTML =
-      '<div class="tstar-panel"><h2 class="tstar-h">' + (S.orbits ? '開始新的一圈' : '開始你的第一圈') + '</h2>' +
-      '<p class="tstar-sub">一圈是 12 週。回答 3 個問題，大約 3 分鐘。</p>' +
-      '<ol class="tstar-steps"><li>寫下 3 年後想成為的樣子。</li><li>這 12 週，定 1～3 個目標。</li><li>這週要做哪幾件事、各做幾次。</li></ol>' +
-      '<p class="tstar-sub">每週做到 85%，就會出現一顆亮星。這一圈是哪個星座，第 13 週才會揭曉。</p>' +
-      '<button class="btn go" id="tstar-start" type="button">開始新的一圈</button>' +
-      (got ? '<div class="tstar-links"><button type="button" data-go="dex">看我的星座圖鑑（' + got + '／' + DATA.length + '）</button></div>' : '') + '</div>';
-    $('tstar-start').onclick = function () { draft = { vision: '', goals: ['', '', ''], acts: [{ name: '', g: 0, target: 3 }] }; go('setup'); };
   }
 
   function actsEditor(acts, goals) {
@@ -192,9 +197,9 @@ var HY_TOOL_LANG = function(){ return LANG; };
       return '<div class="tstar-act" data-i="' + i + '">' +
         '<input type="text" value="' + esc(a.name) + '" maxlength="40" placeholder="例：跑步、拍 3 件商品" aria-label="第 ' + (i + 1) + ' 件事">' +
         '<div class="tstar-step"><button type="button" data-step="-1" aria-label="減少次數">−</button><span>' + a.target + '×</span><button type="button" data-step="1" aria-label="增加次數">+</button></div>' +
-        '<div class="meta"><span class="tstar-mono">屬於目標</span><div class="tstar-gsel">' +
-        (gl.length ? gl.map(function (g) { return '<button type="button" data-g="' + g + '" aria-pressed="' + (a.g === g) + '">' + 'ABC'[g] + '</button>'; }).join('') : '<span class="tstar-mono">先填目標</span>') +
-        '</div>' + (acts.length > 1 ? '<button type="button" class="tstar-x" data-del="' + i + '">刪除</button>' : '') + '</div></div>';
+        (gl.length > 1 || acts.length > 1 ? '<div class="meta">' +
+          (gl.length > 1 ? '<span class="tstar-mono">屬於目標</span><div class="tstar-gsel">' + gl.map(function (g) { return '<button type="button" data-g="' + g + '" aria-pressed="' + (a.g === g) + '">' + 'ABC'[g] + '</button>'; }).join('') + '</div>' : '') +
+          (acts.length > 1 ? '<button type="button" class="tstar-x" data-del="' + i + '">刪除</button>' : '') + '</div>' : '') + '</div>';
     }).join('');
   }
   function bindActs(root, acts, rer) {
@@ -210,26 +215,30 @@ var HY_TOOL_LANG = function(){ return LANG; };
 
   function renderSetup() {
     var d = draft || (draft = { vision: '', goals: ['', '', ''], acts: [{ name: '', g: 0, target: 3 }] });
-    var ph = ['例：能不停下來跑完 10 公里', '例：網店上架 10 件商品', '（選填）'];
+    if (!d.gn) d.gn = Math.max(1, d.goals.reduce(function (n, g, i) { return String(g).trim() ? i + 1 : n; }, 0));
+    var ph = ['例：能不停下來跑完 10 公里', '例：網店上架 10 件商品', '例：讀完 3 本書'];
+    var showV = d.showV || !!String(d.vision).trim();
     view.innerHTML =
-      '<div class="tstar-panel"><span class="tstar-mono">開局・約 3 分鐘</span><h2 class="tstar-h">開始新的一圈</h2>' +
-      '<label class="tstar-l" for="tstar-vision">01・3 年後，我希望自己……</label>' +
-      '<input type="text" id="tstar-vision" maxlength="60" value="' + esc(d.vision) + '" placeholder="例：身體健康，經營自己的小網店">' +
-      '<span class="tstar-l">02・接下來 12 週，我要……<small>1～3 個目標</small></span>' +
-      [0, 1, 2].map(function (i) { return '<div class="tstar-goal"><b>' + 'ABC'[i] + '</b><input type="text" id="tstar-goal-' + i + '" maxlength="40" value="' + esc(d.goals[i]) + '" placeholder="' + ph[i] + '" aria-label="目標 ' + 'ABC'[i] + '"></div>'; }).join('') +
-      '<span class="tstar-l">03・這週要做哪些事？<small>每件事設定一週做幾次</small></span>' +
+      '<div class="tstar-panel"><span class="tstar-mono">開局・約 1 分鐘</span><h2 class="tstar-h">' + (S.orbits ? '開始新的一圈' : '開始你的第一圈') + '</h2>' +
+      '<label class="tstar-l" for="tstar-goal-0">01・接下來 12 週，我想完成……</label>' +
+      [0, 1, 2].map(function (i) { return '<div class="tstar-goal"' + (i < d.gn ? '' : ' hidden') + '><b>' + 'ABC'[i] + '</b><input type="text" id="tstar-goal-' + i + '" maxlength="40" value="' + esc(d.goals[i]) + '" placeholder="' + ph[i] + '" aria-label="目標 ' + 'ABC'[i] + '"></div>'; }).join('') +
+      (d.gn < 3 ? '<button class="tstar-x" id="tstar-addgoal" type="button">＋ 再加一個目標（最多 3 個）</button>' : '') +
+      '<span class="tstar-l">02・這週要做哪些事？<small>每件事設定一週做幾次</small></span>' +
       '<div id="tstar-acts">' + actsEditor(d.acts, d.goals) + '</div>' +
       '<button class="tstar-add" id="tstar-add" type="button">＋ 再加一件事</button>' +
+      (showV ? '<label class="tstar-l" for="tstar-vision">3 年後，我希望自己……<small>選填</small></label><input type="text" id="tstar-vision" maxlength="60" value="' + esc(d.vision) + '" placeholder="例：身體健康，經營自己的小網店">'
+             : '<button class="tstar-x" id="tstar-showv" type="button">＋ 寫下 3 年後的樣子（選填）</button>') +
       '<p class="tstar-err" id="tstar-err" hidden></p>' +
       '<button class="btn go" id="tstar-go" type="button">開始第 1 週</button></div>';
     var box = $('tstar-acts');
     var rer = function () { box.innerHTML = actsEditor(d.acts, d.goals); bindActs(box, d.acts, rer); };
     bindActs(box, d.acts, rer);
-    $('tstar-vision').oninput = function (e) { d.vision = e.target.value; };
+    var vi = $('tstar-vision'); if (vi) vi.oninput = function (e) { d.vision = e.target.value; };
+    var sv = $('tstar-showv'); if (sv) sv.onclick = function () { d.showV = true; renderSetup(); var x = $('tstar-vision'); if (x) x.focus(); };
+    var ag = $('tstar-addgoal'); if (ag) ag.onclick = function () { d.gn = Math.min(3, d.gn + 1); renderSetup(); var x = $('tstar-goal-' + (d.gn - 1)); if (x) x.focus(); };
     [0, 1, 2].forEach(function (i) {
       var el = $('tstar-goal-' + i);
-      el.addEventListener('input', function () { d.goals[i] = el.value; });
-      el.addEventListener('change', rer);
+      el.addEventListener('input', function () { var had = !!String(d.goals[i]).trim(); d.goals[i] = el.value; if (had !== !!el.value.trim()) rer(); });
     });
     $('tstar-add').onclick = function () { d.acts.push({ name: '', g: firstGoal(d.goals), target: 1 }); rer(); };
     $('tstar-go').onclick = function () {
@@ -244,6 +253,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
       S.orbit = { n: S.orbits, vision: d.vision.trim(), goals: goals, cid: c.id, seed: Math.floor(Math.random() * 1e9), start: ymd(mondayOf(today)), closed: 0, weeks: [],
         cur: acts.map(function (a) { return { name: a.name.trim(), g: a.g, target: a.target, done: 0 }; }) };
       draft = null;
+      S.view = 'home';
       hyTool.event('tstar_orbit_start', { option: 'n' + Math.min(S.orbits, 9), item_count: goals.filter(Boolean).length });
       go('home');
     };
@@ -251,6 +261,8 @@ var HY_TOOL_LANG = function(){ return LANG; };
 
   function renderWeek() {
     var o = S.orbit, w = o.closed + 1, sc = scoreOf(o.cur), need = needFor85(o.cur);
+    var early = weekStarts(o, w) > new Date();
+    var away = o.away; if (away) { o.away = 0; save(); }
     var groups = [];
     o.goals.forEach(function (g, i) {
       var acts = []; o.cur.forEach(function (a, j) { if (a.g === i) acts.push({ a: a, j: j }); });
@@ -258,7 +270,9 @@ var HY_TOOL_LANG = function(){ return LANG; };
     });
     view.innerHTML =
       '<div class="tstar-sky">' + sky(o, o.closed, { current: w }) + '<div class="cap"><span>第 ' + o.n + ' 圈・已經 ' + o.closed + ' 顆星</span><span>前方的形狀，第 13 週才看得到</span></div></div>' +
-      '<div class="tstar-panel"><span class="tstar-mono">第 ' + w + ' 週・' + weekRange(o.start, w) + '</span>' +
+      (o.vision ? '<p class="tstar-vision">3 年後的我：' + esc(o.vision) + '</p>' : '') +
+      (away ? '<p class="tstar-away">你離開了 ' + away + ' 週，沒結算的週已經自動連上了。暗的星星也是形狀的一部分，這週重新開始就好。</p>' : '') +
+      '<div class="tstar-panel"><span class="tstar-mono">第 ' + w + ' 週・' + weekRange(o.start, w) + (early ? '（下週一開始）' : '') + '</span>' +
       '<div class="tstar-score"><div class="big">' + sc + '<small>%</small></div><div class="need' + (need ? '' : ' ok') + '">' + (need ? '再做 ' + need + ' 次<br>就是亮星' : '這週會是亮星') + '</div></div>' +
       '<div class="tstar-bar" aria-hidden="true"><i style="width:' + sc + '%"></i><u style="left:85%"></u></div>' +
       '<div class="tstar-barl tstar-mono"><span>' + done(o.cur) + ' / ' + total(o.cur) + ' 次</span><span>85% 亮星</span></div>' +
@@ -272,8 +286,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
       '<div class="tstar-levels"><div><b>85% 以上</b>亮星</div><div><b>50～84%</b>柔光星</div><div><b>50% 以下</b>微光星，也會連進線裡</div></div>' +
       '<button class="btn go" id="tstar-close" type="button">結束這週・回頭連線</button>' +
       '<a class="btn soft" href="' + FOCUS_URL + '" target="_blank" rel="noopener" data-cta="app_focus" data-cta-type="other">現在專心做一件・番茄鐘 App focus.</a>' +
-      '<div class="tstar-links"><button type="button" id="tstar-edit">修改這週的事</button><button type="button" id="tstar-vis">我的 3 年願景</button><button type="button" data-go="dex">星座圖鑑</button></div>' +
-      '<p class="tstar-sub" id="tstar-vistext" hidden>' + (esc(o.vision) || '（還沒寫）') + '</p></div>';
+      '<div class="tstar-links"><button type="button" id="tstar-edit">修改這週的事</button></div></div>';
     [].forEach.call(view.querySelectorAll('.tstar-taps'), function (t) {
       t.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
@@ -283,7 +296,6 @@ var HY_TOOL_LANG = function(){ return LANG; };
     });
     $('tstar-close').onclick = function () { go('review'); };
     $('tstar-edit').onclick = function () { draft = { acts: o.cur.map(function (a) { return Object.assign({}, a); }), edit: true }; go('plan'); };
-    $('tstar-vis').onclick = function () { var p = $('tstar-vistext'); p.hidden = !p.hidden; };
   }
 
   function renderReview() {
@@ -300,18 +312,19 @@ var HY_TOOL_LANG = function(){ return LANG; };
     $('tstar-back').onclick = function () { go('home'); };
     $('tstar-connect').onclick = function () {
       o.weeks.push({ score: sc, level: lv, note: $('tstar-note').value.trim(), acts: o.cur.map(function (a) { return Object.assign({}, a); }) });
-      o.closed++; S.view = 'home'; save();
+      o.closed++; o.cur.forEach(function (a) { a.done = 0; }); S.view = 'home'; save();
       hyTool.start('direct');
       hyTool.result({ option: lv, item_count: o.closed });
       hyTool.event('tstar_connect', { option: lv, item_count: o.closed });
       var last = o.closed >= 12;
       view.innerHTML = '<div class="tstar-sky">' + sky(o, o.closed, { animNew: true }) + '<div class="cap"><span>第 ' + o.closed + ' 顆星連上了</span><span>' + (last ? '12 顆星都到齊了' : '還有 ' + (12 - o.closed) + ' 週') + '</span></div></div>' +
         '<div class="tstar-panel"><h2 class="tstar-h">' + (last ? '12 顆星都到齊了' : '連起來了') + '</h2><p class="tstar-sub">' + (last ? '第 13 週，回頭看看它是什麼。' : '形狀還看不出來，沒關係。回頭看的時候就會懂。') + '</p>' +
-        '<button class="btn go" id="tstar-next" type="button">' + (last ? '第 13 週：回頭看' : '安排第 ' + (o.closed + 1) + ' 週') + '</button></div>';
-      $('tstar-next').onclick = function () {
-        if (last) { go('home'); return; }
-        draft = { acts: o.cur.map(function (a) { return Object.assign({}, a, { done: 0 }); }) }; go('plan');
-      };
+        '<button class="btn go" id="tstar-next" type="button">' + (last ? '第 13 週：回頭看' : '開始第 ' + (o.closed + 1) + ' 週') + '</button>' +
+        (last ? '' : '<p class="hint">已經帶入這週的清單，下週想調整，在下一頁按「修改這週的事」。</p>') + '</div>';
+      var moved = false, next = function () { if (moved) return; moved = true; go('home'); };
+      $('tstar-next').onclick = next;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { if (!moved && D.body.contains($('tstar-next'))) next(); }, reduce ? 1500 : 3200);
     };
   }
 
