@@ -96,7 +96,9 @@
   "k71": "Decide who holds which line, and set it up before you go in.",
   "k72": "Share",
   "k73": "LINE",
-  "k74": "Copy link"
+  "k74": "Copy link",
+  "k75": "See what the app does →",
+  "k76": "https://knittinghiyori.com/en/apps/cheer-light/"
  },
  "ja": {
   "pt14": "와 줘서 고마워",
@@ -195,7 +197,9 @@
   "k71": "誰がどの言葉を出すか決めて、入場前にそれぞれ準備。",
   "k72": "シェア",
   "k73": "LINEで送る",
-  "k74": "URLをコピー"
+  "k74": "URLをコピー",
+  "k75": "アプリでできることを見る →",
+  "k76": "https://knittinghiyori.com/ja/apps/cheer-light/"
  },
  "ko": {
   "pt14": "와 줘서 고마워",
@@ -294,6 +298,8 @@
   "k71": "누가 어떤 문구를 들지 정하고, 입장 전에 각자 준비하세요.",
   "k72": "공유",
   "k73": "LINE으로 보내기",
-  "k74": "링크 복사"
+  "k74": "링크 복사",
+  "k75": "앱 기능 자세히 보기 →",
+  "k76": "https://knittinghiyori.com/ko/apps/cheer-light/"
  }
 }
