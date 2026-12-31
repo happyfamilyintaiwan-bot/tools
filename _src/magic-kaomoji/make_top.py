@@ -257,6 +257,21 @@ def trip_html(lang):
             + (cards + disc if lang == 'zh' else disc + cards) + '</section>')
 
 
+# 頁首的入口：手機讀者多半滑不到後面的旅遊和其他工具（Clarity，2026-12-31）
+JUMP = {
+    'zh': ('/', '更多入口', '想去魔法景點走一趟？', '倫敦、東京、紐約的行程和門票', '大型顏文字', 'IG 特殊符號'),
+    'en': ('/en/', 'More to explore', 'Want to visit in person?', 'Tours and tickets in London, Tokyo and New York', 'Cute kaomoji', 'Instagram symbols'),
+    'ja': ('/ja/', 'ほかのページ', '魔法の世界へ行ってみる？', '東京・イギリス・ニューヨークのツアーとチケット', 'かわいい顔文字', 'インスタの特殊記号'),
+}
+
+
+def jump_html(lang):
+    base, label, a, b, k, i = JUMP[lang]
+    return (f'<nav class="mk-jump" aria-label="{label}"><a class="mk-jump-trip" href="#trip" data-cta="trip_jump" data-cta-type="page"><b>🏰 {a}</b><span>{b} ↓</span></a>'
+            f'<a href="{base}kaomoji-symbols/" data-cta="to_kaomoji" data-cta-type="tool" data-opt="top">{k} →</a>'
+            f'<a href="{base}ig-symbols/" data-cta="to_ig" data-cta-type="tool" data-opt="top">{i} →</a></nav>\n')
+
+
 def main(lang='zh'):
     secs = ''
     for sid, h, p, items in sorted(SECTIONS, key=lambda x: ORDER.index(x[0])):
@@ -319,6 +334,9 @@ def main(lang='zh'):
         body = body.replace('<!--WORDS-->', '').replace('<section class="mk-sec mk-raw"', '<!--WORDS--><section class="mk-sec mk-raw"')
         h1, lead = LG.HEAD[lang]
         top = f'<!-- 由 make_top.py 產生，請勿手改 -->\n{h1}\n<p class="lead">{lead}</p>\n' + body.replace('<!--WORDS-->', wordsec) + trip
+    mine = '<section id="mine"'
+    assert top.count(mine) == 1
+    top = top.replace(mine, jump_html(lang) + mine)
     (HERE / f'top.{lang}.html').write_text(top, encoding='utf-8')
     print('ok', lang, n)
 

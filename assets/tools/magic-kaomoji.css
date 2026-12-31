@@ -60,6 +60,11 @@
 .mk-w button+button{border-left:1px dotted var(--hair);font-size:15px}
 .mk-w button.on{background:var(--sel)}
 .mk-disc+.mk-trips{margin-top:12px}
+.mk-jump{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 22px}
+.mk .mk-jump a{display:flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--hair);border-radius:8px;color:var(--acc);font-size:14px;line-height:1.4;text-decoration:none}
+.mk .mk-jump .mk-jump-trip{grid-column:1/-1;flex-direction:column;align-items:flex-start;justify-content:center;border-color:var(--acc);padding:10px 14px}
+.mk-jump-trip b{font-size:15px}
+.mk-jump-trip span{font-size:13px;color:var(--sub)}
 .mk-trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
 .mk-trip{display:flex;flex-direction:column;gap:8px;border:1px solid var(--hair);border-radius:8px;padding:14px}
 .mk .mk-trip h3{margin:0;font-size:1.05em}

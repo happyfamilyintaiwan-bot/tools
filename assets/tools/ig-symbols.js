@@ -1026,6 +1026,12 @@ ja:function(){
     document.getElementById("km-clear").addEventListener("click",function(){ while(chat.children.length>1) chat.removeChild(chat.lastChild); last=""; });
   }
   var bio=document.getElementById("km-bio"), pv=document.getElementById("k-pv");
+  /* 點預覽就等於按「複製整段」；正在反白選字時不觸發 */
+  var cpAll=document.getElementById("k-copy");
+  if(pv&&cpAll){
+    pv.title=cpAll.textContent.trim();
+    pv.addEventListener("click",function(){ if(String(window.getSelection()||"")) return; cpAll.click(); });
+  }
   if(bio&&pv){
     var extra=[], cnt=document.getElementById("km-bio-n");
     var text=function(){ return pv.textContent+(extra.length?" "+extra.join(" "):""); };
