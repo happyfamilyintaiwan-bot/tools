@@ -12,6 +12,7 @@ _src/<工具>/ 需要的檔案：
   tail.html   浮動按鈕、對話框等，中文
   i18n.json   工具介面的英日翻譯（data-t／data-tp／data-ta 對應的字串）
   style.css、main.js
+  snapshot.<lang>.html（可選）  main.js 畫好的符號，由 static_snapshot.py 產生，不要手改
 
 meta.json 可選欄位（沒寫就用旅費分帳的預設值）：
   "root"           外框代號，產生 <div id="<root>-app" class="<root> k-tool">（預設 "ts"）
@@ -117,6 +118,29 @@ def faq_and_howto(art):
     return faq, steps
 
 
+def snapshot_key(src, lang):
+    """快照對應的內容指紋：main.js 或 top 改過，指紋就不同。"""
+    return hashlib.sha1((src / 'main.js').read_bytes() + (src / f'top.{lang}.html').read_bytes()).hexdigest()[:12]
+
+
+CTL = re.compile(r'(<div class="ctl">).*(</div>\s*</div>\s*)$', re.S)
+
+
+def with_snapshot(src, lang, top):
+    """符號由 main.js 畫的工具：把畫好的結果（snapshot.<lang>.html）寫進原始碼，搜尋引擎不用跑程式也讀得到。
+    main.js 或 top 改過、快照還沒重做時，退回原本的寫法並提醒（頁面照常能用）。"""
+    f = src / f'snapshot.{lang}.html'
+    if not f.exists():
+        return top
+    key, body = f.read_text(encoding='utf-8').split('\n', 1)
+    if key != f'<!--{snapshot_key(src, lang)}-->':
+        print(f'⚠ {src.name} {lang}：符號快照過期，請跑 python3 _src/static_snapshot.py 再 build（這次先不放快照）')
+        return top
+    out, n = CTL.subn(lambda m: m[1] + body.strip() + m[2], top)
+    assert n == 1, f'{src.name} {lang}：top 的結構和預期不同'
+    return out
+
+
 def build_all(B):
     """B 是 build.py 模組本身（共用設定、圖示、hub 的語言設定）。回傳 sitemap 用的網址群組。"""
     groups = []
@@ -164,6 +188,7 @@ def build_tool(B, tool):
         art = art.replace('<!--AD-->', ad)
         top_lang = src / f'top.{lang}.html'
         top = top_lang.read_text(encoding='utf-8') if top_lang.exists() else translate(parts['top'], lang, I18N, FIX)
+        top = with_snapshot(src, lang, top)
         install = translate(parts['install'], lang, I18N, FIX)
         install = install.replace(quote(M['old_url'], safe=''), quote(canonical, safe=''))
         tail = translate(parts['tail'], lang, I18N, FIX)

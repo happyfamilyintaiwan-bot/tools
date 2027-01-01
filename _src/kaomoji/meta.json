@@ -10,9 +10,9 @@
  "updated": "2026-12-26",
  "related": [
   "ig_symbols",
+  "emoji_kaomoji",
   "post_formatter",
-  "phone_wallpaper",
-  "qr_code"
+  "phone_wallpaper"
  ],
  "blog": [
   {
@@ -116,6 +116,9 @@
   "es"
  ],
  "more_h": {
+  "zh": "排版、裝飾也用得到",
+  "en": "More for captions and bios",
+  "ja": "文字まわりで使えるツール",
   "es": "Más herramientas para tus redes"
  },
  "og_ver": {

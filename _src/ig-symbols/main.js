@@ -1,6 +1,98 @@
 /* IG 特殊符號（ig_symbols）三語
    由 WordPress 線上版搬來（2026-10-25）：中文、英文沿用原本的程式，日文依原版翻譯。
    頁面語言由 window.TS_PAGE_LANG 決定（tool_pages.py 產生）。 */
+
+/* ===== GA4 統一追蹤（與其他工具共用同一段） ===== */
+var HY_TOOL_ID = 'ig_symbols';
+var HY_TOOL_ROOT = '#km-app';
+var HY_TOOL_LANG = function(){ return window.TS_PAGE_LANG || 'zh'; };
+
+(function(){
+  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja', es:'es', th:'th', id:'id' };
+  var DEBUG = /[?\x26]hy_debug=1/.test(location.search);
+  var sent = {}, startAt = 0;
+  function lang(){ try { return LANG_MAP[HY_TOOL_LANG()] || 'zh-Hant'; } catch(e){ return 'zh-Hant'; } }
+  function send(name, params){
+    try {
+      var p = {}, k, v;
+      params = params || {};
+      for (k in params) {
+        v = params[k];
+        if (v === undefined || v === null || v === '') continue;
+        if (typeof v === 'boolean') v = v ? 'yes' : 'no';
+        if (typeof v === 'string') v = v.slice(0, 100);
+        p[k] = v;
+      }
+      p.tool_id = HY_TOOL_ID;
+      p.page_lang = lang();
+      p.content_group = 'tool';
+      if (DEBUG) { p.debug_mode = true; if (window.console) console.log('[hy-tool]', name, p); }
+      if (typeof window.gtag === 'function') { window.gtag('event', name, p); return; }
+      window.dataLayer = window.dataLayer || [];
+      (function(){ window.dataLayer.push(arguments); })('event', name, p);
+    } catch(e) {}
+  }
+  var api = window.hyTool = {
+    event: send,
+    once: function(name, params){ if (sent[name]) return; sent[name] = 1; send(name, params); },
+    start: function(entry){
+      if (sent.tool_start) return;
+      startAt = Date.now();
+      api.once('tool_start', { entry_point: entry || 'direct' });
+    },
+    result: function(params){
+      if (!sent.tool_start || sent.tool_result) return;
+      params = params || {};
+      params.duration_sec = Math.round((Date.now() - startAt) / 1000);
+      api.once('tool_result', params);
+    },
+    share: function(method, type, extra){
+      var p = {}, k; extra = extra || {};
+      for (k in extra) p[k] = extra[k];
+      p.method = method; p.content_type = type;
+      send('share', p);
+    },
+    ctaExtra: null
+  };
+  function inRoot(t){ if (!t || !t.closest) return null; return t.closest(HY_TOOL_ROOT); }
+  function autoStart(e){
+    if (sent.tool_start) return;
+    var t = e.target;
+    if (!inRoot(t)) return;
+    if (t.closest('[data-cta]')) return;
+    api.start('direct');
+  }
+  document.addEventListener('click', autoStart, true);
+  document.addEventListener('input', autoStart, true);
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('[data-cta]');
+    if (!a) return;
+    var p = {}, ex = {}, k;
+    try { if (typeof api.ctaExtra === 'function') ex = api.ctaExtra(a) || {}; } catch(err) {}
+    for (k in ex) p[k] = ex[k];
+    p.cta_id = a.getAttribute('data-cta');
+    p.cta_type = a.getAttribute('data-cta-type') || 'other';
+    p.link_url = a.href || '';
+    send('cta_click', p);
+  }, true);
+})();
+/* ===== /GA4 統一追蹤 ===== */
+
+/* 第一次複製成功＝得到結果（GA4 tool_result） */
+window.addEventListener("km-copy",function(e){ window.hyTool.start("direct"); window.hyTool.result({option:(e.detail&&e.detail.section)||""}); });
+
+/* 符號已經寫在原始碼裡（_src/static_snapshot.py 產生），給搜尋引擎和程式還沒跑完時看。
+   這裡先清掉再由下面的程式重畫，畫面相同；瀏覽器在同一個工作裡完成，不會閃。 */
+(function(){
+  var $=function(i){return document.getElementById(i)}, body=$("k-body"), gen=$("sec-gen"), pick=$("km-pick");
+  if(!body) return;
+  if(gen&&body.contains(gen)) body.parentNode.insertBefore(gen,body);
+  if(pick) pick.remove();
+  ["k-body","k-nav","k-tpl","k-fnt"].forEach(function(i){ var e=$(i); if(e) e.textContent=""; });
+})();
+
 (function(){
 const RUN={
 zh:function(){
@@ -95,7 +187,7 @@ zh:function(){
         " (\\_(\\\n(=･ω･)"," /)/) (\\(\\\n( . .)(. . )",
         " (\\__ /)\n (⁎˃ᴗ˂⁎)◞♡\n />  ♥️ <\\","  {\\_/}\n  (*ˊᵕˋ)\n*ଘ/ ੭♥️੭*✩‧₊˚"
       ]}
-    ], link:{href:"/kaomoji-symbols/",text:"想自己組表情、或要更多兔兔：大型顏文字產生器有 18 隻兔兔和一千多種表情組合"}},
+    ], link:{href:"/kaomoji-symbols/",text:"想自己組表情、或要更多兔兔：大型顏文字產生器有 18 隻兔兔和一千多種表情組合"}, link2:{href:"/emoji-kaomoji/",text:"想把 emoji 放進顏文字：選一張臉、配一個 emoji，做出 (☕'-' ) 這種小人"}},
     {id:"igdeco", en:"TINY SYMBOLS", t:"IG 自介小符號", s:"放在自介每一行的開頭或名字旁邊，一個字元就有效果，最省額度。", items:[
       "♡","⋆","✦","✧","☾","☁︎","✿","ꕥ",
       "⑅","ᰔ","࿐","˚₊·","⊹","✩","☆","❥",
@@ -291,7 +383,12 @@ zh:function(){
     if(d.link){
       const a=document.createElement("a");
       a.className="xlink"; a.href=d.link.href; a.textContent=d.link.text+"　→";
+      a.dataset.cta="to_kaomoji"; a.dataset.ctaType="tool";
       s.appendChild(a);
+      const a2=document.createElement("a");
+      a2.className="xlink"; a2.href=d.link2.href; a2.textContent=d.link2.text+"　→";
+      a2.dataset.cta="to_emoji_kaomoji"; a2.dataset.ctaType="tool";
+      s.appendChild(a2);
     }
   });
   addFont();
@@ -313,10 +410,10 @@ zh:function(){
   $("#k-fin").addEventListener("input",renderFonts);
   renderFonts();
 
-  /* 版面順序：八成以上的搜尋是衝著大型顏文字來的，所以兔兔放最前面；
-     排版產生器只有少數人用，移到表情組合器之後。 */
-  const genSec=document.getElementById("sec-gen"), afterSec=document.getElementById("sec-igstory"), blankSec2=document.getElementById("sec-blank");
-  if(genSec&&afterSec){ afterSec.after(genSec); genSec.style.paddingTop=""; if(blankSec2) genSec.after(blankSec2); }
+  /* 版面順序（2027-01-01）：搜尋進來的人最常找「自介排版」，排版產生器留在最前面；
+     換行空白格移到限動裝飾之後。 */
+  const afterSec=document.getElementById("sec-igstory"), blankSec2=document.getElementById("sec-blank");
+  if(afterSec&&blankSec2) afterSec.after(blankSec2);
   secs.sort((x,y)=>document.getElementById(x.id).compareDocumentPosition(document.getElementById(y.id))&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
 
   /* 導覽 */
@@ -428,7 +525,7 @@ en:function(){
         " (\\_(\\\n(=･ω･)"," /)/) (\\(\\\n( . .)(. . )",
         " (\\__ /)\n (⁎˃ᴗ˂⁎)◞♡\n />  ♥️ <\\","  {\\_/}\n  (*ˊᵕˋ)\n*ଘ/ ੭♥️੭*✩‧₊˚"
       ]}
-    ], link:{href:"/en/kaomoji-symbols/",text:"Want to build your own face or need more bunnies? The kaomoji generator has 18 bunnies and over a thousand face combinations"}},
+    ], link:{href:"/en/kaomoji-symbols/",text:"Want to build your own face or need more bunnies? The kaomoji generator has 18 bunnies and over a thousand face combinations"}, link2:{href:"/en/emoji-kaomoji/",text:"Like emoji with your kaomoji? Pick a face, add an emoji and make one like (☕'-' )"}},
     {id:"igdeco", en:"TINY SYMBOLS", t:"Tiny bio symbols", s:"Put one at the start of each bio line or next to your name. One character does the job and saves your budget.", items:[
       "♡","⋆","✦","✧","☾","☁︎","✿","ꕥ",
       "⑅","ᰔ","࿐","˚₊·","⊹","✩","☆","❥",
@@ -624,7 +721,12 @@ en:function(){
     if(d.link){
       const a=document.createElement("a");
       a.className="xlink"; a.href=d.link.href; a.textContent=d.link.text+"　→";
+      a.dataset.cta="to_kaomoji"; a.dataset.ctaType="tool";
       s.appendChild(a);
+      const a2=document.createElement("a");
+      a2.className="xlink"; a2.href=d.link2.href; a2.textContent=d.link2.text+"　→";
+      a2.dataset.cta="to_emoji_kaomoji"; a2.dataset.ctaType="tool";
+      s.appendChild(a2);
     }
   });
   addFont();
@@ -646,10 +748,10 @@ en:function(){
   $("#k-fin").addEventListener("input",renderFonts);
   renderFonts();
 
-  /* 版面順序：八成以上的搜尋是衝著大型顏文字來的，所以兔兔放最前面；
-     排版產生器只有少數人用，移到表情組合器之後。 */
-  const genSec=document.getElementById("sec-gen"), afterSec=document.getElementById("sec-igstory"), blankSec2=document.getElementById("sec-blank");
-  if(genSec&&afterSec){ afterSec.after(genSec); genSec.style.paddingTop=""; if(blankSec2) genSec.after(blankSec2); }
+  /* 版面順序（2027-01-01）：搜尋進來的人最常找「自介排版」，排版產生器留在最前面；
+     換行空白格移到限動裝飾之後。 */
+  const afterSec=document.getElementById("sec-igstory"), blankSec2=document.getElementById("sec-blank");
+  if(afterSec&&blankSec2) afterSec.after(blankSec2);
   secs.sort((x,y)=>document.getElementById(x.id).compareDocumentPosition(document.getElementById(y.id))&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
 
   /* 導覽 */
@@ -761,7 +863,7 @@ ja:function(){
         " (\\_(\\\n(=･ω･)"," /)/) (\\(\\\n( . .)(. . )",
         " (\\__ /)\n (⁎˃ᴗ˂⁎)◞♡\n />  ♥️ <\\","  {\\_/}\n  (*ˊᵕˋ)\n*ଘ/ ੭♥️੭*✩‧₊˚"
       ]}
-    ], link:{href:"/ja/kaomoji-symbols/",text:"自分で顔を組み立てたい、もっとうさぎがほしい時は：かわいい顔文字コピペに18匹のうさぎと1,000種類以上の顔があります"}},
+    ], link:{href:"/ja/kaomoji-symbols/",text:"自分で顔を組み立てたい、もっとうさぎがほしい時は：かわいい顔文字コピペに18匹のうさぎと1,000種類以上の顔があります"}, link2:{href:"/ja/emoji-kaomoji/",text:"絵文字と組み合わせたい時は：顔と絵文字を選ぶだけで (☕'-' ) みたいな顔文字が作れます"}},
     {id:"igdeco", en:"TINY SYMBOLS", t:"プロフィール用の小さな記号", s:"プロフィールの各行の頭や名前の横に。1文字で効果があり、文字数も節約できます。", items:[
       "♡","⋆","✦","✧","☾","☁︎","✿","ꕥ",
       "⑅","ᰔ","࿐","˚₊·","⊹","✩","☆","❥",
@@ -957,7 +1059,12 @@ ja:function(){
     if(d.link){
       const a=document.createElement("a");
       a.className="xlink"; a.href=d.link.href; a.textContent=d.link.text+"　→";
+      a.dataset.cta="to_kaomoji"; a.dataset.ctaType="tool";
       s.appendChild(a);
+      const a2=document.createElement("a");
+      a2.className="xlink"; a2.href=d.link2.href; a2.textContent=d.link2.text+"　→";
+      a2.dataset.cta="to_emoji_kaomoji"; a2.dataset.ctaType="tool";
+      s.appendChild(a2);
     }
   });
   addFont();
@@ -979,10 +1086,10 @@ ja:function(){
   $("#k-fin").addEventListener("input",renderFonts);
   renderFonts();
 
-  /* 版面順序：八成以上的搜尋是衝著大型顏文字來的，所以兔兔放最前面；
-     排版產生器只有少數人用，移到表情組合器之後。 */
-  const genSec=document.getElementById("sec-gen"), afterSec=document.getElementById("sec-igstory"), blankSec2=document.getElementById("sec-blank");
-  if(genSec&&afterSec){ afterSec.after(genSec); genSec.style.paddingTop=""; if(blankSec2) genSec.after(blankSec2); }
+  /* 版面順序（2027-01-01）：搜尋進來的人最常找「自介排版」，排版產生器留在最前面；
+     換行空白格移到限動裝飾之後。 */
+  const afterSec=document.getElementById("sec-igstory"), blankSec2=document.getElementById("sec-blank");
+  if(afterSec&&blankSec2) afterSec.after(blankSec2);
   secs.sort((x,y)=>document.getElementById(x.id).compareDocumentPosition(document.getElementById(y.id))&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
 
   /* 導覽 */
@@ -1011,7 +1118,7 @@ ja:function(){
   var toastEl=document.getElementById("k-toast"), tid;
   function toast(m){ if(!toastEl) return; toastEl.textContent=m; toastEl.classList.add("on"); clearTimeout(tid); tid=setTimeout(function(){toastEl.classList.remove("on")},1500); }
   function copyText(t,msg,item){
-    var ok=function(){ toast(msg); try{ if(window.gtag) gtag("event","copy_symbol",{symbol_item:item,symbol_section:"手機預覽"}); }catch(e){} };
+    var ok=function(){ toast(msg); try{ if(window.gtag) gtag("event","copy_symbol",{symbol_item:item,symbol_section:"手機預覽"}); window.hyTool.start("direct"); window.hyTool.result({option:"手機預覽"}); }catch(e){} };
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok).catch(fb); else fb();
     function fb(){ var a=document.createElement("textarea"); a.value=t; a.style.cssText="position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try{document.execCommand("copy");ok();}catch(e){} a.remove(); }
   }
