@@ -7,12 +7,12 @@
  "app_category": "UtilitiesApplication",
  "page_title": "tools|工具|IG 特殊符號|自介排版、分隔線、限動裝飾",
  "old_url": "https://knittinghiyori.com/tools/ig-symbols/",
- "updated": "2026-10-26",
+ "updated": "2027-01-01",
  "related": [
   "kaomoji",
+  "emoji_kaomoji",
   "post_formatter",
-  "phone_wallpaper",
-  "utm_builder"
+  "phone_wallpaper"
  ],
  "blog": [
   {
@@ -39,8 +39,8 @@
  "lang": {
   "zh": {
    "name": "IG 特殊符號",
-   "title": "IG 特殊符號｜自介排版、分隔線、限動裝飾一鍵複製",
-   "desc": "IG 特殊符號一鍵複製：自介排版產生器（即時算 150 字元）、最多人用的 IG 分隔線、IG 顏文字、自介小符號、限動裝飾、名字特殊字型和換行空白格。免註冊，手機點一下就複製。",
+   "title": "IG 特殊符號｜自介排版產生器、哀居分隔線、限動裝飾一鍵複製",
+   "desc": "IG 特殊符號一鍵複製：IG（哀居）自介排版產生器即時算 150 字元，還有最多人用的分隔線、主頁裝飾小符號、顏文字、限動裝飾、名字特殊字型和換行空白格。免註冊，手機點一下就複製。",
    "app_desc": "Instagram 自介、限動、貼文用的特殊符號工具：自介排版與字數計量、分隔線、顏文字、自介小符號、限動裝飾、名字特殊字型與換行空白格，點一下就複製。",
    "features": [
     "IG 自介排版與 150 字元計量",
@@ -88,5 +88,10 @@
    ],
    "howto": "特殊記号でインスタのプロフィールを整える方法"
   }
+ },
+ "more_h": {
+  "zh": "排版、裝飾也用得到",
+  "en": "More for captions and bios",
+  "ja": "文字まわりで使えるツール"
  }
 }
