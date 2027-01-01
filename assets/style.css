@@ -289,7 +289,8 @@ svg{display:block}
 /* ---------- reveal ---------- */
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
-.js .hero .h1,.js .hero .hero-l,.js .hero-b,.js .stats{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+/* 起點不能是 opacity:0：大標題要等動畫才算出現，PageSpeed 的最大內容會從約 2 秒變 9 秒 */
+.js .hero .h1,.js .hero .hero-l,.js .hero-b,.js .stats{opacity:.35;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .js .ready .h1,.js .ready .hero-l,.js .ready .hero-b,.js .ready .stats{opacity:1;transform:none}
 .js .ready .h1{transition-delay:.05s}.js .ready .hero-b{transition-delay:.2s}.js .ready .stats{transition-delay:.3s}
 ::view-transition-group(*){animation-duration:.4s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
