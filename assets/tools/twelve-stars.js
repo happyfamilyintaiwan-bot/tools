@@ -166,13 +166,47 @@ var HY_TOOL_LANG = function(){ return LANG; };
   function catchUp() {
     var o = S.orbit; if (!o || o.closed >= 12) return;
     var now = weekNow(o), n = 0;
-    while (o.closed < 12 && o.closed + 1 < now) {
+    while (o.closed < 12 && o.closed + 2 < now) {
       var sc = n === 0 ? scoreOf(o.cur) : 0;
       o.weeks.push({ score: sc, level: levelOf(sc), note: '', auto: true, acts: o.cur.map(function (a) { return Object.assign({}, a); }) });
       if (n === 0) o.cur.forEach(function (a) { a.done = 0; });
       o.closed++; n++;
     }
     if (n) { o.away = n; if (S.view === 'review' || S.view === 'plan') S.view = 'home'; save(); }
+  }
+
+  /* ---------- 每週日提醒：.ics（iPhone／Outlook）與 Google 日曆，內文附工具網址（core §3-2） ---------- */
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function stamp(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00'; }
+  function firstSunday(o) { var d = new Date(), k = (7 - d.getDay()) % 7; d.setDate(d.getDate() + k); d.setHours(21, 0, 0, 0); if (d < new Date()) d.setDate(d.getDate() + 7); return d; }
+  function remindLeft(o, d) { var endSun = weekStarts(o, 12); endSun.setDate(endSun.getDate() + 6); return Math.max(1, Math.round((endSun - d) / 864e5 / 7) + 1); }
+  var R_TITLE = '星點日和：回頭看這週，連一顆星';
+  var R_TEXT = '花 10 分鐘：打勾、寫一句話、把這週的星星連起來。 ' + TOOL_URL;
+  function remindCard(o) {
+    if (S.remindHide) return '';
+    return '<div class="tstar-remind"><p class="tstar-l" style="margin-top:0">每週日晚上 9 點提醒我</p>' +
+      '<p class="hint" style="margin-top:0">加進手機行事曆，週日就不會忘了回頭看。不用註冊。</p>' +
+      '<div class="tstar-two"><button class="btn" type="button" id="tstar-ics">iPhone／Outlook</button><a class="btn" id="tstar-gcal" target="_blank" rel="noopener" href="#">Google 日曆</a></div>' +
+      '<p class="hint">想像 App 一樣從桌面打開：iPhone 按分享鈕 → 「加入主畫面」；Android 按右上角選單 → 「加到主畫面」。</p>' +
+      '<button class="tstar-x" type="button" id="tstar-rhide">不用了，收起來</button></div>';
+  }
+  function bindRemind(o) {
+    var ics = $('tstar-ics'); if (!ics) return;
+    var d = firstSunday(o), e = new Date(d.getTime() + 15 * 6e4), n = remindLeft(o, d);
+    var g = $('tstar-gcal');
+    g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(R_TITLE) + '&dates=' + stamp(d) + '/' + stamp(e) +
+      '&recur=' + encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=SU;COUNT=' + n) + '&details=' + encodeURIComponent(R_TEXT);
+    g.onclick = function () { S.remindHide = true; save(); hyTool.event('feature_used', { feature: 'reminder_gcal', item_count: n }); setTimeout(render, 300); };
+    ics.onclick = function () {
+      var body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//knittinghiyori//twelve-stars//ZH', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+        'UID:tstar-' + o.start + '-' + o.n + '@tools.knittinghiyori.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART:' + stamp(d), 'DTEND:' + stamp(e),
+        'RRULE:FREQ=WEEKLY;BYDAY=SU;COUNT=' + n, 'SUMMARY:' + R_TITLE, 'DESCRIPTION:' + R_TEXT, 'URL:' + TOOL_URL,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + R_TITLE, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var b = new Blob([body], { type: 'text/calendar;charset=utf-8' });
+      var a = D.createElement('a'); a.href = URL.createObjectURL(b); a.download = '星點日和-週日提醒.ics'; D.body.appendChild(a); a.click(); a.remove();
+      S.remindHide = true; save(); hyTool.event('feature_used', { feature: 'reminder_ics', item_count: n }); toast('打開下載的檔案，就能加進行事曆'); setTimeout(render, 300);
+    };
+    $('tstar-rhide').onclick = function () { S.remindHide = true; save(); hyTool.event('feature_used', { feature: 'reminder_hide' }); render(); };
   }
 
   /* ---------- 畫面 ---------- */
@@ -263,12 +297,15 @@ var HY_TOOL_LANG = function(){ return LANG; };
     var o = S.orbit, w = o.closed + 1, sc = scoreOf(o.cur), need = needFor85(o.cur);
     var early = weekStarts(o, w) > new Date();
     var away = o.away; if (away) { o.away = 0; save(); }
+    var late = weekNow(o) > w, sunday = !late && !early && new Date().getDay() === 0;
+    var banner = late ? '第 ' + w + ' 週已經結束了，回頭看一下，把這顆星連起來。' : sunday ? '今天是星期日，回頭看的日子。' : '';
     var groups = [];
     o.goals.forEach(function (g, i) {
       var acts = []; o.cur.forEach(function (a, j) { if (a.g === i) acts.push({ a: a, j: j }); });
       if (g && acts.length) groups.push({ g: g, i: i, acts: acts });
     });
     view.innerHTML =
+      (banner ? '<div class="tstar-sunday"><p>' + banner + '</p><button class="btn go" type="button" id="tstar-close2">結束這週・回頭連線</button></div>' : '') +
       '<div class="tstar-sky">' + sky(o, o.closed, { current: w }) + '<div class="cap"><span>第 ' + o.n + ' 圈・已經 ' + o.closed + ' 顆星</span><span>前方的形狀，第 13 週才看得到</span></div></div>' +
       (o.vision ? '<p class="tstar-vision">3 年後的我：' + esc(o.vision) + '</p>' : '') +
       (away ? '<p class="tstar-away">你離開了 ' + away + ' 週，沒結算的週已經自動連上了。暗的星星也是形狀的一部分，這週重新開始就好。</p>' : '') +
@@ -286,7 +323,7 @@ var HY_TOOL_LANG = function(){ return LANG; };
       '<div class="tstar-levels"><div><b>85% 以上</b>亮星</div><div><b>50～84%</b>柔光星</div><div><b>50% 以下</b>微光星，也會連進線裡</div></div>' +
       '<button class="btn go" id="tstar-close" type="button">結束這週・回頭連線</button>' +
       '<a class="btn soft" href="' + FOCUS_URL + '" target="_blank" rel="noopener" data-cta="app_focus" data-cta-type="other">現在專心做一件・番茄鐘 App focus.</a>' +
-      '<div class="tstar-links"><button type="button" id="tstar-edit">修改這週的事</button></div></div>';
+      '<div class="tstar-links"><button type="button" id="tstar-edit">修改這週的事</button></div>' + remindCard(o) + '</div>';
     [].forEach.call(view.querySelectorAll('.tstar-taps'), function (t) {
       t.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
@@ -295,6 +332,8 @@ var HY_TOOL_LANG = function(){ return LANG; };
       });
     });
     $('tstar-close').onclick = function () { go('review'); };
+    var c2 = $('tstar-close2'); if (c2) c2.onclick = function () { go('review'); };
+    bindRemind(o);
     $('tstar-edit').onclick = function () { draft = { acts: o.cur.map(function (a) { return Object.assign({}, a); }), edit: true }; go('plan'); };
   }
 
